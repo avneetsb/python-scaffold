@@ -13,6 +13,67 @@ This project uses **bd** (beads) for issue tracking. Run `bd prime` for full wor
 > source of truth; don't `bd import` during normal operation; don't
 > reach for third-party Dolt hosting before trying the default).
 
+## Repository guide
+
+**python-scaffold** is a domain-agnostic microservice platform scaffold: a
+Python monorepo (uv workspace) plus a pnpm frontend workspace, proven end to
+end by one example service, documented docs-first, and tracked in beads.
+Local-only via Docker Compose; no authentication.
+
+### Commands
+
+Python (uv workspace; ruff lints + formats, pytest tests):
+
+```bash
+uv sync                    # install workspace dependencies
+uv run pytest -q           # run all Python tests
+ruff check .               # lint
+ruff format .              # format
+```
+
+Frontend (pnpm workspace: design-system + ui-app):
+
+```bash
+pnpm install
+pnpm --filter @scaffold/design-system build    # library build
+pnpm --filter @scaffold/ui-app build           # SPA build
+pnpm lint                                       # eslint (root config)
+```
+
+Stack (Docker Compose):
+
+```bash
+make up                      # docker compose up -d (whole stack)
+make ps                      # confirm service health
+```
+
+### Architecture
+
+- `libs/` — shared Python helper libraries (core, config, db, cache, queue,
+  logging, http). No IO at import time.
+- `services/` — deployable microservices: `example-service` (FastAPI proving
+  API + Postgres/TimescaleDB + Redis + NATS JetStream + Loki) and `ml-service`
+  (training/inference skeleton wired to MLflow).
+- `frontend/` — `design-system` (React+TS component library + Storybook) and
+  `ui-app` (React+Vite+Tailwind SPA).
+- `infra/` — Traefik / OpenBao / Loki / Grafana / shared Docker config.
+- `docs/` — the enforced documentation suite. `.beads/` — the task ledger.
+
+Full rules: `docs/architecture/ARCHITECTURE.md`,
+`docs/architecture/REPO_STRUCTURE.md`, `docs/architecture/TECH_STACK.md`.
+
+### Conventions
+
+- One component per function (one DB, cache, queue, gateway, secrets store,
+  logging stack). Never a second of any.
+- Shared code lives in `libs/`; services never duplicate helper logic.
+- Connection pooling is explicit and configured, never implicit.
+- All DB interaction via ORM + Alembic migrations (governed schema).
+- Track work in beads (`bd`), not markdown TODO lists.
+
+This file is the agent configuration for **pi**, **codex**, and **antigravity**
+(all read `AGENTS.md`). Claude Code reads `CLAUDE.md`; GitHub Copilot reads
+`.github/copilot-instructions.md`.
 ## Quick Reference
 
 ```bash

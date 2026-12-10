@@ -60,18 +60,45 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 
 ## Build & Test
 
-_Add your build and test commands here_
+Python (uv workspace; ruff + pytest) and frontend (pnpm workspace):
 
 ```bash
-# Example:
-# npm install
-# npm test
+# Python (uv workspace)
+uv sync && uv run pytest -q
+ruff check . && ruff format --check .
+
+# Frontend (pnpm workspace)
+pnpm install
+pnpm --filter @scaffold/ui-app build
+pnpm lint
+
+# Stack (Docker Compose)
+make up && make ps
 ```
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+A domain-agnostic microservice platform scaffold. Python monorepo (uv
+workspace) plus a pnpm frontend workspace, proven end to end by one example
+service and documented docs-first.
+
+- `libs/` shared Python helpers (core/config/db/cache/queue/logging/http).
+- `services/` `example-service` (FastAPI + Postgres/TimescaleDB + Redis +
+  NATS JetStream + Loki) and `ml-service` (training/inference skeleton +
+  MLflow).
+- `frontend/` `design-system` (React+TS library + Storybook) and `ui-app`
+  (React+Vite+Tailwind SPA).
+- `infra/` Docker Compose stack config; `docs/` the documentation suite;
+  `.beads/` the task ledger.
+
+See `docs/architecture/ARCHITECTURE.md` for the full picture.
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+- One component per function: one DB, cache, queue, gateway, secrets store,
+  and logging stack — never a second of any.
+- Shared code lives in `libs/`; services never duplicate helper logic.
+- Connection pooling is explicit and configured, never implicit.
+- All DB access goes through the ORM + Alembic migrations (governed schema).
+- Track work in beads (`bd`), not markdown TODO lists.
+- Local-only via Docker Compose; no authentication/authorization.
