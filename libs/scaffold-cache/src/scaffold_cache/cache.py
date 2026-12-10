@@ -23,9 +23,16 @@ class RedisCache:
         return cls(Redis(connection_pool=pool), config)
 
     async def get_json(self, key: str) -> Any:
-        """Return the decoded JSON value, or None when the key is absent."""
+        """Return the decoded JSON value, or None when absent or corrupt."""
         raw = await self._client.get(key)
-        return None if raw is None else json.loads(raw)
+        if raw is None:
+            return None
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            # Corrupt cache entry: treat as a miss and evict it.
+            await self._client.delete(key)
+            return None
 
     async def set_json(self, key: str, value: Any, *, ttl: float | None = None) -> None:
         """Store ``value`` as JSON; ``ttl`` seconds when given, else no expiry."""

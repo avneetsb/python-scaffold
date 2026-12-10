@@ -200,6 +200,8 @@ services:
       - 0.0.0.0
       - --port
       - "5000"
+      - --allowed-hosts
+      - "*"
     ports:
       - "5001:5000"  # host 5000 is occupied by macOS ControlCenter
     volumes:
@@ -249,5 +251,30 @@ services:
       redis:
         condition: service_healthy
       nats:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ml-service:
+    build:
+      context: .
+      dockerfile: services/ml-service/Dockerfile
+    container_name: scaffold-ml-service
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      ML_EXPERIMENT: ml-service-demo
+      ML_MODEL_NAME: scaffold-demo-model
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      LOG_LEVEL: INFO
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ml.rule=PathPrefix(`/ml`)
+      - traefik.http.routers.ml.service=ml-service
+      - traefik.http.services.ml-service.loadbalancer.server.port=8000
+      - traefik.http.middlewares.ml-stripprefix.stripprefix.prefixes=/ml
+      - traefik.http.routers.ml.middlewares=ml-stripprefix
+    networks:
+      - scaffold
+    depends_on:
+      mlflow:
         condition: service_healthy
     restart: unless-stopped

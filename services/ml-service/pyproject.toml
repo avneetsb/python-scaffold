@@ -1,9 +1,13 @@
 [project]
 name = "ml-service"
 version = "0.1.0"
-description = "Training + inference skeleton with MLflow (implemented in the ml-service milestone)."
+description = "Training + inference pipeline skeleton with MLflow tracking and registry; no real models or datasets."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "mlflow>=3.18",
+]
 
 [build-system]
 requires = ["hatchling"]

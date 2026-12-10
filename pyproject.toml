@@ -26,6 +26,7 @@ dev = [
     # Services + test-only deps (installed editable for `uv run pytest`).
     "example-service",
     "aiosqlite>=0.20",
+    "ml-service",
 ]
 
 [tool.uv]
@@ -42,6 +43,7 @@ scaffold-queue = { workspace = true }
 scaffold-logging = { workspace = true }
 scaffold-http = { workspace = true }
 example-service = { workspace = true }
+ml-service = { workspace = true }
 
 # Workspace members are the shared libs and the services. Member pyproject.toml
 # files land with each package in its milestone; globs keep this valid as they appear.
@@ -97,7 +99,7 @@ docstring-code-format = true
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests", "libs", "services"]
-addopts = "-ra"
+addopts = "-ra --import-mode=importlib"
 
 [tool.mypy]
 python_version = "3.12"
