@@ -1,0 +1,218 @@
+# python-scaffold — local development stack (Docker Compose only).
+#
+# One command brings up the whole platform:  docker compose up -d
+#
+# Networking: services talk over the `scaffold` bridge network using Docker
+# hostnames (postgres, redis, nats, openbao, loki, grafana, mlflow). Host port
+# publishing is for direct access/debugging only.
+#
+# Host-port constraints discovered on this machine (verified via lsof):
+#   - 6379 is held by a host redis-server -> redis container is INTERNAL only.
+#   - 5000 is held by macOS ControlCenter -> mlflow publishes on host 5001.
+# Other published ports (80, 8080, 5432, 4222, 8222, 8200, 3000, 3100) are free.
+#
+# Images are pinned to locally cached versions where possible; traefik and
+# grafana are pulled. loki (3.7.11) is distroless (no shell), so it carries no
+# in-container healthcheck — readiness is verified via its /ready endpoint.
+
+name: python-scaffold
+
+networks:
+  scaffold:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  nats_data:
+  loki_data:
+  grafana_data:
+  mlflow_data:
+
+services:
+  traefik:
+    image: traefik:latest
+    container_name: scaffold-traefik
+    ports:
+      - "80:80" # web entrypoint (ingress)
+      - "8080:8080" # API / dashboard
+    volumes:
+      - ./infra/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD
+        - traefik
+        - healthcheck
+        - --ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  postgres:
+    image: timescale/timescaledb:2.32.2-pg16-oss
+    container_name: scaffold-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-scaffold} -d ${POSTGRES_DB:-scaffold}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: scaffold-redis
+    # INTERNAL only: host port 6379 is occupied by a host redis-server.
+    # Services reach it at redis:6379 over the scaffold network.
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  nats:
+    image: nats:2.15-alpine
+    container_name: scaffold-nats
+    command:
+      - nats-server
+      - -js
+      - -m
+      - "8222"
+      - -sd
+      - /data
+    ports:
+      - "4222:4222" # client
+      - "8222:8222" # monitoring
+    volumes:
+      - nats_data:/data
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:8222/healthz >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  openbao:
+    image: openbao/openbao:2.7.3
+    container_name: scaffold-openbao
+    # Dev mode: auto-init + auto-unseal, in-memory storage, fixed root token so
+    # the init script and services authenticate deterministically. Dev storage
+    # is not persisted: re-run scripts/openbao-init.sh after any restart.
+    command:
+      - server
+      - -dev
+      - -dev-root-token-id=${OPENBAO_DEV_ROOT_TOKEN:-scaffold-dev-root-token}
+      - -dev-listen-address=0.0.0.0:8200
+    ports:
+      - "8200:8200"
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:8200/v1/sys/health || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.7.11
+    container_name: scaffold-loki
+    command:
+      - -config.file=/etc/loki/loki.yml
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./infra/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+    networks:
+      - scaffold
+    # loki 3.7.11 is distroless (no shell/wget/curl) -> no in-container
+    # healthcheck. Readiness is verified via http://localhost:3100/ready.
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: scaffold-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:3000/api/health >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    container_name: scaffold-mlflow
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+    ports:
+      - "5001:5000" # host 5000 is occupied by macOS ControlCenter
+    volumes:
+      - mlflow_data:/mlflow
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request as u;u.urlopen('http://localhost:5000/health')
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
