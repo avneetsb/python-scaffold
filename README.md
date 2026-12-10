@@ -37,19 +37,19 @@ The full enforced tree and the rules for where code lives are in
 
 ## Technology stack (fixed)
 
-| Function            | Component                          |
-| ------------------- | ---------------------------------- |
-| API framework       | FastAPI                            |
-| ORM / migrations    | SQLAlchemy + Alembic               |
-| Database            | PostgreSQL + TimescaleDB           |
-| Cache               | Redis                              |
-| Queue (events)      | NATS JetStream                     |
-| Ingress / egress    | Traefik                            |
-| Secrets             | OpenBao                            |
-| Async logging       | Grafana Loki + Grafana             |
-| ML tracking/registry| MLflow                             |
-| UI                  | React + TypeScript + Vite + Tailwind CSS |
-| Task ledger         | beads CLI (`bd`), `.beads/` committed |
+| Function             | Component                                |
+| -------------------- | ---------------------------------------- |
+| API framework        | FastAPI                                  |
+| ORM / migrations     | SQLAlchemy + Alembic                     |
+| Database             | PostgreSQL + TimescaleDB                 |
+| Cache                | Redis                                    |
+| Queue (events)       | NATS JetStream                           |
+| Ingress / egress     | Traefik                                  |
+| Secrets              | OpenBao                                  |
+| Async logging        | Grafana Loki + Grafana                   |
+| ML tracking/registry | MLflow                                   |
+| UI                   | React + TypeScript + Vite + Tailwind CSS |
+| Task ledger          | beads CLI (`bd`), `.beads/` committed    |
 
 One component per function. Full rationale in
 [docs/architecture/TECH_STACK.md](docs/architecture/TECH_STACK.md).
