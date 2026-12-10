@@ -15,11 +15,29 @@ dev = [
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
     "mypy>=1.13",
+    # Workspace libs (installed editable so `uv run pytest` resolves them).
+    "scaffold-core",
+    "scaffold-config",
+    "scaffold-db",
+    "scaffold-cache",
+    "scaffold-queue",
+    "scaffold-logging",
+    "scaffold-http",
 ]
 
 [tool.uv]
 # The repository root is a workspace container, not an installable package.
 package = false
+
+# Workspace libs resolve from the monorepo, not PyPI.
+[tool.uv.sources]
+scaffold-core = { workspace = true }
+scaffold-config = { workspace = true }
+scaffold-db = { workspace = true }
+scaffold-cache = { workspace = true }
+scaffold-queue = { workspace = true }
+scaffold-logging = { workspace = true }
+scaffold-http = { workspace = true }
 
 # Workspace members are the shared libs and the services. Member pyproject.toml
 # files land with each package in its milestone; globs keep this valid as they appear.
@@ -69,6 +87,7 @@ docstring-code-format = true
 # ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests", "libs", "services"]
 addopts = "-ra"
 

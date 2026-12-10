@@ -1,0 +1,13 @@
+[project]
+name = "ml-service"
+version = "0.1.0"
+description = "Training + inference skeleton with MLflow (implemented in the ml-service milestone)."
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ml_service"]

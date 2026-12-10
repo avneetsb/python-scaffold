@@ -36,7 +36,7 @@ format-check:
 check: lint format-check
 
 test:
-	pytest
+	uv run pytest
 	pnpm --recursive test --if-present
 
 up:

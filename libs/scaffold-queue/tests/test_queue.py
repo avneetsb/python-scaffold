@@ -1,0 +1,151 @@
+"""Unit tests for scaffold-queue (fake JetStream; no live NATS)."""
+
+import asyncio
+from typing import Any, cast
+
+import pytest
+from scaffold_queue import EventConsumer, EventProducer
+
+
+class FakeMsg:
+    def __init__(self, data: bytes) -> None:
+        self.data = data
+        self.acked = False
+        self.nacked = False
+
+    async def ack(self) -> None:
+        self.acked = True
+
+    async def nak(self) -> None:
+        self.nacked = True
+
+
+class FakeSub:
+    def __init__(self, msgs: list[FakeMsg]) -> None:
+        self._msgs = msgs
+        self.unsubscribed = False
+
+    @property
+    def messages(self) -> Any:
+        async def gen() -> Any:
+            for m in self._msgs:
+                yield m
+
+        return gen()
+
+    async def unsubscribe(self) -> None:
+        self.unsubscribed = True
+
+
+class FakeJS:
+    def __init__(self, msgs: list[FakeMsg]) -> None:
+        self._msgs = msgs
+        self.subscribed_with: tuple[str, str] | None = None
+
+    async def subscribe(self, subject: str, durable: str) -> FakeSub:
+        self.subscribed_with = (subject, durable)
+        return FakeSub(self._msgs)
+
+
+async def wait_until(cond: Any, max_wait: float = 2.0) -> None:
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + max_wait
+    while not cond():
+        if loop.time() > deadline:
+            raise AssertionError("condition not met in time")
+        await asyncio.sleep(0.01)
+
+
+async def test_consumer_acks_on_success() -> None:
+    msgs = [FakeMsg(b"one"), FakeMsg(b"two")]
+    js = FakeJS(msgs)
+    seen: list[bytes] = []
+
+    async def handler(data: bytes) -> None:
+        seen.append(data)
+
+    consumer = EventConsumer(cast(Any, js), handler, max_workers=2)
+    await consumer.start()
+    await wait_until(lambda: all(m.acked for m in msgs))
+    await consumer.stop()
+    assert sorted(seen) == [b"one", b"two"]
+    assert js.subscribed_with == ("events.>", "scaffold-worker")
+
+
+async def test_consumer_naks_on_handler_error() -> None:
+    msgs = [FakeMsg(b"bad")]
+    js = FakeJS(msgs)
+
+    async def handler(data: bytes) -> None:
+        raise RuntimeError("boom")
+
+    consumer = EventConsumer(cast(Any, js), handler, max_workers=1)
+    await consumer.start()
+    await wait_until(lambda: msgs[0].nacked)
+    await consumer.stop()
+
+
+async def test_consumer_bounds_concurrency() -> None:
+    msgs = [FakeMsg(str(i).encode()) for i in range(10)]
+    js = FakeJS(msgs)
+    inflight = 0
+    peak = 0
+
+    async def handler(data: bytes) -> None:
+        nonlocal inflight, peak
+        inflight += 1
+        peak = max(peak, inflight)
+        await asyncio.sleep(0.01)
+        inflight -= 1
+
+    consumer = EventConsumer(cast(Any, js), handler, max_workers=3)
+    await consumer.start()
+    await wait_until(lambda: all(m.acked for m in msgs))
+    await consumer.stop()
+    assert peak <= 3
+
+
+def test_consumer_rejects_non_positive_workers() -> None:
+    async def handler(data: bytes) -> None:
+        return None
+
+    with pytest.raises(ValueError):
+        EventConsumer(cast(Any, FakeJS([])), handler, max_workers=0)
+
+
+class FakePubAck:
+    def __init__(self, sequence: int) -> None:
+        self.sequence = sequence
+
+
+class FakeProducerJS:
+    def __init__(self) -> None:
+        self.published: list[tuple[str, bytes]] = []
+        self.streams: list[str] = []
+
+    async def stream_info(self, name: str) -> None:
+        raise RuntimeError("no stream")
+
+    async def add_stream(self, name: str, subjects: list[str]) -> None:
+        self.streams.append(name)
+
+    async def publish(self, subject: str, data: bytes) -> FakePubAck:
+        self.published.append((subject, data))
+        return FakePubAck(len(self.published))
+
+
+async def test_producer_publishes_json_and_returns_sequence() -> None:
+    js = FakeProducerJS()
+    producer = EventProducer(cast(Any, js))
+    seq = await producer.publish("events.item", {"id": 1})
+    assert seq == 1
+    subject, data = js.published[0]
+    assert subject == "events.item"
+    assert b'"id": 1' in data
+
+
+async def test_producer_ensures_stream_when_missing() -> None:
+    js = FakeProducerJS()
+    producer = EventProducer(cast(Any, js))
+    await producer.ensure_stream()
+    assert js.streams == ["events"]
