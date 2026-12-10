@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Goal:** mxi0h074-r8w2c3 (`.pi/goals/active_goal_2026121102001177_mxi0h074-r8w2c3.md`)
 - **Ledger:** repo-local `.beads/` (prefix `scaffold`, embedded Dolt). Source of truth = bd; this doc is a thinking artifact.
-- **Epic:** _filled after creation_
+- **Epic:** scaffold-xjx (root epic); 324 beads seeded — 11 epics, 312 tasks, 1 decision.
 
 ## Purpose
 
