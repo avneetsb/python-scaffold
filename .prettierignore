@@ -1,0 +1,11 @@
+dist
+build
+node_modules
+.venv
+venv
+__pycache__
+pnpm-lock.yaml
+package-lock.json
+*.log
+.coverage
+htmlcov

@@ -1,0 +1,80 @@
+[project]
+name = "python-scaffold"
+version = "0.1.0"
+description = "Domain-agnostic, microservice-based platform scaffold: FastAPI + SQLAlchemy/Alembic + PostgreSQL/TimescaleDB + Redis + NATS JetStream + Traefik + OpenBao + Loki/Grafana + MLflow."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+# Shared dev toolchain for the whole Python workspace. Individual packages add
+# their own runtime deps in their own pyproject.toml (scaffolded in later milestones).
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "mypy>=1.13",
+]
+
+[tool.uv]
+# The repository root is a workspace container, not an installable package.
+package = false
+
+# Workspace members are the shared libs and the services. Member pyproject.toml
+# files land with each package in its milestone; globs keep this valid as they appear.
+[tool.uv.workspace]
+members = [
+    "libs/*",
+    "services/*",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff — the single Python linter + formatter for every package.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["libs", "services", "tests"]
+extend-exclude = ["**/migrations/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "F",     # pyflakes
+    "I",     # isort (import order)
+    "N",     # pep8-naming
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "SIM",   # flake8-simplify
+    "ASYNC", # flake8-async (blocking calls in async code)
+    "S",     # flake8-bandit (security)
+    "RUF",   # ruff-specific rules
+]
+ignore = [
+    "S101", # assert is allowed (used in tests)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+"**/migrations/**" = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+# ---------------------------------------------------------------------------
+# pytest / mypy — configured here, run once workspace deps are installed.
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests", "libs", "services"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+no_implicit_optional = true

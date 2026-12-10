@@ -1,0 +1,87 @@
+# Architecture
+
+This scaffold proves one pattern end to end so every future service copies a
+working shape. The example is `example-service`; the pattern is the point.
+
+## System overview
+
+```
+                         ┌──────────────────────────────────────────────┐
+                         │                  Traefik                      │
+                         │        (single ingress / egress gateway)      │
+                         └───────┬───────────────┬──────────────┬────────┘
+                                 │               │              │
+                                 ▼               ▼              ▼
+                          ┌────────────┐   ┌──────────┐   ┌──────────────┐
+                          │ example-   │   │ ml-      │   │ ui-app       │
+                          │ service    │   │ service  │   │ (React/Vite) │
+                          │ (FastAPI)  │   │ (MLflow) │   └──────────────┘
+                          └─┬──┬──┬──┬─┘   └────┬─────┘          uses
+                            │  │  │  │          │            design-system
+   ┌────────────┐           │  │  │  │          │
+   │  OpenBao   │◄──────────┘  │  │  └────────────────► NATS JetStream ──► consumers
+   │ (secrets)  │  secrets     │  │                        (event ingestion +
+   └────────────┘  at startup  │  │                         at-least-once delivery)
+                               │  └──────────────────────► Redis (cache)
+                               └─────────────────────────► PostgreSQL + TimescaleDB
+                                     (SQLAlchemy ORM, Alembic migrations)
+
+   every service ── async, non-blocking ──► Loki ◄── Grafana (query/visualize)
+```
+
+## Request / event flow
+
+1. **Ingress.** All north-south traffic enters through **Traefik**, which routes
+   to the internal services. Services are not exposed directly.
+2. **API.** `example-service` (FastAPI) exposes an endpoint for every
+   functionality. The OpenAPI schema is generated automatically and served.
+3. **Database.** Persistence goes through **SQLAlchemy ORM**; the schema is
+   governed by **Alembic migrations**. No raw DDL outside migrations. Time-series
+   data uses TimescaleDB hypertables.
+4. **Cache.** Hot reads and short-lived state go through a **pooled Redis**
+   client with explicit TTLs.
+5. **Events.** State-change events are **published to NATS JetStream**; consumers
+   process them with at-least-once delivery. Ingestion and consumption are both
+   queue-backed, never synchronous side effects in the request path.
+6. **Logging.** Applications emit logs **asynchronously to Loki** (non-blocking
+   handler); Grafana is the single surface for querying and dashboards.
+7. **Secrets.** Services read configuration and secrets from **OpenBao** at
+   startup. No secrets in images, env files committed, or code.
+8. **ML.** `ml-service` runs a training + inference pipeline skeleton and records
+   experiments/models to **MLflow**. No real models or datasets ship.
+
+## Architecture rules (enforced)
+
+1. **One component per function.** One database, one cache, one queue, one
+   gateway, one secrets store, one logging stack. Never a second of any.
+2. **Docs before code.** Structure, stack, and rules are written as docs first
+   (this folder); implementation follows them.
+3. **Shared code lives in `libs/`.** Common features are reusable helper
+   libraries. Services never duplicate helper logic; a second copy of similar
+   logic is a defect.
+4. **Connection pooling is enforced** for Redis, the database, HTTP, logging,
+   async operations, writes, and queues. Pool sizes are configured, not implicit.
+5. **Governed schema.** All database interaction is via ORM + migrations.
+6. **Async logging.** Logging must not block the request path (Loki handler).
+7. **Event-driven side effects.** Writes that fan out go through the queue.
+8. **Every API is OpenAPI-compliant.**
+9. **Docker Compose only.** Every service is Dockerised; the stack comes up with
+   one command. No Kubernetes, no Helm.
+10. **Graceful error handling + edge cases.** Every task has logging, edge-case
+    handling, graceful errors, and a performance/accuracy review.
+
+## Performance posture
+
+- **Database:** tuned buffers for high read and write throughput; TimescaleDB
+  hypertables + compression for time-series; pooled async engine.
+- **Cache:** Redis for hot reads; explicit TTLs; pooled client.
+- **Queue:** JetStream for durable ingestion; bounded consumer worker pools.
+- **Logging:** async, batched ship to Loki; never on the hot path.
+
+## Boundaries
+
+- **In scope:** the scaffold, infra, shared libs, example microservice,
+  ml-service, UI + design system, beads ledger, agent configs, docs suite,
+  quality gates, final report.
+- **Out of scope:** authentication/authorization, Kubernetes/Helm, real models or
+  datasets, any deployment beyond local Docker Compose, non-open-source tools.
