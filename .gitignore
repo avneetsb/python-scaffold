@@ -43,3 +43,10 @@ secrets/
 docker-compose.override.yml
 *.local.yml
 *.local.yaml
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
