@@ -1,3 +1,4 @@
+---
 # python-scaffold — local development stack (Docker Compose only).
 #
 # One command brings up the whole platform:  docker compose up -d
@@ -33,8 +34,8 @@ services:
     image: traefik:latest
     container_name: scaffold-traefik
     ports:
-      - "80:80" # web entrypoint (ingress)
-      - "8080:8080" # API / dashboard
+      - "80:80"  # web entrypoint (ingress)
+      - "8080:8080"  # API / dashboard
     volumes:
       - ./infra/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -104,8 +105,8 @@ services:
       - -sd
       - /data
     ports:
-      - "4222:4222" # client
-      - "8222:8222" # monitoring
+      - "4222:4222"  # client
+      - "8222:8222"  # monitoring
     volumes:
       - nats_data:/data
     networks:
@@ -200,7 +201,7 @@ services:
       - --port
       - "5000"
     ports:
-      - "5001:5000" # host 5000 is occupied by macOS ControlCenter
+      - "5001:5000"  # host 5000 is occupied by macOS ControlCenter
     volumes:
       - mlflow_data:/mlflow
     networks:

@@ -1,3 +1,4 @@
+---
 # Traefik static configuration (v3). Local dev: dashboard + API on :8080,
 # web ingress on :80, ping entrypoint for the container healthcheck.
 # Docker provider discovers services by label; exposedByDefault=false keeps

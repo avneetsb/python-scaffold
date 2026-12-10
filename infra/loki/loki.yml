@@ -1,3 +1,4 @@
+---
 # Grafana Loki — single-binary local config (filesystem storage, TSDB index).
 # Accepts pushes on :3100; data persists in the loki_data volume at /loki.
 
