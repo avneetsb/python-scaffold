@@ -1,9 +1,20 @@
 [project]
 name = "example-service"
 version = "0.1.0"
-description = "FastAPI boilerplate microservice proving the full pattern stack (implemented in the example-service milestone)."
+description = "FastAPI boilerplate microservice proving the full pattern stack: API, DB, cache, queue, async logging, tests."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "alembic>=1.14",
+    "scaffold-core",
+    "scaffold-config",
+    "scaffold-db",
+    "scaffold-cache",
+    "scaffold-queue",
+    "scaffold-logging",
+    "scaffold-http",
+]
 
 [build-system]
 requires = ["hatchling"]

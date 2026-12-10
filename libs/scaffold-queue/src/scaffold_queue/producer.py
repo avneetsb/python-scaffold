@@ -29,7 +29,7 @@ class EventProducer:
         """Publish ``payload`` as JSON; returns the stream sequence number."""
         data = json.dumps(payload, sort_keys=True).encode()
         ack = await self._js.publish(subject, data)
-        return int(ack.sequence)
+        return int(ack.seq)
 
 
 def jetstream_context(connection: Any) -> JetStreamContext:

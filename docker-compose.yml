@@ -217,3 +217,37 @@ services:
       retries: 5
       start_period: 25s
     restart: unless-stopped
+
+  example-service:
+    build:
+      context: .
+      dockerfile: services/example-service/Dockerfile
+    container_name: scaffold-example-service
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
+      REDIS_URL: redis://redis:6379/0
+      NATS_URL: nats://nats:4222
+      NATS_STREAM: events
+      LOKI_URL: http://loki:3100
+      OPENBAO_ADDR: http://openbao:8200
+      LOG_LEVEL: INFO
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.example.rule=PathPrefix(`/api`)
+      - traefik.http.routers.example.service=example
+      - traefik.http.services.example.loadbalancer.server.port=8000
+      - traefik.http.middlewares.example-stripprefix.stripprefix.prefixes=/api
+      - traefik.http.routers.example.middlewares=example-stripprefix
+    networks:
+      - scaffold
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    restart: unless-stopped

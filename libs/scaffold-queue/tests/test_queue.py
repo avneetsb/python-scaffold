@@ -114,8 +114,8 @@ def test_consumer_rejects_non_positive_workers() -> None:
 
 
 class FakePubAck:
-    def __init__(self, sequence: int) -> None:
-        self.sequence = sequence
+    def __init__(self, seq: int) -> None:
+        self.seq = seq
 
 
 class FakeProducerJS:

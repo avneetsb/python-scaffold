@@ -32,8 +32,10 @@ class RedisCache:
         payload = json.dumps(value)
         if ttl is None:
             await self._client.set(key, payload)
+        elif ttl >= 1:
+            await self._client.set(key, payload, ex=int(ttl))
         else:
-            await self._client.set(key, payload, ex=ttl)
+            await self._client.set(key, payload, px=max(1, int(ttl * 1000)))
 
     async def delete(self, *keys: str) -> int:
         return await self._client.delete(*keys)

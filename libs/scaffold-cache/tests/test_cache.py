@@ -1,6 +1,6 @@
 """Unit tests for scaffold-cache (fake redis client; no live Redis)."""
 
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from scaffold_cache import RedisCache
@@ -34,7 +34,7 @@ class FakeRedis:
 
 @pytest.fixture()
 def cache() -> RedisCache:
-    return RedisCache(FakeRedis(), PoolConfig(name="cache", max_size=20))
+    return RedisCache(cast(Any, FakeRedis()), PoolConfig(name="cache", max_size=20))
 
 
 async def test_set_and_get_json(cache: RedisCache) -> None:
@@ -64,3 +64,18 @@ async def test_from_url_builds_pool_with_enforced_limit() -> None:
         assert pool.max_connections == 11
     finally:
         await cache.aclose()
+
+
+async def test_set_json_normalises_ttl_for_redis() -> None:
+    """redis-py 8 rejects float `ex`; the wrapper must pass int seconds (or px)."""
+    calls: list[dict[str, Any]] = []
+
+    class Recorder:
+        async def set(self, key: str, value: str, **kwargs: Any) -> None:
+            calls.append(kwargs)
+
+    cache = RedisCache(cast(Any, Recorder()), PoolConfig(name="cache", max_size=1))
+    await cache.set_json("k", {"a": 1}, ttl=60.0)
+    await cache.set_json("sub", "x", ttl=0.4)
+    assert calls[0] == {"ex": 60}
+    assert calls[1] == {"px": 400}

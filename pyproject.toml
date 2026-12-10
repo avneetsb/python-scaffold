@@ -23,6 +23,9 @@ dev = [
     "scaffold-queue",
     "scaffold-logging",
     "scaffold-http",
+    # Services + test-only deps (installed editable for `uv run pytest`).
+    "example-service",
+    "aiosqlite>=0.20",
 ]
 
 [tool.uv]
@@ -38,6 +41,7 @@ scaffold-cache = { workspace = true }
 scaffold-queue = { workspace = true }
 scaffold-logging = { workspace = true }
 scaffold-http = { workspace = true }
+example-service = { workspace = true }
 
 # Workspace members are the shared libs and the services. Member pyproject.toml
 # files land with each package in its milestone; globs keep this valid as they appear.
@@ -72,6 +76,10 @@ select = [
 ignore = [
     "S101", # assert is allowed (used in tests)
 ]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's idiomatic DI: Depends()/Query() in argument defaults is the pattern.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "S105", "S106"]
