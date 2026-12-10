@@ -1,0 +1,19 @@
+# @scaffold/design-system — Storybook documentation site (static).
+# Build context is the repo root (pnpm workspace).
+FROM node:22-alpine AS build
+WORKDIR /app
+RUN corepack enable
+
+# Workspace manifests first for layer caching.
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json ./
+COPY frontend/design-system/package.json frontend/design-system/
+RUN pnpm install --frozen-lockfile --filter @scaffold/design-system...
+
+# Then the package source; build the static Storybook site.
+COPY frontend/design-system frontend/design-system
+RUN CI=true pnpm --filter @scaffold/design-system storybook:build
+
+FROM nginx:alpine
+COPY --from=build /app/frontend/design-system/storybook-static /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,231 @@
+/**
+ * Base styles: a minimal reset plus the shared component classes that every
+ * design-system component composes. All values come from design tokens.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ds-font-sans);
+  color: var(--ds-text);
+  background: var(--ds-surface);
+  line-height: var(--ds-leading-normal);
+}
+
+/* ---- DsSurface: the shared catalog-component base ---- */
+.ds-surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-surface--sm {
+  padding: var(--ds-space-2);
+}
+
+.ds-surface--lg {
+  padding: var(--ds-space-5);
+}
+
+.ds-surface--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ds-surface__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-surface__title {
+  margin: 0;
+  font-size: var(--ds-text-md);
+  font-weight: var(--ds-weight-semibold);
+  color: var(--ds-text);
+}
+
+.ds-surface__body {
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-surface__placeholder {
+  color: var(--ds-text-subtle);
+  font-style: italic;
+}
+
+.ds-surface__list {
+  margin: 0;
+  padding-left: var(--ds-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+/* ---- Primitives ---- */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  font-family: inherit;
+  font-weight: var(--ds-weight-medium);
+  cursor: pointer;
+  transition:
+    background var(--ds-transition-fast),
+    border-color var(--ds-transition-fast);
+}
+
+.ds-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-button--sm {
+  padding: var(--ds-space-1) var(--ds-space-2);
+  font-size: var(--ds-text-xs);
+}
+
+.ds-button--md {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-button--lg {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-text-md);
+}
+
+.ds-button--primary {
+  background: var(--ds-color-brand-600);
+  color: var(--ds-color-neutral-0);
+}
+
+.ds-button--primary:hover:not(:disabled) {
+  background: var(--ds-color-brand-700);
+}
+
+.ds-button--secondary {
+  background: var(--ds-surface-muted);
+  border-color: var(--ds-border-strong);
+  color: var(--ds-text);
+}
+
+.ds-button--ghost {
+  background: transparent;
+  color: var(--ds-color-brand-600);
+}
+
+.ds-button--ghost:hover:not(:disabled) {
+  background: var(--ds-color-brand-50);
+}
+
+.ds-button--danger {
+  background: var(--ds-color-danger-600);
+  color: var(--ds-color-neutral-0);
+}
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.ds-field__label {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+  color: var(--ds-text);
+}
+
+.ds-input {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  font-family: inherit;
+  font-size: var(--ds-text-sm);
+}
+
+.ds-input:focus {
+  outline: 2px solid var(--ds-color-brand-400);
+  outline-offset: 1px;
+}
+
+.ds-input--invalid {
+  border-color: var(--ds-color-danger-500);
+}
+
+.ds-text {
+  margin: 0;
+  font-family: var(--ds-font-sans);
+}
+
+.ds-text--xs {
+  font-size: var(--ds-text-xs);
+}
+
+.ds-text--sm {
+  font-size: var(--ds-text-sm);
+}
+
+.ds-text--md {
+  font-size: var(--ds-text-md);
+}
+
+.ds-text--lg {
+  font-size: var(--ds-text-lg);
+}
+
+.ds-text--xl {
+  font-size: var(--ds-text-xl);
+}
+
+.ds-text--regular {
+  font-weight: var(--ds-weight-regular);
+}
+
+.ds-text--medium {
+  font-weight: var(--ds-weight-medium);
+}
+
+.ds-text--semibold {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-text--bold {
+  font-weight: var(--ds-weight-bold);
+}
+
+.ds-text--default {
+  color: var(--ds-text);
+}
+
+.ds-text--muted {
+  color: var(--ds-text-muted);
+}
+
+.ds-text--subtle {
+  color: var(--ds-text-subtle);
+}
+
+.ds-text--brand {
+  color: var(--ds-color-brand-600);
+}
+
+.ds-text--danger {
+  color: var(--ds-color-danger-600);
+}

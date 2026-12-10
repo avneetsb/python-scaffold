@@ -1,0 +1,838 @@
+[
+  {
+    "id": "scaffold-xjx.5.215",
+    "name": "PDF viewers"
+  },
+  {
+    "id": "scaffold-xjx.5.214",
+    "name": "Invoice previews"
+  },
+  {
+    "id": "scaffold-xjx.5.213",
+    "name": "Receipt viewers"
+  },
+  {
+    "id": "scaffold-xjx.5.212",
+    "name": "Transaction feeds"
+  },
+  {
+    "id": "scaffold-xjx.5.211",
+    "name": "Activity feeds"
+  },
+  {
+    "id": "scaffold-xjx.5.210",
+    "name": "Audit trail logs"
+  },
+  {
+    "id": "scaffold-xjx.5.209",
+    "name": "Stock quote banners"
+  },
+  {
+    "id": "scaffold-xjx.5.208",
+    "name": "Financial tickers"
+  },
+  {
+    "id": "scaffold-xjx.5.207",
+    "name": "Form sections"
+  },
+  {
+    "id": "scaffold-xjx.5.206",
+    "name": "Fieldsets"
+  },
+  {
+    "id": "scaffold-xjx.5.205",
+    "name": "Aspect ratio boxes"
+  },
+  {
+    "id": "scaffold-xjx.5.204",
+    "name": "Spacers"
+  },
+  {
+    "id": "scaffold-xjx.5.203",
+    "name": "Vertical dividers"
+  },
+  {
+    "id": "scaffold-xjx.5.202",
+    "name": "Horizontal rules"
+  },
+  {
+    "id": "scaffold-xjx.5.201",
+    "name": "Dividers"
+  },
+  {
+    "id": "scaffold-xjx.5.200",
+    "name": "Hero banners"
+  },
+  {
+    "id": "scaffold-xjx.5.199",
+    "name": "Image sliders"
+  },
+  {
+    "id": "scaffold-xjx.5.198",
+    "name": "Carousels"
+  },
+  {
+    "id": "scaffold-xjx.5.197",
+    "name": "Expandable panels"
+  },
+  {
+    "id": "scaffold-xjx.5.196",
+    "name": "Collapsible sections"
+  },
+  {
+    "id": "scaffold-xjx.5.195",
+    "name": "Accordions"
+  },
+  {
+    "id": "scaffold-xjx.5.194",
+    "name": "Kanban boards"
+  },
+  {
+    "id": "scaffold-xjx.5.193",
+    "name": "Calendars/Schedulers"
+  },
+  {
+    "id": "scaffold-xjx.5.192",
+    "name": "Gantt charts"
+  },
+  {
+    "id": "scaffold-xjx.5.191",
+    "name": "Timelines"
+  },
+  {
+    "id": "scaffold-xjx.5.190",
+    "name": "Org charts"
+  },
+  {
+    "id": "scaffold-xjx.5.189",
+    "name": "Flowcharts"
+  },
+  {
+    "id": "scaffold-xjx.5.188",
+    "name": "Network/Node graphs"
+  },
+  {
+    "id": "scaffold-xjx.5.187",
+    "name": "Parallel coordinates"
+  },
+  {
+    "id": "scaffold-xjx.5.186",
+    "name": "Histograms"
+  },
+  {
+    "id": "scaffold-xjx.5.185",
+    "name": "Violin plots"
+  },
+  {
+    "id": "scaffold-xjx.5.184",
+    "name": "Box plots"
+  },
+  {
+    "id": "scaffold-xjx.5.183",
+    "name": "Radar charts"
+  },
+  {
+    "id": "scaffold-xjx.5.182",
+    "name": "Radial progress rings"
+  },
+  {
+    "id": "scaffold-xjx.5.181",
+    "name": "Gauge charts"
+  },
+  {
+    "id": "scaffold-xjx.5.180",
+    "name": "Bullet graphs"
+  },
+  {
+    "id": "scaffold-xjx.5.179",
+    "name": "Funnel charts"
+  },
+  {
+    "id": "scaffold-xjx.5.178",
+    "name": "Waterfall charts"
+  },
+  {
+    "id": "scaffold-xjx.5.177",
+    "name": "Sankey diagrams"
+  },
+  {
+    "id": "scaffold-xjx.5.176",
+    "name": "Sunburst charts"
+  },
+  {
+    "id": "scaffold-xjx.5.175",
+    "name": "Treemaps"
+  },
+  {
+    "id": "scaffold-xjx.5.174",
+    "name": "Geospatial maps"
+  },
+  {
+    "id": "scaffold-xjx.5.173",
+    "name": "Choropleth maps"
+  },
+  {
+    "id": "scaffold-xjx.5.172",
+    "name": "Calendar heatmaps"
+  },
+  {
+    "id": "scaffold-xjx.5.171",
+    "name": "Heatmaps"
+  },
+  {
+    "id": "scaffold-xjx.5.170",
+    "name": "Sparklines"
+  },
+  {
+    "id": "scaffold-xjx.5.169",
+    "name": "OHLC charts"
+  },
+  {
+    "id": "scaffold-xjx.5.168",
+    "name": "Candlestick charts"
+  },
+  {
+    "id": "scaffold-xjx.5.167",
+    "name": "Bubble charts"
+  },
+  {
+    "id": "scaffold-xjx.5.166",
+    "name": "Scatter plots"
+  },
+  {
+    "id": "scaffold-xjx.5.165",
+    "name": "Donut charts"
+  },
+  {
+    "id": "scaffold-xjx.5.164",
+    "name": "Pie charts"
+  },
+  {
+    "id": "scaffold-xjx.5.163",
+    "name": "Stacked area charts"
+  },
+  {
+    "id": "scaffold-xjx.5.162",
+    "name": "Area charts"
+  },
+  {
+    "id": "scaffold-xjx.5.161",
+    "name": "Grouped bar charts"
+  },
+  {
+    "id": "scaffold-xjx.5.160",
+    "name": "Stacked bar charts"
+  },
+  {
+    "id": "scaffold-xjx.5.159",
+    "name": "Column charts"
+  },
+  {
+    "id": "scaffold-xjx.5.158",
+    "name": "Bar charts"
+  },
+  {
+    "id": "scaffold-xjx.5.157",
+    "name": "Multi-line charts"
+  },
+  {
+    "id": "scaffold-xjx.5.156",
+    "name": "Line charts"
+  },
+  {
+    "id": "scaffold-xjx.5.155",
+    "name": "Depth charts"
+  },
+  {
+    "id": "scaffold-xjx.5.154",
+    "name": "Order books"
+  },
+  {
+    "id": "scaffold-xjx.5.153",
+    "name": "Reconciliation split-views"
+  },
+  {
+    "id": "scaffold-xjx.5.152",
+    "name": "Cash flow matrices"
+  },
+  {
+    "id": "scaffold-xjx.5.151",
+    "name": "Income statement trees"
+  },
+  {
+    "id": "scaffold-xjx.5.150",
+    "name": "Balance sheet trees"
+  },
+  {
+    "id": "scaffold-xjx.5.149",
+    "name": "Trial balance tables"
+  },
+  {
+    "id": "scaffold-xjx.5.148",
+    "name": "Double-entry journal tables"
+  },
+  {
+    "id": "scaffold-xjx.5.147",
+    "name": "General ledger grids"
+  },
+  {
+    "id": "scaffold-xjx.5.146",
+    "name": "Virtualized tables"
+  },
+  {
+    "id": "scaffold-xjx.5.145",
+    "name": "Expandable nested tables"
+  },
+  {
+    "id": "scaffold-xjx.5.144",
+    "name": "Tree grids"
+  },
+  {
+    "id": "scaffold-xjx.5.143",
+    "name": "Pivot tables"
+  },
+  {
+    "id": "scaffold-xjx.5.142",
+    "name": "Editable data grids"
+  },
+  {
+    "id": "scaffold-xjx.5.141",
+    "name": "Data tables"
+  },
+  {
+    "id": "scaffold-xjx.5.140",
+    "name": "Ribbon toolbars"
+  },
+  {
+    "id": "scaffold-xjx.5.139",
+    "name": "Docked toolbars"
+  },
+  {
+    "id": "scaffold-xjx.5.138",
+    "name": "Floating toolbars"
+  },
+  {
+    "id": "scaffold-xjx.5.137",
+    "name": "Sticky footers"
+  },
+  {
+    "id": "scaffold-xjx.5.136",
+    "name": "Sticky headers"
+  },
+  {
+    "id": "scaffold-xjx.5.135",
+    "name": "Scroll areas/Viewports"
+  },
+  {
+    "id": "scaffold-xjx.5.134",
+    "name": "Resizable panels"
+  },
+  {
+    "id": "scaffold-xjx.5.133",
+    "name": "Split panes"
+  },
+  {
+    "id": "scaffold-xjx.5.132",
+    "name": "Flexbox containers"
+  },
+  {
+    "id": "scaffold-xjx.5.131",
+    "name": "Responsive grid systems"
+  },
+  {
+    "id": "scaffold-xjx.5.130",
+    "name": "Bento grids"
+  },
+  {
+    "id": "scaffold-xjx.5.129",
+    "name": "Masonry grids"
+  },
+  {
+    "id": "scaffold-xjx.5.128",
+    "name": "Image grids"
+  },
+  {
+    "id": "scaffold-xjx.5.127",
+    "name": "Draggable/Sortable lists"
+  },
+  {
+    "id": "scaffold-xjx.5.126",
+    "name": "Action lists"
+  },
+  {
+    "id": "scaffold-xjx.5.125",
+    "name": "Horizontal lists"
+  },
+  {
+    "id": "scaffold-xjx.5.124",
+    "name": "Vertical lists"
+  },
+  {
+    "id": "scaffold-xjx.5.123",
+    "name": "Profile cards"
+  },
+  {
+    "id": "scaffold-xjx.5.122",
+    "name": "Pricing cards"
+  },
+  {
+    "id": "scaffold-xjx.5.121",
+    "name": "Stat blocks"
+  },
+  {
+    "id": "scaffold-xjx.5.120",
+    "name": "Metric tiles"
+  },
+  {
+    "id": "scaffold-xjx.5.119",
+    "name": "KPI cards"
+  },
+  {
+    "id": "scaffold-xjx.5.118",
+    "name": "Interactive cards"
+  },
+  {
+    "id": "scaffold-xjx.5.117",
+    "name": "Cards"
+  },
+  {
+    "id": "scaffold-xjx.5.116",
+    "name": "Watermarks"
+  },
+  {
+    "id": "scaffold-xjx.5.115",
+    "name": "Footnotes"
+  },
+  {
+    "id": "scaffold-xjx.5.114",
+    "name": "Definition lists"
+  },
+  {
+    "id": "scaffold-xjx.5.113",
+    "name": "Key-value lists"
+  },
+  {
+    "id": "scaffold-xjx.5.112",
+    "name": "Avatar groups"
+  },
+  {
+    "id": "scaffold-xjx.5.111",
+    "name": "Avatars"
+  },
+  {
+    "id": "scaffold-xjx.5.110",
+    "name": "Pills"
+  },
+  {
+    "id": "scaffold-xjx.5.109",
+    "name": "Chips"
+  },
+  {
+    "id": "scaffold-xjx.5.108",
+    "name": "Tags"
+  },
+  {
+    "id": "scaffold-xjx.5.107",
+    "name": "Status indicators"
+  },
+  {
+    "id": "scaffold-xjx.5.106",
+    "name": "Notification dots"
+  },
+  {
+    "id": "scaffold-xjx.5.105",
+    "name": "Badges"
+  },
+  {
+    "id": "scaffold-xjx.5.104",
+    "name": "Side sheets/Slide-overs"
+  },
+  {
+    "id": "scaffold-xjx.5.103",
+    "name": "Action sheets"
+  },
+  {
+    "id": "scaffold-xjx.5.102",
+    "name": "Bottom sheets"
+  },
+  {
+    "id": "scaffold-xjx.5.101",
+    "name": "Rich tooltips"
+  },
+  {
+    "id": "scaffold-xjx.5.100",
+    "name": "Tooltips"
+  },
+  {
+    "id": "scaffold-xjx.5.99",
+    "name": "Popovers"
+  },
+  {
+    "id": "scaffold-xjx.5.98",
+    "name": "Lightboxes"
+  },
+  {
+    "id": "scaffold-xjx.5.97",
+    "name": "Confirmation dialogs"
+  },
+  {
+    "id": "scaffold-xjx.5.96",
+    "name": "Dialog boxes"
+  },
+  {
+    "id": "scaffold-xjx.5.95",
+    "name": "Modals"
+  },
+  {
+    "id": "scaffold-xjx.5.94",
+    "name": "Shimmer placeholders"
+  },
+  {
+    "id": "scaffold-xjx.5.93",
+    "name": "Skeleton screens"
+  },
+  {
+    "id": "scaffold-xjx.5.92",
+    "name": "Loading spinners"
+  },
+  {
+    "id": "scaffold-xjx.5.91",
+    "name": "Stepped progress bars"
+  },
+  {
+    "id": "scaffold-xjx.5.90",
+    "name": "Progress bars"
+  },
+  {
+    "id": "scaffold-xjx.5.89",
+    "name": "Maintenance banners"
+  },
+  {
+    "id": "scaffold-xjx.5.88",
+    "name": "Error pages (404/500)"
+  },
+  {
+    "id": "scaffold-xjx.5.87",
+    "name": "Empty states"
+  },
+  {
+    "id": "scaffold-xjx.5.86",
+    "name": "Callout boxes"
+  },
+  {
+    "id": "scaffold-xjx.5.85",
+    "name": "Global announcement bars"
+  },
+  {
+    "id": "scaffold-xjx.5.84",
+    "name": "Inline alert banners"
+  },
+  {
+    "id": "scaffold-xjx.5.83",
+    "name": "Snackbars"
+  },
+  {
+    "id": "scaffold-xjx.5.82",
+    "name": "Toast notifications"
+  },
+  {
+    "id": "scaffold-xjx.5.81",
+    "name": "Back to top buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.80",
+    "name": "Skip-to-content links"
+  },
+  {
+    "id": "scaffold-xjx.5.79",
+    "name": "Anchor links"
+  },
+  {
+    "id": "scaffold-xjx.5.78",
+    "name": "Inline text links"
+  },
+  {
+    "id": "scaffold-xjx.5.77",
+    "name": "Table of contents (TOC)"
+  },
+  {
+    "id": "scaffold-xjx.5.76",
+    "name": "Stepper wizards"
+  },
+  {
+    "id": "scaffold-xjx.5.75",
+    "name": "Progress trackers"
+  },
+  {
+    "id": "scaffold-xjx.5.74",
+    "name": "Load more buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.73",
+    "name": "Infinite scroll triggers"
+  },
+  {
+    "id": "scaffold-xjx.5.72",
+    "name": "Pagination"
+  },
+  {
+    "id": "scaffold-xjx.5.71",
+    "name": "Breadcrumbs"
+  },
+  {
+    "id": "scaffold-xjx.5.70",
+    "name": "Segmented controls"
+  },
+  {
+    "id": "scaffold-xjx.5.69",
+    "name": "Scrollable tabs"
+  },
+  {
+    "id": "scaffold-xjx.5.68",
+    "name": "Vertical tabs"
+  },
+  {
+    "id": "scaffold-xjx.5.67",
+    "name": "Horizontal tabs"
+  },
+  {
+    "id": "scaffold-xjx.5.66",
+    "name": "Hamburger menus"
+  },
+  {
+    "id": "scaffold-xjx.5.65",
+    "name": "Bottom navigation bars"
+  },
+  {
+    "id": "scaffold-xjx.5.64",
+    "name": "Navigation drawers"
+  },
+  {
+    "id": "scaffold-xjx.5.63",
+    "name": "Collapsible navigation rails"
+  },
+  {
+    "id": "scaffold-xjx.5.62",
+    "name": "Sidebars"
+  },
+  {
+    "id": "scaffold-xjx.5.61",
+    "name": "Command palettes (Ctrl+K)"
+  },
+  {
+    "id": "scaffold-xjx.5.60",
+    "name": "Action menus (kebab/meatball)"
+  },
+  {
+    "id": "scaffold-xjx.5.59",
+    "name": "Context menus"
+  },
+  {
+    "id": "scaffold-xjx.5.58",
+    "name": "Mega menus"
+  },
+  {
+    "id": "scaffold-xjx.5.57",
+    "name": "Top navigation bars (navbars)"
+  },
+  {
+    "id": "scaffold-xjx.5.56",
+    "name": "Knob/Dial controls"
+  },
+  {
+    "id": "scaffold-xjx.5.55",
+    "name": "Numeric steppers"
+  },
+  {
+    "id": "scaffold-xjx.5.54",
+    "name": "Dual-thumb range sliders"
+  },
+  {
+    "id": "scaffold-xjx.5.53",
+    "name": "Range sliders"
+  },
+  {
+    "id": "scaffold-xjx.5.52",
+    "name": "Dual-list transfer boxes"
+  },
+  {
+    "id": "scaffold-xjx.5.51",
+    "name": "Tag inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.50",
+    "name": "Multi-select chips"
+  },
+  {
+    "id": "scaffold-xjx.5.49",
+    "name": "Multi-select dropdowns"
+  },
+  {
+    "id": "scaffold-xjx.5.48",
+    "name": "Combo boxes"
+  },
+  {
+    "id": "scaffold-xjx.5.47",
+    "name": "Cascading dropdowns"
+  },
+  {
+    "id": "scaffold-xjx.5.46",
+    "name": "Dropdown menus"
+  },
+  {
+    "id": "scaffold-xjx.5.45",
+    "name": "Drag-and-drop dropzones"
+  },
+  {
+    "id": "scaffold-xjx.5.44",
+    "name": "File uploaders"
+  },
+  {
+    "id": "scaffold-xjx.5.43",
+    "name": "Like/Upvote counters"
+  },
+  {
+    "id": "scaffold-xjx.5.42",
+    "name": "Rating stars"
+  },
+  {
+    "id": "scaffold-xjx.5.41",
+    "name": "Signature pads"
+  },
+  {
+    "id": "scaffold-xjx.5.40",
+    "name": "Color pickers"
+  },
+  {
+    "id": "scaffold-xjx.5.39",
+    "name": "Month/Year pickers"
+  },
+  {
+    "id": "scaffold-xjx.5.38",
+    "name": "Datetime pickers"
+  },
+  {
+    "id": "scaffold-xjx.5.37",
+    "name": "Time pickers"
+  },
+  {
+    "id": "scaffold-xjx.5.36",
+    "name": "Date-range pickers"
+  },
+  {
+    "id": "scaffold-xjx.5.35",
+    "name": "Date pickers"
+  },
+  {
+    "id": "scaffold-xjx.5.34",
+    "name": "Toggle switches"
+  },
+  {
+    "id": "scaffold-xjx.5.33",
+    "name": "Radio cards"
+  },
+  {
+    "id": "scaffold-xjx.5.32",
+    "name": "Radio buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.31",
+    "name": "Checkbox groups"
+  },
+  {
+    "id": "scaffold-xjx.5.30",
+    "name": "Indeterminate tri-state checkboxes"
+  },
+  {
+    "id": "scaffold-xjx.5.29",
+    "name": "Checkboxes"
+  },
+  {
+    "id": "scaffold-xjx.5.28",
+    "name": "URL inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.27",
+    "name": "Email inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.26",
+    "name": "Phone number inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.25",
+    "name": "Percentage inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.24",
+    "name": "Currency inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.23",
+    "name": "Masked inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.22",
+    "name": "PIN/OTP inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.21",
+    "name": "Password fields"
+  },
+  {
+    "id": "scaffold-xjx.5.20",
+    "name": "Autocomplete inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.19",
+    "name": "Search bars"
+  },
+  {
+    "id": "scaffold-xjx.5.18",
+    "name": "Code editors"
+  },
+  {
+    "id": "scaffold-xjx.5.17",
+    "name": "Markdown editors"
+  },
+  {
+    "id": "scaffold-xjx.5.16",
+    "name": "Rich text editors (WYSIWYG)"
+  },
+  {
+    "id": "scaffold-xjx.5.15",
+    "name": "Multi-line text areas"
+  },
+  {
+    "id": "scaffold-xjx.5.14",
+    "name": "Single-line text inputs"
+  },
+  {
+    "id": "scaffold-xjx.5.13",
+    "name": "Button groups"
+  },
+  {
+    "id": "scaffold-xjx.5.12",
+    "name": "Toggle buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.11",
+    "name": "Split buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.10",
+    "name": "Ghost buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.9",
+    "name": "Icon buttons"
+  },
+  {
+    "id": "scaffold-xjx.5.8",
+    "name": "Floating Action Buttons (FAB)"
+  },
+  {
+    "id": "scaffold-xjx.5.7",
+    "name": "Buttons"
+  }
+]

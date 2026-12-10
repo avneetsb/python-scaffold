@@ -1,0 +1,19 @@
+import type { Meta, StoryObj } from "@storybook/react";
+
+import { BarCharts } from "./bar-charts";
+
+const meta = {
+  title: "Catalog/Data/Bar charts",
+  component: BarCharts,
+  tags: ["autodocs"],
+} satisfies Meta<typeof BarCharts>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: { items: ["Alpha", "Beta", "Gamma"] },
+};
+
+export const Empty: Story = {};

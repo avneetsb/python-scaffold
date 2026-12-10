@@ -21,6 +21,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 .pnpm-store/
+storybook-static/
 
 # ---- Env / secrets (never commit real values) ----
 .env
