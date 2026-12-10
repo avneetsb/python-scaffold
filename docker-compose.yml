@@ -243,6 +243,7 @@ services:
       - traefik.http.services.example.loadbalancer.server.port=8000
       - traefik.http.middlewares.example-stripprefix.stripprefix.prefixes=/api
       - traefik.http.routers.example.middlewares=example-stripprefix
+      - traefik.http.routers.example.priority=100
     networks:
       - scaffold
     depends_on:
@@ -272,9 +273,25 @@ services:
       - traefik.http.services.ml-service.loadbalancer.server.port=8000
       - traefik.http.middlewares.ml-stripprefix.stripprefix.prefixes=/ml
       - traefik.http.routers.ml.middlewares=ml-stripprefix
+      - traefik.http.routers.ml.priority=100
     networks:
       - scaffold
     depends_on:
       mlflow:
         condition: service_healthy
+    restart: unless-stopped
+
+  ui-app:
+    build:
+      context: .
+      dockerfile: frontend/ui-app/Dockerfile
+    container_name: scaffold-ui-app
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ui.rule=PathPrefix(`/`)
+      - traefik.http.routers.ui.service=ui-app
+      - traefik.http.routers.ui.priority=10
+      - traefik.http.services.ui-app.loadbalancer.server.port=80
+    networks:
+      - scaffold
     restart: unless-stopped

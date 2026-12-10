@@ -1,0 +1,20 @@
+import { Route, Routes } from "react-router-dom";
+
+import { Layout } from "./components/Layout";
+import { EventsPage } from "./pages/Events";
+import { HomePage } from "./pages/Home";
+import { ItemsPage } from "./pages/Items";
+import { ModelsPage } from "./pages/Models";
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/items" element={<ItemsPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/models" element={<ModelsPage />} />
+      </Routes>
+    </Layout>
+  );
+}
