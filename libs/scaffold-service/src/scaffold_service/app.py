@@ -13,7 +13,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequenc
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import APIRouter, FastAPI, Request, status
+from fastapi import APIRouter, Depends, FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from scaffold_core import ScaffoldError
@@ -36,6 +36,7 @@ def create_service_app(
     on_shutdown: Sequence[Hook] = (),
     readiness_checks: Mapping[str, Check] | None = None,
     routers: Sequence[APIRouter] = (),
+    auth: Callable[..., Any] | None = None,
 ) -> FastAPI:
     """Build a FastAPI app with the standard platform endpoints and error handling."""
     checks = dict(readiness_checks or {})
@@ -106,8 +107,10 @@ def create_service_app(
         code = status.HTTP_200_OK if all_ok else status.HTTP_503_SERVICE_UNAVAILABLE
         return JSONResponse(status_code=code, content=body)
 
+    # Domain routers take the optional auth dependency; health and metrics are never protected here.
+    dependencies = [Depends(auth)] if auth is not None else []
     for router in routers:
-        app.include_router(router)
+        app.include_router(router, dependencies=dependencies)
     # Registered after the domain routers: the bare scrape path is served here.
     app.add_api_route(METRICS_PATH, metrics_response, include_in_schema=False)
     return app
