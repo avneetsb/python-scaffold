@@ -11,6 +11,7 @@ import json
 import logging
 from typing import Any
 
+from scaffold_core.correlation import current_correlation_id
 from scaffold_logging import LokiHandler
 
 _TEXT_FORMAT = "%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -29,6 +30,9 @@ class _JsonFormatter(logging.Formatter):
             "level": record.levelname,
             "logger": record.name,
             "service": self._service,
+            "correlation_id": current_correlation_id(),
+            "run_id": getattr(record, "run_id", None),
+            "step_id": getattr(record, "step_id", None),
             "message": record.getMessage(),
         }
         if record.exc_info:

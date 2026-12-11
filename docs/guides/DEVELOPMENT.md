@@ -48,3 +48,19 @@ stack. Stage map and CI parity: [SDLC.md](SDLC.md).
 All work is tracked in beads (`bd`). Run `bd prime`, `bd ready`, claim with
 `bd update <id> --claim`, close with `bd close <id>`. See
 [AGENTS.md](../../AGENTS.md).
+
+## Structured log fields
+
+Every JSON log line from a service carries the same keys, so logs are selectable by run or by
+request with no per-service special cases:
+
+| Field | Source | Loki label |
+|---|---|---|
+| `service` | the service name given to `configure_logging` | yes (`service`) |
+| `correlation_id` | the request's `X-Correlation-ID`, or `null` outside a request | no (high cardinality) |
+| `run_id` | `extra={"run_id": ...}` on the log call, or `null` | no (high cardinality) |
+| `step_id` | `extra={"step_id": ...}` on the log call, or `null` | no (high cardinality) |
+
+Filter by `correlation_id` or `run_id` as line filters in LogQL, for example
+`{service="workflow-service"} |= "run-9"`. Only `service` is a stream label: promoting run or
+request ids to labels would create one Loki stream per run.
