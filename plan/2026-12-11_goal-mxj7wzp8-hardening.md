@@ -258,3 +258,33 @@ Green commits (battery + CI before push); linter silences need written config
 rationale; lean multi-stage non-root images; extend existing conventions;
 beads are the task source of truth; exact values only from same-session raw
 output; no public-interface changes without an ADR.
+
+## Execution log
+
+### t9 — SDLC wiring (2026-12-11, complete)
+
+- Delivered `docs/guides/SDLC.md`: the five stages (plan/implement/verify/
+  review/record) with tools, artifacts, and enforcing gate each; a
+  battery↔CI parity table (18 offline stages across the ci.yml
+  python/frontend/authorities/docs/integration jobs; coverage-audit
+  local-only, clean-export on demand); and five closed-loop rules.
+  Registered as NAMED_DOC #40 in verify_docs.py; DEVELOPMENT.md
+  quality-gates section synced; QUALITY_REVIEW.md carries the back-link and
+  refreshed gate numbers.
+- Deviation from item G's wording, recorded: the stage map lives in a
+  dedicated guide (docs-layout convention) rather than by extending
+  QUALITY_REVIEW.md; the two documents are cross-linked. Feeds item H's
+  ADR sweep.
+- Fixed the baseline's only failing stage: coverage-audit goal-file
+  shadowing (active goals masked the archive carrying the coverage
+  enumeration; scan is now active-first then newest-archive, gx4 guard
+  unchanged).
+- Verify (raw same-session quotes):
+  - `summary.txt`: `RESULT: PASS (18 stages)`, rc=0 — artifacts at
+    `~/.agents/verification/battery/goal-mxj7wzp8-t9-rerun`
+    (run 2026-12-11T17:38:21Z).
+  - `docs-verifier.log`: `Named docs: 40/40`, `Architecture docs: 3/3`,
+    `Markdown files scanned: 59`, `Broken internal links: 0`, `RESULT: PASS`.
+  - `coverage-audit.log`: `RESULT: PASS` (all five enumerated checks).
+  - ci.yml invokes the same stages (quoted during this task; parity table
+    in SDLC.md §parity). Commits 0028fa9, 069eea2.

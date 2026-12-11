@@ -21,7 +21,7 @@
 | Build (frontend) | `pnpm build`                                   | design-system built; ui-app main bundle gzip 56.60 kB                                  |
 | OpenAPI          | `GET /api/openapi.json`                        | openapi 3.1.0, title `example-service`, 5 paths — compliant                            |
 | Compose e2e      | `docker compose ps` + smoke                    | 10/11 healthy + loki running (distroless); `api/health` ok, `ml/health` ok, SPA served |
-| Docs             | `scripts/verify_docs.py`                       | 39/39 named docs, 3/3 architecture docs, 0 broken links (50 md scanned) — PASS         |
+| Docs             | `scripts/verify_docs.py`                       | 40/40 named docs, 3/3 architecture docs, 0 broken links (59 md scanned) — PASS         |
 
 ## Enforcement mechanisms
 
@@ -30,6 +30,10 @@ memory. `scripts/verify_all.sh` is the single battery definition; CI mirrors
 the same stages (`.github/workflows/ci.yml`). The clean-export proof
 (`scripts/clean-export-check.sh`) stays on demand because it rebuilds every
 image.
+
+The five SDLC stages (plan/implement/verify/review/record) are canonically
+mapped in [SDLC.md](guides/SDLC.md): per-stage tools, artifacts, and the
+enforcing gate, plus the battery↔CI parity table.
 
 | Guideline                    | Gate                                          | Config / rule that implements it                            |
 | ---------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
