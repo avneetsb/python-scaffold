@@ -44,6 +44,8 @@ Operate:
 - [CI/CD setup](guides/CI_CD_SETUP.md): pipeline jobs, branch protection, dependabot, audits.
 - [Git workflow](guides/GIT_WORKFLOW.md): branches, conventional commits, and the PR flow.
 - [Release process](guides/RELEASE_PROCESS.md): versioning and release steps.
+- [Agent operating model](guides/AGENT_OPERATING_MODEL.md): how agents claim, change, prove and record work.
+- [Definition of Done catalog](guides/DEFINITION_OF_DONE.md): the proof required for each change type.
 
 ## Decisions and proposals
 

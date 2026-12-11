@@ -110,6 +110,11 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 - [Goal diagnostics](plan/2026-12-11_goal-mxj7wzp8-diagnostics.md), [hardening](plan/2026-12-11_goal-mxj7wzp8-hardening.md), and [final report](plan/2026-12-11_goal-mxj7wzp8-final-report.md).
 - [Final report](FINAL_REPORT.md).
 
+## Services
+
+- [workflow-service](services/workflow-service/README.md): the run API, worker and reference workflow.
+- [Summarise prompt v1](services/workflow-service/prompts/summarize/v1.md): the versioned prompt the reference workflow renders.
+
 ## Frontend
 
 - [Color guidelines](frontend/design-system/docs/COLOR_GUIDELINES.md): design-system colour rules.
