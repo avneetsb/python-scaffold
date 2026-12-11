@@ -46,6 +46,7 @@ Operate:
 - [Release process](guides/RELEASE_PROCESS.md): versioning and release steps.
 - [Agent operating model](guides/AGENT_OPERATING_MODEL.md): how agents claim, change, prove and record work.
 - [Definition of Done catalog](guides/DEFINITION_OF_DONE.md): the proof required for each change type.
+- [Agentic architecture](architecture/AGENTIC_ARCHITECTURE.md): runs, steps, events, budgets and streaming invariants.
 - [Design-system freeze and tiers](design-system/FREEZE.md): what runs per push and what runs nightly.
 - [API key rotation](guides/API_KEY_ROTATION.md): create, rotate and revoke the single-user API key.
 - [Docs audit](DOCS_AUDIT.md): keep, merge or delete verdict and evidence for every document.
