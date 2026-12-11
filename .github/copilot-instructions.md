@@ -1,31 +1,10 @@
-# GitHub Copilot instructions — python-scaffold
+# GitHub Copilot instructions
 
-Domain-agnostic microservice platform scaffold: a Python monorepo (uv
-workspace) plus a pnpm frontend workspace, proven end to end by one example
-service. Local-only via Docker Compose; no authentication.
+This repository's agent rules live in one file: [AGENTS.md](../AGENTS.md). Read it first. It holds
+the repository guide (commands, architecture, conventions) and the task-tracking rules.
 
-## Commands
+Copilot reads this file automatically, so nothing here repeats `AGENTS.md`. If the two ever
+disagree, `AGENTS.md` wins and this file should be corrected.
 
-- Python: `uv sync`; `uv run pytest -q`; `ruff check .`; `ruff format .`
-- Frontend: `pnpm install`; `pnpm --filter @scaffold/ui-app build`;
-  `pnpm --filter @scaffold/design-system build`; `pnpm lint`
-- Stack: `make up` (Docker Compose), `make ps` (health)
-
-## Layout
-
-- `libs/` — shared Python helper libraries (core/config/db/cache/queue/logging/http).
-- `services/` — `example-service` (FastAPI + Postgres/TimescaleDB + Redis +
-  NATS JetStream + Loki) and `ml-service` (training/inference skeleton + MLflow).
-- `frontend/` — `design-system` (React+TS library + Storybook) and `ui-app`
-  (React+Vite+Tailwind SPA).
-- `infra/` — Docker Compose stack config; `docs/` — documentation suite;
-  `.beads/` — the task ledger.
-
-## Conventions
-
-- One component per function (one DB, cache, queue, gateway, secrets store,
-  logging stack); never a second of any.
-- Shared code lives in `libs/`; services never duplicate helper logic.
-- Connection pooling is explicit and configured, never implicit.
-- All DB access via ORM + Alembic migrations (governed schema).
-- Track work in beads (`bd`), not markdown TODO lists.
+- Full rules and commands: [AGENTS.md](../AGENTS.md)
+- Documentation hub: [docs/README.md](../docs/README.md)
