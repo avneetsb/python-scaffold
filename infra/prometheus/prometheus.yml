@@ -4,6 +4,9 @@
 # scaffold treats Prometheus as a local observability aid, not a long-term
 # TSDB. Targets resolve over the compose `scaffold` network by service DNS.
 ---
+rule_files:
+  - /etc/prometheus/rules.yml
+
 global:
   scrape_interval: 15s
   evaluation_interval: 15s

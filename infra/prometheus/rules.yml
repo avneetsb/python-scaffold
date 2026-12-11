@@ -1,0 +1,37 @@
+# Alert rules for the scaffold platform (scaffold-ogp.5.2.3).
+# Every expression names metrics that exist in code: http_requests_total,
+# http_request_duration_seconds (scaffold_service.metrics) and agent_dlq_depth
+# (workflow_service.agent_metrics). Validated by promtool in the DoD.
+groups:
+  - name: scaffold-platform
+    rules:
+      - alert: DeadLetterDepthHigh
+        expr: max by (job) (agent_dlq_depth) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dead-letter subject has messages waiting"
+          description: "agent_dlq_depth is {{ $value }} for 10m. Runs may be stuck in failed steps."
+
+      - alert: ServiceP95OverBudget
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le, job) (rate(http_request_duration_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 request latency over the 1s budget"
+          description: "{{ $labels.job }} p95 is {{ $value }}s over 5m."
+
+      - alert: Http5xxRateHigh
+        expr: |
+          sum by (job) (rate(http_requests_total{status=~"5.."}[5m]))
+            / sum by (job) (rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 5% of requests returning 5xx"
+          description: "{{ $labels.job }} 5xx ratio is {{ $value | humanizePercentage }}."
