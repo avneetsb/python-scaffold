@@ -1,0 +1,1502 @@
+{
+  "ids": {
+    "ROOT": "scaffold-ogp",
+    "P0": "scaffold-ogp.1",
+    "P1": "scaffold-ogp.2",
+    "P2": "scaffold-ogp.3",
+    "P3": "scaffold-ogp.4",
+    "P4": "scaffold-ogp.5",
+    "P5": "scaffold-ogp.6",
+    "P6": "scaffold-ogp.7",
+    "P7": "scaffold-ogp.8",
+    "P8": "scaffold-ogp.9",
+    "P9": "scaffold-ogp.10",
+    "P10": "scaffold-ogp.11",
+    "F0": "scaffold-ogp.1.1",
+    "F1a": "scaffold-ogp.2.1",
+    "F1b": "scaffold-ogp.2.2",
+    "F1c": "scaffold-ogp.2.3",
+    "F2a": "scaffold-ogp.3.1",
+    "F2b": "scaffold-ogp.3.2",
+    "F2c": "scaffold-ogp.3.3",
+    "F2d": "scaffold-ogp.3.4",
+    "F3a": "scaffold-ogp.4.1",
+    "F3b": "scaffold-ogp.4.2",
+    "F3c": "scaffold-ogp.4.3",
+    "F3d": "scaffold-ogp.4.4",
+    "F3e": "scaffold-ogp.4.5",
+    "F3f": "scaffold-ogp.4.6",
+    "F3g": "scaffold-ogp.4.7",
+    "F4a": "scaffold-ogp.5.1",
+    "F4b": "scaffold-ogp.5.2",
+    "F4c": "scaffold-ogp.5.3",
+    "F5a": "scaffold-ogp.6.1",
+    "F5b": "scaffold-ogp.6.2",
+    "F5c": "scaffold-ogp.6.3",
+    "F5d": "scaffold-ogp.6.4",
+    "F6a": "scaffold-ogp.7.1",
+    "F6b": "scaffold-ogp.7.2",
+    "F6c": "scaffold-ogp.7.3",
+    "F7a": "scaffold-ogp.8.1",
+    "F7b": "scaffold-ogp.8.2",
+    "F7c": "scaffold-ogp.8.3",
+    "F7d": "scaffold-ogp.8.4",
+    "F8a": "scaffold-ogp.9.1",
+    "F8b": "scaffold-ogp.9.2",
+    "F8c": "scaffold-ogp.9.3",
+    "F9a": "scaffold-ogp.10.1",
+    "F9b": "scaffold-ogp.10.2",
+    "F9c": "scaffold-ogp.10.3",
+    "F10a": "scaffold-ogp.11.1",
+    "F10b": "scaffold-ogp.11.2",
+    "d_llm": "scaffold-ogp.1.1.1",
+    "d_engine": "scaffold-ogp.1.1.2",
+    "d_secrets": "scaffold-ogp.1.1.3",
+    "d_obs": "scaffold-ogp.1.1.4",
+    "d_deploy": "scaffold-ogp.1.1.5",
+    "d_catalog": "scaffold-ogp.1.1.6",
+    "s_memory": "scaffold-ogp.1.1.7",
+    "ml_thread": "scaffold-ogp.2.1.1",
+    "ml_cache": "scaffold-ogp.2.1.2",
+    "q_backoff": "scaffold-ogp.2.2.1",
+    "q_dlq": "scaffold-ogp.2.2.2",
+    "q_idem": "scaffold-ogp.2.2.3",
+    "q_integ": "scaffold-ogp.2.2.4",
+    "h_worker": "scaffold-ogp.2.3.1",
+    "h_uvicorn": "scaffold-ogp.2.3.2",
+    "h_http": "scaffold-ogp.2.3.3",
+    "h_db": "scaffold-ogp.2.3.4",
+    "s_skel": "scaffold-ogp.3.1.1",
+    "s_settings": "scaffold-ogp.3.1.2",
+    "s_logging": "scaffold-ogp.3.1.3",
+    "s_factory": "scaffold-ogp.3.1.4",
+    "m_example": "scaffold-ogp.3.2.1",
+    "m_ml": "scaffold-ogp.3.2.2",
+    "m_docker": "scaffold-ogp.3.2.3",
+    "m_schema": "scaffold-ogp.3.2.4",
+    "g_tmpl": "scaffold-ogp.3.3.1",
+    "g_script": "scaffold-ogp.3.3.2",
+    "g_compose": "scaffold-ogp.3.3.3",
+    "g_verify": "scaffold-ogp.3.3.4",
+    "g_make": "scaffold-ogp.3.3.5",
+    "x_doctor": "scaffold-ogp.3.4.1",
+    "x_dev": "scaffold-ogp.3.4.2",
+    "x_scale": "scaffold-ogp.3.4.3",
+    "a_skel": "scaffold-ogp.4.1.1",
+    "a_llm": "scaffold-ogp.4.1.2",
+    "a_stream": "scaffold-ogp.4.1.3",
+    "a_limit": "scaffold-ogp.4.1.4",
+    "a_fake": "scaffold-ogp.4.1.5",
+    "t_registry": "scaffold-ogp.4.2.1",
+    "t_http": "scaffold-ogp.4.2.2",
+    "t_prompts": "scaffold-ogp.4.2.3",
+    "t_threat": "scaffold-ogp.4.2.4",
+    "r_machine": "scaffold-ogp.4.3.1",
+    "r_events": "scaffold-ogp.4.3.2",
+    "r_store": "scaffold-ogp.4.3.3",
+    "w_define": "scaffold-ogp.4.4.1",
+    "w_exec": "scaffold-ogp.4.4.2",
+    "w_budget": "scaffold-ogp.4.4.3",
+    "w_hitl": "scaffold-ogp.4.4.4",
+    "w_dispatch": "scaffold-ogp.4.4.5",
+    "sse_helper": "scaffold-ogp.4.5.1",
+    "fanout": "scaffold-ogp.4.5.2",
+    "ws_gen": "scaffold-ogp.4.6.1",
+    "ws_db": "scaffold-ogp.4.6.2",
+    "ws_api": "scaffold-ogp.4.6.3",
+    "ws_worker": "scaffold-ogp.4.6.4",
+    "ws_ref": "scaffold-ogp.4.6.5",
+    "e_runner": "scaffold-ogp.4.7.1",
+    "e_golden": "scaffold-ogp.4.7.2",
+    "e_live": "scaffold-ogp.4.7.3",
+    "c_corr": "scaffold-ogp.5.1.1",
+    "c_nats": "scaffold-ogp.5.1.2",
+    "c_logs": "scaffold-ogp.5.1.3",
+    "o_metrics": "scaffold-ogp.5.2.1",
+    "o_dash": "scaffold-ogp.5.2.2",
+    "o_alerts": "scaffold-ogp.5.2.3",
+    "p_budget": "scaffold-ogp.5.3.1",
+    "p_wfload": "scaffold-ogp.5.3.2",
+    "p_scale": "scaffold-ogp.5.3.3",
+    "p_pool": "scaffold-ogp.5.3.4",
+    "p_index": "scaffold-ogp.5.3.5",
+    "p_base": "scaffold-ogp.5.3.6",
+    "op_skilllint": "scaffold-ogp.6.1.1",
+    "op_model": "scaffold-ogp.6.1.2",
+    "op_consol": "scaffold-ogp.6.1.3",
+    "op_dod": "scaffold-ogp.6.1.4",
+    "r_index": "scaffold-ogp.6.2.1",
+    "r_skill": "scaffold-ogp.6.2.2",
+    "i_tmpl": "scaffold-ogp.6.3.1",
+    "i_check": "scaffold-ogp.6.3.2",
+    "i_skill": "scaffold-ogp.6.3.3",
+    "i_accept": "scaffold-ogp.6.3.4",
+    "i_runbook": "scaffold-ogp.6.3.5",
+    "r_plan": "scaffold-ogp.6.4.1",
+    "r_newwork": "scaffold-ogp.6.4.2",
+    "au_hooks": "scaffold-ogp.6.4.3",
+    "au_gates": "scaffold-ogp.6.4.4",
+    "au_ctx": "scaffold-ogp.6.4.5",
+    "au_adr": "scaffold-ogp.6.4.6",
+    "au_bead": "scaffold-ogp.6.4.7",
+    "q_covbase": "scaffold-ogp.7.1.1",
+    "q_covgate": "scaffold-ogp.7.1.2",
+    "q_imports": "scaffold-ogp.7.1.3",
+    "q_loop": "scaffold-ogp.7.1.4",
+    "k_openapi": "scaffold-ogp.7.2.1",
+    "k_prop": "scaffold-ogp.7.2.2",
+    "ci_fast": "scaffold-ogp.7.3.1",
+    "ci_cache": "scaffold-ogp.7.3.2",
+    "ci_nightly": "scaffold-ogp.7.3.3",
+    "ci_secret": "scaffold-ogp.7.3.4",
+    "ci_lic": "scaffold-ogp.7.3.5",
+    "fz_policy": "scaffold-ogp.8.1.1",
+    "fz_bundle": "scaffold-ogp.8.1.2",
+    "ts_gen": "scaffold-ogp.8.2.1",
+    "ts_drift": "scaffold-ogp.8.2.2",
+    "ui_stream": "scaffold-ogp.8.3.1",
+    "ui_timeline": "scaffold-ogp.8.3.2",
+    "ui_approval": "scaffold-ogp.8.3.3",
+    "ui_output": "scaffold-ogp.8.3.4",
+    "ui_page": "scaffold-ogp.8.3.5",
+    "e2e_pw": "scaffold-ogp.8.4.1",
+    "e2e_ci": "scaffold-ogp.8.4.2",
+    "dp_prod": "scaffold-ogp.9.1.1",
+    "dp_tls": "scaffold-ogp.9.1.2",
+    "dp_harden": "scaffold-ogp.9.1.3",
+    "dp_cors": "scaffold-ogp.9.1.4",
+    "au_lib": "scaffold-ogp.9.2.1",
+    "au_wire": "scaffold-ogp.9.2.2",
+    "au_rate": "scaffold-ogp.9.2.3",
+    "ops_backup": "scaffold-ogp.9.3.1",
+    "ops_deploy": "scaffold-ogp.9.3.2",
+    "ops_rollback": "scaffold-ogp.9.3.3",
+    "dd_audit": "scaffold-ogp.10.1.1",
+    "dd_exec": "scaffold-ogp.10.1.2",
+    "gd_api": "scaffold-ogp.10.2.1",
+    "gd_make": "scaffold-ogp.10.2.2",
+    "gd_readme": "scaffold-ogp.10.2.3",
+    "ad_arch": "scaffold-ogp.10.3.1",
+    "ad_rules": "scaffold-ogp.10.3.2",
+    "ad_road": "scaffold-ogp.10.3.3",
+    "df_spec": "scaffold-ogp.11.1.1",
+    "df_build": "scaffold-ogp.11.1.2",
+    "df_accept": "scaffold-ogp.11.1.3",
+    "df_signoff": "scaffold-ogp.11.1.4",
+    "fv_battery": "scaffold-ogp.11.2.1",
+    "fv_perf": "scaffold-ogp.11.2.2",
+    "fv_advisor": "scaffold-ogp.11.2.3",
+    "fv_report": "scaffold-ogp.11.2.4"
+  },
+  "meta": {
+    "ROOT": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Agentic scaffold: agent-built, agent-run microservice platform for agentic workflows",
+      "parent": null,
+      "deps": []
+    },
+    "P0": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Phase 0: Foundations: architecture decisions and spikes",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P1": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Phase 1: Reliability and performance fixes in existing code",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P2": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Phase 2: Service foundation: shared service lib, generator, dev experience",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P3": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Phase 3: Agent runtime: LLM client, tools, durable workflow engine, workflow-service, evals",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P4": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Phase 4: Observability, performance budgets, scale proof",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P5": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Phase 5: Agent-native SDLC: operating model, intake, research, breakdown, autonomy tooling",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P6": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Phase 6: Quality gates: coverage, architecture fitness, contracts, CI speed",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P7": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Phase 7: Frontend: agent UI, typed client, e2e, catalog freeze",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P8": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Phase 8: Web deployment and security",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P9": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Phase 9: Docs diet, generated docs, architecture docs",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "P10": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Phase 10: Validation: dogfood product and final verification",
+      "parent": "ROOT",
+      "deps": []
+    },
+    "F0": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Architecture decisions",
+      "parent": "P0",
+      "deps": []
+    },
+    "F1a": {
+      "type": "epic",
+      "pri": 1,
+      "title": "ml-service non-blocking inference",
+      "parent": "P1",
+      "deps": []
+    },
+    "F1b": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Queue resilience: backoff, DLQ, idempotency",
+      "parent": "P1",
+      "deps": []
+    },
+    "F1c": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Runtime hardening: worker split, uvicorn, http, db",
+      "parent": "P1",
+      "deps": []
+    },
+    "F2a": {
+      "type": "epic",
+      "pri": 1,
+      "title": "scaffold-service shared library",
+      "parent": "P2",
+      "deps": []
+    },
+    "F2b": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Migrate existing services onto scaffold-service",
+      "parent": "P2",
+      "deps": []
+    },
+    "F2c": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Service generator (make new-service)",
+      "parent": "P2",
+      "deps": []
+    },
+    "F2d": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Developer experience: doctor, dev watch, scale-ready compose",
+      "parent": "P2",
+      "deps": []
+    },
+    "F3a": {
+      "type": "epic",
+      "pri": 1,
+      "title": "LLM client",
+      "parent": "P3",
+      "deps": []
+    },
+    "F3b": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Tools, prompts, agent threat model",
+      "parent": "P3",
+      "deps": []
+    },
+    "F3c": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Run model: state machine, events, store",
+      "parent": "P3",
+      "deps": []
+    },
+    "F3d": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Workflow engine",
+      "parent": "P3",
+      "deps": []
+    },
+    "F3e": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Live streaming of runs",
+      "parent": "P3",
+      "deps": []
+    },
+    "F3f": {
+      "type": "epic",
+      "pri": 1,
+      "title": "workflow-service deployable",
+      "parent": "P3",
+      "deps": []
+    },
+    "F3g": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Eval harness",
+      "parent": "P3",
+      "deps": []
+    },
+    "F4a": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Correlation and structured logging",
+      "parent": "P4",
+      "deps": []
+    },
+    "F4b": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Metrics, dashboards, alerts",
+      "parent": "P4",
+      "deps": []
+    },
+    "F4c": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Performance budgets and scale proof",
+      "parent": "P4",
+      "deps": []
+    },
+    "F5a": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Agent operating model and instruction consolidation",
+      "parent": "P5",
+      "deps": []
+    },
+    "F5b": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Research and reuse",
+      "parent": "P5",
+      "deps": []
+    },
+    "F5c": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Intake, spec and acceptance",
+      "parent": "P5",
+      "deps": []
+    },
+    "F5d": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Breakdown and autonomy tooling",
+      "parent": "P5",
+      "deps": []
+    },
+    "F6a": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Coverage and architecture fitness",
+      "parent": "P6",
+      "deps": []
+    },
+    "F6b": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Contract and property tests",
+      "parent": "P6",
+      "deps": []
+    },
+    "F6c": {
+      "type": "epic",
+      "pri": 2,
+      "title": "CI speed and security scanning",
+      "parent": "P6",
+      "deps": []
+    },
+    "F7a": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Design-system freeze and bundle budget",
+      "parent": "P7",
+      "deps": []
+    },
+    "F7b": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Typed API client",
+      "parent": "P7",
+      "deps": []
+    },
+    "F7c": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Agent UI",
+      "parent": "P7",
+      "deps": []
+    },
+    "F7d": {
+      "type": "epic",
+      "pri": 2,
+      "title": "End-to-end smoke",
+      "parent": "P7",
+      "deps": []
+    },
+    "F8a": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Production compose, TLS, hardening",
+      "parent": "P8",
+      "deps": []
+    },
+    "F8b": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Auth and rate limits",
+      "parent": "P8",
+      "deps": []
+    },
+    "F8c": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Ops: backup, deploy, rollback",
+      "parent": "P8",
+      "deps": []
+    },
+    "F9a": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Docs diet",
+      "parent": "P9",
+      "deps": []
+    },
+    "F9b": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Generated and verified docs",
+      "parent": "P9",
+      "deps": []
+    },
+    "F9c": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Architecture docs",
+      "parent": "P9",
+      "deps": []
+    },
+    "F10a": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Dogfood product built by agents from an idea",
+      "parent": "P10",
+      "deps": []
+    },
+    "F10b": {
+      "type": "epic",
+      "pri": 2,
+      "title": "Final verification and review",
+      "parent": "P10",
+      "deps": []
+    },
+    "d_llm": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Decide: LLM gateway = thin OpenAI-compatible client (one endpoint)",
+      "parent": "F0",
+      "deps": []
+    },
+    "d_engine": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Decide: workflow engine = in-house Postgres + JetStream state machine",
+      "parent": "F0",
+      "deps": []
+    },
+    "d_secrets": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Decide: secrets = wire OpenBao via startup overlay (or drop it)",
+      "parent": "F0",
+      "deps": []
+    },
+    "d_obs": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Decide: observability = correlation id + run store as trace; OTel deferred",
+      "parent": "F0",
+      "deps": []
+    },
+    "d_deploy": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Decide: web deployment = single-host Compose prod profile + Traefik TLS + API-key auth",
+      "parent": "F0",
+      "deps": []
+    },
+    "d_catalog": {
+      "type": "decision",
+      "pri": 2,
+      "title": "Decide: design-system catalog frozen; new UI only under src/components/ui",
+      "parent": "F0",
+      "deps": []
+    },
+    "s_memory": {
+      "type": "spike",
+      "pri": 3,
+      "title": "Spike: does agent memory/retrieval need a vector store (pgvector) now?",
+      "parent": "F0",
+      "deps": []
+    },
+    "ml_thread": {
+      "type": "task",
+      "pri": 1,
+      "title": "ml-service: run MLflow calls off the event loop",
+      "parent": "F1a",
+      "deps": []
+    },
+    "ml_cache": {
+      "type": "task",
+      "pri": 1,
+      "title": "ml-service: cache loaded model with TTL, invalidate on train",
+      "parent": "F1a",
+      "deps": ["ml_thread"]
+    },
+    "q_backoff": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-queue: bounded redelivery with nak delay backoff",
+      "parent": "F1b",
+      "deps": []
+    },
+    "q_dlq": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-queue: dead-letter subject after max_deliver",
+      "parent": "F1b",
+      "deps": ["q_backoff"]
+    },
+    "q_idem": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-queue: idempotency guard for at-least-once handlers",
+      "parent": "F1b",
+      "deps": []
+    },
+    "q_integ": {
+      "type": "task",
+      "pri": 2,
+      "title": "Integration test: poison message ends in DLQ against live stack",
+      "parent": "F1b",
+      "deps": ["q_dlq"]
+    },
+    "h_worker": {
+      "type": "task",
+      "pri": 1,
+      "title": "example-service: move consumer into separate worker process",
+      "parent": "F1c",
+      "deps": []
+    },
+    "h_uvicorn": {
+      "type": "task",
+      "pri": 2,
+      "title": "Make uvicorn runtime flags env-driven in both service images",
+      "parent": "F1c",
+      "deps": []
+    },
+    "h_http": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-http: per-phase timeouts and bounded jittered retries",
+      "parent": "F1c",
+      "deps": []
+    },
+    "h_db": {
+      "type": "task",
+      "pri": 2,
+      "title": "scaffold-db: pool_pre_ping, recycle and statement_timeout",
+      "parent": "F1c",
+      "deps": []
+    },
+    "s_skel": {
+      "type": "task",
+      "pri": 1,
+      "title": "Create libs/scaffold-service skeleton in the uv workspace",
+      "parent": "F2a",
+      "deps": []
+    },
+    "s_settings": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-service: typed env settings loader with OpenBao overlay hook",
+      "parent": "F2a",
+      "deps": ["s_skel", "d_secrets"]
+    },
+    "s_logging": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-service: shared configure_logging (stderr + async Loki)",
+      "parent": "F2a",
+      "deps": ["s_skel"]
+    },
+    "s_factory": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-service: create_service_app factory (lifespan, errors, metrics, health)",
+      "parent": "F2a",
+      "deps": ["s_settings", "s_logging"]
+    },
+    "m_example": {
+      "type": "task",
+      "pri": 1,
+      "title": "Migrate example-service onto scaffold-service",
+      "parent": "F2b",
+      "deps": ["s_factory"]
+    },
+    "m_ml": {
+      "type": "task",
+      "pri": 1,
+      "title": "Migrate ml-service onto scaffold-service",
+      "parent": "F2b",
+      "deps": ["s_factory", "ml_cache"]
+    },
+    "m_docker": {
+      "type": "task",
+      "pri": 2,
+      "title": "Single parameterised Dockerfile for all Python services",
+      "parent": "F2b",
+      "deps": ["m_example", "m_ml", "h_uvicorn"]
+    },
+    "m_schema": {
+      "type": "task",
+      "pri": 2,
+      "title": "Schema-per-service with per-service Alembic version table",
+      "parent": "F2b",
+      "deps": ["m_example"]
+    },
+    "g_tmpl": {
+      "type": "task",
+      "pri": 1,
+      "title": "Generator: service template directory",
+      "parent": "F2c",
+      "deps": ["m_example", "m_docker"]
+    },
+    "g_script": {
+      "type": "task",
+      "pri": 1,
+      "title": "Generator: scripts/new_service.py renders template and registers workspace",
+      "parent": "F2c",
+      "deps": ["g_tmpl"]
+    },
+    "g_compose": {
+      "type": "task",
+      "pri": 1,
+      "title": "Generator: compose include + Traefik route auto-registration",
+      "parent": "F2c",
+      "deps": ["g_script"]
+    },
+    "g_verify": {
+      "type": "task",
+      "pri": 1,
+      "title": "Generator: generated service passes lint, mypy and its tests",
+      "parent": "F2c",
+      "deps": ["g_compose"]
+    },
+    "g_make": {
+      "type": "task",
+      "pri": 2,
+      "title": "make new-service name=<x> target",
+      "parent": "F2c",
+      "deps": ["g_verify"]
+    },
+    "x_doctor": {
+      "type": "task",
+      "pri": 2,
+      "title": "make doctor: environment and port preflight",
+      "parent": "F2d",
+      "deps": []
+    },
+    "x_dev": {
+      "type": "task",
+      "pri": 3,
+      "title": "make dev: compose watch hot-reload for services",
+      "parent": "F2d",
+      "deps": []
+    },
+    "x_scale": {
+      "type": "task",
+      "pri": 1,
+      "title": "Make compose services scalable: drop container_name and fixed host ports",
+      "parent": "F2d",
+      "deps": ["g_compose"]
+    },
+    "a_skel": {
+      "type": "task",
+      "pri": 1,
+      "title": "Create libs/scaffold-agent skeleton",
+      "parent": "F3a",
+      "deps": ["s_skel"]
+    },
+    "a_llm": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: async chat-completions client on pooled scaffold-http",
+      "parent": "F3a",
+      "deps": ["a_skel", "d_llm", "h_http"]
+    },
+    "a_stream": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: streaming completions (SSE parse)",
+      "parent": "F3a",
+      "deps": ["a_llm"]
+    },
+    "a_limit": {
+      "type": "task",
+      "pri": 2,
+      "title": "scaffold-agent: global concurrency and RPM/TPM limiter",
+      "parent": "F3a",
+      "deps": ["a_llm"]
+    },
+    "a_fake": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent.testing: FakeLLM and cassette record/replay",
+      "parent": "F3a",
+      "deps": ["a_llm"]
+    },
+    "t_registry": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: typed tool registry with allowlist, timeout and output cap",
+      "parent": "F3b",
+      "deps": ["a_skel"]
+    },
+    "t_http": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: http_fetch tool with SSRF guard",
+      "parent": "F3b",
+      "deps": ["t_registry", "h_http"]
+    },
+    "t_prompts": {
+      "type": "task",
+      "pri": 2,
+      "title": "scaffold-agent: versioned prompt registry",
+      "parent": "F3b",
+      "deps": ["a_skel"]
+    },
+    "t_threat": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write docs/architecture/AGENT_SECURITY.md threat model",
+      "parent": "F3b",
+      "deps": ["t_http"]
+    },
+    "r_machine": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: pure run/step state machine",
+      "parent": "F3c",
+      "deps": ["a_skel", "d_engine"]
+    },
+    "r_events": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: versioned run event schema",
+      "parent": "F3c",
+      "deps": ["r_machine"]
+    },
+    "r_store": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: RunStore protocol with in-memory implementation",
+      "parent": "F3c",
+      "deps": ["r_events"]
+    },
+    "w_define": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: @workflow/@step definition API",
+      "parent": "F3d",
+      "deps": ["r_store", "t_registry"]
+    },
+    "w_exec": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: executor with deterministic resume",
+      "parent": "F3d",
+      "deps": ["w_define", "a_fake"]
+    },
+    "w_budget": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: run budget guard (steps, tokens, cost, wall-clock)",
+      "parent": "F3d",
+      "deps": ["w_exec"]
+    },
+    "w_hitl": {
+      "type": "task",
+      "pri": 2,
+      "title": "scaffold-agent: human-approval step",
+      "parent": "F3d",
+      "deps": ["w_exec"]
+    },
+    "w_dispatch": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: JetStream dispatch adapter with dedupe and DLQ failure path",
+      "parent": "F3d",
+      "deps": ["w_exec", "q_dlq", "q_idem"]
+    },
+    "sse_helper": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-service: SSE response helper",
+      "parent": "F3e",
+      "deps": ["s_factory"]
+    },
+    "fanout": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-agent: live event fan-out over NATS core with store replay",
+      "parent": "F3e",
+      "deps": ["r_store", "sse_helper"]
+    },
+    "ws_gen": {
+      "type": "task",
+      "pri": 1,
+      "title": "Generate services/workflow-service via the generator",
+      "parent": "F3f",
+      "deps": ["g_make", "a_skel"]
+    },
+    "ws_db": {
+      "type": "task",
+      "pri": 1,
+      "title": "workflow-service: runs/steps/events tables, migration and SqlRunStore",
+      "parent": "F3f",
+      "deps": ["ws_gen", "r_store", "m_schema"]
+    },
+    "ws_api": {
+      "type": "task",
+      "pri": 1,
+      "title": "workflow-service: Run API (create/get/list/cancel/approve/events SSE)",
+      "parent": "F3f",
+      "deps": ["ws_db", "w_hitl", "fanout"]
+    },
+    "ws_worker": {
+      "type": "task",
+      "pri": 1,
+      "title": "workflow-service: worker entrypoint, compose service and Traefik route",
+      "parent": "F3f",
+      "deps": ["ws_api", "w_dispatch", "x_scale"]
+    },
+    "ws_ref": {
+      "type": "task",
+      "pri": 2,
+      "title": "workflow-service: reference workflow research-and-summarize",
+      "parent": "F3f",
+      "deps": ["ws_worker", "t_prompts", "w_budget"]
+    },
+    "e_runner": {
+      "type": "task",
+      "pri": 1,
+      "title": "Eval runner over cassettes (make eval)",
+      "parent": "F3g",
+      "deps": ["ws_ref"]
+    },
+    "e_golden": {
+      "type": "task",
+      "pri": 2,
+      "title": "Golden eval cases: success, tool failure, budget exceeded, approval, resume",
+      "parent": "F3g",
+      "deps": ["e_runner"]
+    },
+    "e_live": {
+      "type": "task",
+      "pri": 3,
+      "title": "Optional live-LLM smoke (make eval-live), gated on key",
+      "parent": "F3g",
+      "deps": ["e_runner"]
+    },
+    "c_corr": {
+      "type": "task",
+      "pri": 1,
+      "title": "Correlation id: contextvar, HTTP middleware, scaffold-http propagation",
+      "parent": "F4a",
+      "deps": ["s_factory", "d_obs", "h_http"]
+    },
+    "c_nats": {
+      "type": "task",
+      "pri": 1,
+      "title": "Correlation id over NATS headers (producer and consumer)",
+      "parent": "F4a",
+      "deps": ["c_corr"]
+    },
+    "c_logs": {
+      "type": "task",
+      "pri": 2,
+      "title": "Standard structured log fields: service, correlation_id, run_id, step_id",
+      "parent": "F4a",
+      "deps": ["c_corr", "s_logging"]
+    },
+    "o_metrics": {
+      "type": "task",
+      "pri": 1,
+      "title": "Agent metrics: LLM tokens/latency, step duration, run outcomes, DLQ depth",
+      "parent": "F4b",
+      "deps": ["ws_ref"]
+    },
+    "o_dash": {
+      "type": "task",
+      "pri": 2,
+      "title": "Grafana dashboards as code: generic service RED + workflow dashboard",
+      "parent": "F4b",
+      "deps": ["o_metrics"]
+    },
+    "o_alerts": {
+      "type": "task",
+      "pri": 3,
+      "title": "Prometheus alert rules (DLQ depth, p95 over budget, 5xx rate) validated by promtool",
+      "parent": "F4b",
+      "deps": ["o_metrics"]
+    },
+    "p_budget": {
+      "type": "task",
+      "pri": 1,
+      "title": "Load budgets file and failing p95 gate in load reporter",
+      "parent": "F4c",
+      "deps": []
+    },
+    "p_wfload": {
+      "type": "task",
+      "pri": 2,
+      "title": "Locust profile for workflow-service (create run + SSE follow, fake LLM)",
+      "parent": "F4c",
+      "deps": ["ws_ref", "p_budget"]
+    },
+    "p_scale": {
+      "type": "task",
+      "pri": 1,
+      "title": "Scale proof: 2 replicas behind Traefik pass the load profile",
+      "parent": "F4c",
+      "deps": ["x_scale", "p_budget"]
+    },
+    "p_pool": {
+      "type": "task",
+      "pri": 1,
+      "title": "Connection budget checker: replicas x pool size <= Postgres max_connections",
+      "parent": "F4c",
+      "deps": ["x_scale"]
+    },
+    "p_index": {
+      "type": "task",
+      "pri": 2,
+      "title": "Index review for runs/items/metrics queries with EXPLAIN evidence",
+      "parent": "F4c",
+      "deps": ["ws_db"]
+    },
+    "p_base": {
+      "type": "task",
+      "pri": 2,
+      "title": "Record performance baseline in docs/PERFORMANCE.md",
+      "parent": "F4c",
+      "deps": ["p_scale", "p_wfload"]
+    },
+    "op_skilllint": {
+      "type": "task",
+      "pri": 1,
+      "title": "scripts/check_skills.py: validate repo skills",
+      "parent": "F5a",
+      "deps": []
+    },
+    "op_model": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write docs/guides/AGENT_OPERATING_MODEL.md",
+      "parent": "F5a",
+      "deps": []
+    },
+    "op_consol": {
+      "type": "task",
+      "pri": 1,
+      "title": "Consolidate agent instruction files into one canonical AGENTS.md",
+      "parent": "F5a",
+      "deps": ["op_model"]
+    },
+    "op_dod": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write docs/guides/DEFINITION_OF_DONE.md catalog by change type",
+      "parent": "F5a",
+      "deps": ["op_model"]
+    },
+    "r_index": {
+      "type": "task",
+      "pri": 1,
+      "title": "scripts/gen_libs_index.py -> docs/LIBS_INDEX.md",
+      "parent": "F5b",
+      "deps": ["s_factory"]
+    },
+    "r_skill": {
+      "type": "task",
+      "pri": 1,
+      "title": "Skill: research-and-reuse",
+      "parent": "F5b",
+      "deps": ["op_skilllint", "r_index"]
+    },
+    "i_tmpl": {
+      "type": "task",
+      "pri": 1,
+      "title": "docs/templates/SPEC_TEMPLATE.md and docs/specs/ directory",
+      "parent": "F5c",
+      "deps": []
+    },
+    "i_check": {
+      "type": "task",
+      "pri": 1,
+      "title": "verify_docs: every docs/specs/*.md has required sections",
+      "parent": "F5c",
+      "deps": ["i_tmpl"]
+    },
+    "i_skill": {
+      "type": "task",
+      "pri": 1,
+      "title": "Skill: intake (idea -> clarified spec)",
+      "parent": "F5c",
+      "deps": ["op_skilllint", "i_tmpl", "r_skill", "op_model"]
+    },
+    "i_accept": {
+      "type": "task",
+      "pri": 1,
+      "title": "make accept SPEC=<slug>: run a spec's acceptance scenarios",
+      "parent": "F5c",
+      "deps": ["i_check"]
+    },
+    "i_runbook": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write docs/guides/IDEA_TO_PRODUCT.md runbook",
+      "parent": "F5c",
+      "deps": ["i_accept", "op_model"]
+    },
+    "r_plan": {
+      "type": "task",
+      "pri": 1,
+      "title": "Skill: plan-from-spec (spec -> beads tree with DoD patterns)",
+      "parent": "F5d",
+      "deps": ["i_skill", "op_dod"]
+    },
+    "r_newwork": {
+      "type": "task",
+      "pri": 2,
+      "title": "Skill: scaffold-new-work (service and workflow runbooks)",
+      "parent": "F5d",
+      "deps": ["op_skilllint", "g_make", "ws_ref"]
+    },
+    "au_hooks": {
+      "type": "task",
+      "pri": 1,
+      "title": "Git hooks: ruff, staged prettier and secret scan (make hooks)",
+      "parent": "F5d",
+      "deps": []
+    },
+    "au_gates": {
+      "type": "task",
+      "pri": 2,
+      "title": "scripts/changed_gates.py: changed paths -> minimal gate set",
+      "parent": "F5d",
+      "deps": []
+    },
+    "au_ctx": {
+      "type": "task",
+      "pri": 2,
+      "title": "make agent-context + session-start hooks for codex/cursor/claude",
+      "parent": "F5d",
+      "deps": ["op_consol"]
+    },
+    "au_adr": {
+      "type": "task",
+      "pri": 3,
+      "title": "make adr TITLE=...: scaffold ADR entry and index row",
+      "parent": "F5d",
+      "deps": []
+    },
+    "au_bead": {
+      "type": "task",
+      "pri": 1,
+      "title": "scripts/bead_lint.py: open beads carry all required fields and a DoD command",
+      "parent": "F5d",
+      "deps": []
+    },
+    "q_covbase": {
+      "type": "task",
+      "pri": 1,
+      "title": "Measure per-package coverage baseline",
+      "parent": "F6a",
+      "deps": []
+    },
+    "q_covgate": {
+      "type": "task",
+      "pri": 1,
+      "title": "Coverage ratchet gate in battery and CI",
+      "parent": "F6a",
+      "deps": ["q_covbase"]
+    },
+    "q_imports": {
+      "type": "task",
+      "pri": 1,
+      "title": "import-linter contracts: libs never import services; services never import each other",
+      "parent": "F6a",
+      "deps": []
+    },
+    "q_loop": {
+      "type": "task",
+      "pri": 1,
+      "title": "scaffold-service.testing: assert_loop_not_blocked helper in every service test",
+      "parent": "F6a",
+      "deps": ["s_factory"]
+    },
+    "k_openapi": {
+      "type": "task",
+      "pri": 1,
+      "title": "OpenAPI snapshot + breaking-change check for each service",
+      "parent": "F6b",
+      "deps": ["m_example", "m_ml", "ws_api"]
+    },
+    "k_prop": {
+      "type": "task",
+      "pri": 2,
+      "title": "Hypothesis property tests: state machine, pool config, event serialization",
+      "parent": "F6b",
+      "deps": ["r_machine", "r_events"]
+    },
+    "ci_fast": {
+      "type": "task",
+      "pri": 1,
+      "title": "make check fast tier completes under 120s",
+      "parent": "F6c",
+      "deps": ["q_imports"]
+    },
+    "ci_cache": {
+      "type": "task",
+      "pri": 2,
+      "title": "CI: caching, concurrency cancel-in-progress, path filters",
+      "parent": "F6c",
+      "deps": []
+    },
+    "ci_nightly": {
+      "type": "task",
+      "pri": 2,
+      "title": "Nightly workflow: integration, clean-export, load smoke, storybook build",
+      "parent": "F6c",
+      "deps": []
+    },
+    "ci_secret": {
+      "type": "task",
+      "pri": 2,
+      "title": "Secret scanning (gitleaks) in CI",
+      "parent": "F6c",
+      "deps": ["au_hooks"]
+    },
+    "ci_lic": {
+      "type": "task",
+      "pri": 3,
+      "title": "License allowlist audit for Python and Node deps",
+      "parent": "F6c",
+      "deps": []
+    },
+    "fz_policy": {
+      "type": "task",
+      "pri": 2,
+      "title": "Freeze design-system catalog: move storybook-build to nightly tier",
+      "parent": "F7a",
+      "deps": ["d_catalog", "ci_fast"]
+    },
+    "fz_bundle": {
+      "type": "task",
+      "pri": 2,
+      "title": "ui-app bundle size budget (size-limit) in CI",
+      "parent": "F7a",
+      "deps": []
+    },
+    "ts_gen": {
+      "type": "task",
+      "pri": 1,
+      "title": "make gen-api: OpenAPI -> typed TS client for ui-app",
+      "parent": "F7b",
+      "deps": ["k_openapi"]
+    },
+    "ts_drift": {
+      "type": "task",
+      "pri": 2,
+      "title": "Generated client drift check in battery/CI",
+      "parent": "F7b",
+      "deps": ["ts_gen"]
+    },
+    "ui_stream": {
+      "type": "task",
+      "pri": 1,
+      "title": "ui-app: useRunStream hook (SSE with reconnect and Last-Event-ID)",
+      "parent": "F7c",
+      "deps": ["ts_gen", "ws_api"]
+    },
+    "ui_timeline": {
+      "type": "task",
+      "pri": 2,
+      "title": "ui-app: RunTimeline component",
+      "parent": "F7c",
+      "deps": ["ts_gen"]
+    },
+    "ui_approval": {
+      "type": "task",
+      "pri": 2,
+      "title": "ui-app: ApprovalCard component",
+      "parent": "F7c",
+      "deps": ["ts_gen"]
+    },
+    "ui_output": {
+      "type": "task",
+      "pri": 2,
+      "title": "ui-app: StreamingOutput component",
+      "parent": "F7c",
+      "deps": ["ui_stream"]
+    },
+    "ui_page": {
+      "type": "task",
+      "pri": 1,
+      "title": "ui-app: Runs page (start run, live timeline, history, error/empty/loading states)",
+      "parent": "F7c",
+      "deps": ["ui_stream", "ui_timeline", "ui_approval", "ui_output"]
+    },
+    "e2e_pw": {
+      "type": "task",
+      "pri": 2,
+      "title": "Playwright smoke through Traefik with LLM_MODE=fake",
+      "parent": "F7d",
+      "deps": ["ui_page", "ws_ref"]
+    },
+    "e2e_ci": {
+      "type": "task",
+      "pri": 3,
+      "title": "Run e2e in nightly workflow",
+      "parent": "F7d",
+      "deps": ["e2e_pw", "ci_nightly"]
+    },
+    "dp_prod": {
+      "type": "task",
+      "pri": 2,
+      "title": "docker-compose.prod.yml override",
+      "parent": "F8a",
+      "deps": ["d_deploy", "x_scale"]
+    },
+    "dp_tls": {
+      "type": "task",
+      "pri": 2,
+      "title": "Traefik ACME TLS and HTTP->HTTPS redirect via env DOMAIN/ACME_EMAIL",
+      "parent": "F8a",
+      "deps": ["dp_prod"]
+    },
+    "dp_harden": {
+      "type": "task",
+      "pri": 2,
+      "title": "Container hardening: read_only, cap_drop ALL, no-new-privileges",
+      "parent": "F8a",
+      "deps": ["dp_prod"]
+    },
+    "dp_cors": {
+      "type": "task",
+      "pri": 2,
+      "title": "Factory: CORS allowlist and security headers from env",
+      "parent": "F8a",
+      "deps": ["s_factory", "d_deploy"]
+    },
+    "au_lib": {
+      "type": "task",
+      "pri": 2,
+      "title": "libs/scaffold-auth: API-key bearer auth (hashed, constant-time)",
+      "parent": "F8b",
+      "deps": ["d_deploy", "s_skel"]
+    },
+    "au_wire": {
+      "type": "task",
+      "pri": 2,
+      "title": "Protect workflow-service /runs with scaffold-auth (factory auth option)",
+      "parent": "F8b",
+      "deps": ["au_lib", "ws_api"]
+    },
+    "au_rate": {
+      "type": "task",
+      "pri": 3,
+      "title": "Traefik rate-limit middleware in prod profile",
+      "parent": "F8b",
+      "deps": ["dp_tls", "w_budget"]
+    },
+    "ops_backup": {
+      "type": "task",
+      "pri": 2,
+      "title": "scripts/backup.sh and restore drill",
+      "parent": "F8c",
+      "deps": ["ws_db"]
+    },
+    "ops_deploy": {
+      "type": "task",
+      "pri": 2,
+      "title": "scripts/deploy.sh and make deploy HOST=",
+      "parent": "F8c",
+      "deps": ["dp_tls", "dp_harden"]
+    },
+    "ops_rollback": {
+      "type": "task",
+      "pri": 3,
+      "title": "make rollback: redeploy previous image tags",
+      "parent": "F8c",
+      "deps": ["ops_deploy"]
+    },
+    "dd_audit": {
+      "type": "task",
+      "pri": 2,
+      "title": "docs/DOCS_AUDIT.md: classify every doc keep/merge/delete",
+      "parent": "F9a",
+      "deps": []
+    },
+    "dd_exec": {
+      "type": "task",
+      "pri": 2,
+      "title": "Execute docs diet; update NAMED_DOCS, llms.txt and links",
+      "parent": "F9a",
+      "deps": ["dd_audit", "d_catalog"]
+    },
+    "gd_api": {
+      "type": "task",
+      "pri": 2,
+      "title": "scripts/gen_api_docs.py: docs/API.md from OpenAPI snapshots",
+      "parent": "F9b",
+      "deps": ["k_openapi"]
+    },
+    "gd_make": {
+      "type": "task",
+      "pri": 2,
+      "title": "verify_docs: every `make X` mentioned in docs exists",
+      "parent": "F9b",
+      "deps": []
+    },
+    "gd_readme": {
+      "type": "task",
+      "pri": 2,
+      "title": "README quickstart: idea to product in <=5 commands plus architecture diagram",
+      "parent": "F9b",
+      "deps": ["i_runbook"]
+    },
+    "ad_arch": {
+      "type": "task",
+      "pri": 2,
+      "title": "docs/architecture/AGENTIC_ARCHITECTURE.md",
+      "parent": "F9c",
+      "deps": ["ws_ref", "d_engine"]
+    },
+    "ad_rules": {
+      "type": "task",
+      "pri": 2,
+      "title": "Amend ARCHITECTURE.md: rules 11-16 and in-scope list",
+      "parent": "F9c",
+      "deps": ["d_deploy", "q_imports"]
+    },
+    "ad_road": {
+      "type": "task",
+      "pri": 3,
+      "title": "Sync ROADMAP, CHANGELOG, REPO_STRUCTURE, TECH_STACK",
+      "parent": "F9c",
+      "deps": ["ad_rules"]
+    },
+    "df_spec": {
+      "type": "task",
+      "pri": 1,
+      "title": "Dogfood: write docs/specs/link-summarizer.md via the intake skill",
+      "parent": "F10a",
+      "deps": ["i_skill", "r_skill", "r_plan"]
+    },
+    "df_build": {
+      "type": "task",
+      "pri": 1,
+      "title": "Dogfood: build link-summarizer with generator + workflow + UI route",
+      "parent": "F10a",
+      "deps": ["df_spec", "ws_ref", "g_verify", "ui_page"]
+    },
+    "df_accept": {
+      "type": "task",
+      "pri": 1,
+      "title": "Dogfood: make accept SPEC=link-summarizer passes on live stack",
+      "parent": "F10a",
+      "deps": ["df_build", "e2e_pw", "i_accept"]
+    },
+    "df_signoff": {
+      "type": "decision",
+      "pri": 2,
+      "title": "Owner demo sign-off (human gate H4)",
+      "parent": "F10a",
+      "deps": ["df_accept"]
+    },
+    "fv_battery": {
+      "type": "task",
+      "pri": 1,
+      "title": "Run full battery on live stack, quote artifact",
+      "parent": "F10b",
+      "deps": ["df_accept", "ci_fast", "q_covgate", "q_imports", "ts_drift", "gd_api", "au_bead"]
+    },
+    "fv_perf": {
+      "type": "task",
+      "pri": 1,
+      "title": "Final perf evidence: load + scale-out results archived",
+      "parent": "F10b",
+      "deps": ["p_base", "fv_battery"]
+    },
+    "fv_advisor": {
+      "type": "task",
+      "pri": 1,
+      "title": "Advisor review of completion with artifact paths (A3)",
+      "parent": "F10b",
+      "deps": ["fv_perf"]
+    },
+    "fv_report": {
+      "type": "task",
+      "pri": 1,
+      "title": "Final report, CHANGELOG, engram saves; zero open beads except deferred carriers",
+      "parent": "F10b",
+      "deps": ["fv_advisor", "dd_exec", "ad_road", "df_signoff"]
+    }
+  }
+}

@@ -86,6 +86,8 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "S105", "S106"]
 "**/migrations/**" = ["E501"]
+# plan/*.py are data-heavy bead specs (long prose strings, terse E()/L() builders).
+"plan/**" = ["E501", "N802", "S603", "S607"]
 
 [tool.ruff.format]
 quote-style = "double"
