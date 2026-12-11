@@ -2176,6 +2176,7 @@ source = { editable = "services/ml-service" }
 dependencies = [
     { name = "fastapi" },
     { name = "mlflow" },
+    { name = "scaffold-service" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -2183,6 +2184,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "mlflow", specifier = ">=3.18" },
+    { name = "scaffold-service", editable = "libs/scaffold-service" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 
