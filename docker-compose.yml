@@ -31,7 +31,7 @@ volumes:
 
 services:
   traefik:
-    image: traefik:latest
+    image: traefik:v3.8.1
     container_name: scaffold-traefik
     ports:
       - "80:80" # web entrypoint (ingress)
@@ -162,7 +162,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.0
     container_name: scaffold-grafana
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
