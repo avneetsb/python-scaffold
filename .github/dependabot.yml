@@ -58,13 +58,18 @@ updates:
 
   - package-ecosystem: "docker"
     # Build-base tags: exact patch pins per ADR-0003 (docs/adr/ADR.md). No
-    # cooldown key: per-ecosystem cooldown support for docker is unverified;
-    # revisit when dependabot documents it. Dependabot-core gained tag ->
-    # tag@sha256 rewrite output (#14071, merged 2026-02-04); hosted rollout
-    # unverified — that is the documented upgrade path for these bases.
+    # Cooldown: default-days 7 on every updater (incl. docker/docker-compose)
+    # per zizmor dependabot-cooldown gate (docs.zizmor.sh/audits/) and the
+    # GitHub dependabot-options-reference, which lists cooldown as a general
+    # updater option. Semver-class subkeys stay npm/uv-only (see header).
+    # Security updates are never delayed by cooldown. Upgrade path for the
+    # pinned bases: tag -> tag@sha256 rewrite output (dependabot-core #14071);
+    # refresh fallback: docker buildx imagetools inspect (ADR-0003).
     directory: "/services/example-service"
     labels:
       - "dependencies"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"
@@ -72,6 +77,8 @@ updates:
     directory: "/services/ml-service"
     labels:
       - "dependencies"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"
@@ -79,6 +86,8 @@ updates:
     directory: "/frontend/ui-app"
     labels:
       - "dependencies"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"
@@ -86,6 +95,8 @@ updates:
     directory: "/frontend/design-system"
     labels:
       - "dependencies"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"
@@ -97,6 +108,8 @@ updates:
     directory: "/"
     labels:
       - "dependencies"
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"

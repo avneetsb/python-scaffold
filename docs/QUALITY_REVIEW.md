@@ -23,6 +23,35 @@
 | Compose e2e      | `docker compose ps` + smoke                    | 10/11 healthy + loki running (distroless); `api/health` ok, `ml/health` ok, SPA served |
 | Docs             | `scripts/verify_docs.py`                       | 39/39 named docs, 3/3 architecture docs, 0 broken links (50 md scanned) — PASS         |
 
+## Enforcement mechanisms
+
+Every repo guideline is enforced by a named gate — nothing relies on reviewer
+memory. `scripts/verify_all.sh` is the single battery definition; CI mirrors
+the same stages (`.github/workflows/ci.yml`). The clean-export proof
+(`scripts/clean-export-check.sh`) stays on demand because it rebuilds every
+image.
+
+| Guideline                    | Gate                                          | Config / rule that implements it                            |
+| ---------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
+| Python lint                  | `ruff check .`                                | `[tool.ruff]` in `pyproject.toml`                           |
+| Python format                | `ruff format --check .`                       | `[tool.ruff]` in `pyproject.toml`                           |
+| Python types                 | `uv run mypy libs/*/src services/*/src`       | `[tool.mypy]` in `pyproject.toml`; PEP 561 `py.typed` marks |
+| Python tests                 | `uv run pytest`                               | uv workspace; integration gated by `RUN_INTEGRATION`        |
+| Frontend lint                | `pnpm lint` (eslint)                          | `eslint.config.mjs` (root flat config)                      |
+| Frontend types               | `tsc --noEmit` per package                    | `typecheck` scripts + tsconfig                              |
+| Frontend tests               | vitest per package                            | `test` scripts                                              |
+| Formatting (all files)       | `pnpm format:check` (prettier)                | `.prettierrc.json`, `.prettierignore`                       |
+| Markdown lint                | `pnpm exec markdownlint-cli2 "**/*.md"`       | `.markdownlint-cli2.jsonc`                                  |
+| YAML lint                    | `yamllint .`                                  | `.yamllint.yaml`                                            |
+| Workflow syntax              | `actionlint`                                  | default rules over `.github/workflows/`                     |
+| Workflow/dependency security | `zizmor .`                                    | default audits; dependabot cooldown ≥ 7 days everywhere     |
+| Shell scripts                | `shellcheck scripts/*.sh`                     | default rules                                               |
+| Docs integrity               | `python3 scripts/verify_docs.py`              | named-docs set + link scan                                  |
+| Component coverage           | `python3 scripts/audit_component_coverage.py` | declared components vs implementations (local-only)         |
+| Dependency freshness/safety  | dependabot, pip-audit, pnpm audit             | `.github/dependabot.yml`; CI audit steps                    |
+| Image reproducibility        | digest pins                                   | `docker-compose.yml` `repo:tag@sha256` (ADR-0003)           |
+| Clean-checkout rebuild       | `scripts/clean-export-check.sh`               | git archive HEAD → compose up --build --wait → probes       |
+
 ## Performance review (per component)
 
 ### scaffold-core (`libs/scaffold-core`)
@@ -72,6 +101,33 @@
 - Vite production build with manual chunk splitting (react/vendor separated);
   main bundle gzip 56.60 kB. Tailwind purges unused styles.
 - **Posture:** small, code-split bundle; loads fast for the example workload.
+
+## Performance expectations (pinned budgets)
+
+Derived from TECH_STACK.md and the configs it names. These are the budgets the
+scaffold guarantees, not load-test results (see Known limitations below).
+
+- **Logging path:** per TECH_STACK.md, "Applications log asynchronously to
+  Loki (non-blocking); Grafana is the single query/visualization surface."
+  Log emission must never sit on a request handler's path.
+- **Metrics path:** per TECH_STACK.md, example-service "exposes `/metrics`
+  (request count by route/status, latency histogram, build info); Prometheus
+  scrapes it over the compose network". Cadence is fixed in
+  `infra/prometheus/prometheus.yml`: `scrape_interval: 15s` and
+  `evaluation_interval: 15s`.
+- **Schema governance:** per TECH_STACK.md, "No raw DDL outside migrations."
+  Every schema change goes through Alembic; DB pooling is explicit and
+  configured in `libs/scaffold-core`, never implicit.
+- **Health-wait budgets (compose):** all 11 service healthchecks poll at
+  `interval: 10s` with `retries: 5` and `timeout: 5s`; `start_period` ranges
+  10–30s by service class (unique-value counts: 3×10s, 3×20s, 1×25s, 1×30s —
+  verified by grep over `docker-compose.yml`, 2026-12-11). A cold bring-up
+  that exceeds these budgets is a defect, not noise.
+- **Measured rebuild cost:** the clean-export proof (git archive HEAD → image
+  builds → 12 containers healthy → traefik endpoint probes → teardown) ran in
+  37s with warm BuildKit cache on 2026-12-11; offline-battery durations are
+  recorded per stage in each run's `summary.txt` under
+  `~/.agents/verification/battery/<UTC>/`.
 
 ## Accuracy review
 

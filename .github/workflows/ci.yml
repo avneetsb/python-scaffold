@@ -28,6 +28,10 @@ jobs:
         run: uv run ruff check .
       - name: Ruff format check
         run: uv run ruff format --check .
+      - name: Mypy (workspace src trees)
+        # Scoped to src trees: a package-wide run collides on duplicate bare
+        # conftest module names across service test dirs.
+        run: uv run mypy libs/*/src services/*/src
       - name: Pytest (integration auto-skips without RUN_INTEGRATION=1)
         run: uv run pytest
       - name: Dependency audit (pip-audit)
@@ -74,7 +78,40 @@ jobs:
         run: pnpm --filter @scaffold/design-system test
       - name: Vitest ui-app
         run: pnpm --filter @scaffold/ui-app test
-
+      - name: Storybook build (MDX/indexing regression gate)
+        # Catches the class found during goal mxj7wzp8: storybook 9 / MDX v3
+        # rejects raw HTML comments; only this stage sees it before Docker.
+        run: pnpm --filter @scaffold/design-system storybook:build
+      - name: Markdownlint
+        # markdownlint-cli2 is a root devDependency (lockfile-pinned), so
+        # pnpm exec resolves the same version locally and in CI.
+        run: pnpm exec markdownlint-cli2 "**/*.md"
+  authorities:
+    name: Extended authorities (yamllint, zizmor, actionlint, shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - name: Yamllint (pinned ephemeral env)
+        # Versions match the local tooling verified 2026-12-11 (PyPI latest
+        # == Homebrew): yamllint 1.38.0, zizmor 1.33.1. --no-project keeps
+        # the workspace venv untouched.
+        run: uv run --no-project --with yamllint==1.38.0 yamllint .
+      - name: Zizmor (pinned ephemeral env)
+        run: uv run --no-project --with zizmor==1.33.1 zizmor .
+      - name: Actionlint 1.7.12 (official release binary)
+        # Same version as the local Homebrew install; the release tag is
+        # immutable. Runner arch is amd64.
+        run: |
+          curl -sSfL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            | tar xz actionlint
+          ./actionlint
+      - name: Shellcheck (runner-provided)
+        # ubuntu-latest ships shellcheck preinstalled; the local equivalent
+        # is 0.12.0 and both pass scripts/*.sh clean.
+        run: shellcheck scripts/*.sh
   docs:
     runs-on: ubuntu-latest
     steps:

@@ -31,6 +31,9 @@ add() {
 add "ruff-check" "ruff check ."
 add "ruff-format" "ruff format --check ."
 add "pytest-unit" "uv run pytest"
+# Workspace type check scoped to src trees: package-wide invocation collides
+# on duplicate bare conftest module names across service test dirs.
+add "mypy" "uv run mypy libs/*/src services/*/src"
 add "eslint" "pnpm lint"
 add "prettier" "pnpm format:check"
 add "tsc-design-system" "pnpm --filter @scaffold/design-system typecheck"
@@ -42,6 +45,14 @@ add "vitest-ui-app" "pnpm --filter @scaffold/ui-app test"
 add "storybook-build" "pnpm --filter @scaffold/design-system storybook:build"
 add "docs-verifier" "python3 scripts/verify_docs.py"
 add "coverage-audit" "python3 scripts/audit_component_coverage.py"
+# Extended authorities: every declared linter/gate in the repo must be covered
+# by this battery (goal mxj7wzp8 item F). Tools installed via Homebrew locally
+# and pinned-version in CI (.github/workflows/ci.yml runs the same stages).
+add "yamllint" "yamllint ."
+add "markdownlint" "pnpm exec markdownlint-cli2 \"**/*.md\""
+add "actionlint" "actionlint"
+add "zizmor" "zizmor ."
+add "shellcheck" "shellcheck scripts/*.sh"
 if [ "$FULL" = "1" ]; then
   add "pytest-integration" "env RUN_INTEGRATION=1 uv run pytest"
 fi
