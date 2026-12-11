@@ -285,6 +285,14 @@ services:
       retries: 5
       start_period: 20s
     restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./services/example-service/src
+        - action: rebuild
+          path: ./services/example-service/pyproject.toml
+        - action: rebuild
+          path: ./libs
 
   ml-service:
     build:
@@ -323,6 +331,14 @@ services:
       retries: 5
       start_period: 20s
     restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./services/ml-service/src
+        - action: rebuild
+          path: ./services/ml-service/pyproject.toml
+        - action: rebuild
+          path: ./libs
 
   example-worker:
     build:
@@ -352,6 +368,14 @@ services:
       nats:
         condition: service_healthy
     restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./services/example-service/src
+        - action: rebuild
+          path: ./services/example-service/pyproject.toml
+        - action: rebuild
+          path: ./libs
 
   ui-app:
     build:
@@ -372,3 +396,9 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+    develop:
+      watch:
+        - action: rebuild
+          path: ./frontend/ui-app/src
+        - action: rebuild
+          path: ./frontend/design-system/src
