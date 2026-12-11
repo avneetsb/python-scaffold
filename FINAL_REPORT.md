@@ -19,35 +19,35 @@ authentication or authorization (per goal).
 
 Top-level layout (verified via `ls`):
 
-| Path | Purpose |
-| --- | --- |
-| `libs/` | 7 shared Python helper libraries (table below) |
-| `services/example-service/` | FastAPI boilerplate microservice |
-| `services/ml-service/` | ML training/inference skeleton (MLflow) |
-| `frontend/design-system/` | `@scaffold/design-system` component library + Storybook |
-| `frontend/ui-app/` | `@scaffold/ui-app` React + Vite + Tailwind SPA |
-| `infra/` | Compose support config (Traefik, Loki, Grafana, OpenBao) |
-| `scripts/` | Dev/ops scripts |
-| `tests/` | Repo-level test support |
-| `docs/` | Full documentation suite (see §5) |
-| `docker-compose.yml` | The whole local stack (11 containers) |
-| `Makefile` | Developer task runner (`make up/test/check/ps/logs/down`) |
-| `pyproject.toml`, `uv.lock` | Python project + lockfile (uv) |
-| `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml` | Frontend workspace (pnpm) |
-| `eslint.config.mjs`, `tsconfig.base.json` | Shared frontend lint + TS config |
-| Root meta-docs | README, LICENSE (MIT), CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, ROADMAP, AUTHORS, CITATION, REFERENCES |
+| Path                                                    | Purpose                                                                                                           |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `libs/`                                                 | 7 shared Python helper libraries (table below)                                                                    |
+| `services/example-service/`                             | FastAPI boilerplate microservice                                                                                  |
+| `services/ml-service/`                                  | ML training/inference skeleton (MLflow)                                                                           |
+| `frontend/design-system/`                               | `@scaffold/design-system` component library + Storybook                                                           |
+| `frontend/ui-app/`                                      | `@scaffold/ui-app` React + Vite + Tailwind SPA                                                                    |
+| `infra/`                                                | Compose support config (Traefik, Loki, Grafana, OpenBao)                                                          |
+| `scripts/`                                              | Dev/ops scripts                                                                                                   |
+| `tests/`                                                | Repo-level test support                                                                                           |
+| `docs/`                                                 | Full documentation suite (see §5)                                                                                 |
+| `docker-compose.yml`                                    | The whole local stack (11 containers)                                                                             |
+| `Makefile`                                              | Developer task runner (`make up/test/check/ps/logs/down`)                                                         |
+| `pyproject.toml`, `uv.lock`                             | Python project + lockfile (uv)                                                                                    |
+| `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml` | Frontend workspace (pnpm)                                                                                         |
+| `eslint.config.mjs`, `tsconfig.base.json`               | Shared frontend lint + TS config                                                                                  |
+| Root meta-docs                                          | README, LICENSE (MIT), CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, ROADMAP, AUTHORS, CITATION, REFERENCES |
 
 ### Shared libraries (`libs/`)
 
-| Library | Responsibility |
-| --- | --- |
-| `scaffold-core` | asyncpg pooling, Redis, NATS JetStream, Loki logging primitives |
-| `scaffold-config` | Settings / configuration loading |
-| `scaffold-cache` | Cache-aside helpers (`Cache.get_json` / `set_json`) |
-| `scaffold-db` | Database / ORM access + migrations |
-| `scaffold-http` | HTTP client/server helpers |
-| `scaffold-logging` | Async batched Loki logging |
-| `scaffold-queue` | NATS JetStream producer/consumer |
+| Library            | Responsibility                                                  |
+| ------------------ | --------------------------------------------------------------- |
+| `scaffold-core`    | asyncpg pooling, Redis, NATS JetStream, Loki logging primitives |
+| `scaffold-config`  | Settings / configuration loading                                |
+| `scaffold-cache`   | Cache-aside helpers (`Cache.get_json` / `set_json`)             |
+| `scaffold-db`      | Database / ORM access + migrations                              |
+| `scaffold-http`    | HTTP client/server helpers                                      |
+| `scaffold-logging` | Async batched Loki logging                                      |
+| `scaffold-queue`   | NATS JetStream producer/consumer                                |
 
 ### Services
 
@@ -80,19 +80,19 @@ The stack is 11 containers; `docker compose ps` reports **10 healthy + loki
 running** (loki is distroless — no in-container healthcheck by design; verified
 via its `/ready` endpoint).
 
-| Service | Role | Access |
-| --- | --- | --- |
-| traefik | Reverse proxy / entry point | http://localhost |
-| ui-app | React SPA (nginx) | http://localhost/ |
-| example-service | REST API | http://localhost/api (Traefik strips `/api`) |
-| ml-service | ML API | http://localhost/ml |
-| postgres | Database | localhost:5432 |
-| redis | Cache | internal (compose network only) |
-| nats | JetStream queue | localhost:4222 |
-| openbao | Secrets | localhost:8200 |
-| mlflow | ML experiment tracking | localhost:5001 |
-| grafana | Dashboards | localhost:3000 |
-| loki | Log aggregation | localhost:3100 |
+| Service         | Role                        | Access                                       |
+| --------------- | --------------------------- | -------------------------------------------- |
+| traefik         | Reverse proxy / entry point | http://localhost                             |
+| ui-app          | React SPA (nginx)           | http://localhost/                            |
+| example-service | REST API                    | http://localhost/api (Traefik strips `/api`) |
+| ml-service      | ML API                      | http://localhost/ml                          |
+| postgres        | Database                    | localhost:5432                               |
+| redis           | Cache                       | internal (compose network only)              |
+| nats            | JetStream queue             | localhost:4222                               |
+| openbao         | Secrets                     | localhost:8200                               |
+| mlflow          | ML experiment tracking      | localhost:5001                               |
+| grafana         | Dashboards                  | localhost:3000                               |
+| loki            | Log aggregation             | localhost:3100                               |
 
 **Smoke checks (verified this session):**
 
@@ -105,10 +105,10 @@ curl http://localhost/api/openapi.json  # OpenAPI 3.1.0, 5 paths
 
 ## 4. Tests run with results
 
-| Suite | Command | Result |
-| --- | --- | --- |
-| Python (unit + integration) | `uv run pytest` | **71 passed, 0 failed, 6 skipped** |
-| Frontend (vitest + testing-library) | `pnpm --filter @scaffold/ui-app test` | **8 passed** |
+| Suite                               | Command                               | Result                             |
+| ----------------------------------- | ------------------------------------- | ---------------------------------- |
+| Python (unit + integration)         | `uv run pytest`                       | **71 passed, 0 failed, 6 skipped** |
+| Frontend (vitest + testing-library) | `pnpm --filter @scaffold/ui-app test` | **8 passed**                       |
 
 Integration tests run against real postgres/redis/nats through Docker Compose.
 The full gate matrix (lint, format, types, build, OpenAPI, compose, docs) is in
