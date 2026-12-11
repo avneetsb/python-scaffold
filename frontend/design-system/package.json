@@ -45,7 +45,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.15.0",
-    "jsdom": "^25.0.1",
+    "jsdom": "^31.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "storybook": "^9.1.21",
