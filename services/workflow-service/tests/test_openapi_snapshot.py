@@ -1,4 +1,4 @@
-"""OpenAPI contract for workflow-service. Placeholder: snapshot the schema once the API is stable."""
+"""OpenAPI contract for workflow-service. Placeholder until the API is stable."""
 
 from fastapi.testclient import TestClient
 

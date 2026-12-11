@@ -1,4 +1,4 @@
-"""Application factory for workflow-service: `uvicorn --factory workflow_service.main:create_app`."""
+"""Application factory: uvicorn --factory workflow_service.main:create_app."""
 
 from __future__ import annotations
 
