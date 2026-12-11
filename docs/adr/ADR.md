@@ -17,9 +17,9 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 
 ## Index
 
-| ADR  | Title        | Status   |
-| ---- | ------------ | -------- |
-| 0001 | License: MIT | Accepted |
+| ADR  | Title                         | Status   |
+| ---- | ----------------------------- | -------- |
+| 0001 | License: MIT                  | Accepted |
 | 0002 | Metrics: Prometheus + Grafana | Accepted |
 
 ## ADR-0001 — License: MIT
@@ -31,7 +31,6 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
   with reuse. Recorded as beads decision `scaffold-xjx.11`.
 - **Consequences:** Anyone may use, modify, and distribute the scaffold with
   attribution. See [LICENSE](../../LICENSE).
-
 
 ## ADR-0002 — Metrics: Prometheus + Grafana
 

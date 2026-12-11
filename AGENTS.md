@@ -195,6 +195,7 @@ bd prime                # Refresh Beads context
 <!-- END BEADS CODEX SETUP -->
 
 <!-- gitnexus:start -->
+
 # GitNexus — Code Intelligence
 
 This project is indexed by GitNexus as **python-scaffold** (3613 symbols, 6441 relationships, 35 execution flows).
@@ -219,22 +220,22 @@ This project is indexed by GitNexus as **python-scaffold** (3613 symbols, 6441 r
 
 ## Resources
 
-| Resource | Use for |
-| --- | --- |
-| `gitnexus://repo/python-scaffold/context` | Codebase overview, check index freshness |
-| `gitnexus://repo/python-scaffold/clusters` | All functional areas |
-| `gitnexus://repo/python-scaffold/processes` | All execution flows |
-| `gitnexus://repo/python-scaffold/process/{name}` | Step-by-step execution trace |
+| Resource                                         | Use for                                  |
+| ------------------------------------------------ | ---------------------------------------- |
+| `gitnexus://repo/python-scaffold/context`        | Codebase overview, check index freshness |
+| `gitnexus://repo/python-scaffold/clusters`       | All functional areas                     |
+| `gitnexus://repo/python-scaffold/processes`      | All execution flows                      |
+| `gitnexus://repo/python-scaffold/process/{name}` | Step-by-step execution trace             |
 
 ## CLI
 
-| Task | Read this skill file |
-| --- | --- |
-| Understand architecture / "How does X work?" | `.claude/skills/gitnexus-exploring/SKILL.md` |
-| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus-impact-analysis/SKILL.md` |
-| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus-debugging/SKILL.md` |
-| Rename / extract / split / refactor | `.claude/skills/gitnexus-refactoring/SKILL.md` |
-| Tools, resources, schema reference | `.claude/skills/gitnexus-guide/SKILL.md` |
-| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus-cli/SKILL.md` |
+| Task                                         | Read this skill file                               |
+| -------------------------------------------- | -------------------------------------------------- |
+| Understand architecture / "How does X work?" | `.claude/skills/gitnexus-exploring/SKILL.md`       |
+| Blast radius / "What breaks if I change X?"  | `.claude/skills/gitnexus-impact-analysis/SKILL.md` |
+| Trace bugs / "Why is X failing?"             | `.claude/skills/gitnexus-debugging/SKILL.md`       |
+| Rename / extract / split / refactor          | `.claude/skills/gitnexus-refactoring/SKILL.md`     |
+| Tools, resources, schema reference           | `.claude/skills/gitnexus-guide/SKILL.md`           |
+| Index, status, clean, wiki CLI commands      | `.claude/skills/gitnexus-cli/SKILL.md`             |
 
 <!-- gitnexus:end -->
