@@ -19,6 +19,7 @@ members = [
     "ml-service",
     "python-scaffold",
     "scaffold-agent",
+    "scaffold-auth",
     "scaffold-cache",
     "scaffold-config",
     "scaffold-core",
@@ -3560,6 +3561,7 @@ dev = [
     { name = "pytest-cov" },
     { name = "ruff" },
     { name = "scaffold-agent" },
+    { name = "scaffold-auth" },
     { name = "scaffold-cache" },
     { name = "scaffold-config" },
     { name = "scaffold-core" },
@@ -3587,6 +3589,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=6.0" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "scaffold-agent", editable = "libs/scaffold-agent" },
+    { name = "scaffold-auth", editable = "libs/scaffold-auth" },
     { name = "scaffold-cache", editable = "libs/scaffold-cache" },
     { name = "scaffold-config", editable = "libs/scaffold-config" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
@@ -3837,6 +3840,17 @@ requires-dist = [
     { name = "scaffold-http", editable = "libs/scaffold-http" },
     { name = "scaffold-queue", editable = "libs/scaffold-queue" },
 ]
+
+[[package]]
+name = "scaffold-auth"
+version = "0.1.0"
+source = { editable = "libs/scaffold-auth" }
+dependencies = [
+    { name = "fastapi" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "fastapi", specifier = ">=0.115" }]
 
 [[package]]
 name = "scaffold-cache"

@@ -26,6 +26,7 @@ dev = [
     "scaffold-logging",
     "scaffold-http",
     "scaffold-agent",
+    "scaffold-auth",
     # Services + test-only deps (installed editable for `uv run pytest`).
     "example-service",
     "aiosqlite>=0.20",
@@ -43,6 +44,7 @@ package = false
 [tool.uv.sources]
 scaffold-core = { workspace = true }
 scaffold-service = { workspace = true }
+scaffold-auth = { workspace = true }
 scaffold-config = { workspace = true }
 scaffold-db = { workspace = true }
 scaffold-cache = { workspace = true }

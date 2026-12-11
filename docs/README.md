@@ -47,6 +47,7 @@ Operate:
 - [Agent operating model](guides/AGENT_OPERATING_MODEL.md): how agents claim, change, prove and record work.
 - [Definition of Done catalog](guides/DEFINITION_OF_DONE.md): the proof required for each change type.
 - [Design-system freeze and tiers](design-system/FREEZE.md): what runs per push and what runs nightly.
+- [API key rotation](guides/API_KEY_ROTATION.md): create, rotate and revoke the single-user API key.
 - [From idea to product](guides/IDEA_TO_PRODUCT.md): the agent flow and its single human touchpoint.
 - [Shared libraries index](LIBS_INDEX.md): the helpers that already exist, generated from the code.
 
