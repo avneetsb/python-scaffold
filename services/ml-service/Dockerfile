@@ -1,5 +1,5 @@
 # ml-service — training + inference skeleton with MLflow tracking.
-FROM python:3.12.16-slim AS builder
+FROM python:3.15.2-slim AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.11.31 /uv /usr/local/bin/uv
 
@@ -17,7 +17,7 @@ RUN uv sync --frozen --no-dev --package ml-service
 # --- Runtime stage: venv + sources only. Excludes the uv binary and the
 # uv package cache (builder-local), runs as a dedicated non-root user.
 # Residual size is dominated by the mlflow client dependency tree. ---
-FROM python:3.12.16-slim
+FROM python:3.15.2-slim
 RUN groupadd -r app && useradd -r -g app -u 10001 app
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
