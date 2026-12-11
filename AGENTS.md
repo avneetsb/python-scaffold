@@ -45,6 +45,8 @@ Stack (Docker Compose):
 ```bash
 make up                      # docker compose up -d (whole stack)
 make ps                      # confirm service health
+make verify                  # offline battery: lint + tests + audits + docs
+make metrics                 # print Prometheus/Grafana URLs for the running stack
 ```
 
 ### Architecture

@@ -171,10 +171,12 @@ infra/`); weigh tag-exact (readable, dependabot-updatable) vs `@sha256`
 
 - **Source:** goal objective step 10.
 - **Steps:** create `/llms.txt` (root) listing key docs one line each in the
-  contract's format (`- [Title](path): description.`); expand agentic docs
-  until a cold reader can build: README quick start, DEVELOPMENT.md,
-  EXTENDING.md, ADDING_NEW_FEATURES.md walkthroughs verified against real
-  commands; add an llms.txt link-resolution check to verify_all.sh.
+  contract's format — link text, target path in parentheses, colon, then a
+  one-line description (example shape: Architecture entry pointing at
+  `docs/architecture/TECH_STACK.md`); expand agentic docs until a cold reader
+  can build: README quick start, DEVELOPMENT.md, EXTENDING.md,
+  ADDING_NEW_FEATURES.md walkthroughs verified against real commands; add an
+  llms.txt link-resolution check to verify_all.sh.
 - **Files:** `llms.txt`, `README.md`, `docs/guides/*`, `scripts/verify_all.sh`.
 - **Verify:** link-check script resolves every llms.txt entry; cold-build
   walkthrough executed once end-to-end and quoted.
