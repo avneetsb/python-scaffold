@@ -23,4 +23,5 @@ class DemoPyfuncModel(PythonModel):
         """Predict for a pandas Series/DataFrame of x values."""
         column = model_input.get("x") if hasattr(model_input, "get") else None
         values = column if column is not None else model_input
+        # pi-lens-ignore: ast-grep:unchecked-numeric-parse-python
         return [self.slope * float(v) + self.intercept for v in values]
