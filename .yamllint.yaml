@@ -7,6 +7,10 @@
 extends: default
 
 rules:
+  # Prettier (CI-enforced via pnpm format:check) normalizes inline YAML
+  # comments to a single space; yamllint's comments rule demands >=2 and the
+  # two tools fight irreconcilably. Prettier owns formatting — rule disabled.
+  comments: disable
   line-length:
     max: 100
     level: warning

@@ -15,7 +15,7 @@
     // Carrier files: managed beads/GitNexus blocks regenerate verbatim
     // (bd/gitnexus tooling); their generated lines churn if hand-wrapped.
     "AGENTS.md",
-    "CLAUDE.md"
+    "CLAUDE.md",
   ],
   "config": {
     // Carrier files (AGENTS.md/CLAUDE.md) contain managed beads blocks whose
@@ -26,6 +26,6 @@
     // GitHub issue/PR templates conventionally open with "## ..." sections.
     // Templates use HTML-like <Placeholder> tags on purpose (Angular-style).
     "MD033": false,
-    "MD041": false
-  }
+    "MD041": false,
+  },
 }
