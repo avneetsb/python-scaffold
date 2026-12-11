@@ -1,0 +1,51 @@
+"""Test helpers for service code (scaffold-ogp.7.1.4).
+
+``assert_loop_not_blocked`` runs an async handler while a sampler task measures how late it wakes
+on a fixed interval. A blocking call (``time.sleep``, a CPU-bound loop, a synchronous client) holds
+the event loop, so the sampler wakes late and the gap is reported as event loop lag. The handler's
+result is returned unchanged when the lag stays within the limit.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import time
+from collections.abc import Awaitable, Callable
+
+__all__ = ["assert_loop_not_blocked"]
+
+
+async def assert_loop_not_blocked[T](
+    handler: Callable[[], Awaitable[T]],
+    *,
+    max_lag_s: float = 0.05,
+    interval_s: float = 0.01,
+) -> T:
+    """Await ``handler()`` and fail if the event loop was blocked for longer than ``max_lag_s``."""
+    lags: list[float] = []
+    last = [time.perf_counter()]
+
+    async def sampler() -> None:
+        while True:
+            await asyncio.sleep(interval_s)
+            now = time.perf_counter()
+            lags.append(now - last[0] - interval_s)
+            last[0] = now
+
+    task = asyncio.create_task(sampler())
+    await asyncio.sleep(0)  # let the sampler start sleeping before the handler runs
+    try:
+        result = await handler()
+    finally:
+        # A handler that never yields leaves the sampler asleep; the gap since its last wake is
+        # the blocking time.
+        lags.append(time.perf_counter() - last[0] - interval_s)
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
+    worst = max(lags)
+    if worst > max_lag_s:
+        raise AssertionError(
+            f"event loop blocked for {worst * 1000:.0f} ms (limit {max_lag_s * 1000:.0f} ms)"
+        )
+    return result
