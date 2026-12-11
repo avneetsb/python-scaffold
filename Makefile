@@ -102,6 +102,10 @@ verify-full:
 eval:
 	uv run python tests/evals/run_evals.py
 
+# Deploy the prod profile; the real run is human gate H1 and refuses without DEPLOY_CONFIRM=H1 (scaffold-ogp.9.3.2).
+deploy:
+	bash scripts/deploy.sh
+
 agent-context:
 	python3 scripts/agent_context.py
 
