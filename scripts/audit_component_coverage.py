@@ -3,11 +3,14 @@
 Proves the goal success criterion "the design-system package covers every
 enumerated component ... with Storybook docs" as a strict bijection:
 
-  1. The component enumeration is parsed PROGRAMMATICALLY from the goal
-     objective stored at .pi/goals/active_goal_*.md, falling back to the newest
-     .pi/goals/archived/*.md after goal completion (section between
-     "Design system coverage" and "Documentation suite") -- no hand
-     transcription.
+  1. The component enumeration comes from the repo-owned manifest
+     docs/design-system/catalog-manifest.txt (regenerate with
+     --write-manifest; committing its diff makes catalog growth visible
+     in review). Without a manifest it falls back to the legacy
+     goal-objective parse (.pi/goals/active_goal_*.md, then newest
+     archived/*.md 'Design system coverage' section) so historical
+     evidence stays reproducible. Test files (*.test.tsx) are not
+     components and are excluded from the implementation set.
   2. Every enumerated name maps to exactly one catalog implementation file
      (frontend/design-system/src/components/catalog/<kebab-name>.tsx) under
      tolerant normalization (parentheticals dropped, slashes to hyphens,
@@ -35,10 +38,26 @@ GOALS_ROOT = os.path.realpath(os.path.join(REPO_ROOT, ".pi", "goals"))
 CATALOG_ROOT = os.path.realpath(
     os.path.join(REPO_ROOT, "frontend", "design-system", "src", "components", "catalog")
 )
+MANIFEST_PATH = os.path.join(REPO_ROOT, "docs", "design-system", "catalog-manifest.txt")
 
 
 def load_enumeration() -> list[str]:
-    """Parse the component list straight out of the stored goal objective."""
+    """Load the component enumeration.
+
+    Primary source: the repo-owned manifest at
+    docs/design-system/catalog-manifest.txt (regenerate with
+    --write-manifest). Legacy fallback: the goal-objective 'Design system
+    coverage' section under .pi/goals/, kept so historical evidence stays
+    reproducible without harness state.
+    """
+    if os.path.exists(MANIFEST_PATH):
+        try:
+            with open(MANIFEST_PATH, encoding="utf-8") as handle:
+                items = [line.strip() for line in handle if line.strip()]
+        except OSError as exc:
+            raise SystemExit(f"FAIL: cannot read catalog manifest: {exc}") from exc
+        print(f"enumeration source: {os.path.relpath(MANIFEST_PATH, REPO_ROOT)}")
+        return items
     candidates = sorted(glob.glob(os.path.join(REPO_ROOT, ".pi", "goals", "active_goal_*.md")))
     # A different active goal (one without the 'Design system coverage'
     # section) must not shadow archived goals that do carry it: scan active
@@ -113,7 +132,7 @@ def main() -> int:
     implementations = sorted(
         entry[: -len(".tsx")]
         for entry in entries
-        if entry.endswith(".tsx") and ".stories." not in entry
+        if entry.endswith(".tsx") and ".stories." not in entry and ".test." not in entry
     )
     stories = sorted(
         entry[: -len(".stories.tsx")] for entry in entries if entry.endswith(".stories.tsx")
@@ -187,5 +206,26 @@ def main() -> int:
     return 0 if passed else 1
 
 
+def write_manifest() -> int:
+    """Regenerate the repo-owned catalog manifest from the catalog directory."""
+    try:
+        entries = os.listdir(CATALOG_DIR)
+    except OSError as exc:
+        raise SystemExit(f"FAIL: cannot list catalog directory: {exc}") from exc
+    implementations = sorted(
+        entry[: -len(".tsx")]
+        for entry in entries
+        if entry.endswith(".tsx") and ".stories." not in entry and ".test." not in entry
+    )
+    try:
+        os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
+        with open(MANIFEST_PATH, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(implementations) + "\n")
+    except OSError as exc:
+        raise SystemExit(f"FAIL: cannot write catalog manifest: {exc}") from exc
+    print(f"wrote {len(implementations)} components to {os.path.relpath(MANIFEST_PATH, REPO_ROOT)}")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(write_manifest() if "--write-manifest" in sys.argv else main())

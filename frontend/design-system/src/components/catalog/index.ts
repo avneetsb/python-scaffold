@@ -207,3 +207,5 @@ export * from "./ghost-buttons";
 export * from "./icon-buttons";
 export * from "./floating-action-buttons";
 export * from "./buttons";
+export * from "./chart-panels";
+export * from "./control-groups";
