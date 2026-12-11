@@ -8,6 +8,13 @@
 entryPoints:
   web:
     address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
   traefik:
     address: ":8080"
   ping:
@@ -24,3 +31,12 @@ providers:
   docker:
     exposedByDefault: false
     network: scaffold
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      # Email is set via TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_ACME_EMAIL in
+      # docker-compose.prod.yml (ACME_EMAIL); Traefik static files do not expand env vars.
+      storage: /acme/acme.json
+      httpChallenge:
+        entryPoint: web
