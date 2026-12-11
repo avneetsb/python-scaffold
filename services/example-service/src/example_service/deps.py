@@ -93,6 +93,7 @@ def build_state(settings: Settings) -> AppState:
     engine = create_pooled_engine(
         settings.postgres_dsn,
         resolve_pool_config("db", default_size=settings.db_pool_size),
+        search_path=f"{settings.db_schema}, public",
     )
     sessions = async_sessionmaker(engine, expire_on_commit=False)
     cache = RedisCache.from_url(

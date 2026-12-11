@@ -31,6 +31,8 @@ class Settings:
     # The API process does not consume events by default; the example-worker
     # service owns the consumer loop. Set RUN_CONSUMER_IN_API=1 to opt back in.
     run_consumer_in_api: bool = False
+    # Postgres schema this service owns; migrations build tables here (scaffold-ogp.3.2.4).
+    db_schema: str = "example_service"
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +56,7 @@ class _Env:
     http_pool_size: int
     consumer_workers: int
     run_consumer_in_api: bool
+    db_schema: str
 
 
 _SPEC = {
@@ -74,6 +77,7 @@ _SPEC = {
     "http_pool_size": env_int("HTTP_POOL_SIZE", default=20),
     "consumer_workers": env_int("QUEUE_CONSUMER_WORKERS", default=4),
     "run_consumer_in_api": env_bool("RUN_CONSUMER_IN_API", default=False),
+    "db_schema": env_str("SERVICE_SCHEMA", default="example_service"),
 }
 
 
@@ -98,4 +102,5 @@ def load_settings() -> Settings:
         http_pool_size=raw.http_pool_size,
         consumer_workers=raw.consumer_workers,
         run_consumer_in_api=raw.run_consumer_in_api,
+        db_schema=raw.db_schema,
     )

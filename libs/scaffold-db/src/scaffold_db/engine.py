@@ -20,6 +20,7 @@ def create_pooled_engine(
     echo: bool = False,
     statement_timeout_ms: int = DEFAULT_STATEMENT_TIMEOUT_MS,
     pool_recycle_s: int = DEFAULT_POOL_RECYCLE_S,
+    search_path: str | None = None,
 ) -> AsyncEngine:
     """Create an async engine with explicit, enforced pool limits and health checks.
 
@@ -35,6 +36,13 @@ def create_pooled_engine(
         pool_timeout=config.timeout,
         pool_pre_ping=True,
         pool_recycle=pool_recycle_s,
-        connect_args={"server_settings": {"statement_timeout": str(statement_timeout_ms)}},
+        connect_args={"server_settings": _server_settings(statement_timeout_ms, search_path)},
         echo=echo,
     )
+
+
+def _server_settings(statement_timeout_ms: int, search_path: str | None) -> dict[str, str]:
+    settings = {"statement_timeout": str(statement_timeout_ms)}
+    if search_path is not None:
+        settings["search_path"] = search_path
+    return settings
