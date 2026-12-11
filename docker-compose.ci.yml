@@ -1,0 +1,14 @@
+---
+# CI-only compose override (scaffold-d4a).
+# The base compose keeps redis internal because a host redis-server occupies
+# 6379 on dev machines; GitHub runners are clean, so expose it and let the
+# integration tests' REDIS_URL default (redis://localhost:6379/0) reach the
+# container.
+#
+# The CI job combines both files through its job-level env instead of
+# repeating -f flags:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.ci.yml
+services:
+  redis:
+    ports:
+      - "6379:6379"

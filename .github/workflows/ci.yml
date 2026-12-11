@@ -1,9 +1,9 @@
 # Minimal CI enforcement for the scaffold gates (scaffold-lxf).
 # Mirrors the offline stages of `make verify` (scripts/verify_all.sh) so CI and
 # the local battery cannot drift apart in what they check. Integration tests
-# (RUN_INTEGRATION=1) and the component coverage audit stay LOCAL-only by
-# design: the former needs the live compose stack, the latter reads
-# .pi/goals/ which is gitignored.
+# (RUN_INTEGRATION=1) now runs in the integration job below against a
+# selective compose bring-up (postgres/redis/nats only); the component
+# coverage audit stays LOCAL-only because it reads .pi/goals/, gitignored.
 name: CI
 permissions:
   contents: read # least privilege: CI only reads the repo
@@ -84,3 +84,50 @@ jobs:
           python-version: "3.12"
       - name: Docs verifier
         run: python3 scripts/verify_docs.py
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Combine base + CI override for every docker compose call below.
+      COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - name: Sync workspace dependencies
+        run: uv sync --frozen
+      - name: Bring up stack services (postgres, redis, nats)
+        # Selective bring-up: only the three services the integration tests
+        # touch. Env defaults (scaffold/change-me) come from compose's own
+        # ${VAR:-default} fallbacks, matching the test contract in
+        # services/example-service/tests/test_integration.py.
+        run: docker compose up -d postgres redis nats
+      - name: Wait for services healthy
+        run: |
+          for i in $(seq 1 36); do
+            pg=no; rd=no; nt=no
+            pgout=$(docker compose exec -T postgres pg_isready -U scaffold)
+            grep -q accepting <<< "$pgout" && pg=ok
+            pong=$(docker compose exec -T redis redis-cli ping 2>/dev/null)
+            [ "$pong" = "PONG" ] && rd=ok
+            bash -c '</dev/tcp/localhost/4222' 2>/dev/null && nt=ok
+            if [ "$pg" = ok ] && [ "$rd" = ok ] && [ "$nt" = ok ]; then
+              echo "all healthy after $((i * 5))s"; exit 0
+            fi
+            sleep 5
+          done
+          docker compose ps
+          docker compose logs --tail=40
+          exit 1
+      - name: Integration tests (live stack)
+        env:
+          RUN_INTEGRATION: "1"
+        # Full file, verbose: DoD requires visible integration counts > 0
+        # (proof the skipif guard did NOT fire). Migrations run inside the
+        # test fixture against a scratch database (scaffold_itest).
+        run: uv run pytest services/example-service/tests/test_integration.py -v
+      - name: Teardown
+        if: always()
+        run: docker compose down -v
