@@ -241,3 +241,34 @@ async def test_dlq_publishes_poison_message_then_terms() -> None:
     assert data == b"payload"
     assert headers["error"] == "RuntimeError: poison payload"
     assert headers["deliveries"] == "2"
+
+
+class _FailingDlqJS:
+    """Fake JetStream whose dead-letter publish always fails."""
+
+    async def publish(
+        self, subject: str, data: bytes, headers: dict[str, str] | None = None
+    ) -> Any:
+        raise RuntimeError("dlq unavailable")
+
+
+async def test_dlq_failure_naks_for_retry_and_never_terms() -> None:
+    """If the DLQ publish fails the message is naked for retry, not terminated (never dropped)."""
+    from scaffold_queue.consumer import EventConsumer
+
+    async def boom(_: bytes) -> None:
+        raise RuntimeError("poison payload")
+
+    consumer = EventConsumer(
+        js=cast(Any, _FailingDlqJS()),
+        handler=boom,
+        max_deliver=2,
+        backoff=(0.5, 1.0),
+    )
+    sem = asyncio.Semaphore(1)
+    msg = _BackoffMsg(2)
+    await sem.acquire()
+    await consumer._handle(msg, sem)
+
+    assert msg.terms == 0
+    assert msg.naks == [1.0]

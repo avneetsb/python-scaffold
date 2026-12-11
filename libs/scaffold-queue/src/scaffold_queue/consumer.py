@@ -100,7 +100,10 @@ class EventConsumer:
         except Exception as exc:
             # num_delivered is 1 on the first delivery; fall back to 1 when the
             # transport does not expose metadata.
-            attempt = int(getattr(getattr(msg, "metadata", None), "num_delivered", 1))
+            try:
+                attempt = int(msg.metadata.num_delivered)
+            except Exception:
+                attempt = 1
             if attempt < self._max_deliver:
                 await msg.nak(delay=self.redelivery_delay(attempt))
             else:
