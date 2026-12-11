@@ -1044,6 +1044,7 @@ dependencies = [
     { name = "scaffold-http" },
     { name = "scaffold-logging" },
     { name = "scaffold-queue" },
+    { name = "scaffold-service" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -1065,6 +1066,7 @@ requires-dist = [
     { name = "scaffold-http", editable = "libs/scaffold-http" },
     { name = "scaffold-logging", editable = "libs/scaffold-logging" },
     { name = "scaffold-queue", editable = "libs/scaffold-queue" },
+    { name = "scaffold-service", editable = "libs/scaffold-service" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 provides-extras = ["load"]
