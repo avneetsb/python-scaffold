@@ -144,6 +144,24 @@ quoted in the §5 addendum).
 - Battery↔CI parity is structural: `docs/guides/SDLC.md` §parity table
   (commit 0028fa9) + wired extended authorities (340492e).
 
+### Addendum — final-batch push verification (auditor-rework round)
+
+- Pre-push battery on the exact pushed tree (`7719002`): `make verify` →
+  `RESULT: PASS (18 stages)`, run `20261211T182628Z`, artifacts
+  `~/.agents/verification/battery/20261211T182628Z`.
+- Round-A push (`069eea2..7719002`, the full deliverable batch): CI run
+  `48847415073` (created 2026-12-11T18:27:11Z, completed 18:28:07Z) —
+  conclusion **success**; per-job conclusions quoted from
+  `gh run view --json jobs`: `frontend: success`, `python: success`,
+  `integration: success`, `docs: success`, `Extended authorities
+(yamllint, zizmor, actionlint, shellcheck): success`. The criterion
+  "every push verified by CI … before proceeding" is satisfied for the
+  batch.
+- Round B = the push carrying this addendum. Its run id and conclusion are
+  recorded in the goal-completion record (a committed file cannot cite its
+  own push). Branch protection was observed live at push time: "4 of 4
+  required status checks are expected".
+
 ## 6. Determinism evidence
 
 - **One-command rebuild**: `make up` from a clean checkout now provisions
