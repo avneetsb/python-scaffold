@@ -1,0 +1,18 @@
+{
+  "name": "research_summarize_tool_failure",
+  "workflow": "research-and-summarize",
+  "input": {
+    "url": "http://localhost:8000/admin",
+    "page": "unused"
+  },
+  "cassette": "tests/evals/cassettes/empty.json",
+  "expectations": {
+    "error": "StepFailedError",
+    "error_step": "fetch"
+  },
+  "resolves": {
+    "localhost": [
+      "127.0.0.1"
+    ]
+  }
+}

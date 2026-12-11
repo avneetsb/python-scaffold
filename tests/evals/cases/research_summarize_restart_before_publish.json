@@ -1,0 +1,22 @@
+{
+  "name": "research_summarize_restart_before_publish",
+  "workflow": "research-and-summarize",
+  "input": {
+    "url": "https://example.com/article",
+    "page": "The quick brown fox. It jumps over the lazy dog."
+  },
+  "cassette": "tests/evals/cassettes/research_summarize_basic.json",
+  "restart": true,
+  "approve": true,
+  "expectations": {
+    "executed_before_approval": [
+      "fetch",
+      "summarize"
+    ],
+    "waiting_before_approval": [
+      "publish"
+    ],
+    "error": "StepFailedError",
+    "error_step": "publish"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "research_summarize_budget_exceeded",
+  "workflow": "research-and-summarize",
+  "input": {"url": "https://example.com/article", "page": "The quick brown fox. It jumps over the lazy dog."},
+  "cassette": "tests/evals/cassettes/research_summarize_basic.json",
+  "budget": {"max_steps": 1},
+  "expectations": {"error": "BudgetExceededError", "budget_kind": "steps"}
+}

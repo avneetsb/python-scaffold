@@ -1,0 +1,8 @@
+{
+  "name": "research_summarize_rejected",
+  "workflow": "research-and-summarize",
+  "input": {"url": "https://example.com/article", "page": "The quick brown fox. It jumps over the lazy dog."},
+  "cassette": "tests/evals/cassettes/research_summarize_basic.json",
+  "reject": true,
+  "expectations": {"executed_before_approval": ["fetch", "summarize"], "waiting_before_approval": ["publish"], "error": "ApprovalRejectedError"}
+}
