@@ -6,7 +6,15 @@ root=$(git rev-parse --show-toplevel) || exit 1
 cd "$root" || exit 1
 fail=0
 
-# 1. Secret scan on added lines only.
+# 1a. gitleaks on staged content with the shared config, when installed (same config as CI).
+if command -v gitleaks >/dev/null 2>&1 && [ -f "$root/.gitleaks.toml" ]; then
+  gitleaks protect --staged --config "$root/.gitleaks.toml" --redact --no-banner >/dev/null 2>&1 || {
+    echo "pre-commit: gitleaks found a secret in staged content (run gitleaks protect --staged -v)." >&2
+    fail=1
+  }
+fi
+
+# 1b. Secret scan on added lines only (fallback when gitleaks is not installed).
 secret_hits=$(git diff --cached -U0 | grep -E '^\+[^+]' | grep -iE \
   -e 'AKIA[0-9A-Z]{16}' \
   -e 'BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY' \

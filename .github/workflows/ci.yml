@@ -54,6 +54,20 @@ jobs:
         # (verified locally 2026-12-11: exit 0, no vulnerable third-party deps).
         run: uv run --with pip-audit pip-audit
 
+  secrets:
+    # Committed secrets are blocked in CI; the local hook reads the same .gitleaks.toml (scaffold-ogp.7.3.4).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # gitleaks scans history, not only the tip
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
   frontend:
     runs-on: ubuntu-latest
     steps:

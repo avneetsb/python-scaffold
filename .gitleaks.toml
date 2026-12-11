@@ -1,0 +1,10 @@
+# Shared secret-scanning config for CI (ci.yml `secrets` job) and the local pre-commit hook
+# (scripts/hooks/pre-commit). Extends gitleaks' default ruleset (scaffold-ogp.7.3.4).
+title = "scaffold gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures that build key-shaped strings at runtime are not secrets."
+paths = ['''tests/test_hooks\.py''']
