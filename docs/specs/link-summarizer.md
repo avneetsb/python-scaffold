@@ -49,11 +49,11 @@ flows in this spec (the scaffold is local-only, see the repository README).
 
 ## Risks
 
-| Risk | Likelihood | Impact | Mitigation |
-| --- | --- | --- | --- |
-| Server-side request forgery to internal hosts | medium | high | Reuse the SSRF guard covered by `libs/scaffold-agent/tests/test_ssrf.py`; scenario 4 enforces it. |
-| Summaries of pages the model cannot read well | medium | low | The pending/approve step is the human check. |
-| Model endpoint unavailable | medium | medium | Surface a retryable error; do not store partial output. |
+| Risk                                          | Likelihood | Impact | Mitigation                                                                                        |
+| --------------------------------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------- |
+| Server-side request forgery to internal hosts | medium     | high   | Reuse the SSRF guard covered by `libs/scaffold-agent/tests/test_ssrf.py`; scenario 4 enforces it. |
+| Summaries of pages the model cannot read well | medium     | low    | The pending/approve step is the human check.                                                      |
+| Model endpoint unavailable                    | medium     | medium | Surface a retryable error; do not store partial output.                                           |
 
 ## Open questions with defaults
 

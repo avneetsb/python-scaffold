@@ -5,20 +5,20 @@ success it names. Every bead carries its verifier in its Definition of Done. Thi
 default for each change type, so a bead does not have to reinvent it. The gates are the commands
 in the [Makefile](../../Makefile) and the scripts under [scripts](../../scripts).
 
-| Change type | Required gates | Proof of done |
-| --- | --- | --- |
-| Library code (`libs/`) | `ruff check`, `ruff format --check`, `mypy`, focused `pytest -k <topic>` | The focused tests pass; the package suite passes |
-| Service code (`services/`) | the same gates, plus the service suite | The service suite passes; `make eval` passes if agent behaviour changed |
-| Agent behaviour (workflow, tools, prompts) | the library gates, plus `make eval` | `make eval` exits 0 with the case that changed |
-| Generated service output | regenerate with `make new-service`; commit output unmodified first | `uv run pytest services/<name>` passes |
-| Database schema | an Alembic migration, plus an index or query check | The migration applies, and the indexes test passes |
-| Dashboards and alerts | `uv run pytest tests/test_dashboards.py`; `promtool check rules` for rule files | Tests pass; promtool reports the rule count |
-| Load budgets | `uv run pytest tests/load/test_budget.py`; `python -m tests.load.budget` on a CSV | Budget evaluator tests pass; no endpoint breaches |
-| Connection budget | `uv run pytest tests/test_pool_budget.py` | The planned pools fit the database limit |
-| Compose and infrastructure | `docker compose config --quiet`; the affected service's suite | Config validates; the service suite passes |
-| Documentation | `python3 scripts/verify_docs.py` | `RESULT: PASS`, with zero dangling documents and zero broken links |
-| Skills | `python3 scripts/check_skills.py` | `skills ok` |
-| Process and SDLC | the verifier named in the bead | The named verifier passes |
+| Change type                                | Required gates                                                                    | Proof of done                                                           |
+| ------------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Library code (`libs/`)                     | `ruff check`, `ruff format --check`, `mypy`, focused `pytest -k <topic>`          | The focused tests pass; the package suite passes                        |
+| Service code (`services/`)                 | the same gates, plus the service suite                                            | The service suite passes; `make eval` passes if agent behaviour changed |
+| Agent behaviour (workflow, tools, prompts) | the library gates, plus `make eval`                                               | `make eval` exits 0 with the case that changed                          |
+| Generated service output                   | regenerate with `make new-service`; commit output unmodified first                | `uv run pytest services/<name>` passes                                  |
+| Database schema                            | an Alembic migration, plus an index or query check                                | The migration applies, and the indexes test passes                      |
+| Dashboards and alerts                      | `uv run pytest tests/test_dashboards.py`; `promtool check rules` for rule files   | Tests pass; promtool reports the rule count                             |
+| Load budgets                               | `uv run pytest tests/load/test_budget.py`; `python -m tests.load.budget` on a CSV | Budget evaluator tests pass; no endpoint breaches                       |
+| Connection budget                          | `uv run pytest tests/test_pool_budget.py`                                         | The planned pools fit the database limit                                |
+| Compose and infrastructure                 | `docker compose config --quiet`; the affected service's suite                     | Config validates; the service suite passes                              |
+| Documentation                              | `python3 scripts/verify_docs.py`                                                  | `RESULT: PASS`, with zero dangling documents and zero broken links      |
+| Skills                                     | `python3 scripts/check_skills.py`                                                 | `skills ok`                                                             |
+| Process and SDLC                           | the verifier named in the bead                                                    | The named verifier passes                                               |
 
 ## Rules that apply to every type
 

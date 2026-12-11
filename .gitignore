@@ -54,3 +54,6 @@ docker-compose.override.yml
 # One-shot seeding tool state (key->id resume map); the durable ledger record is
 # plan/*-beads-ledger.md + .beads/issues.jsonl.
 .beads/seed-key2id.json
+
+# import-linter cache (scaffold-ogp.7.1.3)
+.import_linter_cache/

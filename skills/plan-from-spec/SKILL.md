@@ -24,14 +24,14 @@ unaccepted spec.
 
 ## DoD pattern table
 
-| Slice | Definition of Done |
-| --- | --- |
-| HTTP API | an OpenAPI snapshot plus a test that checks it |
-| Service | the service generator produces it and its tests pass |
-| UI | a unit test suite plus an end-to-end test |
-| Performance budget | a load run asserting the NFR budget from the spec |
-| Migration | a test that applies the migration up and down |
-| Documentation | `python3 scripts/verify_docs.py` passes |
+| Slice              | Definition of Done                                   |
+| ------------------ | ---------------------------------------------------- |
+| HTTP API           | an OpenAPI snapshot plus a test that checks it       |
+| Service            | the service generator produces it and its tests pass |
+| UI                 | a unit test suite plus an end-to-end test            |
+| Performance budget | a load run asserting the NFR budget from the spec    |
+| Migration          | a test that applies the migration up and down        |
+| Documentation      | `python3 scripts/verify_docs.py` passes              |
 
 ## Rules
 

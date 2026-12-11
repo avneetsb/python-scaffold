@@ -23,7 +23,13 @@ services:
       - traefik.http.middlewares.workflow_service-strip.stripprefix.prefixes=/workflows
       - traefik.http.routers.workflow_service.middlewares=workflow_service-strip
     healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/health/live')"]
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request as u;u.urlopen('http://localhost:8000/health/live')",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5

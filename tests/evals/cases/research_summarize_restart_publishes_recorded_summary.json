@@ -9,18 +9,9 @@
   "restart": true,
   "approve": true,
   "expectations": {
-    "executed_before_approval": [
-      "fetch",
-      "summarize"
-    ],
-    "waiting_before_approval": [
-      "publish"
-    ],
-    "executed_after_resume": [
-      "publish"
-    ],
-    "published": [
-      "- fox\n- dog"
-    ]
+    "executed_before_approval": ["fetch", "summarize"],
+    "waiting_before_approval": ["publish"],
+    "executed_after_resume": ["publish"],
+    "published": ["- fox\n- dog"]
   }
 }

@@ -34,8 +34,8 @@ measurement that proves it.
 ## Risks
 
 | Risk | Likelihood | Impact | Mitigation |
-| --- | --- | --- | --- |
-| | | | |
+| ---- | ---------- | ------ | ---------- |
+|      |            |        |            |
 
 ## Open questions with defaults
 

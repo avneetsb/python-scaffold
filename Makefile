@@ -38,7 +38,17 @@ format-check:
 	ruff format --check .
 	pnpm format:check
 
-check: lint format-check
+# Fast tier (scaffold-ogp.7.3.1): lint, format, types, unit tests. Heavy stages (integration,
+# storybook build, docker) live in verify and nightly.
+check: lint format-check typecheck test-unit
+
+typecheck:
+	uv run mypy libs/*/src services/*/src
+	pnpm --filter @scaffold/design-system typecheck
+	pnpm --filter @scaffold/ui-app typecheck
+
+test-unit:
+	uv run pytest
 
 test:
 	uv run pytest
