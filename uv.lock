@@ -25,6 +25,7 @@ members = [
     "scaffold-http",
     "scaffold-logging",
     "scaffold-queue",
+    "scaffold-service",
 ]
 
 [[package]]
@@ -3357,6 +3358,7 @@ dev = [
     { name = "scaffold-http" },
     { name = "scaffold-logging" },
     { name = "scaffold-queue" },
+    { name = "scaffold-service" },
 ]
 
 [package.metadata]
@@ -3378,6 +3380,7 @@ dev = [
     { name = "scaffold-http", editable = "libs/scaffold-http" },
     { name = "scaffold-logging", editable = "libs/scaffold-logging" },
     { name = "scaffold-queue", editable = "libs/scaffold-queue" },
+    { name = "scaffold-service", editable = "libs/scaffold-service" },
 ]
 
 [[package]]
@@ -3681,6 +3684,17 @@ requires-dist = [
     { name = "nats-py", specifier = ">=2.7" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
 ]
+
+[[package]]
+name = "scaffold-service"
+version = "0.1.0"
+source = { editable = "libs/scaffold-service" }
+dependencies = [
+    { name = "scaffold-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "scaffold-core", editable = "libs/scaffold-core" }]
 
 [[package]]
 name = "scikit-learn"

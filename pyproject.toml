@@ -17,6 +17,7 @@ dev = [
     "mypy>=1.13",
     # Workspace libs (installed editable so `uv run pytest` resolves them).
     "scaffold-core",
+    "scaffold-service",
     "scaffold-config",
     "scaffold-db",
     "scaffold-cache",
@@ -36,6 +37,7 @@ package = false
 # Workspace libs resolve from the monorepo, not PyPI.
 [tool.uv.sources]
 scaffold-core = { workspace = true }
+scaffold-service = { workspace = true }
 scaffold-config = { workspace = true }
 scaffold-db = { workspace = true }
 scaffold-cache = { workspace = true }
