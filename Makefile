@@ -1,7 +1,7 @@
 # python-scaffold — developer task runner.
 # `make help` lists targets. Python tooling is ruff; frontend tooling is eslint + prettier.
 
-.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service
+.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval
 
 help:
 	@echo "Targets:"
@@ -80,3 +80,6 @@ verify:
 
 verify-full:
 	@bash scripts/verify_all.sh --full
+
+eval:
+	uv run python tests/evals/run_evals.py

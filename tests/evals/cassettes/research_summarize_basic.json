@@ -1,0 +1,24 @@
+{
+  "interactions": [
+    {
+      "kind": "chat",
+      "request": {
+        "messages": [
+          {
+            "content": "Summarise the page below in three bullet points. Use only what the page says.\n\nThe quick brown fox. It jumps over the lazy dog.\n",
+            "role": "user"
+          }
+        ],
+        "options": {}
+      },
+      "response": {
+        "completion_tokens": 6,
+        "finish_reason": "stop",
+        "prompt_tokens": 40,
+        "text": "- fox\n- dog",
+        "total_tokens": 46
+      }
+    }
+  ],
+  "version": 1
+}
