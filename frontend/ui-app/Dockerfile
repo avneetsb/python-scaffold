@@ -17,7 +17,13 @@ RUN pnpm --filter @scaffold/design-system build
 RUN CI=true pnpm --filter @scaffold/ui-app build
 
 FROM nginx:1.31.11-alpine
+# Non-root runtime: the master process runs as the image's nginx user, so the
+# stock main config's root-only pid path and user directive are relocated and
+# disabled; the site listens on unprivileged 8080 (traefik routes to 8080).
+RUN sed -i 's|^[[:space:]]*pid .*|pid /tmp/nginx.pid;|; s|^[[:space:]]*user .*|# user directive disabled (non-root master)|' /etc/nginx/nginx.conf \
+    && chown -R nginx:nginx /var/cache/nginx /var/log/nginx
 COPY frontend/ui-app/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/frontend/ui-app/dist /usr/share/nginx/html
-EXPOSE 80
+USER nginx
+EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]

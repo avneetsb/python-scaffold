@@ -14,6 +14,12 @@ COPY frontend/design-system frontend/design-system
 RUN CI=true pnpm --filter @scaffold/design-system storybook:build
 
 FROM nginx:1.31.11-alpine
+# Non-root runtime (same recipe as ui-app): pid relocated, user directive
+# disabled, site on unprivileged 8080. No compose routing — docs-site image.
+RUN sed -i 's|^[[:space:]]*pid .*|pid /tmp/nginx.pid;|; s|^[[:space:]]*user .*|# user directive disabled (non-root master)|' /etc/nginx/nginx.conf \
+    && chown -R nginx:nginx /var/cache/nginx /var/log/nginx
+COPY frontend/design-system/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/frontend/design-system/storybook-static /usr/share/nginx/html
-EXPOSE 80
+USER nginx
+EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]

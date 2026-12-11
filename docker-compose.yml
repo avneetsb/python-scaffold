@@ -221,7 +221,7 @@ services:
       - --allowed-hosts
       - "*"
     ports:
-      - "5001:5000" # host 5000 is occupied by macOS ControlCenter
+      - "${MLFLOW_HOST_PORT:-5001}:5000" # host 5000 often occupied (macOS ControlCenter); override per host
     volumes:
       - mlflow_data:/mlflow
     networks:
@@ -329,11 +329,11 @@ services:
       - traefik.http.routers.ui.rule=PathPrefix(`/`)
       - traefik.http.routers.ui.service=ui-app
       - traefik.http.routers.ui.priority=10
-      - traefik.http.services.ui-app.loadbalancer.server.port=80
+      - traefik.http.services.ui-app.loadbalancer.server.port=8080
     networks:
       - scaffold
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/ || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5

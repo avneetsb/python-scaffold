@@ -125,6 +125,25 @@ infra/`); weigh tag-exact (readable, dependabot-updatable) vs `@sha256`
 - **Verify:** clean-export rebuild script exits 0 with all services healthy;
   `docker images` shows reduced sizes; grep shows no host-absolute paths.
 - **Order:** fifth.
+- **Results (2026-12-11):** Toolchain pins verified aligned (`.python-version`
+  3.12 = `requires-python` = CI; `packageManager` pnpm@11.17.0, engines ≥22 =
+  `node:22.24.0-alpine` bases = CI node 22); both lockfiles tracked; `--frozen`
+  everywhere. mlflow host port parameterized (`${MLFLOW_HOST_PORT:-5001}`);
+  `.env.example` tracking URI corrected 5000→5001 to match the published port.
+  All four final images non-root: nginx masters run as the `nginx` user (pid
+  relocated to /tmp, `user` directive disabled, site on 8080 with the traefik
+  label + healthcheck updated); python services restructured multi-stage with a
+  dedicated uid-10001 `app` user. Image sizes before→after: example-service
+  496MB→307MB, ml-service 2.11GB→1.1GB (uv binary + package cache excluded
+  from the runtime stage; residual is the mlflow client tree), design-system
+  109MB→111MB, ui-app 103MB→103MB. Latent regression found via cache
+  invalidation and fixed: storybook 9 / MDX v3 rejects raw HTML comments, so
+  `Introduction.mdx` failed indexing inside Docker while every existing gate
+  stayed green — comment removed (MD033/MD041 already disabled in
+  `.markdownlint-cli2.jsonc`) and `storybook-build` wired into
+  `scripts/verify_all.sh` so the class fails at the local gate instead. Proof
+  artifact: `scripts/clean-export-check.sh` (git archive HEAD → `compose up
+  -d --build --wait` → healthchecks + traefik endpoint probes → teardown).
 
 ### F. Guideline enforcement (linters/types enforce automatically)
 

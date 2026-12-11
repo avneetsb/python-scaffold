@@ -37,6 +37,9 @@ add "tsc-design-system" "pnpm --filter @scaffold/design-system typecheck"
 add "tsc-ui-app" "pnpm --filter @scaffold/ui-app typecheck"
 add "vitest-design-system" "pnpm --filter @scaffold/design-system test"
 add "vitest-ui-app" "pnpm --filter @scaffold/ui-app test"
+# Storybook static build: catches MDX/indexing regressions before the Docker
+# image build does (latent breakage class found during determinism work).
+add "storybook-build" "pnpm --filter @scaffold/design-system storybook:build"
 add "docs-verifier" "python3 scripts/verify_docs.py"
 add "coverage-audit" "python3 scripts/audit_component_coverage.py"
 if [ "$FULL" = "1" ]; then
