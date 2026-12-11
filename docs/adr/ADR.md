@@ -28,6 +28,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0007 | LLM gateway: thin OpenAI-compatible client        | Accepted |
 | 0008 | Workflow engine: in-house Postgres + JetStream    | Accepted |
 | 0009 | Secrets: OpenBao wired via startup overlay        | Accepted |
+| 0010 | Observability: correlation id + run store as trace | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -353,6 +354,48 @@ service via settings). P8's prod profile inherits a persistent secrets
 store instead of inventing one. Cost: one more startup step to test, and
 the overlay must fail closed (missing OpenBao in prod profile = refusal to
 start, not silent env fallback).
+
+## ADR-0010 — Observability: correlation id + run store as trace
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Deciders:** avbindra (agent-executed class R decision under goal
+  mxjdb3nj, plan `plan/2026-12-12_agentic-scaffold.md`)
+- **Beads:** scaffold-ogp.1.1.4 (decision d_obs); consumed by P4 correlation
+  beads (scaffold-ogp.5.1.x)
+
+**Context:** Agent runs span HTTP requests, NATS events and LLM calls; the
+question is how a user (or agent) traces "what happened in run X". The
+stack already ships Prometheus/Grafana metrics and Loki logs. Distributed
+tracing (OpenTelemetry + Tempo) would be a new infrastructure component and
+a new instrumentation surface across every lib — heavy for a single-user
+scaffold whose most important "trace" is already being written to Postgres
+by the workflow engine (ADR-0008: runs/steps/events).
+
+**Options considered:** (A) adopt OTel + Tempo now — industry-standard
+traces, but a new component, SDK wiring in every service/lib, and marginal
+value while the system has two services and one user; (B) correlation id +
+run store as trace — a `X-Correlation-ID` contextvar propagated through
+HTTP middleware, scaffold-http and NATS headers, plus structured log fields
+(service, correlation_id, run_id, step_id) in Loki; the run/event tables are
+the agent trace, queryable per run; (C) nothing — rejected: cross-service
+debugging becomes guesswork.
+
+**Decision:** Option B. One correlation id follows a request across services
+(accepted or generated at the edge, propagated on outbound HTTP and NATS
+headers, restored from message headers on consume). Logs carry the standard
+field set. The durable run/event store IS the agent trace: timeline, tool
+calls, token usage and outcomes are rows, not spans.
+
+**Graduation trigger to OTel/Tempo:** a request chain that genuinely spans
+more than 3 services, or a performance question that correlation-id log
+joining cannot answer. Until then, no tracing component is added.
+
+**Consequences:** P4 implements this as three small beads (contextvar +
+middleware + client propagation; NATS header round-trip; log field standard
++ docs). Dashboards/alerts (o_*) key off the same labels. Cost of the
+bespoke choice is low because the run store already exists by design; if
+OTel is adopted later, correlation ids map 1:1 onto trace ids.
 
 ## Process
 
