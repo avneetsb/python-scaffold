@@ -1,0 +1,89 @@
+# Production profile override (scaffold-ogp.9.1.1). Use with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Removes host bindings for data and infrastructure services, pins the Traefik static
+# config with the insecure API and dashboard off, and adds restart policies and limits.
+services:
+  traefik:
+    ports: !reset
+      - "80:80"
+    volumes: !reset
+      - ./infra/traefik/traefik.prod.yml:/etc/traefik/traefik.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+  postgres:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  nats:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  openbao:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  loki:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  grafana:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  prometheus:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  mlflow:
+    ports: !reset []
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  example-service:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+  ml-service:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+  workflow-service:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+  example-worker:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M

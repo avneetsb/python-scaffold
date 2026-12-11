@@ -1,0 +1,26 @@
+---
+# Production static configuration (v3): dashboard and insecure API OFF (scaffold-ogp.9.1.1).
+# Local dev reference: dashboard + API on :8080,
+# web ingress on :80, ping entrypoint for the container healthcheck.
+# Docker provider discovers services by label; exposedByDefault=false keeps
+# only explicitly-labelled routers public.
+
+entryPoints:
+  web:
+    address: ":80"
+  traefik:
+    address: ":8080"
+  ping:
+    address: ":8082"
+
+api:
+  dashboard: false
+  insecure: false
+
+ping:
+  entryPoint: ping
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: scaffold
