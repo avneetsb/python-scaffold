@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Any
 
-import mlflow
+from mlflow.pyfunc.model import PythonModel
 
 
-class DemoPyfuncModel(mlflow.pyfunc.PythonModel):
+class DemoPyfuncModel(PythonModel):
     """y = slope*x + intercept. Skeleton model — no real data or weights."""
 
     def __init__(self, slope: float, intercept: float) -> None:
