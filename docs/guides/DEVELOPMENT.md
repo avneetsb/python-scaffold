@@ -34,10 +34,14 @@ See [EXTENDING.md](EXTENDING.md) and [ADDING_NEW_FEATURES.md](ADDING_NEW_FEATURE
 
 Every component has a linter + formatter + tests:
 
-- Python: ruff (lint+format), pytest, mypy (configured).
-- Frontend: ESLint, Prettier, Vitest, TypeScript.
+- Python: ruff (lint+format), pytest, mypy (wired into the battery).
+- Frontend: ESLint, Prettier, Vitest, TypeScript, Storybook build.
+- Repo-wide: prettier, markdownlint-cli2, yamllint, actionlint, zizmor,
+  shellcheck — every one wired into the battery and CI.
 
-Run `make check` and `make test` before committing.
+Run `make verify` (the full offline battery, `scripts/verify_all.sh`) before
+committing; `make verify-full` adds the integration tier against a live
+stack. Stage map and CI parity: [SDLC.md](SDLC.md).
 
 ## Task tracking
 

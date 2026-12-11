@@ -143,7 +143,7 @@ infra/`); weigh tag-exact (readable, dependabot-updatable) vs `@sha256`
   `.markdownlint-cli2.jsonc`) and `storybook-build` wired into
   `scripts/verify_all.sh` so the class fails at the local gate instead. Proof
   artifact: `scripts/clean-export-check.sh` (git archive HEAD → `compose up
-  -d --build --wait` → healthchecks + traefik endpoint probes → teardown).
+-d --build --wait` → healthchecks + traefik endpoint probes → teardown).
 
 ### F. Guideline enforcement (linters/types enforce automatically)
 

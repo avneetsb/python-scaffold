@@ -40,12 +40,11 @@ CATALOG_ROOT = os.path.realpath(
 def load_enumeration() -> list[str]:
     """Parse the component list straight out of the stored goal objective."""
     candidates = sorted(glob.glob(os.path.join(REPO_ROOT, ".pi", "goals", "active_goal_*.md")))
-    if not candidates:
-        # Goal completion archives active_goal_*.md under .pi/goals/archived/.
-        # Fall back to the newest archived goal files; the section parser below
-        # is unchanged and still rejects files without the enumeration block.
-        archived = glob.glob(os.path.join(REPO_ROOT, ".pi", "goals", "archived", "*.md"))
-        candidates = sorted(archived, key=os.path.getmtime, reverse=True)
+    # A different active goal (one without the 'Design system coverage'
+    # section) must not shadow archived goals that do carry it: scan active
+    # files first, then newest-first archives, and take the first hit.
+    archived = glob.glob(os.path.join(REPO_ROOT, ".pi", "goals", "archived", "*.md"))
+    candidates += sorted(archived, key=os.path.getmtime, reverse=True)
     if not candidates:
         raise SystemExit(
             "FAIL: no active_goal_*.md and no archived goal file found under .pi/goals/"
