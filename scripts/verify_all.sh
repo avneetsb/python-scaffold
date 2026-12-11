@@ -39,6 +39,8 @@ add "bead-lint" "python3 scripts/bead_lint.py --open"
 add "coverage-ratchet" "python3 scripts/check_coverage.py"
 # Generated API clients are not stale against the committed snapshots (scaffold-ogp.8.2.2).
 add "gen-api-check" "bash scripts/gen_api_check.sh"
+# API reference docs match the OpenAPI snapshots (scaffold-ogp.10.2.1).
+add "api-docs-check" "python3 scripts/gen_api_docs.py --check"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "uv run mypy libs/*/src services/*/src"

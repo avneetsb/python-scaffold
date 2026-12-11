@@ -20,3 +20,6 @@ htmlcov
 
 # Generated typed API clients (make gen-api, scaffold-ogp.8.2.1): regenerated, never hand-formatted.
 frontend/ui-app/src/api/generated/
+
+# Generated from the OpenAPI snapshots by scripts/gen_api_docs.py (scaffold-ogp.10.2.1); regenerated, never hand-formatted.
+docs/API.md
