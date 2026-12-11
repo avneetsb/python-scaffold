@@ -31,6 +31,24 @@ make ps                     # confirm every service is healthy
 Then open the example service API docs at the Traefik route. See
 [API](docs/API.md) and [Architecture](docs/architecture/ARCHITECTURE.md).
 
+```mermaid
+flowchart LR
+  client([client / UI]) --> traefik[Traefik :80]
+  traefik -->|/api| example[example-service]
+  traefik -->|/ml| ml[ml-service]
+  traefik -->|/workflows| wf[workflow-service]
+  example --> pg[(Postgres + TimescaleDB)]
+  example --> redis[(Redis cache)]
+  example --> nats[[NATS JetStream]]
+  wf --> nats
+  nats --> worker[workflow worker]
+  worker --> pg
+  ml --> mlflow[MLflow]
+  example -.secrets.-> openbao[OpenBao]
+```
+
+Building a new product from an idea? Start with the [idea-to-product runbook](docs/guides/IDEA_TO_PRODUCT.md).
+
 ## Repository layout
 
 ```text
