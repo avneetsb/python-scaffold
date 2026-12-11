@@ -9,6 +9,9 @@ dependencies = [
     "alembic>=1.14",
     "scaffold-core",
     "scaffold-service",
+    "scaffold-agent",
+    "scaffold-db",
+    "sqlalchemy>=2.0",
 ]
 
 [build-system]

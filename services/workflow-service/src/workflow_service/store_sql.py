@@ -1,0 +1,149 @@
+"""SQL-backed RunStore: runs, step claims and the append-only event log (scaffold-ogp.4.6.2).
+
+Tables: ``runs`` (indexed on status), ``run_events`` (unique on (run_id, seq), so two writers
+cannot both append the same sequence number), and ``step_claims`` (primary key on
+(run_id, step), so a claim is an insert and the losing insert is the conflict). Every mutation
+runs in one transaction; the event sequence number is assigned inside it.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from scaffold_agent.events import RunEvent, dump_event, parse_event
+from scaffold_db.base import Base
+from sqlalchemy import Boolean, Index, Integer, String, Text, UniqueConstraint, func, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
+from sqlalchemy.orm import Mapped, mapped_column
+
+
+class RunRow(Base):
+    __tablename__ = "runs"
+
+    run_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    workflow: Mapped[str] = mapped_column(String(128))
+    status: Mapped[str] = mapped_column(String(32), default="running", index=True)
+
+
+class EventRow(Base):
+    __tablename__ = "run_events"
+    __table_args__ = (
+        UniqueConstraint("run_id", "seq", name="uq_run_events_run_seq"),
+        Index("ix_run_events_run_seq", "run_id", "seq"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(String(128))
+    seq: Mapped[int] = mapped_column(Integer)
+    type: Mapped[str] = mapped_column(String(64))
+    body: Mapped[str] = mapped_column(Text)
+
+
+class ClaimRow(Base):
+    __tablename__ = "step_claims"
+
+    run_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    step: Mapped[str] = mapped_column(String(128), primary_key=True)
+    owner: Mapped[str] = mapped_column(String(128))
+    done: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+async def create_schema(engine: AsyncEngine) -> None:
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+
+
+class SqlRunStore:
+    def __init__(self, engine: AsyncEngine) -> None:
+        self._sessions = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def create_run(self, run_id: str, workflow: str) -> None:
+        async with self._sessions() as session:
+            try:
+                async with session.begin():
+                    if await session.get(RunRow, run_id) is not None:
+                        raise ValueError(f"run '{run_id}' already exists")
+                    session.add(RunRow(run_id=run_id, workflow=workflow, status="running"))
+                    await _append(session, run_id, "run.created", {"workflow": workflow})
+            except IntegrityError as exc:
+                raise ValueError(f"run '{run_id}' already exists") from exc
+
+    async def append_event(self, run_id: str, type_name: str, payload: dict[str, Any]) -> RunEvent:
+        async with self._sessions() as session:
+            async with session.begin():
+                await _require_run(session, run_id)
+                return await _append(session, run_id, type_name, payload)
+
+    async def events(self, run_id: str) -> tuple[RunEvent, ...]:
+        async with self._sessions() as session:
+            await _require_run(session, run_id)
+            rows = await session.scalars(
+                select(EventRow).where(EventRow.run_id == run_id).order_by(EventRow.seq)
+            )
+            return tuple(parse_event(json.loads(row.body)) for row in rows)
+
+    async def claim_step(self, run_id: str, step: str, owner: str) -> bool:
+        async with self._sessions() as session:
+            try:
+                async with session.begin():
+                    await _require_run(session, run_id)
+                    session.add(ClaimRow(run_id=run_id, step=step, owner=owner, done=False))
+                    await session.flush()
+                    await _append(session, run_id, "step.started", {"step": step})
+            except IntegrityError:
+                return False
+            return True
+
+    async def release_step(self, run_id: str, step: str, owner: str) -> None:
+        async with self._sessions() as session:
+            async with session.begin():
+                claim = await _claim_for(session, run_id, step, owner)
+                await session.delete(claim)
+
+    async def complete_step(
+        self, run_id: str, step: str, owner: str, prompt_ref: str | None = None
+    ) -> RunEvent:
+        async with self._sessions() as session:
+            async with session.begin():
+                claim = await _claim_for(session, run_id, step, owner)
+                claim.done = True
+                return await _append(
+                    session, run_id, "step.succeeded", {"step": step, "prompt_ref": prompt_ref}
+                )
+
+
+async def _require_run(session: Any, run_id: str) -> RunRow:
+    run = await session.get(RunRow, run_id)
+    if run is None:
+        raise KeyError(f"unknown run '{run_id}'")
+    return run
+
+
+async def _claim_for(session: Any, run_id: str, step: str, owner: str) -> ClaimRow:
+    await _require_run(session, run_id)
+    claim = await session.get(ClaimRow, (run_id, step))
+    holder = None if claim is None else claim.owner
+    if claim is None or holder != owner:
+        raise PermissionError(f"step '{step}' is held by {holder!r}, not {owner!r}")
+    return claim
+
+
+async def _append(session: Any, run_id: str, type_name: str, payload: dict[str, Any]) -> RunEvent:
+    last = await session.scalar(select(func.max(EventRow.seq)).where(EventRow.run_id == run_id))
+    event = parse_event(
+        {
+            "schema_version": 1,
+            "run_id": run_id,
+            "seq": (last or 0) + 1,
+            "type": type_name,
+            "payload": payload,
+        }
+    )
+    session.add(EventRow(run_id=run_id, seq=event.seq, type=event.type, body=dump_event(event)))
+    if type_name == "run.failed":
+        run = await session.get(RunRow, run_id)
+        if run is not None:
+            run.status = "failed"
+    return event

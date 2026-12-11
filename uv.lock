@@ -4375,8 +4375,11 @@ source = { editable = "services/workflow-service" }
 dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
+    { name = "scaffold-agent" },
     { name = "scaffold-core" },
+    { name = "scaffold-db" },
     { name = "scaffold-service" },
+    { name = "sqlalchemy" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -4384,8 +4387,11 @@ dependencies = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.14" },
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "scaffold-agent", editable = "libs/scaffold-agent" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
+    { name = "scaffold-db", editable = "libs/scaffold-db" },
     { name = "scaffold-service", editable = "libs/scaffold-service" },
+    { name = "sqlalchemy", specifier = ">=2.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 
