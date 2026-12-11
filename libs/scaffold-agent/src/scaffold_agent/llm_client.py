@@ -14,8 +14,9 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncGenerator, Mapping, Sequence
+from contextlib import AbstractAsyncContextManager, nullcontext
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 import httpx
 from scaffold_core.pooling import PoolConfig
@@ -24,6 +25,12 @@ from scaffold_http.client import HttpClient, create_pooled_client
 _REQUIRED_ENV = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")
 _DEFAULT_POOL = PoolConfig(name="llm", max_size=10)
 _DONE = "[DONE]"
+
+
+class LLMGate(Protocol):
+    """Admission control around each LLM call (implemented by scaffold_agent.limiter.Limiter)."""
+
+    def acquire(self, tokens: int = 0) -> AbstractAsyncContextManager[None]: ...
 
 
 class LLMSettingsError(ValueError):
@@ -78,8 +85,10 @@ class LLMClient:
         *,
         pool: PoolConfig = _DEFAULT_POOL,
         transport: httpx.AsyncBaseTransport | None = None,
+        limiter: LLMGate | None = None,
     ) -> None:
         self._settings = settings
+        self._limiter = limiter
         kwargs: dict[str, Any] = {}
         if transport is not None:
             kwargs["transport"] = transport
@@ -92,6 +101,13 @@ class LLMClient:
 
     def _endpoint(self) -> str:
         return f"{self._settings.base_url.rstrip('/')}/chat/completions"
+
+    def _admission(
+        self, messages: Sequence[Mapping[str, Any]], options: Mapping[str, Any]
+    ) -> AbstractAsyncContextManager[None]:
+        if self._limiter is None:
+            return nullcontext()
+        return self._limiter.acquire(tokens=_estimate_tokens(messages, options))
 
     def _headers(self) -> dict[str, str]:
         return {"Authorization": f"Bearer {self._settings.api_key}"}
@@ -107,9 +123,12 @@ class LLMClient:
             "messages": list(messages),
             **options,
         }
-        response = await self._http.post_json(self._endpoint(), payload, headers=self._headers())
-        response.raise_for_status()
-        return _parse_chat(response.json())
+        async with self._admission(messages, options):
+            response = await self._http.post_json(
+                self._endpoint(), payload, headers=self._headers()
+            )
+            response.raise_for_status()
+            return _parse_chat(response.json())
 
     async def chat_stream(
         self,
@@ -127,9 +146,12 @@ class LLMClient:
             "stream": True,
             **options,
         }
-        async with self._raw.stream(
-            "POST", self._endpoint(), json=payload, headers=self._headers()
-        ) as response:
+        async with (
+            self._admission(messages, options),
+            self._raw.stream(
+                "POST", self._endpoint(), json=payload, headers=self._headers()
+            ) as response,
+        ):
             response.raise_for_status()
             async for line in response.aiter_lines():
                 data = _sse_data(line)
@@ -149,6 +171,12 @@ class LLMClient:
 
     async def aclose(self) -> None:
         await self._raw.aclose()
+
+
+def _estimate_tokens(messages: Sequence[Mapping[str, Any]], options: Mapping[str, Any]) -> int:
+    """Pre-call estimate: about four characters per prompt token, plus the completion budget."""
+    prompt_chars = len(json.dumps(list(messages), default=str))
+    return prompt_chars // 4 + 1 + int(options.get("max_tokens") or 0)
 
 
 def _sse_data(line: str) -> str | None:
