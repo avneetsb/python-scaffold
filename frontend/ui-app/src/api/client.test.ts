@@ -41,7 +41,9 @@ describe("api client", () => {
       "fetch",
       mockFetch({}, { ok: false, status: 503, statusText: "Unavailable", text: "queue down" }),
     );
-    await expect(api.health()).rejects.toThrow(/503/);
+    const error: unknown = await api.health().catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).toMatch(/503/);
   });
 
   it("posts a prediction to /ml/predict", async () => {
