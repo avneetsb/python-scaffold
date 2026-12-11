@@ -82,6 +82,9 @@ working shape. The example is `example-service`; the pattern is the point.
 
 - **In scope:** the scaffold, infra, shared libs, example microservice,
   ml-service, UI + design system, beads ledger, agent configs, docs suite,
-  quality gates, final report.
-- **Out of scope:** authentication/authorization, Kubernetes/Helm, real models or
-  datasets, any deployment beyond local Docker Compose, non-open-source tools.
+  quality gates, final report, agentic workflow runtime (runs/steps/events,
+  LLM client, tools), single-user API-key auth, and single-host web
+  deployment (Compose prod profile + Traefik TLS) per ADR-0011.
+- **Out of scope:** multi-tenant authentication/authorization,
+  Kubernetes/Helm, real models or datasets, deployment beyond single-host
+  Docker Compose, non-open-source tools.

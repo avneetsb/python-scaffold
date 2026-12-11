@@ -29,6 +29,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0008 | Workflow engine: in-house Postgres + JetStream    | Accepted |
 | 0009 | Secrets: OpenBao wired via startup overlay        | Accepted |
 | 0010 | Observability: correlation id + run store as trace | Accepted |
+| 0011 | Web deployment: single-host Compose prod + TLS + API key | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -396,6 +397,48 @@ middleware + client propagation; NATS header round-trip; log field standard
 + docs). Dashboards/alerts (o_*) key off the same labels. Cost of the
 bespoke choice is low because the run store already exists by design; if
 OTel is adopted later, correlation ids map 1:1 onto trace ids.
+
+## ADR-0011 — Web deployment: single-host Compose prod profile + Traefik TLS + API-key auth
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Deciders:** avbindra (agent-executed class R decision under goal
+  mxjdb3nj; live steps gated by human gate H1)
+- **Beads:** scaffold-ogp.1.1.5 (decision d_deploy); implemented by P8
+  (scaffold-ogp.9.x); ARCHITECTURE.md boundaries amended in the same commit
+
+**Context:** The scaffold declared auth and deployment out of scope, so the
+agentic product could not actually be shown on the web. The owner's aim is
+an idea-to-product loop that ends in a reachable URL. Constraints: one
+person, one host, Compose-only, no Kubernetes, open-source tools only.
+
+**Options considered:** (A) leave it local-only — safest, but the product
+never leaves the laptop and the dogfood bead cannot demo anything; (B)
+managed PaaS/containers — easy TLS, but external dependency, cost, and a
+second deployment model to maintain; (C) single-host Docker Compose prod
+profile: `docker-compose.prod.yml` override (no published DB/queue ports,
+restart policies, resource limits), Traefik with ACME TLS via `DOMAIN` /
+`ACME_EMAIL` env and an HTTP→HTTPS redirect, and single-user API-key bearer
+auth (`libs/scaffold-auth`, hashed constant-time keys) protecting the
+workflow API; rate limiting as a Traefik middleware in the prod profile.
+
+**Decision:** Option C, which amends the ARCHITECTURE.md out-of-scope list
+(auth → single-user API-key auth in scope; deployment → single-host Compose
+prod in scope; multi-tenant auth and k8s stay out). Everything is built to
+config-validation and `--dry-run`; the live steps (real cert issuance via
+ACME, real host deploy over SSH) are human gate H1: the owner supplies
+target host, domain, ACME email and SSH access. Until then those beads stay
+open with their trigger recorded — they are not pause reasons. Recorded
+defaults for unattended runs: `DOMAIN` unset (TLS router disabled),
+`DEPLOY_HOST` unset (deploy script refuses without it), keys generated
+locally and stored hashed.
+
+**Consequences:** P8 delivers prod compose, TLS config, hardening
+(read_only, cap_drop ALL, no-new-privileges), CORS/headers from env, the
+auth lib and its wiring, rate limits, backup drill and deploy/rollback
+scripts. Security posture for a single user: one hashed API key + Traefik
+rate limit + TLS; explicitly not multi-tenancy. If the product ever needs
+multi-user auth or multiple hosts, this ADR is superseded.
 
 ## Process
 
