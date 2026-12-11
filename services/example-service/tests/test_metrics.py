@@ -35,7 +35,6 @@ def test_domain_metrics_samples_route_not_shadowed(client: Any) -> None:
     assert resp.status_code == 200
 
 
-
 def test_unmatched_paths_use_sentinel_label(client: Any) -> None:
     # Bounded cardinality (ADR-0002): raw 404 paths must never become
     # label values — scanners would grow the series set without bound.
