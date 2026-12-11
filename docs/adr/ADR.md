@@ -26,6 +26,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0005 | SDLC stage map lives in a dedicated guide         | Accepted |
 | 0006 | Image strategy: non-root lean multi-stage runtime | Accepted |
 | 0007 | LLM gateway: thin OpenAI-compatible client        | Accepted |
+| 0008 | Workflow engine: in-house Postgres + JetStream    | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -266,6 +267,49 @@ provider migrations cost an env change. Cost/rate limiting lives in the
 client (concurrency + RPM/TPM), not in a gateway. If a future need arises
 for multi-provider routing or key vaulting beyond env, this ADR is
 superseded rather than patched. Reversible: the client is ~one module.
+
+## ADR-0008 — Workflow engine: in-house Postgres + JetStream state machine
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Deciders:** avbindra (agent-executed class R decision under goal
+  mxjdb3nj, plan `plan/2026-12-12_agentic-scaffold.md`)
+- **Beads:** scaffold-ogp.1.1.2 (decision d_engine); consumed by
+  scaffold-ogp.4.3.1 (run/step state machine) and the P3 engine beads
+
+**Context:** Agentic workflows need durable runs: steps must survive
+restarts, resume deterministically, respect budgets, and wait for human
+approval. The fixed stack already provides Postgres (governed schema via
+Alembic) and NATS JetStream (at-least-once, durable subjects), and the
+queue lib is being hardened with backoff/DLQ/idempotency in P1
+(engram #3585). No workflow primitive exists today.
+
+**Options considered:** (A) adopt Temporal — batteries included (timers,
+retries, visibility UI), but a new always-on infrastructure component plus
+worker SDK, violating the one-component rule and adding real operational
+weight for a single-user scaffold; (B) LangGraph-style in-process graphs —
+simple, but no durability across restarts and no distributed execution;
+(C) in-house state machine: runs/steps/events rows in Postgres as the
+durable trace, JetStream for step dispatch, idempotent steps keyed by
+(run_id, step).
+
+**Decision:** Option C, kept deliberately small (~5 modules in
+`libs/scaffold-agent`: state machine, event schema, RunStore protocol,
+executor, budget guard) with property tests over transition legality and
+event serialization. Deterministic resume: the executor replays the event
+history and skips finished steps. Human approval is a `waiting_approval`
+state resolved through the store, not a timer service.
+
+**Graduation triggers to Temporal (rewrite, not patch):** any durable timer
+longer than 24h; fan-out beyond ~1k steps per run; multi-region execution;
+or a requirement for cross-service saga compensation. Until one fires, the
+in-house engine is the decision.
+
+**Consequences:** No new component; durability rides the governed schema
+(schema-per-service per P2). The run/event tables double as the agent trace
+for observability (ADR-0010). Bespoke-engine complexity is the accepted
+cost, bounded by the module cap and property tests; the triggers above make
+the exit explicit instead of gradual.
 
 ## Process
 
