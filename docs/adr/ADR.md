@@ -25,6 +25,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0004 | Authority matrix: battery as single gate source   | Accepted |
 | 0005 | SDLC stage map lives in a dedicated guide         | Accepted |
 | 0006 | Image strategy: non-root lean multi-stage runtime | Accepted |
+| 0007 | LLM gateway: thin OpenAI-compatible client        | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -228,6 +229,43 @@ Image size regressions become visible in every clean-export proof instead
 of invisible. The ml-service footprint stays large by documented choice
 (MLflow in the skeleton); shrinking it belongs to the real-model work, not
 to this strategy.
+
+## ADR-0007 — LLM gateway: thin OpenAI-compatible client
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Deciders:** avbindra (agent-executed class R decision under goal
+  mxjdb3nj, plan `plan/2026-12-12_agentic-scaffold.md`)
+- **Beads:** scaffold-ogp.1.1.1 (decision d_llm); consumed by
+  scaffold-ogp.4.1.2 (scaffold-agent LLM client)
+
+**Context:** The agentic scaffold needs one LLM access pattern for agent
+workflows (chat completions, streaming, tool calls). No LLM client exists
+today (`grep -rni "agent|workflow|llm"` over services/libs found no source
+hits, engram #3586). The fixed stack allows no new infrastructure component,
+so a gateway service (e.g. LiteLLM proxy) would violate the one-component
+rule; the local inference endpoint (oMLX) is already OpenAI-compatible.
+
+**Options considered:** (A) a second gateway component (LiteLLM proxy) —
+provider abstraction for free, but a new always-on container, duplicate
+config surface, and an extra hop; (B) vendor SDK per provider — richest
+feature access, but locks the runtime to one vendor and duplicates the
+transport/pooling work scaffold-http already does; (C) a thin
+OpenAI-compatible client inside `libs/scaffold-agent`, configured by env.
+
+**Decision:** Option C. One LLM access pattern: an async client on pooled
+`scaffold-http` speaking the OpenAI chat-completions API against a single
+endpoint configured by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`. Local
+oMLX or a cloud provider is a pure env swap — no code change, no new
+component. Token usage is captured per call; streaming is SSE-parsed in the
+same lib; tests run against FakeLLM cassettes so no live key is required
+(human gate H2 stays opt-in).
+
+**Consequences:** `scaffold-agent` owns the only LLM transport in the repo;
+provider migrations cost an env change. Cost/rate limiting lives in the
+client (concurrency + RPM/TPM), not in a gateway. If a future need arises
+for multi-provider routing or key vaulting beyond env, this ADR is
+superseded rather than patched. Reversible: the client is ~one module.
 
 ## Process
 
