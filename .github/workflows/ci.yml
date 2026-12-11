@@ -13,6 +13,16 @@ permissions:
   push:
     branches: [main]
   pull_request:
+    # Docs-only changes skip the heavy jobs (scaffold-ogp.7.3.2).
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "skills/**"
+
+# Superseded runs on the same ref are cancelled instead of queued (scaffold-ogp.7.3.2).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   python:
@@ -22,6 +32,8 @@ jobs:
         with:
           persist-credentials: false # zizmor artipacked: no token left on disk
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
       - name: Sync workspace dependencies
         run: uv sync --frozen
       - name: Ruff lint
@@ -96,6 +108,8 @@ jobs:
         with:
           persist-credentials: false # zizmor artipacked: no token left on disk
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
       - name: Yamllint (pinned ephemeral env)
         # Versions match the local tooling verified 2026-12-11 (PyPI latest
         # == Homebrew): yamllint 1.38.0, zizmor 1.33.1. --no-project keeps
@@ -137,6 +151,8 @@ jobs:
         with:
           persist-credentials: false # zizmor artipacked: no token left on disk
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
       - name: Sync workspace dependencies
         run: uv sync --frozen
       - name: Bring up stack services (postgres, redis, nats)
