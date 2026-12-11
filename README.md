@@ -99,9 +99,7 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 
 - [ADR index](docs/adr/ADR.md): accepted architecture decisions; [ADR template](docs/adr/ADR_TEMPLATE.md).
 - [RFC process](docs/rfc/RFC.md): proposal flow for stack and rule changes; [RFC template](docs/rfc/RFC_TEMPLATE.md).
-- [Wiki](docs/wiki/WIKI.md): longer-form knowledge base; [Wiki template](docs/wiki/WIKI_TEMPLATE.md).
 - [Architecture spike: agent memory](docs/architecture/spikes/agent-memory.md).
-- [References](REFERENCES.md), [Citation](CITATION.md), [Authors](AUTHORS.md).
 
 ## Plans and reports
 
@@ -137,10 +135,13 @@ This repo is configured for agentic development out of the box across
 
 ## Contributing and community
 
-- [Contributing](CONTRIBUTING.md), [Code of conduct](CODE_OF_CONDUCT.md), [Security](SECURITY.md).
 - [Pull request template](.github/PULL_REQUEST_TEMPLATE.md), [Issue template](.github/ISSUE_TEMPLATE.md).
-- [Bead template](docs/templates/BEAD_TEMPLATE.md), [General template](docs/templates/GENERAL_TEMPLATE.md).
 
 ## License
 
 See [LICENSE](LICENSE).
+
+## Project policies
+
+- [Contributing](CONTRIBUTING.md): how to propose and review changes.
+- [Security policy](SECURITY.md): how to report a vulnerability privately.

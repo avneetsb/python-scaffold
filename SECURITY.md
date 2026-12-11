@@ -21,7 +21,7 @@ real credentials or expose it to a network you do not control.
 
 Please **do not** open a public issue for security vulnerabilities.
 
-Report them privately to the maintainer (see [AUTHORS.md](AUTHORS.md)) with:
+Report them privately to the repository maintainer with:
 
 - A description of the vulnerability and its impact.
 - Steps to reproduce, including any configuration used.

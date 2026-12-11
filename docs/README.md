@@ -59,8 +59,6 @@ Operate:
 
 ## Knowledge base
 
-- [Wiki](wiki/WIKI.md): longer-form knowledge base; [Wiki template](wiki/WIKI_TEMPLATE.md).
-
 ## Specs
 
 - [Specs directory](specs/README.md): accepted specs, one file per slug.
@@ -69,6 +67,10 @@ Operate:
 
 - [Spec template](templates/SPEC_TEMPLATE.md): the canonical shape for a product idea.
 - [Bead template](templates/BEAD_TEMPLATE.md): issue shape for beads-tracked work.
-- [General template](templates/GENERAL_TEMPLATE.md): generic document shape.
 
 [Back to the project README](../README.md)
+
+## Project policies
+
+- [Contributing](../CONTRIBUTING.md): how to propose and review changes.
+- [Security policy](../SECURITY.md): how to report a vulnerability privately.

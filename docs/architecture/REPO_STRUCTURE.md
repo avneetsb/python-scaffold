@@ -13,10 +13,9 @@ python-scaffold/
 ├── docs/                        # the enforced documentation suite
 │   ├── adr/                     # architecture decision records (+ ADR_TEMPLATE)
 │   ├── rfc/                     # request-for-comments (+ RFC_TEMPLATE)
-│   ├── wiki/                    # wiki (+ WIKI_TEMPLATE)
 │   ├── architecture/            # ARCHITECTURE, REPO_STRUCTURE, TECH_STACK (this folder)
 │   ├── guides/                  # USER_GUIDE, USAGE, DEVELOPMENT, EXTENDING, ...
-│   └── templates/               # BEAD_TEMPLATE, GENERAL_TEMPLATE, ...
+│   └── templates/               # BEAD_TEMPLATE, ...
 ├── libs/                        # shared Python helper libraries (no IO at import)
 │   ├── scaffold-core/           # shared primitives: errors, types, pooling enforcement
 │   ├── scaffold-config/         # OpenBao-backed config/secrets client
