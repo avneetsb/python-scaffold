@@ -37,3 +37,12 @@ second component of any function — requires an accepted
 [ADR](../adr/ADR.md) and an [RFC](../rfc/RFC.md).
 
 See [ADDING_NEW_FEATURES.md](ADDING_NEW_FEATURES.md) for the feature workflow.
+
+## Create a new service
+
+Run `make new-service name=<service>` (for example `make new-service name=widget-api`). The
+generator renders `templates/service/` into `services/<service>/`, registers the package in the
+root uv workspace (dev group and `tool.uv.sources`), adds its compose file to the root `include:`
+list, and runs `uv lock`. Pass `--no-lock` through `python3 scripts/new_service.py <name> --no-lock`
+to skip the lock step. The generated service passes ruff, mypy, and its own tests on creation
+(`tests/test_new_service.py -k generated_passes`).
