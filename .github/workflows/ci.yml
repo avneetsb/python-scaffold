@@ -54,11 +54,12 @@ jobs:
         # so the library must be built before any typecheck/test step
         # (root cause of red runs 48792821464 et al., bead scaffold-s3d).
         run: pnpm --filter @scaffold/design-system build
-      - name: Dependency audit (informational)
-        # 23 advisories open pending dependency modernization (bead
-        # scaffold-jga); non-blocking until those majors land, then remove
-        # continue-on-error and treat as a gate.
-        continue-on-error: true
+      - name: Dependency audit
+        # Hard gate since scaffold-jga: any high+ advisory fails CI.
+        # Residual dev-only moderates live in the storybook transitive chain
+        # (@vitest/mocker via csf-plugin, glob/minimatch via the react-docgen
+        # plugin); no-fix justification documented in the bead. Re-check when
+        # those upstreams ship patched majors.
         run: pnpm audit --audit-level=high
       - name: ESLint
         run: pnpm lint
