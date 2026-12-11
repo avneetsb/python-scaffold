@@ -1,0 +1,32 @@
+# Expensive proofs run on a schedule, not on every push (scaffold-ogp.7.3.3).
+# The heavy stages move here from CI: the Storybook static build runs nightly and on demand.
+# Integration tests and the load smoke need the compose stack and stay in the ci.yml integration
+# job and the local `scripts/verify_all.sh --full` battery.
+---
+name: Nightly
+permissions:
+  contents: read # least privilege: nightly only reads the repo
+
+"on":
+  schedule:
+    - cron: "17 3 * * *" # 03:17 UTC daily
+  workflow_dispatch:
+
+jobs:
+  storybook-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build design-system
+        run: pnpm --filter @scaffold/design-system build
+      - name: Storybook static build
+        run: pnpm --filter @scaffold/design-system storybook:build
