@@ -122,3 +122,10 @@ async def test_cassette_replay_rejects_an_unrecorded_request(tmp_path: Path) -> 
 async def test_cassette_record_mode_requires_inner_client(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="inner"):
         CassetteClient(tmp_path / "x.json", mode="record")
+
+
+async def test_cassette_malformed_file_fails_with_its_path(tmp_path: Path) -> None:
+    path = tmp_path / "broken.json"
+    path.write_text("{not json")
+    with pytest.raises(ValueError, match=r"broken\.json is not valid JSON"):
+        CassetteClient(path, mode="replay")

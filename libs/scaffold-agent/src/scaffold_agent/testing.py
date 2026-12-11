@@ -96,7 +96,10 @@ class CassetteClient:
             self._load()
 
     def _load(self) -> None:
-        data = json.loads(self._path.read_text())
+        try:
+            data = json.loads(self._path.read_text())
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"cassette {self._path} is not valid JSON: {exc.msg}") from exc
         if data.get("version") != CASSETTE_VERSION:
             raise ValueError(f"unsupported cassette version in {self._path}")
         for entry in data["interactions"]:
