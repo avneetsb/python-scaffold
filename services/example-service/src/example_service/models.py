@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from scaffold_db import Base
-from sqlalchemy import DateTime, Float, Integer, String, Text
+from sqlalchemy import DateTime, Float, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 
@@ -35,6 +35,8 @@ class MetricSample(Base):
     """Time-series sample; the baseline migration turns this into a hypertable."""
 
     __tablename__ = "metric_sample"
+    # Name-filtered latest-sample reads lead with name; the (time, name) key cannot serve them.
+    __table_args__ = (Index("ix_metric_sample_name_time", "name", "time"),)
 
     # Composite PK keeps `time` in the primary key, as TimescaleDB hypertables require.
     time: Mapped[datetime] = mapped_column(
