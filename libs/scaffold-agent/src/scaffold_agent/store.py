@@ -29,7 +29,12 @@ class RunStore(Protocol):
     async def release_step(self, run_id: str, step: str, owner: str) -> None: ...
 
     async def complete_step(
-        self, run_id: str, step: str, owner: str, prompt_ref: str | None = None
+        self,
+        run_id: str,
+        step: str,
+        owner: str,
+        prompt_ref: str | None = None,
+        output: str | None = None,
     ) -> RunEvent: ...
 
 
@@ -97,7 +102,12 @@ class InMemoryRunStore:
         del self._claims[key]
 
     async def complete_step(
-        self, run_id: str, step: str, owner: str, prompt_ref: str | None = None
+        self,
+        run_id: str,
+        step: str,
+        owner: str,
+        prompt_ref: str | None = None,
+        output: str | None = None,
     ) -> RunEvent:
         self._log(run_id)
         key = (run_id, step)
@@ -107,5 +117,7 @@ class InMemoryRunStore:
         del self._claims[key]
         self._done.add(key)
         return await self.append_event(
-            run_id, "step.succeeded", {"step": step, "prompt_ref": prompt_ref}
+            run_id,
+            "step.succeeded",
+            {"step": step, "prompt_ref": prompt_ref, "output": output},
         )

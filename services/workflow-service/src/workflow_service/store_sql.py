@@ -110,14 +110,22 @@ class SqlRunStore:
                 await session.delete(claim)
 
     async def complete_step(
-        self, run_id: str, step: str, owner: str, prompt_ref: str | None = None
+        self,
+        run_id: str,
+        step: str,
+        owner: str,
+        prompt_ref: str | None = None,
+        output: str | None = None,
     ) -> RunEvent:
         async with self._sessions() as session:
             async with session.begin():
                 claim = await _claim_for(session, run_id, step, owner)
                 claim.done = True
                 return await _append(
-                    session, run_id, "step.succeeded", {"step": step, "prompt_ref": prompt_ref}
+                    session,
+                    run_id,
+                    "step.succeeded",
+                    {"step": step, "prompt_ref": prompt_ref, "output": output},
                 )
 
 

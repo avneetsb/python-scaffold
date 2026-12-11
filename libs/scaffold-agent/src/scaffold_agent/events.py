@@ -51,6 +51,7 @@ class _StepSucceededPayload(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     step: str
     prompt_ref: str | None = None
+    output: str | None = None
 
 
 class _ApprovalRequestedPayload(BaseModel):

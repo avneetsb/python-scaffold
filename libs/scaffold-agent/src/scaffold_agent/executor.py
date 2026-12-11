@@ -1,20 +1,24 @@
-"""Executor with deterministic resume (scaffold-ogp.4.4.2).
+"""Executor with deterministic resume (scaffold-ogp.4.4.2) and persisted step outputs (b2u).
 
 ``run_workflow`` reads the run's event history first. Steps that already recorded
-``step.succeeded`` are skipped, so a restart re-runs only the step that did not finish.
-Each remaining step is claimed by this worker, then attempted under its retry policy, with
-each attempt bounded by its timeout. A step whose attempts are all exhausted releases its
-claim, records ``run.failed`` and raises, so a later resume can claim and re-run it. A step
-held by another worker stops this pass without raising.
+``step.succeeded`` are skipped, and their recorded ``output`` values are restored into a
+``StepContext``, so a resumed run is deterministic. Each remaining step is claimed, attempted
+under its retry policy with a timeout per attempt, then completed with its output recorded in
+the log. A step whose attempts are all exhausted releases its claim, records ``run.failed`` and
+raises, so a later resume can claim and re-run it. A step held by another worker stops this
+pass without raising.
 
-Step outputs are not persisted by this module: a resumed step re-runs from its declared
-idempotency key, and values a later step needs are a later bead's concern.
+A step may declare a ``ctx`` parameter to receive the ``StepContext``. Steps that declare none
+take no arguments, as before.
 """
 
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass
+import inspect
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import Any
 
 from scaffold_agent.approval import ApprovalRejectedError, approval_state, request_approval
 from scaffold_agent.budget import BudgetExceededError, BudgetGuard
@@ -30,25 +34,52 @@ class StepFailedError(RuntimeError):
 
 
 @dataclass(frozen=True)
+class StepContext:
+    """What a step may read: the run it belongs to and the outputs of steps already done."""
+
+    run_id: str
+    outputs: Mapping[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
 class ExecutionResult:
     executed: tuple[str, ...]
     skipped: tuple[str, ...]
     waiting: tuple[str, ...] = ()
 
 
-async def attempt_step(spec: StepSpec) -> str | None:
-    """Run one step under its retry policy. Return None on success, else the last failure."""
+def completed_outputs(history: Any) -> dict[str, str]:
+    """Recorded outputs of succeeded steps, keyed by step name."""
+    outputs: dict[str, str] = {}
+    for event in history:
+        if event.type == "step.succeeded" and event.payload.output is not None:
+            outputs[event.payload.step] = event.payload.output
+    return outputs
+
+
+async def _call(spec: StepSpec, ctx: StepContext) -> object:
+    if "ctx" in inspect.signature(spec.func).parameters:
+        return await spec.func(ctx=ctx)
+    return await spec.func()
+
+
+async def attempt_step(spec: StepSpec, ctx: StepContext) -> tuple[str | None, str | None]:
+    """Run one step under its retry policy.
+
+    Returns ``(error, output)``: ``error`` is None on success, else the last failure, and
+    ``output`` is the step's string result when it returned one.
+    """
     last = "no attempt made"
     for _ in range(spec.retries + 1):
         try:
-            await asyncio.wait_for(spec.func(), timeout=spec.timeout_seconds)
+            result = await asyncio.wait_for(_call(spec, ctx), timeout=spec.timeout_seconds)
         except TimeoutError:
             last = f"timed out after {spec.timeout_seconds}s"
         except Exception as exc:
             last = f"{type(exc).__name__}: {exc}"
         else:
-            return None
-    return last
+            return None, result if isinstance(result, str) else None
+    return last, None
 
 
 async def run_workflow(
@@ -64,10 +95,9 @@ async def run_workflow(
     except KeyError:
         await store.create_run(run_id, wf.name)
 
-    done: set[str] = set()
-    for event in await store.events(run_id):
-        if event.type == "step.succeeded":
-            done.add(event.payload.step)
+    history = await store.events(run_id)
+    done: set[str] = {e.payload.step for e in history if e.type == "step.succeeded"}
+    outputs: dict[str, str] = completed_outputs(history)
 
     executed: list[str] = []
     skipped: list[str] = []
@@ -106,14 +136,16 @@ async def run_workflow(
         if not await store.claim_step(run_id, name, owner):
             skipped.append(name)
             break
-        error = await attempt_step(spec)
+        error, output = await attempt_step(spec, StepContext(run_id, dict(outputs)))
         if error is not None:
             await store.release_step(run_id, name, owner)
             await store.append_event(
                 run_id, "run.failed", {"error": f"step '{name}' failed: {error}"}
             )
             raise StepFailedError(name, error)
-        await store.complete_step(run_id, name, owner)
+        await store.complete_step(run_id, name, owner, output=output)
+        if output is not None:
+            outputs[name] = output
         executed.append(name)
         done.add(name)
     return ExecutionResult(executed=tuple(executed), skipped=tuple(skipped), waiting=tuple(waiting))

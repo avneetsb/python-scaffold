@@ -1,5 +1,5 @@
 {
-  "name": "research_summarize_restart_before_publish",
+  "name": "research_summarize_restart_publishes_recorded_summary",
   "workflow": "research-and-summarize",
   "input": {
     "url": "https://example.com/article",
@@ -16,7 +16,11 @@
     "waiting_before_approval": [
       "publish"
     ],
-    "error": "StepFailedError",
-    "error_step": "publish"
+    "executed_after_resume": [
+      "publish"
+    ],
+    "published": [
+      "- fox\n- dog"
+    ]
   }
 }

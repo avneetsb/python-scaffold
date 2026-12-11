@@ -6,10 +6,10 @@ Three steps prove the LLM, tool and approval path end to end:
 - ``summarize`` renders the versioned ``summarize`` prompt with the page and asks the model.
 - ``publish`` is gated by approval, then hands the summary to a sink.
 
-Step outputs live in memory for this run. The executor does not persist them, so a restart
-between steps has consequences. ``summarize`` re-fetches the page when it is missing, because
-that request is idempotent. ``publish`` fails loudly when the summary is missing, rather than
-publishing a stale or empty value.
+Step outputs are recorded in the run log, and the executor hands each step the outputs of the
+steps already done (``StepContext``). A restarted worker therefore publishes the same summary
+the first run produced. ``summarize`` re-fetches the page only if ``fetch``'s output is absent,
+and ``publish`` fails loudly if ``summarize``'s output is absent from the log.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Protocol
 
+from scaffold_agent.executor import StepContext
 from scaffold_agent.prompts import PromptRegistry
 from scaffold_agent.workflow import Workflow
 
@@ -41,23 +42,23 @@ def build_research_and_summarize(
     url: str,
 ) -> Workflow:
     wf = Workflow(WORKFLOW_NAME)
-    state: dict[str, str] = {}
 
     @wf.step("fetch", retries=1, timeout_seconds=30.0)
-    async def fetch() -> None:
-        state["page"] = await fetcher.fetch(url)
+    async def fetch() -> str:
+        return await fetcher.fetch(url)
 
     @wf.step("summarize", depends_on=("fetch",), retries=1, timeout_seconds=120.0)
-    async def summarize() -> None:
-        page = state.get("page") or await fetcher.fetch(url)
+    async def summarize(ctx: StepContext) -> str:
+        page = ctx.outputs.get("fetch") or await fetcher.fetch(url)
         prompt = prompts.load("summarize").render(content=page)
         result = await llm.chat([{"role": "user", "content": prompt}])
-        state["summary"] = str(getattr(result, "text"))
+        return str(getattr(result, "text"))
 
     @wf.step("publish", depends_on=("summarize",), requires_approval=True)
-    async def publish() -> None:
-        if "summary" not in state:
-            raise RuntimeError("summary is not in memory; refusing to publish")
-        sink.append(state["summary"])
+    async def publish(ctx: StepContext) -> None:
+        summary = ctx.outputs.get("summarize")
+        if summary is None:
+            raise RuntimeError("summarize output is missing from the run log")
+        sink.append(summary)
 
     return wf

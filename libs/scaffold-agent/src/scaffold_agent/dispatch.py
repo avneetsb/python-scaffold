@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 from collections.abc import Awaitable, Callable
 
-from scaffold_agent.executor import StepFailedError, attempt_step
+from scaffold_agent.executor import StepContext, StepFailedError, attempt_step, completed_outputs
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import Workflow
 
@@ -57,11 +57,12 @@ class StepDispatcher:
             return
         if not await self._store.claim_step(run_id, step, self._owner):
             return
-        error = await attempt_step(spec)
+        ctx = StepContext(run_id, completed_outputs(await self._store.events(run_id)))
+        error, output = await attempt_step(spec, ctx)
         if error is not None:
             await self._store.release_step(run_id, step, self._owner)
             raise StepFailedError(step, error)
-        await self._store.complete_step(run_id, step, self._owner)
+        await self._store.complete_step(run_id, step, self._owner, output=output)
 
 
 def dead_letter_handler(store: RunStore) -> Callable[[bytes], Awaitable[None]]:

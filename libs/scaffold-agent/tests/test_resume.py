@@ -10,7 +10,8 @@ from __future__ import annotations
 import asyncio
 
 import pytest
-from scaffold_agent.executor import StepFailedError, run_workflow
+from scaffold_agent.approval import decide
+from scaffold_agent.executor import StepContext, StepFailedError, run_workflow
 from scaffold_agent.store import InMemoryRunStore
 from scaffold_agent.workflow import Workflow
 
@@ -119,3 +120,32 @@ async def test_resume_steps_observe_their_own_idempotency_key() -> None:
 
     await run_workflow(wf, store, "run-9", owner="worker-a")
     assert seen == ["run-9:charge"]
+
+
+async def test_resume_restores_recorded_step_outputs_for_later_steps() -> None:
+    store = InMemoryRunStore()
+    seen: list[str] = []
+
+    def build(ran: list[str]) -> Workflow:
+        wf = Workflow("outputs")
+
+        @wf.step("first")
+        async def first() -> str:
+            ran.append("first")
+            return "produced-by-first"
+
+        @wf.step("second", depends_on=("first",), requires_approval=True)
+        async def second(ctx: StepContext) -> None:
+            seen.append(ctx.outputs["first"])
+
+        return wf
+
+    await run_workflow(build([]), store, "run-1", owner="worker-a")
+    await decide(store, "run-1", "second", approved=True, actor="alice")
+
+    ran: list[str] = []
+    result = await run_workflow(build(ran), store, "run-1", owner="worker-a")
+
+    assert ran == [], "a completed step must not run again after restart"
+    assert result.executed == ("second",)
+    assert seen == ["produced-by-first"]
