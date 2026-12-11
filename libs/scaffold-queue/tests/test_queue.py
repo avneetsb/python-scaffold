@@ -148,7 +148,7 @@ async def test_producer_ensures_stream_when_missing() -> None:
     js = FakeProducerJS()
     producer = EventProducer(cast(Any, js))
     await producer.ensure_stream()
-    assert js.streams == ["events"]
+    assert js.streams == ["events", "events-dlq"]
 
 
 class _BackoffMsg:
@@ -182,7 +182,7 @@ async def test_backoff_redelivers_with_growing_delay_until_max_deliver() -> None
         raise RuntimeError("handler failure")
 
     consumer = EventConsumer(
-        js=None,  # type: ignore[arg-type]
+        js=cast(Any, _DlqJS()),
         handler=boom,
         max_deliver=3,
         backoff=(1.0, 2.0, 4.0),
@@ -191,10 +191,53 @@ async def test_backoff_redelivers_with_growing_delay_until_max_deliver() -> None
     msgs = [_BackoffMsg(n) for n in (1, 2, 3)]
     for msg in msgs:
         await sem.acquire()
-        await consumer._handle(msg, sem)  # type: ignore[arg-type]
+        await consumer._handle(msg, sem)
 
     assert msgs[0].naks == [1.0]
     assert msgs[1].naks == [2.0]
     assert msgs[2].naks == []
     assert msgs[2].terms == 1
     assert all(not m.acked for m in msgs)
+
+
+class _DlqJS:
+    """Fake JetStream context that records dead-letter publishes."""
+
+    def __init__(self) -> None:
+        self.published: list[tuple[str, bytes, dict[str, str]]] = []
+
+    async def publish(
+        self, subject: str, data: bytes, headers: dict[str, str] | None = None
+    ) -> Any:
+        self.published.append((subject, data, dict(headers or {})))
+        return None
+
+
+async def test_dlq_publishes_poison_message_then_terms() -> None:
+    """Final delivery attempt: payload + error go to <subject>.dlq, then the msg is terminated."""
+    from scaffold_queue.consumer import EventConsumer
+
+    async def boom(_: bytes) -> None:
+        raise RuntimeError("poison payload")
+
+    js = _DlqJS()
+    consumer = EventConsumer(
+        js=cast(Any, js),
+        handler=boom,
+        subject="events.>",
+        max_deliver=2,
+        backoff=(0.5, 1.0),
+    )
+    sem = asyncio.Semaphore(1)
+    msg = _BackoffMsg(2)
+    await sem.acquire()
+    await consumer._handle(msg, sem)
+
+    assert msg.terms == 1
+    assert msg.naks == []
+    assert len(js.published) == 1
+    subject, data, headers = js.published[0]
+    assert subject == "dlq.events"
+    assert data == b"payload"
+    assert headers["error"] == "RuntimeError: poison payload"
+    assert headers["deliveries"] == "2"

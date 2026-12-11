@@ -52,6 +52,8 @@ class EventConsumer:
         self._durable = durable
         self._max_workers = max_workers
         self._max_deliver = max_deliver
+        # Outside the consumed "<stream>.>" filter so dead letters are never redelivered.
+        self._dlq_subject = f"dlq.{stream}"
         self._backoff = tuple(backoff)
         self._sub: Any = None
         self._pump: asyncio.Task[None] | None = None
@@ -61,6 +63,10 @@ class EventConsumer:
     @property
     def max_workers(self) -> int:
         return self._max_workers
+
+    @property
+    def dlq_subject(self) -> str:
+        return self._dlq_subject
 
     @property
     def max_deliver(self) -> int:
@@ -91,16 +97,30 @@ class EventConsumer:
         try:
             await self._handler(msg.data)
             await msg.ack()
-        except Exception:
+        except Exception as exc:
             # num_delivered is 1 on the first delivery; fall back to 1 when the
             # transport does not expose metadata.
             attempt = int(getattr(getattr(msg, "metadata", None), "num_delivered", 1))
-            if attempt >= self._max_deliver:
-                await msg.term()
-            else:
+            if attempt < self._max_deliver:
                 await msg.nak(delay=self.redelivery_delay(attempt))
+            else:
+                await self._dead_letter(msg, exc, attempt)
         finally:
             sem.release()
+
+    async def _dead_letter(self, msg: Any, exc: Exception, attempt: int) -> None:
+        """Publish a poison message to the DLQ subject, then terminate it.
+
+        If the DLQ publish fails, the message is naked (not terminated) so it is
+        retried rather than silently dropped.
+        """
+        headers = {"error": f"{type(exc).__name__}: {exc}", "deliveries": str(attempt)}
+        try:
+            await self._js.publish(self._dlq_subject, msg.data, headers=headers)
+        except Exception:
+            await msg.nak(delay=self.redelivery_delay(attempt))
+            return
+        await msg.term()
 
     async def stop(self) -> None:
         """Stop dispatching and wait for in-flight handlers to finish."""

@@ -16,14 +16,28 @@ class EventProducer:
         self._js = js
         self.stream = stream
 
+    @property
+    def dlq_stream(self) -> str:
+        """Name of the dead-letter stream that captures ``dlq.<stream>``."""
+        return f"{self.stream}-dlq"
+
+    @property
+    def dlq_subject(self) -> str:
+        """Subject poison messages are published to. Outside ``<stream>.>`` by design."""
+        return f"dlq.{self.stream}"
+
     async def ensure_stream(self, subjects: list[str] | None = None) -> None:
-        """Create the stream if it does not exist yet (idempotent)."""
+        """Create the event stream and its DLQ stream if missing (idempotent)."""
         subs = subjects or [f"{self.stream}.>"]
+        await self._ensure(self.stream, subs)
+        await self._ensure(self.dlq_stream, [self.dlq_subject])
+
+    async def _ensure(self, name: str, subjects: list[str]) -> None:
         try:
-            await self._js.stream_info(self.stream)
+            await self._js.stream_info(name)
         except Exception:
             # Any JetStream error here means "stream missing/unreachable": create it.
-            await self._js.add_stream(name=self.stream, subjects=subs)
+            await self._js.add_stream(name=name, subjects=subjects)
 
     async def publish(self, subject: str, payload: dict[str, JSONValue]) -> int:
         """Publish ``payload`` as JSON; returns the stream sequence number."""
