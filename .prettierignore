@@ -17,3 +17,6 @@ htmlcov
 .gitnexus
 .agents/skills/gitnexus-*
 .claude/skills/gitnexus-*
+
+# Generated typed API clients (make gen-api, scaffold-ogp.8.2.1): regenerated, never hand-formatted.
+frontend/ui-app/src/api/generated/

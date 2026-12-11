@@ -13,6 +13,7 @@ export default tseslint.config(
       "**/storybook-static/**",
       "**/*.d.ts",
       "**/.gitnexus/**",
+      "**/src/api/generated/**",
     ],
   },
   js.configs.recommended,

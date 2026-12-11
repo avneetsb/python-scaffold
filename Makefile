@@ -42,6 +42,13 @@ format-check:
 # storybook build, docker) live in verify and nightly.
 check: lint format-check typecheck test-unit
 
+# Typed API clients generated from the committed OpenAPI snapshots (scaffold-ogp.8.2.1).
+gen-api:
+	cd frontend/ui-app && mkdir -p src/api/generated && \
+	for svc in example-service ml-service workflow-service; do \
+		pnpm exec openapi-typescript ../../services/$$svc/openapi.json -o src/api/generated/$$svc.ts || exit 1; \
+	done
+
 typecheck:
 	uv run mypy libs/*/src services/*/src
 	pnpm --filter @scaffold/design-system typecheck
