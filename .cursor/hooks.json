@@ -13,6 +13,9 @@
     "sessionStart": [
       {
         "command": "bd cursor-hook sessionStart"
+      },
+      {
+        "command": "python3 scripts/agent_context.py"
       }
     ]
   },
