@@ -272,3 +272,81 @@ async def test_dlq_failure_naks_for_retry_and_never_terms() -> None:
 
     assert msg.terms == 0
     assert msg.naks == [1.0]
+
+
+class _IdMsg:
+    """Fake JetStream message carrying a Nats-Msg-Id header and stream sequence."""
+
+    def __init__(self, msg_id: str, seq: int = 1) -> None:
+        from types import SimpleNamespace
+
+        self.data = b"payload"
+        self.headers = {"Nats-Msg-Id": msg_id}
+        self.metadata = SimpleNamespace(num_delivered=1, sequence=SimpleNamespace(stream=seq))
+        self.acked = False
+        self.naks: list[float | None] = []
+        self.terms = 0
+
+    async def ack(self) -> None:
+        self.acked = True
+
+    async def nak(self, delay: float | None = None) -> None:
+        self.naks.append(delay)
+
+    async def term(self) -> None:
+        self.terms += 1
+
+
+async def test_idempotent_handler_skips_already_processed_message() -> None:
+    """A redelivered message whose id was already processed is acked without running the handler."""
+    from scaffold_queue.consumer import EventConsumer, InMemorySeenStore
+
+    calls: list[bytes] = []
+
+    async def handler(data: bytes) -> None:
+        calls.append(data)
+
+    store = InMemorySeenStore()
+    consumer = EventConsumer(js=cast(Any, _DlqJS()), handler=handler, dedupe=store)
+    sem = asyncio.Semaphore(2)
+    first = _IdMsg("evt-1")
+    again = _IdMsg("evt-1", seq=2)
+    await sem.acquire()
+    await consumer._handle(first, sem)
+    await sem.acquire()
+    await consumer._handle(again, sem)
+
+    assert calls == [b"payload"]
+    assert first.acked and again.acked
+
+
+async def test_idempotent_failed_handler_does_not_mark_seen() -> None:
+    """A handler failure must not mark the id seen, so the redelivery runs the handler again."""
+    from scaffold_queue.consumer import EventConsumer, InMemorySeenStore
+
+    attempts = {"n": 0}
+
+    async def flaky(_: bytes) -> None:
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            raise RuntimeError("transient")
+
+    store = InMemorySeenStore()
+    consumer = EventConsumer(
+        js=cast(Any, _DlqJS()),
+        handler=flaky,
+        dedupe=store,
+        max_deliver=5,
+        backoff=(0.1,),
+    )
+    sem = asyncio.Semaphore(2)
+    failing = _IdMsg("evt-2")
+    retry = _IdMsg("evt-2", seq=2)
+    await sem.acquire()
+    await consumer._handle(failing, sem)
+    await sem.acquire()
+    await consumer._handle(retry, sem)
+
+    assert attempts["n"] == 2
+    assert retry.acked
+    assert store.seen("evt-2")

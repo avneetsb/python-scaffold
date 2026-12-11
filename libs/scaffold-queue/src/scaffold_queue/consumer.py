@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+from collections import OrderedDict
 from collections.abc import Awaitable, Callable, Sequence
-from typing import Any
+from typing import Any, Protocol
 
 from nats.js import JetStreamContext
 
@@ -17,14 +18,51 @@ EventHandler = Callable[[bytes], Awaitable[None]]
 DEFAULT_BACKOFF: tuple[float, ...] = (1.0, 2.0, 5.0, 10.0, 30.0)
 
 
+class SeenStore(Protocol):
+    """Records which message ids have been processed successfully."""
+
+    def seen(self, msg_id: str) -> bool: ...
+
+    def mark(self, msg_id: str) -> None: ...
+
+
+class InMemorySeenStore:
+    """Bounded in-process dedupe store; evicts the oldest id past ``max_size``.
+
+    Per-process only: a restart forgets ids. Use a shared store for multi-replica
+    deduplication.
+    """
+
+    def __init__(self, *, max_size: int = 100_000) -> None:
+        if max_size <= 0:
+            raise ValueError(f"max_size must be > 0, got {max_size}")
+        self._max_size = max_size
+        self._ids: OrderedDict[str, None] = OrderedDict()
+
+    def seen(self, msg_id: str) -> bool:
+        return msg_id in self._ids
+
+    def mark(self, msg_id: str) -> None:
+        self._ids[msg_id] = None
+        self._ids.move_to_end(msg_id)
+        while len(self._ids) > self._max_size:
+            self._ids.popitem(last=False)
+
+
 class EventConsumer:
     """Subscribes to a JetStream subject and dispatches to a bounded worker pool.
 
     At-least-once: a message is acked only after the handler returns. A handler
     exception naks the message with a backoff delay so JetStream redelivers it
     later. Once a message has been delivered ``max_deliver`` times it is
-    terminated (no further redelivery). Concurrency is bounded by ``max_workers``
-    — pool sizes and retry limits are configured, never implicit.
+    published to the DLQ subject and terminated. If a ``dedupe`` store is given,
+    an id is marked seen only after its handler succeeds, so a failed attempt is
+    retried rather than skipped. Concurrency is bounded by ``max_workers`` — pool
+    sizes and retry limits are configured, never implicit.
+
+    Redelivery never drops a message: the server subscription sets no
+    ``max_deliver`` cap, so termination is decided only by the application
+    threshold above, and a failed DLQ publish naks for retry.
     """
 
     def __init__(
@@ -38,6 +76,7 @@ class EventConsumer:
         max_workers: int = 4,
         max_deliver: int = 5,
         backoff: Sequence[float] = DEFAULT_BACKOFF,
+        dedupe: SeenStore | None = None,
     ) -> None:
         if max_workers <= 0:
             raise ValueError(f"max_workers must be > 0, got {max_workers}")
@@ -55,6 +94,7 @@ class EventConsumer:
         # Outside the consumed "<stream>.>" filter so dead letters are never redelivered.
         self._dlq_subject = f"dlq.{stream}"
         self._backoff = tuple(backoff)
+        self._dedupe = dedupe
         self._sub: Any = None
         self._pump: asyncio.Task[None] | None = None
         self._tasks: set[asyncio.Task[None]] = set()
@@ -93,9 +133,28 @@ class EventConsumer:
             self._tasks.add(task)
             task.add_done_callback(self._tasks.discard)
 
-    async def _handle(self, msg: Any, sem: asyncio.Semaphore) -> None:
+    @staticmethod
+    def _message_id(msg: Any) -> str | None:
+        """Prefer the publisher's Nats-Msg-Id header; fall back to the stream sequence."""
+        headers = getattr(msg, "headers", None)
+        if headers:
+            value = headers.get("Nats-Msg-Id")
+            if value:
+                return str(value)
         try:
+            return str(msg.metadata.sequence.stream)
+        except Exception:
+            return None
+
+    async def _handle(self, msg: Any, sem: asyncio.Semaphore) -> None:
+        msg_id = self._message_id(msg) if self._dedupe is not None else None
+        try:
+            if msg_id is not None and self._dedupe is not None and self._dedupe.seen(msg_id):
+                await msg.ack()
+                return
             await self._handler(msg.data)
+            if msg_id is not None and self._dedupe is not None:
+                self._dedupe.mark(msg_id)
             await msg.ack()
         except Exception as exc:
             # num_delivered is 1 on the first delivery; fall back to 1 when the
