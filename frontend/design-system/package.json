@@ -26,6 +26,7 @@
     "generate": "node scripts/generate-components.mjs",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build -o storybook-static",
+    "storybook:serve": "storybook dev -p 6006 --no-open",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
