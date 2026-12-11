@@ -1,0 +1,33 @@
+# workflow-service service. Included from the root docker-compose.yml.
+# Infrastructure ordering (postgres, nats, redis) is declared in the root file, because
+# an included file cannot depend on services defined outside it.
+services:
+  workflow-service:
+    build:
+      context: ../..
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: workflow-service
+        APP_FACTORY: workflow_service.main:create_app
+    container_name: scaffold-workflow-service
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      NATS_URL: nats://nats:4222
+      SERVICE_SCHEMA: workflow_service
+      LOG_LEVEL: INFO
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.workflow_service.rule=PathPrefix(`/workflow-service`)
+      - traefik.http.routers.workflow_service.service=workflow_service
+      - traefik.http.services.workflow_service.loadbalancer.server.port=8000
+      - traefik.http.middlewares.workflow_service-strip.stripprefix.prefixes=/workflow-service
+      - traefik.http.routers.workflow_service.middlewares=workflow_service-strip
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/health/live')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - scaffold
+    restart: unless-stopped

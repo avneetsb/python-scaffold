@@ -402,3 +402,5 @@ services:
           path: ./frontend/ui-app/src
         - action: rebuild
           path: ./frontend/design-system/src
+include:
+  - services/workflow-service/compose.yml

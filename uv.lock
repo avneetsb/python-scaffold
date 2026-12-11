@@ -27,6 +27,7 @@ members = [
     "scaffold-logging",
     "scaffold-queue",
     "scaffold-service",
+    "workflow-service",
 ]
 
 [[package]]
@@ -3364,6 +3365,7 @@ dev = [
     { name = "scaffold-queue" },
     { name = "scaffold-service" },
     { name = "types-pyyaml" },
+    { name = "workflow-service" },
 ]
 
 [package.metadata]
@@ -3388,6 +3390,7 @@ dev = [
     { name = "scaffold-queue", editable = "libs/scaffold-queue" },
     { name = "scaffold-service", editable = "libs/scaffold-service" },
     { name = "types-pyyaml", specifier = ">=6.0" },
+    { name = "workflow-service", editable = "services/workflow-service" },
 ]
 
 [[package]]
@@ -4363,6 +4366,27 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a4/34/4dd12fc8bb7d61c91467ec3efe415ffa7d5456f799954b40c5bbaeae470e/werkzeug-3.1.9.tar.gz", hash = "sha256:55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060", size = 940188, upload-time = "2026-09-27T18:33:41.637Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a1/38/df03f564f43cec2684823f3cccae1a652ee7face1cbaa76fb223096e64d7/werkzeug-3.1.9-py3-none-any.whl", hash = "sha256:6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab", size = 228700, upload-time = "2026-09-27T18:33:39.685Z" },
+]
+
+[[package]]
+name = "workflow-service"
+version = "0.1.0"
+source = { editable = "services/workflow-service" }
+dependencies = [
+    { name = "alembic" },
+    { name = "fastapi" },
+    { name = "scaffold-core" },
+    { name = "scaffold-service" },
+    { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "alembic", specifier = ">=1.14" },
+    { name = "fastapi", specifier = ">=0.115" },
+    { name = "scaffold-core", editable = "libs/scaffold-core" },
+    { name = "scaffold-service", editable = "libs/scaffold-service" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 
 [[package]]
