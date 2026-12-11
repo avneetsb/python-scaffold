@@ -6,39 +6,22 @@ builds pooled resources at startup, so importing this module performs no IO.
 
 from __future__ import annotations
 
-import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from scaffold_logging import LokiHandler
+from scaffold_service.logging import configure_logging, start_log_shipping
 
 from example_service import api, errors
-from example_service.config import Settings, load_settings
+from example_service.config import load_settings
 from example_service.deps import AppState, build_state
 from example_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
-
-
-def configure_logging(settings: Settings) -> None:
-    """Root logging: stderr always, Loki asynchronously when LOKI_URL is set."""
-    root = logging.getLogger()
-    root.setLevel(settings.log_level.upper())
-    if not root.handlers:
-        stderr = logging.StreamHandler()
-        stderr.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
-        root.addHandler(stderr)
-    if settings.loki_url and not any(isinstance(h, LokiHandler) for h in root.handlers):
-        loki = LokiHandler(
-            url=f"{settings.loki_url.rstrip('/')}/loki/api/v1/push",
-            labels={"service": "example-service"},
-        )
-        loki.start()
-        root.addHandler(loki)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     state: AppState = app.state.app_state
+    await start_log_shipping()
     await state.startup()
     try:
         yield
@@ -50,7 +33,11 @@ def create_app(state: AppState | None = None) -> FastAPI:
     """Build the app. Pass a prebuilt state in tests; None builds from the environment."""
     if state is None:
         settings = load_settings()
-        configure_logging(settings)
+        configure_logging(
+            level=settings.log_level,
+            service="example-service",
+            loki_url=settings.loki_url,
+        )
         state = build_state(settings)
     app = FastAPI(
         title="example-service",
