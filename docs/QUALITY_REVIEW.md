@@ -153,7 +153,11 @@ scaffold guarantees, not load-test results (see Known limitations below).
   via its `/ready` endpoint instead.
 - **ml-service** is a skeleton (no real model/dataset) — per goal.
 - **No authentication/authorization** — per goal.
-- **Performance is by design, not measured under load:** the
-  pooling/async/caching/batching posture is sound, but there is no
-  benchmark/load-test suite proving numbers under concurrency. Add k6 or locust
-  before treating any throughput or latency figure as real.
+- **Performance is measured only under declared opt-in profiles:** the
+  pooling/async/caching/batching posture is sound, and the locust suite
+  (`tests/load/locustfile.py`, `make load-test`) emits nearest-rank
+  p50/p95/p99 artifacts per endpoint against the live stack. First clean
+  profile (run 20261211T180449Z, 10 users / 60s): 1007 requests, 0
+  failures, aggregate p95 5.9 ms / p99 10.2 ms at ~16.8 req/s; artifacts
+  archived under ~/.agents/verification/load/. Any figure outside a declared
+  profile remains unmeasured — scale users/duration before productizing.

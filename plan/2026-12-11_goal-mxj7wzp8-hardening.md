@@ -288,3 +288,19 @@ output; no public-interface changes without an ADR.
   - `coverage-audit.log`: `RESULT: PASS` (all five enumerated checks).
   - ci.yml invokes the same stages (quoted during this task; parity table
     in SDLC.md §parity). Commits 0028fa9, 069eea2.
+- t12 final — scaffold-b64 (load-test suite) closed under this goal:
+  `tests/load/locustfile.py` + `scripts/load-test.sh` + `make load-test`;
+  locust pinned in `uv.lock` via the example-service optional extra
+  `load` (`[project.optional-dependencies]`). The suite earned its keep
+  on the first run: it exposed a genuine determinism defect — fresh
+  volumes never ran migrations (no alembic step at container start), so
+  every items endpoint 500'd (asyncpg UndefinedTableError) and a clean
+  checkout did not reproduce a working stack. Fixed via migrate-first
+  CMD in `services/example-service/Dockerfile`; verified tables
+  (item, metric_sample, alembic_version) + JSON probes on all five
+  endpoints, then a clean re-run: profile 20261211T180449Z — 1007
+  requests, 0 failures, aggregate p95 5.9 ms / p99 10.2 ms at ~16.8
+  req/s; artifacts archived at ~/.agents/verification/load/20261211T180449Z.
+  Docs synced: TESTING.md load section, MIGRATION.md auto-migrate note,
+  QUALITY_REVIEW limitation rewritten from "not measured" to measured-
+  under-declared-profile with the quoted figures.

@@ -17,6 +17,9 @@ dependencies = [
     "prometheus-client>=0.26.0",
 ]
 
+[project.optional-dependencies]
+load = ["locust>=2.20"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
