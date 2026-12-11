@@ -25,4 +25,6 @@ ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
 COPY --from=builder --chown=app:app /app /app
 USER app
 EXPOSE 8000
-CMD ["uvicorn", "--factory", "example_service.main:create_app", "--host", "0.0.0.0", "--port", "8000"]
+# Migrate-first startup: a fresh volume gets its governed schema automatically;
+# alembic upgrade head is a no-op when already current (single-replica dev stack).
+CMD ["sh", "-c", "alembic -c /app/services/example-service/alembic.ini upgrade head && exec uvicorn --factory example_service.main:create_app --host 0.0.0.0 --port 8000"]

@@ -29,6 +29,11 @@ uv run alembic revision --autogenerate -m "describe the change"
 uv run alembic downgrade -1
 ```
 
+Under Docker Compose, `make up` runs `alembic upgrade head` at
+example-service container start (migrate-first CMD), so a fresh volume is
+provisioned automatically. The manual command above remains the host-dev
+path for when you point migrations at a database outside the stack.
+
 ## Rules
 
 - `env.py` reads the URL from `DATABASE_URL` (or the `POSTGRES_*` vars) — no
