@@ -1,0 +1,62 @@
+{
+  "example_service": {
+    "missing": 107,
+    "percent": 71.77,
+    "statements": 379
+  },
+  "ml_service": {
+    "missing": 49,
+    "percent": 75.74,
+    "statements": 202
+  },
+  "scaffold_agent": {
+    "missing": 21,
+    "percent": 97.76,
+    "statements": 938
+  },
+  "scaffold_cache": {
+    "missing": 4,
+    "percent": 89.19,
+    "statements": 37
+  },
+  "scaffold_config": {
+    "missing": 2,
+    "percent": 94.87,
+    "statements": 39
+  },
+  "scaffold_core": {
+    "missing": 22,
+    "percent": 67.65,
+    "statements": 68
+  },
+  "scaffold_db": {
+    "missing": 1,
+    "percent": 95.24,
+    "statements": 21
+  },
+  "scaffold_http": {
+    "missing": 5,
+    "percent": 92.06,
+    "statements": 63
+  },
+  "scaffold_logging": {
+    "missing": 9,
+    "percent": 87.32,
+    "statements": 71
+  },
+  "scaffold_queue": {
+    "missing": 15,
+    "percent": 91.43,
+    "statements": 175
+  },
+  "scaffold_service": {
+    "missing": 11,
+    "percent": 96.03,
+    "statements": 277
+  },
+  "workflow_service": {
+    "missing": 38,
+    "percent": 89.11,
+    "statements": 349
+  }
+}
