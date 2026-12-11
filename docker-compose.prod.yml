@@ -68,24 +68,52 @@ services:
         limits:
           memory: 1G
   example-service:
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     restart: unless-stopped
     deploy:
       resources:
         limits:
           memory: 512M
   ml-service:
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     restart: unless-stopped
     deploy:
       resources:
         limits:
           memory: 512M
   workflow-service:
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     restart: unless-stopped
     deploy:
       resources:
         limits:
           memory: 512M
   example-worker:
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     restart: unless-stopped
     deploy:
       resources:
