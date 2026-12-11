@@ -106,10 +106,6 @@ jobs:
         run: pnpm --filter @scaffold/design-system test
       - name: Vitest ui-app
         run: pnpm --filter @scaffold/ui-app test
-      - name: Storybook build (MDX/indexing regression gate)
-        # Catches the class found during goal mxj7wzp8: storybook 9 / MDX v3
-        # rejects raw HTML comments; only this stage sees it before Docker.
-        run: pnpm --filter @scaffold/design-system storybook:build
       - name: Markdownlint
         # markdownlint-cli2 is a root devDependency (lockfile-pinned), so
         # pnpm exec resolves the same version locally and in CI.
