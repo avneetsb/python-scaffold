@@ -14,6 +14,7 @@ import pytest
 from scaffold_agent.dispatch import encode_step_request
 from scaffold_agent.store import InMemoryRunStore
 from scaffold_agent.workflow import Workflow
+
 from workflow_service.worker import build_consumer, build_handler
 
 
