@@ -1,0 +1,16 @@
+# Prometheus scrape config (scaffold-c1m).
+# One job per service; add jobs here as further services expose /metrics.
+# Storage is ephemeral (the compose service mounts no data volume): the
+# scaffold treats Prometheus as a local observability aid, not a long-term
+# TSDB. Targets resolve over the compose `scaffold` network by service DNS.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: example-service
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["example-service:8000"]
+        labels:
+          service: example-service

@@ -6,7 +6,8 @@ while the bare scrape path serves the Prometheus text exposition.
 
 The middleware labels requests with the matched route *template*
 (``request.scope["route"].path``) when routing produced one, keeping
-cardinality bounded; unmatched paths (404s) fall back to the raw path.
+cardinality bounded; unmatched paths (404s) carry the ``unmatched`` sentinel,
+never the raw path, so scanner traffic cannot grow the label set.
 The scrape endpoint itself is never recorded.
 """
 
@@ -44,7 +45,7 @@ class MetricsMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
         if request.url.path == METRICS_PATH:
             return response
-        route = getattr(request.scope.get("route"), "path", None) or request.url.path
+        route = getattr(request.scope.get("route"), "path", None) or "unmatched"
         REQUEST_COUNT.labels(request.method, str(route), str(response.status_code)).inc()
         REQUEST_LATENCY.labels(request.method, str(route)).observe(time.perf_counter() - started)
         return response
