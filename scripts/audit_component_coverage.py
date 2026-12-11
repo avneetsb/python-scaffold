@@ -31,6 +31,10 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_DIR = os.path.join(REPO_ROOT, "frontend", "design-system", "src", "components", "catalog")
+GOALS_ROOT = os.path.realpath(os.path.join(REPO_ROOT, ".pi", "goals"))
+CATALOG_ROOT = os.path.realpath(
+    os.path.join(REPO_ROOT, "frontend", "design-system", "src", "components", "catalog")
+)
 
 
 def load_enumeration() -> list[str]:
@@ -49,6 +53,12 @@ def load_enumeration() -> list[str]:
     source = ""
     text = ""
     for path in candidates:
+        # gx4: constrain reads to the goals tree (realpath + prefix check);
+        # candidates come from globs under REPO_ROOT but a symlinked .pi
+        # could otherwise point the open() elsewhere.
+        real = os.path.realpath(path)
+        if not real.startswith(GOALS_ROOT + os.sep):
+            raise SystemExit(f"FAIL: goal candidate escapes goals root: {path}")
         try:
             with open(path, encoding="utf-8") as handle:
                 body = handle.read()
@@ -130,6 +140,11 @@ def main() -> int:
     unused_implementations = [impl for impl in implementations if impl not in used]
     missing_stories = sorted(set(implementations) - set(stories))
     orphan_stories = sorted(set(stories) - set(implementations))
+
+    # gx4: same containment discipline for the catalog index read.
+    index_real = os.path.realpath(os.path.join(CATALOG_DIR, "index.ts"))
+    if not index_real.startswith(CATALOG_ROOT + os.sep):
+        raise SystemExit("FAIL: catalog index.ts resolves outside the catalog dir")
 
     try:
         with open(os.path.join(CATALOG_DIR, "index.ts"), encoding="utf-8") as handle:
