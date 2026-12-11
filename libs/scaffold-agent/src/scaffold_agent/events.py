@@ -59,6 +59,13 @@ class _ApprovalRequestedPayload(BaseModel):
     reason: str
 
 
+class _ApprovalDecidedPayload(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    step: str
+    approved: bool
+    actor: str
+
+
 class _RunFailedPayload(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     error: str
@@ -94,13 +101,25 @@ class ApprovalRequested(_Event):
     payload: _ApprovalRequestedPayload
 
 
+class ApprovalDecided(_Event):
+    type: Literal["approval.decided"] = "approval.decided"
+    payload: _ApprovalDecidedPayload
+
+
 class RunFailed(_Event):
     type: Literal["run.failed"] = "run.failed"
     payload: _RunFailedPayload
 
 
 RunEvent = Annotated[
-    RunCreated | StepStarted | Token | ToolCalled | StepSucceeded | ApprovalRequested | RunFailed,
+    RunCreated
+    | StepStarted
+    | Token
+    | ToolCalled
+    | StepSucceeded
+    | ApprovalRequested
+    | ApprovalDecided
+    | RunFailed,
     Field(discriminator="type"),
 ]
 

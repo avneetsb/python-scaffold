@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 
+from scaffold_agent.approval import ApprovalRejectedError, approval_state, request_approval
 from scaffold_agent.budget import BudgetExceededError, BudgetGuard
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import StepSpec, Workflow
@@ -32,6 +33,7 @@ class StepFailedError(RuntimeError):
 class ExecutionResult:
     executed: tuple[str, ...]
     skipped: tuple[str, ...]
+    waiting: tuple[str, ...] = ()
 
 
 async def attempt_step(spec: StepSpec) -> str | None:
@@ -69,6 +71,7 @@ async def run_workflow(
 
     executed: list[str] = []
     skipped: list[str] = []
+    waiting: list[str] = []
     for name in wf.step_names():
         spec = wf.spec(name)
         if name in done:
@@ -77,6 +80,20 @@ async def run_workflow(
         missing = [dep for dep in spec.depends_on if dep not in done]
         if missing:
             raise StepFailedError(name, f"dependency '{missing[0]}' is not complete")
+        if spec.requires_approval:
+            status = approval_state(await store.events(run_id), name)
+            if status == "none":
+                await request_approval(store, run_id, name)
+                waiting.append(name)
+                break
+            if status == "pending":
+                waiting.append(name)
+                break
+            if status == "rejected":
+                await store.append_event(
+                    run_id, "run.failed", {"error": f"approval rejected for step '{name}'"}
+                )
+                raise ApprovalRejectedError(name, "rejected")
         if budget is not None:
             try:
                 budget.check()
@@ -99,4 +116,4 @@ async def run_workflow(
         await store.complete_step(run_id, name, owner)
         executed.append(name)
         done.add(name)
-    return ExecutionResult(executed=tuple(executed), skipped=tuple(skipped))
+    return ExecutionResult(executed=tuple(executed), skipped=tuple(skipped), waiting=tuple(waiting))

@@ -29,6 +29,7 @@ class StepSpec:
     retries: int
     timeout_seconds: float
     idempotency_key: str | None
+    requires_approval: bool = False
 
     def idempotency_key_for(self, *, run_id: str) -> str:
         template = self.idempotency_key or "{run_id}:{step}"
@@ -48,6 +49,7 @@ class Workflow:
         retries: int = 0,
         timeout_seconds: float = 30.0,
         idempotency_key: str | None = None,
+        requires_approval: bool = False,
     ) -> Callable[[Callable[..., Awaitable[Any]]], Callable[..., Awaitable[Any]]]:
         if name in self._specs:
             raise WorkflowDefinitionError(f"step '{name}' is already defined in '{self.name}'")
@@ -74,6 +76,7 @@ class Workflow:
                 retries=retries,
                 timeout_seconds=timeout_seconds,
                 idempotency_key=idempotency_key,
+                requires_approval=requires_approval,
             )
             return func
 
