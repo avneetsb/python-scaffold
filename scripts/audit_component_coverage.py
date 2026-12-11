@@ -4,7 +4,8 @@ Proves the goal success criterion "the design-system package covers every
 enumerated component ... with Storybook docs" as a strict bijection:
 
   1. The component enumeration is parsed PROGRAMMATICALLY from the goal
-     objective stored at .pi/goals/active_goal_*.md (section between
+     objective stored at .pi/goals/active_goal_*.md, falling back to the newest
+     .pi/goals/archived/*.md after goal completion (section between
      "Design system coverage" and "Documentation suite") -- no hand
      transcription.
   2. Every enumerated name maps to exactly one catalog implementation file
@@ -36,7 +37,15 @@ def load_enumeration() -> list[str]:
     """Parse the component list straight out of the stored goal objective."""
     candidates = sorted(glob.glob(os.path.join(REPO_ROOT, ".pi", "goals", "active_goal_*.md")))
     if not candidates:
-        raise SystemExit("FAIL: no active_goal_*.md found under .pi/goals/")
+        # Goal completion archives active_goal_*.md under .pi/goals/archived/.
+        # Fall back to the newest archived goal files; the section parser below
+        # is unchanged and still rejects files without the enumeration block.
+        archived = glob.glob(os.path.join(REPO_ROOT, ".pi", "goals", "archived", "*.md"))
+        candidates = sorted(archived, key=os.path.getmtime, reverse=True)
+    if not candidates:
+        raise SystemExit(
+            "FAIL: no active_goal_*.md and no archived goal file found under .pi/goals/"
+        )
     source = ""
     text = ""
     for path in candidates:

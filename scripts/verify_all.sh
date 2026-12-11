@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# scaffold verify battery — runs every repo gate and captures RAW, unfiltered
+# output to a durable artifact dir. Never route this through an output-rewriting
+# proxy: the artifact is the evidence (exact-value provenance policy).
+#
+# Usage:
+#   scripts/verify_all.sh          offline gates (unit tests, linters, docs, audits)
+#   scripts/verify_all.sh --full   also RUN_INTEGRATION=1 pytest (requires live stack)
+#
+# Artifact: ${VERIFY_BATTERY_OUT:-$HOME/.agents/verification/battery/<UTC-timestamp>}
+# Exit 0 only when every stage passed; summary.txt lists stage -> rc.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+
+TS=$(date -u +%Y%m%dT%H%M%SZ)
+OUT="${VERIFY_BATTERY_OUT:-$HOME/.agents/verification/battery/$TS}"
+mkdir -p "$OUT" || {
+  echo "cannot create artifact dir $OUT"; exit 2
+}
+
+FULL=0
+if [ "${1:-}" = "--full" ]; then FULL=1; fi
+
+NAMES=()
+CMDS=()
+add() {
+  NAMES+=("$1")
+  CMDS+=("$2")
+}
+
+add "ruff-check" "ruff check ."
+add "ruff-format" "ruff format --check ."
+add "pytest-unit" "uv run pytest"
+add "eslint" "pnpm lint"
+add "prettier" "pnpm format:check"
+add "tsc-design-system" "pnpm --filter @scaffold/design-system typecheck"
+add "tsc-ui-app" "pnpm --filter @scaffold/ui-app typecheck"
+add "vitest-design-system" "pnpm --filter @scaffold/design-system test"
+add "vitest-ui-app" "pnpm --filter @scaffold/ui-app test"
+add "docs-verifier" "python3 scripts/verify_docs.py"
+add "coverage-audit" "python3 scripts/audit_component_coverage.py"
+if [ "$FULL" = "1" ]; then
+  add "pytest-integration" "env RUN_INTEGRATION=1 uv run pytest"
+fi
+
+echo "battery start: $(date -u +%FT%TZ)  repo=$PWD  full=$FULL" | tee "$OUT/summary.txt"
+FAILURES=0
+for i in "${!NAMES[@]}"; do
+  name="${NAMES[$i]}"
+  cmd="${CMDS[$i]}"
+  log="$OUT/$name.log"
+  {
+    echo "=== $name :: $cmd ==="
+    date -u +%FT%TZ
+  } >"$log"
+  if eval "$cmd" >>"$log" 2>&1; then rc=0; else rc=$?; fi
+  verdict="PASS"
+  [ "$rc" != "0" ] && {
+    verdict="FAIL(rc=$rc)"
+    FAILURES=$((FAILURES + 1))
+  }
+  printf '%-24s %s\n' "$name" "$verdict" | tee -a "$OUT/summary.txt"
+done
+
+echo "----------------------------------------" | tee -a "$OUT/summary.txt"
+if [ "$FAILURES" = "0" ]; then
+  echo "RESULT: PASS ($((${#NAMES[@]})) stages)  artifacts: $OUT" | tee -a "$OUT/summary.txt"
+else
+  echo "RESULT: FAIL ($FAILURES of ${#NAMES[@]} stages)  artifacts: $OUT" | tee -a "$OUT/summary.txt"
+fi
+exit "$FAILURES"

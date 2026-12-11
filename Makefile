@@ -1,7 +1,7 @@
 # python-scaffold — developer task runner.
 # `make help` lists targets. Python tooling is ruff; frontend tooling is eslint + prettier.
 
-.PHONY: help lint format format-check lint-py format-py check test up down logs ps clean
+.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean
 
 help:
 	@echo "Targets:"
@@ -10,6 +10,8 @@ help:
 	@echo "  make format-check Check formatting without writing"
 	@echo "  make check        lint + format-check + typecheck (CI gate)"
 	@echo "  make test         Run Python + frontend tests"
+	@echo "  make verify       Full gate battery -> raw artifact in ~/.agents/verification/battery/"
+	@echo "  make verify-full  verify + RUN_INTEGRATION=1 pytest (needs live stack)"
 	@echo "  make up           docker compose up -d (whole stack)"
 	@echo "  make down         docker compose down"
 	@echo "  make logs         Tail stack logs"
@@ -55,3 +57,10 @@ clean:
 	find . -type d -name __pycache__ -not -path './.git/*' -exec rm -rf {} + 2>/dev/null || true
 	rm -rf .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage
 	rm -rf frontend/*/dist frontend/*/node_modules
+
+
+verify:
+	@bash scripts/verify_all.sh
+
+verify-full:
+	@bash scripts/verify_all.sh --full
