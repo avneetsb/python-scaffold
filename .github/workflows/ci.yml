@@ -87,6 +87,9 @@ jobs:
         # so the library must be built before any typecheck/test step
         # (root cause of red runs 48792821464 et al., bead scaffold-s3d).
         run: pnpm --filter @scaffold/design-system build
+      - name: UI bundle budget (size-limit)
+        # Gzip budget for the app bundle; the limits live in frontend/ui-app/package.json (scaffold-ogp.8.1.2).
+        run: pnpm --filter @scaffold/ui-app build && pnpm --filter @scaffold/ui-app size
       - name: Dependency audit
         # Hard gate since scaffold-jga: any high+ advisory fails CI.
         # Residual dev-only moderates live in the storybook transitive chain
