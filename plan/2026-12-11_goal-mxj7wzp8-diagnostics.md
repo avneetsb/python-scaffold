@@ -18,3 +18,17 @@ quoted same-session raw output (battery artifacts:
 
 Totals: classes 1–6 disposition all backlog entries as false-positive/config-adjudicated;
 classes 7–8 are the two genuine findings triage produced, each with a named fix item.
+
+## Addendum — class-1 re-proof during goal mxj7wzp8 execution (2026-12-11)
+
+Fresh LSP probe (`lens_diagnostics source=lsp` on main.py + metrics.py) returns
+inconclusive (push-only server, silent-on-clean); the session-cache rows persist
+as "recorded blockers no check has retired". Re-proved against CLI ground truth
+this turn: `uv run python -c "import fastapi, fastapi.responses, pydantic,
+sqlalchemy, sqlalchemy.ext.asyncio, sqlalchemy.orm, nats, prometheus_client,
+starlette.middleware.base, starlette.requests, starlette.responses,
+scaffold_core, scaffold_queue, scaffold_db, scaffold_cache, scaffold_logging"`
+→ `ALL 16 MODULES RESOLVE IN UV WORKSPACE VENV`. Class-1 disposition stands:
+false positive, no code change; the authoritative validators (mypy, ruff,
+pytest) stay green in every battery run. No inline suppressors were added —
+29 markers would pollute imports for an environment artifact.
