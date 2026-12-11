@@ -104,8 +104,10 @@ de20ab5 fix(docker): migrate-first CMD so fresh volumes get their schema
 ```
 
 Remote state measured this turn: `origin/main` = `069eea2`;
-`git rev-list --count origin/main..HEAD` = **10**. No push was executed by
-this goal — pushing is an operator action (X-decision class).
+`git rev-list --count origin/main..HEAD` = **10** at measurement time —
+this report's own commit and the doc fix after it raise that count further
+(12 as of `5b01126`). No push was executed by this goal — pushing is an
+operator action (X-decision class).
 
 ## 5. CI runs (`gh run list`, quoted this turn)
 
