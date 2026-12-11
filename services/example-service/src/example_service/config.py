@@ -32,6 +32,9 @@ class Settings:
     cache_pool_size: int = 20
     http_pool_size: int = 20
     consumer_workers: int = 4
+    # The API process does not consume events by default; the example-worker
+    # service owns the consumer loop. Set RUN_CONSUMER_IN_API=1 to opt back in.
+    run_consumer_in_api: bool = False
 
 
 def load_settings() -> Settings:
@@ -55,4 +58,5 @@ def load_settings() -> Settings:
         cache_pool_size=int(_env("REDIS_POOL_SIZE", "20")),
         http_pool_size=int(_env("HTTP_POOL_SIZE", "20")),
         consumer_workers=int(_env("QUEUE_CONSUMER_WORKERS", "4")),
+        run_consumer_in_api=_env("RUN_CONSUMER_IN_API", "0") == "1",
     )

@@ -53,11 +53,17 @@ class AppState:
                 await self.producer.ensure_stream()
             except Exception:
                 logger.exception("could not ensure JetStream stream")
-        if self.settings.nats_url and self._consumer_task is None:
-            from example_service.consumer import run_consumer
+        if self.settings.run_consumer_in_api:
+            await self.start_consumer()
 
-            self._consumer_stop = asyncio.Event()
-            self._consumer_task = asyncio.create_task(run_consumer(self, self._consumer_stop))
+    async def start_consumer(self) -> None:
+        """Start the consumer loop once per process; no-op when NATS is not configured."""
+        if not self.settings.nats_url or self._consumer_task is not None:
+            return
+        from example_service.consumer import run_consumer
+
+        self._consumer_stop = asyncio.Event()
+        self._consumer_task = asyncio.create_task(run_consumer(self, self._consumer_stop))
 
     async def shutdown(self) -> None:
         """Stop the consumer, then close cache and engine."""

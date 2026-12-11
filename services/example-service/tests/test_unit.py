@@ -40,3 +40,37 @@ def test_metric_sample_pk_includes_time() -> None:
 
 def test_config_error_component() -> None:
     assert ConfigError("x").component == "config"
+
+
+def test_worker_consumer_not_run_in_api_by_default() -> None:
+    """The API process must not own the consumer loop unless RUN_CONSUMER_IN_API=1."""
+    import asyncio
+
+    from example_service.config import Settings
+    from example_service.deps import AppState
+
+    class _Producer:
+        async def ensure_stream(self) -> None:
+            return None
+
+    async def scenario() -> bool:
+        state = AppState(
+            settings=Settings(nats_url="nats://unused:4222"),
+            producer=_Producer(),  # type: ignore[arg-type]
+        )
+        await state.startup()
+        started = state._consumer_task is not None
+        await state.shutdown()
+        return started
+
+    assert asyncio.run(scenario()) is False
+
+
+def test_worker_entrypoint_exposes_run() -> None:
+    """A dedicated worker entrypoint owns the consumer loop, in its own process."""
+    import inspect
+
+    from example_service import worker
+
+    assert callable(worker.run)
+    assert inspect.iscoroutinefunction(worker.run)

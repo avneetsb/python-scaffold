@@ -319,6 +319,33 @@ services:
       start_period: 20s
     restart: unless-stopped
 
+  example-worker:
+    build:
+      context: .
+      dockerfile: services/example-service/Dockerfile
+    container_name: scaffold-example-worker
+    # Same image as the API, but runs the consumer loop only: no HTTP, no migrations.
+    command: ["python", "-m", "example_service.worker"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
+      REDIS_URL: redis://redis:6379/0
+      NATS_URL: nats://nats:4222
+      NATS_STREAM: events
+      LOG_LEVEL: INFO
+    networks:
+      - scaffold
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    restart: unless-stopped
+
   ui-app:
     build:
       context: .
