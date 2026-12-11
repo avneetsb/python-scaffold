@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (pooled SQLAlchemy + Alembic base), cache (pooled Redis), queue (NATS
   JetStream), logging (async Loki handler), http (pooled httpx).
 - `example-service`: FastAPI microservice proving API + PostgreSQL/TimescaleDB
-  + Redis + NATS JetStream + Loki logging, with Alembic migrations and tests.
+  - Redis + NATS JetStream + Loki logging, with Alembic migrations and tests.
 - `ml-service`: training/inference skeleton wired to MLflow (no real models or
   datasets).
 - `frontend/design-system`: React + TypeScript component library with tokens,

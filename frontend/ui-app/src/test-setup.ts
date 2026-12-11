@@ -14,7 +14,6 @@ globalThis.fetch = vi.fn(async () => ({
   text: async () => "",
 })) as unknown as typeof fetch;
 
-
 // Unmount between tests so renders do not accumulate in the document.
 afterEach(() => {
   cleanup();

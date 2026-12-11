@@ -44,9 +44,7 @@ export function ModelsPage() {
       <Text as="h1" size="xl" weight="semibold">
         ML playground
       </Text>
-      <Text tone="muted">
-        Train and predict against ml-service (MLflow-backed skeleton model).
-      </Text>
+      <Text tone="muted">Train and predict against ml-service (MLflow-backed skeleton model).</Text>
       <div className="flex gap-2">
         <Button onClick={() => void train()} disabled={busy}>
           Train model

@@ -8,5 +8,11 @@ export type FloatingActionButtonsProps = Omit<DsSurfaceProps, "component" | "lab
  * Scaffold surface composing the shared DsSurface base.
  */
 export function FloatingActionButtons(props: FloatingActionButtonsProps) {
-  return <DsSurface component="floating-action-buttons" label="Floating Action Buttons (FAB)" {...props} />;
+  return (
+    <DsSurface
+      component="floating-action-buttons"
+      label="Floating Action Buttons (FAB)"
+      {...props}
+    />
+  );
 }

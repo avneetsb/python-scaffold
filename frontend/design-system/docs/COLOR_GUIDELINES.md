@@ -22,12 +22,12 @@ uses 400–500.
 
 Fixed-purpose hues that must not be substituted by brand or neutral:
 
-| Token          | Use                                  |
-| -------------- | ------------------------------------ |
-| `success-*`    | confirmation, valid state, positive  |
-| `warning-*`    | caution, degraded, pending attention |
-| `danger-*`     | error, destructive action, invalid   |
-| `info-*`       | neutral information, hints, links    |
+| Token       | Use                                  |
+| ----------- | ------------------------------------ |
+| `success-*` | confirmation, valid state, positive  |
+| `warning-*` | caution, degraded, pending attention |
+| `danger-*`  | error, destructive action, invalid   |
+| `info-*`    | neutral information, hints, links    |
 
 Each semantic hue has a 500 (base) and 600 (strong/hover) step.
 

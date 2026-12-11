@@ -20,19 +20,19 @@ a React/TypeScript UI backed by a complete design system.
 
 ## Fixed stack (one component per function)
 
-| Function | Component |
-| -------- | --------- |
-| API framework | FastAPI |
-| ORM + migrations | SQLAlchemy + Alembic |
-| Database | PostgreSQL + TimescaleDB |
-| Cache | Redis |
-| Queue (events) | NATS JetStream |
-| Ingress / egress | Traefik |
-| Secrets | OpenBao |
-| Async logging | Grafana Loki + Grafana |
-| ML tracking/registry | MLflow |
-| UI | React + TypeScript + Vite + Tailwind CSS |
-| Task ledger | beads CLI (`bd`) |
+| Function             | Component                                |
+| -------------------- | ---------------------------------------- |
+| API framework        | FastAPI                                  |
+| ORM + migrations     | SQLAlchemy + Alembic                     |
+| Database             | PostgreSQL + TimescaleDB                 |
+| Cache                | Redis                                    |
+| Queue (events)       | NATS JetStream                           |
+| Ingress / egress     | Traefik                                  |
+| Secrets              | OpenBao                                  |
+| Async logging        | Grafana Loki + Grafana                   |
+| ML tracking/registry | MLflow                                   |
+| UI                   | React + TypeScript + Vite + Tailwind CSS |
+| Task ledger          | beads CLI (`bd`)                         |
 
 There is exactly **one** of each. A second database, cache, queue, gateway,
 secrets store, or logging stack is a defect.

@@ -12,7 +12,11 @@ export interface DoubleEntryJournalTablesProps extends Omit<DsSurfaceProps, "com
  */
 export function DoubleEntryJournalTables({ items, ...props }: DoubleEntryJournalTablesProps) {
   return (
-    <DsSurface component="double-entry-journal-tables" label="Double-entry journal tables" {...props}>
+    <DsSurface
+      component="double-entry-journal-tables"
+      label="Double-entry journal tables"
+      {...props}
+    >
       {items ? (
         <ul className="ds-surface__list">
           {items.map((item, index) => (

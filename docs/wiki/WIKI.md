@@ -5,9 +5,9 @@ enforced architecture docs or the task-oriented guides.
 
 ## Pages
 
-| Page | Topic |
-| ---- | ----- |
-| _none yet_ | — |
+| Page       | Topic |
+| ---------- | ----- |
+| _none yet_ | —     |
 
 ## Conventions
 

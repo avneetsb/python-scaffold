@@ -31,7 +31,7 @@ inside a card).
 - **Shadow:** `sm` (resting surfaces), `md` (raised/hover), `lg` (overlays,
   popovers, modals). Shadows are subtle by design — depth, not decoration.
 - **Motion:** `fast (120ms)` for micro-interactions (hover, focus), `base
-  (200ms)` for state changes. Respect `prefers-reduced-motion` by keeping
+(200ms)` for state changes. Respect `prefers-reduced-motion` by keeping
   transitions short and non-essential.
 
 ## Component composition

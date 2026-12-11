@@ -34,7 +34,7 @@ unavailable.
 ### Metrics (time-series)
 
 - `POST /metrics/samples` — record a sample (`{"name": ..., "value": ...,
-  "tags": ...}`); stored in a TimescaleDB hypertable.
+"tags": ...}`); stored in a TimescaleDB hypertable.
 - `GET /metrics/samples` — query samples (newest first; optional `name`,
   `since`, `limit`).
 

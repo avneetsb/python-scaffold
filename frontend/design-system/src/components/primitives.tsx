@@ -1,9 +1,4 @@
-import type {
-  ButtonHTMLAttributes,
-  ElementType,
-  InputHTMLAttributes,
-  ReactNode,
-} from "react";
+import type { ButtonHTMLAttributes, ElementType, InputHTMLAttributes, ReactNode } from "react";
 
 export type PrimitiveVariant = "primary" | "secondary" | "ghost" | "danger";
 export type PrimitiveSize = "sm" | "md" | "lg";

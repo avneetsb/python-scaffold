@@ -8,5 +8,7 @@ export type DragAndDropDropzonesProps = Omit<DsSurfaceProps, "component" | "labe
  * Scaffold surface composing the shared DsSurface base.
  */
 export function DragAndDropDropzones(props: DragAndDropDropzonesProps) {
-  return <DsSurface component="drag-and-drop-dropzones" label="Drag-and-drop dropzones" {...props} />;
+  return (
+    <DsSurface component="drag-and-drop-dropzones" label="Drag-and-drop dropzones" {...props} />
+  );
 }

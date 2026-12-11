@@ -8,5 +8,11 @@ export type IndeterminateTriStateCheckboxesProps = Omit<DsSurfaceProps, "compone
  * Scaffold surface composing the shared DsSurface base.
  */
 export function IndeterminateTriStateCheckboxes(props: IndeterminateTriStateCheckboxesProps) {
-  return <DsSurface component="indeterminate-tri-state-checkboxes" label="Indeterminate tri-state checkboxes" {...props} />;
+  return (
+    <DsSurface
+      component="indeterminate-tri-state-checkboxes"
+      label="Indeterminate tri-state checkboxes"
+      {...props}
+    />
+  );
 }

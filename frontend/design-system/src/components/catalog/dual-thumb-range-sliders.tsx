@@ -8,5 +8,7 @@ export type DualThumbRangeSlidersProps = Omit<DsSurfaceProps, "component" | "lab
  * Scaffold surface composing the shared DsSurface base.
  */
 export function DualThumbRangeSliders(props: DualThumbRangeSlidersProps) {
-  return <DsSurface component="dual-thumb-range-sliders" label="Dual-thumb range sliders" {...props} />;
+  return (
+    <DsSurface component="dual-thumb-range-sliders" label="Dual-thumb range sliders" {...props} />
+  );
 }

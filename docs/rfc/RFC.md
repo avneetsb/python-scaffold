@@ -15,9 +15,9 @@ bead). Architectural decisions are recorded as an [ADR](../adr/ADR.md).
 
 ## Index
 
-| RFC | Title | Status |
-| --- | ----- | ------ |
-| —   | _no RFCs yet_ | — |
+| RFC | Title         | Status |
+| --- | ------------- | ------ |
+| —   | _no RFCs yet_ | —      |
 
 ## Process
 

@@ -8,5 +8,7 @@ export type TopNavigationBarsProps = Omit<DsSurfaceProps, "component" | "label">
  * Scaffold surface composing the shared DsSurface base.
  */
 export function TopNavigationBars(props: TopNavigationBarsProps) {
-  return <DsSurface component="top-navigation-bars" label="Top navigation bars (navbars)" {...props} />;
+  return (
+    <DsSurface component="top-navigation-bars" label="Top navigation bars (navbars)" {...props} />
+  );
 }

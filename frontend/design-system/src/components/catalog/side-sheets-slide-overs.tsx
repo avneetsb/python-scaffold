@@ -8,5 +8,7 @@ export type SideSheetsSlideOversProps = Omit<DsSurfaceProps, "component" | "labe
  * Scaffold surface composing the shared DsSurface base.
  */
 export function SideSheetsSlideOvers(props: SideSheetsSlideOversProps) {
-  return <DsSurface component="side-sheets-slide-overs" label="Side sheets/Slide-overs" {...props} />;
+  return (
+    <DsSurface component="side-sheets-slide-overs" label="Side sheets/Slide-overs" {...props} />
+  );
 }

@@ -7,13 +7,13 @@ How to use python-scaffold once it is [installed](INSTALLATION.md).
 `make up` brings up the whole platform. Reachable through Traefik on
 `http://localhost`:
 
-| Route | Service |
-| ----- | ------- |
-| `/` | ui-app (React SPA) |
-| `/api` | example-service (FastAPI) |
-| `/ml` | ml-service (training/inference) |
-| `/dashboard` | Traefik dashboard |
-| `/grafana` | Grafana (admin/admin by default) |
+| Route        | Service                          |
+| ------------ | -------------------------------- |
+| `/`          | ui-app (React SPA)               |
+| `/api`       | example-service (FastAPI)        |
+| `/ml`        | ml-service (training/inference)  |
+| `/dashboard` | Traefik dashboard                |
+| `/grafana`   | Grafana (admin/admin by default) |
 
 ## Example service
 

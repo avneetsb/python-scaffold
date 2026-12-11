@@ -8,5 +8,7 @@ export type InfiniteScrollTriggersProps = Omit<DsSurfaceProps, "component" | "la
  * Scaffold surface composing the shared DsSurface base.
  */
 export function InfiniteScrollTriggers(props: InfiniteScrollTriggersProps) {
-  return <DsSurface component="infinite-scroll-triggers" label="Infinite scroll triggers" {...props} />;
+  return (
+    <DsSurface component="infinite-scroll-triggers" label="Infinite scroll triggers" {...props} />
+  );
 }

@@ -49,8 +49,7 @@ export const spacing = {
 } as const;
 
 export const typography = {
-  fontSans:
-    '"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  fontSans: '"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   fontMono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
   size: {
     xs: "0.75rem",

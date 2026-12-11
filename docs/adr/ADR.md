@@ -17,9 +17,9 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 
 ## Index
 
-| ADR  | Title             | Status   |
-| ---- | ----------------- | -------- |
-| 0001 | License: MIT      | Accepted |
+| ADR  | Title        | Status   |
+| ---- | ------------ | -------- |
+| 0001 | License: MIT | Accepted |
 
 ## ADR-0001 — License: MIT
 

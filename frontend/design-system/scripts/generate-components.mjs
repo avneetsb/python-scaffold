@@ -20,15 +20,61 @@ const entries = JSON.parse(readFileSync(resolve(here, "components.json"), "utf8"
 // Data-display components render an optional `items` list; everything else uses
 // the base surface props. The split is cosmetic plus a small prop affordance.
 const DATA_HINTS = [
-  " chart", " graph", " plot", " table", " grid", " list", " feed", " board",
-  " matrix", " tree", " calendar", " timeline", " gantt", " kanban", " heatmap",
-  " map", " treemap", " sankey", " funnel", " waterfall", " gauge", " radar",
-  " histogram", " scatter", " bubble", " candlestick", " ohlc", " sparkline",
-  " network", " flowchart", " ledger", " journal", " balance", " income",
-  " cash", " reconciliation", " order book", " depth", " ticker", " quote",
-  " audit", " activity", " transaction", " receipt", " invoice", " pdf",
-  " viewer", " preview", " log", " report", " dashboard", " metric", " tile",
-  " kpi", " stat",
+  " chart",
+  " graph",
+  " plot",
+  " table",
+  " grid",
+  " list",
+  " feed",
+  " board",
+  " matrix",
+  " tree",
+  " calendar",
+  " timeline",
+  " gantt",
+  " kanban",
+  " heatmap",
+  " map",
+  " treemap",
+  " sankey",
+  " funnel",
+  " waterfall",
+  " gauge",
+  " radar",
+  " histogram",
+  " scatter",
+  " bubble",
+  " candlestick",
+  " ohlc",
+  " sparkline",
+  " network",
+  " flowchart",
+  " ledger",
+  " journal",
+  " balance",
+  " income",
+  " cash",
+  " reconciliation",
+  " order book",
+  " depth",
+  " ticker",
+  " quote",
+  " audit",
+  " activity",
+  " transaction",
+  " receipt",
+  " invoice",
+  " pdf",
+  " viewer",
+  " preview",
+  " log",
+  " report",
+  " dashboard",
+  " metric",
+  " tile",
+  " kpi",
+  " stat",
 ];
 
 function isData(name) {
@@ -41,9 +87,7 @@ function toPascal(name) {
   return cleaned
     .split(/[^A-Za-z0-9]+/)
     .filter(Boolean)
-    .map((t) =>
-      /^[A-Z0-9]+$/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(),
-    )
+    .map((t) => (/^[A-Z0-9]+$/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()))
     .join("");
 }
 
