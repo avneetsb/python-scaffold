@@ -9,6 +9,17 @@ spawned from a proven shape instead of a blank page.
 - **Docker Compose only** — one person can bring up the whole stack. No Kubernetes, no Helm.
 - **Open-source tools only.**
 
+This page is the central starting point for humans and agents. Every document in
+the project is linked from here, either directly or through its hierarchy index.
+
+## Start here
+
+- [Installation](docs/guides/INSTALLATION.md): prerequisites and the cold-build walkthrough.
+- [Usage](docs/guides/USAGE.md): run the example service end to end.
+- [Development](docs/guides/DEVELOPMENT.md): daily loop, quality gates, and the verify battery.
+- [Documentation hub](docs/README.md): the hierarchy index for everything under `docs/`.
+- [llms.txt](llms.txt): machine-readable index for LLM agents.
+
 ## Quick start
 
 ```bash
@@ -17,8 +28,8 @@ make up                     # docker compose up -d  (whole stack)
 make ps                     # confirm every service is healthy
 ```
 
-Then open the example service API docs at the Traefik route (see
-[docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md)).
+Then open the example service API docs at the Traefik route. See
+[API](docs/API.md) and [Architecture](docs/architecture/ARCHITECTURE.md).
 
 ## Repository layout
 
@@ -33,7 +44,7 @@ tests/       repo-level integration tests
 ```
 
 The full enforced tree and the rules for where code lives are in
-[docs/architecture/REPO_STRUCTURE.md](docs/architecture/REPO_STRUCTURE.md).
+[Repository structure](docs/architecture/REPO_STRUCTURE.md).
 
 ## Technology stack (fixed)
 
@@ -52,7 +63,8 @@ The full enforced tree and the rules for where code lives are in
 | Task ledger          | beads CLI (`bd`), `.beads/` committed    |
 
 One component per function. Full rationale in
-[docs/architecture/TECH_STACK.md](docs/architecture/TECH_STACK.md).
+[Technology stack](docs/architecture/TECH_STACK.md) and the
+[Tools and tech stack inventory](docs/TOOLS_AND_TECH_STACK.md).
 
 ## Development
 
@@ -67,20 +79,58 @@ Python uses [uv](https://docs.astral.sh/uv/) workspaces and [ruff](https://docs.
 for lint+format. The frontend uses [pnpm](https://pnpm.io/) workspaces with
 [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/).
 
+Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
+[Style guide](docs/guides/STYLE_GUIDE.md), [Testing](docs/guides/TESTING.md),
+[Extending](docs/guides/EXTENDING.md), [Adding new features](docs/guides/ADDING_NEW_FEATURES.md),
+[Migration](docs/guides/MIGRATION.md), [Glossary](docs/guides/GLOSSARY.md),
+[SDLC](docs/guides/SDLC.md), [Git workflow](docs/guides/GIT_WORKFLOW.md),
+[Release process](docs/guides/RELEASE_PROCESS.md), [CI/CD setup](docs/guides/CI_CD_SETUP.md).
+
+## Operate
+
+- [User guide](docs/guides/USER_GUIDE.md): operating the stack day to day.
+- [Troubleshooting](docs/guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
+- [Configuration](docs/CONFIGURATION.md): environment and configuration contracts.
+- [Spec](docs/SPEC.md): functional specification of the scaffolded capabilities.
+- [Quality review](docs/QUALITY_REVIEW.md): measured gate results and the per-component review.
+- [Changelog](CHANGELOG.md), [Roadmap](ROADMAP.md).
+
+## Decisions, research and knowledge
+
+- [ADR index](docs/adr/ADR.md): accepted architecture decisions; [ADR template](docs/adr/ADR_TEMPLATE.md).
+- [RFC process](docs/rfc/RFC.md): proposal flow for stack and rule changes; [RFC template](docs/rfc/RFC_TEMPLATE.md).
+- [Wiki](docs/wiki/WIKI.md): longer-form knowledge base; [Wiki template](docs/wiki/WIKI_TEMPLATE.md).
+- [Architecture spike: agent memory](docs/architecture/spikes/agent-memory.md).
+- [References](REFERENCES.md), [Citation](CITATION.md), [Authors](AUTHORS.md).
+
+## Plans and reports
+
+- [Python scaffold plan](plan/2026-12-11_python-scaffold.md) and its [beads ledger](plan/2026-12-11_python-scaffold-beads-ledger.md).
+- [Agentic scaffold plan](plan/2026-12-12_agentic-scaffold.md) and its [beads ledger](plan/2026-12-12_agentic-scaffold-beads-ledger.md).
+- [Goal diagnostics](plan/2026-12-11_goal-mxj7wzp8-diagnostics.md), [hardening](plan/2026-12-11_goal-mxj7wzp8-hardening.md), and [final report](plan/2026-12-11_goal-mxj7wzp8-final-report.md).
+- [Final report](FINAL_REPORT.md).
+
+## Frontend
+
+- [Color guidelines](frontend/design-system/docs/COLOR_GUIDELINES.md): design-system colour rules.
+- [Style language](frontend/design-system/docs/STYLE_LANGUAGE.md): design-system visual language.
+
 ## Agent support
 
 This repo is configured for agentic development out of the box across
-**pi, codex, claude, antigravity and copilot**. See `AGENTS.md`, `CLAUDE.md`,
-and `.github/copilot-instructions.md`.
+**pi, codex, claude, antigravity and copilot**.
 
-A machine-readable index for LLM agents lives at
-[`llms.txt`](llms.txt); its links are script-checked by
-`scripts/verify_docs.py` so every entry resolves.
+- [AGENTS.md](AGENTS.md): canonical agent rules for pi, codex and antigravity.
+- [CLAUDE.md](CLAUDE.md): Claude Code entry point.
+- [Copilot instructions](.github/copilot-instructions.md): GitHub Copilot entry point.
+- [llms.txt](llms.txt): machine-readable index; its links are script-checked by
+  `scripts/verify_docs.py` so every entry resolves.
 
-## Documentation
+## Contributing and community
 
-The enforced documentation suite lives in [`docs/`](docs/). Start with
-[docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
+- [Contributing](CONTRIBUTING.md), [Code of conduct](CODE_OF_CONDUCT.md), [Security](SECURITY.md).
+- [Pull request template](.github/PULL_REQUEST_TEMPLATE.md), [Issue template](.github/ISSUE_TEMPLATE.md).
+- [Bead template](docs/templates/BEAD_TEMPLATE.md), [General template](docs/templates/GENERAL_TEMPLATE.md).
 
 ## License
 

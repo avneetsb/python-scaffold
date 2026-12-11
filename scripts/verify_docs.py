@@ -81,6 +81,7 @@ SKIP_DIRS = {
     ".pi",
     ".beads",
     ".agents",
+    ".claude",  # GitNexus-generated skill files
 }
 
 # Markdown link/image target: [text](target) or ![alt](target).
@@ -154,12 +155,61 @@ def check_llms() -> tuple[list[str], int]:
     return broken, total
 
 
+README = "README.md"
+
+
+def _resolve_links(md: Path) -> set[Path]:
+    """Repo-relative .md targets linked from one document."""
+    text = md.read_text(encoding="utf-8", errors="replace")
+    targets: set[Path] = set()
+    for match in LINK_RE.finditer(text):
+        target = match.group(1).strip()
+        target = target.split()[0] if target else ""
+        target = target.strip("<>")
+        if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        path_part = target.split("#")[0]
+        if not path_part.endswith(".md"):
+            continue
+        resolved = (md.parent / path_part).resolve()
+        if resolved.exists():
+            targets.add(resolved)
+    return targets
+
+
+def check_reachable() -> list[str]:
+    """Every authored document must be reachable from README.md through links.
+
+    A document that no chain of links reaches from README.md is dangling. The
+    README links every document directly or through a hierarchy index (for
+    example docs/README.md), so a new file with no link fails the battery.
+    """
+    root_readme = (ROOT / README).resolve()
+    graph: dict[Path, set[Path]] = {}
+    for md in iter_md_files():
+        graph[md.resolve()] = _resolve_links(md)
+    reached: set[Path] = {root_readme}
+    stack = [root_readme]
+    while stack:
+        current = stack.pop()
+        for nxt in graph.get(current, set()):
+            if nxt not in reached:
+                reached.add(nxt)
+                stack.append(nxt)
+    return [
+        str(md.relative_to(ROOT))
+        for md in iter_md_files()
+        if md.resolve() != root_readme and md.resolve() not in reached
+    ]
+
+
 def main() -> int:
     missing_named = check_named()
     missing_arch = check_arch()
     broken, scanned = check_links()
     llms_broken, llms_total = check_llms()
     llms_ok = llms_total - len(llms_broken)
+    dangling = check_reachable()
 
     ok_named = len(NAMED_DOCS) - len(missing_named)
     ok_arch = len(ARCH_DOCS) - len(missing_arch)
@@ -178,7 +228,16 @@ def main() -> int:
     print(f"llms.txt links:      {llms_ok}/{llms_total}")
     for item in llms_broken:
         print(f"  BROKEN llms:   {item}")
-    passed = not missing_named and not missing_arch and not broken and not llms_broken
+    print(f"Dangling documents (not reachable from {README}): {len(dangling)}")
+    for item in dangling:
+        print(f"  DANGLING: {item}")
+    passed = (
+        not missing_named
+        and not missing_arch
+        and not broken
+        and not llms_broken
+        and not dangling
+    )
     print(f"RESULT: {'PASS' if passed else 'FAIL'}")
     return 0 if passed else 1
 

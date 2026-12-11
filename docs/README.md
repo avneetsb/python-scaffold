@@ -1,0 +1,61 @@
+# Documentation hub
+
+The enforced documentation suite for python-scaffold. Start at the project
+[README](../README.md); this page indexes everything under `docs/`, grouped by
+area. Every file below is linked from here, and this page is linked from the
+README.
+
+## Reference
+
+- [Spec](SPEC.md): functional specification of the scaffolded capabilities.
+- [API](API.md): the example service's API surface.
+- [Configuration](CONFIGURATION.md): environment and configuration contracts.
+- [Tools and tech stack](TOOLS_AND_TECH_STACK.md): toolchain inventory beyond the runtime stack.
+- [Quality review](QUALITY_REVIEW.md): measured gate results and the per-component review.
+
+## Architecture
+
+- [Architecture overview](architecture/ARCHITECTURE.md): system topology, request paths, enforced rules.
+- [Repository structure](architecture/REPO_STRUCTURE.md): the enforced directory tree.
+- [Technology stack](architecture/TECH_STACK.md): the fixed component-per-function stack and rationale.
+- [Spike: agent memory](architecture/spikes/agent-memory.md): exploratory research on agent memory.
+
+## Guides
+
+Build and develop:
+
+- [Development](guides/DEVELOPMENT.md): daily loop, quality gates, and the verify battery.
+- [Installation](guides/INSTALLATION.md): prerequisites, setup, and the cold-build walkthrough.
+- [Extending](guides/EXTENDING.md): add shared libs, services, and frontend packages.
+- [Adding new features](guides/ADDING_NEW_FEATURES.md): beads-tracked feature workflow.
+- [Coding standards](guides/CODING_STANDARDS.md): code-level rules every component follows.
+- [Style guide](guides/STYLE_GUIDE.md): prose and documentation style.
+- [Testing](guides/TESTING.md): unit vs integration strategy and gates.
+- [Migration](guides/MIGRATION.md): schema and data migration procedure.
+- [Glossary](guides/GLOSSARY.md): domain and platform vocabulary.
+- [SDLC](guides/SDLC.md): plan, implement, verify, review, record stages.
+
+Operate:
+
+- [Usage](guides/USAGE.md): run the example service end to end.
+- [User guide](guides/USER_GUIDE.md): operating the stack day to day.
+- [Troubleshooting](guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
+- [CI/CD setup](guides/CI_CD_SETUP.md): pipeline jobs, branch protection, dependabot, audits.
+- [Git workflow](guides/GIT_WORKFLOW.md): branches, conventional commits, and the PR flow.
+- [Release process](guides/RELEASE_PROCESS.md): versioning and release steps.
+
+## Decisions and proposals
+
+- [ADR index](adr/ADR.md): accepted architecture decisions; [ADR template](adr/ADR_TEMPLATE.md).
+- [RFC process](rfc/RFC.md): proposal flow for stack and rule changes; [RFC template](rfc/RFC_TEMPLATE.md).
+
+## Knowledge base
+
+- [Wiki](wiki/WIKI.md): longer-form knowledge base; [Wiki template](wiki/WIKI_TEMPLATE.md).
+
+## Templates
+
+- [Bead template](templates/BEAD_TEMPLATE.md): issue shape for beads-tracked work.
+- [General template](templates/GENERAL_TEMPLATE.md): generic document shape.
+
+[Back to the project README](../README.md)
