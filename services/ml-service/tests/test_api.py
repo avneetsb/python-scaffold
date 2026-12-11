@@ -51,3 +51,40 @@ def test_openapi_served(client: Any) -> None:
     assert schema["info"]["title"] == "ml-service"
     for path in ("/health", "/train", "/predict"):
         assert path in schema["paths"]
+
+
+class _SlowOps:
+    """Fake MLflow whose log_run blocks for a while, like a real tracking call."""
+
+    def __init__(self) -> None:
+        self.registered: dict[str, Any] | None = None
+
+    def log_run(self, params: Any, losses: Any, model: Any) -> dict[str, Any]:
+        import time
+
+        time.sleep(0.5)
+        self.registered = {**model, "version": "1"}
+        return {"run_id": "run-1", "version": "1", "model_uri": "runs:/run-1/model"}
+
+    def load_latest(self) -> dict[str, Any] | None:
+        return self.registered
+
+
+async def test_nonblocking_health_answers_while_train_runs() -> None:
+    """/health must be served while a slow /train is still in flight (event loop free)."""
+    import asyncio
+
+    import httpx
+    from ml_service.config import Settings
+    from ml_service.main import create_app
+
+    app = create_app(settings=Settings(mlflow_uri="http://fake"), ops=_SlowOps())
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        train_task = asyncio.create_task(client.post("/train", json={"n_samples": 50, "epochs": 5}))
+        await asyncio.sleep(0.05)
+        health = await client.get("/health")
+        assert health.status_code == 200
+        assert not train_task.done(), "/health waited for /train: event loop was blocked"
+        train = await train_task
+        assert train.status_code == 201

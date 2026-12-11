@@ -6,6 +6,7 @@ module performs no IO; the factory wires settings and the MLflow backend.
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, status
@@ -47,7 +48,7 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
     async def health() -> dict[str, Any]:
         """Liveness + whether a model is registered. Never raises."""
         try:
-            latest = ops.load_latest()
+            latest = await asyncio.to_thread(ops.load_latest)
             return {"status": "ok", "model_registered": latest is not None}
         except Exception:
             return {"status": "degraded", "model_registered": False}
@@ -57,7 +58,9 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
         """Train on synthetic data, log the run, register the model version."""
         points = generate_synthetic_data(body.n_samples, seed=settings.seed)
         epochs = body.epochs if body.epochs is not None else settings.epochs
-        result = train_linear(points, epochs=epochs, learning_rate=settings.learning_rate)
+        result = await asyncio.to_thread(
+            train_linear, points, epochs=epochs, learning_rate=settings.learning_rate
+        )
         model = {"slope": result.slope, "intercept": result.intercept}
         params = {
             "n_samples": result.n_samples,
@@ -66,7 +69,7 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
             "seed": settings.seed,
         }
         try:
-            record = ops.log_run(params, result.losses, model)
+            record = await asyncio.to_thread(ops.log_run, params, result.losses, model)
         except Exception as exc:
             raise HTTPException(
                 status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -83,7 +86,7 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
     async def predict(body: PredictRequest) -> dict[str, Any]:
         """Predict with the latest registered model version."""
         try:
-            data = ops.load_latest()
+            data = await asyncio.to_thread(ops.load_latest)
         except Exception as exc:
             raise HTTPException(
                 status.HTTP_503_SERVICE_UNAVAILABLE,
