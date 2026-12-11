@@ -108,6 +108,7 @@ docstring-code-format = true
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests", "libs", "services"]
+pythonpath = ["."]
 addopts = "-ra --import-mode=importlib"
 
 [tool.mypy]

@@ -1,0 +1,81 @@
+"""Validate repo-owned skills: frontmatter, and that the commands they name are real.
+
+Each skill is ``skills/<name>/SKILL.md`` with frontmatter ``name`` (equal to the directory) and
+``description``. Every ``make <target>`` and every ``scripts/<path>`` it mentions must exist in
+the repo, so a skill cannot direct an agent to a command that is not there. Run with
+``python3 scripts/check_skills.py``; exit status is non-zero on any problem.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAKE_CALL = re.compile(r"\bmake ([a-z][a-z0-9_-]*)")
+SCRIPT_PATH = re.compile(r"(scripts/[A-Za-z0-9_./-]+)")
+TARGET_LINE = re.compile(r"^([A-Za-z0-9_-]+):", re.MULTILINE)
+
+
+def makefile_targets(makefile_text: str) -> set[str]:
+    return set(TARGET_LINE.findall(makefile_text))
+
+
+def _frontmatter(text: str) -> dict[str, str] | None:
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    try:
+        end = lines.index("---", 1)
+    except ValueError:
+        return None
+    fields: dict[str, str] = {}
+    for line in lines[1:end]:
+        key, sep, value = line.partition(":")
+        if sep:
+            fields[key.strip()] = value.strip()
+    return fields
+
+
+def check_skill(path: Path, targets: set[str], root: Path) -> list[str]:
+    text = path.read_text()
+    errors: list[str] = []
+    fields = _frontmatter(text)
+    if fields is None:
+        return [f"{path}: missing frontmatter"]
+    if fields.get("name") != path.parent.name:
+        errors.append(
+            f"{path}: name {fields.get('name')!r} does not match directory {path.parent.name!r}"
+        )
+    if not fields.get("description"):
+        errors.append(f"{path}: description is required")
+    for target in sorted(set(MAKE_CALL.findall(text))):
+        if target not in targets:
+            errors.append(f"{path}: references make {target}, which is not a Makefile target")
+    for script in sorted(set(SCRIPT_PATH.findall(text))):
+        if not (root / script).exists():
+            errors.append(f"{path}: references {script}, which does not exist")
+    return errors
+
+
+def check_all(skills_dir: Path, makefile_text: str, root: Path) -> list[str]:
+    targets = makefile_targets(makefile_text)
+    errors: list[str] = []
+    for path in sorted(skills_dir.glob("*/SKILL.md")):
+        errors.extend(check_skill(path, targets, root))
+    return errors
+
+
+def main() -> int:
+    errors = check_all(ROOT / "skills", (ROOT / "Makefile").read_text(), ROOT)
+    for error in errors:
+        print(f"FAIL {error}", file=sys.stderr)
+    if errors:
+        return 1
+    print("skills ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
