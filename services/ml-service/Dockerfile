@@ -25,4 +25,4 @@ ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
 COPY --from=builder --chown=app:app /app /app
 USER app
 EXPOSE 8000
-CMD ["uvicorn", "--factory", "ml_service.main:create_app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec uvicorn --factory ml_service.main:create_app --host 0.0.0.0 --port 8000 --workers ${UVICORN_WORKERS:-1} --limit-concurrency ${UVICORN_LIMIT_CONCURRENCY:-100} --timeout-graceful-shutdown ${UVICORN_GRACEFUL_SHUTDOWN_S:-20}"]
