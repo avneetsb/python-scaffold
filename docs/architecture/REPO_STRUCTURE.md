@@ -3,7 +3,7 @@
 This is the enforced directory tree. Code goes where this document says it goes;
 a service or library that deviates needs an accepted ADR.
 
-```
+```text
 python-scaffold/
 ├── .beads/                      # beads ledger (COMMITTED — source of truth for tasks)
 ├── .github/

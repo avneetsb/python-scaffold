@@ -1,0 +1,23 @@
+---
+# yamllint configuration (pi-lens triage, 2026-12-11).
+# Generated dependency manifests and vendored trees are not hand-maintained
+# sources; formatting them would invite churn (same philosophy as .prettierignore).
+# NOTE: yamllint >= 1.3x matches `ignore` entries as GITIGNORE-style globs
+# (pathspec.GitIgnoreSpec), NOT regexes — verified against installed source.
+extends: default
+
+rules:
+  line-length:
+    max: 100
+    level: warning
+
+ignore: |
+  pnpm-lock.yaml
+  uv.lock
+  .venv/
+  dist/
+  node_modules/
+  storybook-static/
+  .gitnexus/
+  .agents/skills/
+  .beads/.backup/

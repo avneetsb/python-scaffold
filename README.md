@@ -22,7 +22,7 @@ Then open the example service API docs at the Traefik route (see
 
 ## Repository layout
 
-```
+```text
 libs/        shared Python helper libraries (config, db, cache, queue, logging, http)
 services/    deployable microservices (example-service, ml-service)
 frontend/    design-system (component library + Storybook) and ui-app (React app)

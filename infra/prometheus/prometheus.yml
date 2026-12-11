@@ -3,6 +3,7 @@
 # Storage is ephemeral (the compose service mounts no data volume): the
 # scaffold treats Prometheus as a local observability aid, not a long-term
 # TSDB. Targets resolve over the compose `scaffold` network by service DNS.
+---
 global:
   scrape_interval: 15s
   evaluation_interval: 15s

@@ -5,7 +5,7 @@ working shape. The example is `example-service`; the pattern is the point.
 
 ## System overview
 
-```
+```text
                          ┌──────────────────────────────────────────────┐
                          │                  Traefik                      │
                          │        (single ingress / egress gateway)      │

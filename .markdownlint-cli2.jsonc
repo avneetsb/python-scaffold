@@ -1,0 +1,31 @@
+// markdownlint-cli2 configuration (pi-lens triage, 2026-12-11).
+// Generated/vendored paths excluded (same philosophy as .prettierignore).
+// Ignore patterns are globs matched anywhere, hence the **/ prefixes.
+{
+  "ignores": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/storybook-static/**",
+    "**/.venv/**",
+    "plan/**",
+    ".pi/**",
+    ".beads/README.md",
+    "**/.agents/skills/**",
+    "**/.claude/skills/**",
+    // Carrier files: managed beads/GitNexus blocks regenerate verbatim
+    // (bd/gitnexus tooling); their generated lines churn if hand-wrapped.
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "config": {
+    // Carrier files (AGENTS.md/CLAUDE.md) contain managed beads blocks whose
+    // structure regenerates verbatim; rules that fight that structure are off.
+    "MD013": { "line_length": 150, "code_blocks": false, "tables": false },
+    "MD024": false,
+    "MD034": false,
+    // GitHub issue/PR templates conventionally open with "## ..." sections.
+    // Templates use HTML-like <Placeholder> tags on purpose (Angular-style).
+    "MD033": false,
+    "MD041": false
+  }
+}

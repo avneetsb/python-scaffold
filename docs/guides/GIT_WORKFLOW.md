@@ -10,7 +10,7 @@
 
 [Conventional Commits](https://www.conventionalcommits.org/):
 
-```
+```text
 <type>(<scope>): <subject>
 
 <body — what & why, quoting verification evidence>

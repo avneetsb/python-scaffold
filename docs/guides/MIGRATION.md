@@ -5,7 +5,7 @@ migrations (architecture rule 5). No raw DDL outside migrations.
 
 ## Layout
 
-```
+```text
 services/example-service/
 ├── alembic.ini
 └── migrations/
