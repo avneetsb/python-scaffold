@@ -12,6 +12,7 @@ export default tseslint.config(
       "**/coverage/**",
       "**/storybook-static/**",
       "**/*.d.ts",
+      "**/.gitnexus/**",
     ],
   },
   js.configs.recommended,
