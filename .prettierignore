@@ -10,3 +10,10 @@ package-lock.json
 .coverage
 htmlcov
 .beads
+
+# Tool-generated artifacts: gitnexus index data (local-only) and its
+# generated skill mirrors. Regeneration would churn formatting; gates
+# should judge hand-written sources only.
+.gitnexus
+.agents/skills/gitnexus-*
+.claude/skills/gitnexus-*
