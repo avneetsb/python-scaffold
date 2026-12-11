@@ -174,3 +174,57 @@ def test_event_roundtrip_live_nats() -> None:
             await conn.close()
 
     asyncio.run(roundtrip())
+
+
+async def test_poison_message_ends_in_dlq_without_redelivery() -> None:
+    """Live JetStream: poison retried to max_deliver, dead-lettered once, then stops."""
+    import asyncio
+    import contextlib
+
+    import nats
+    from scaffold_queue import EventConsumer, EventProducer
+
+    url = os.environ.get("NATS_URL", "nats://localhost:4222")
+    stream = "itest-poison"
+    nc = await nats.connect(url)
+    js = nc.jetstream()
+    producer = EventProducer(js, stream=stream)
+    for name in (stream, producer.dlq_stream):
+        with contextlib.suppress(Exception):
+            await js.delete_stream(name)
+    await producer.ensure_stream()
+
+    calls = {"n": 0}
+
+    async def handler(_: bytes) -> None:
+        calls["n"] += 1
+        raise ValueError("poison payload")
+
+    consumer = EventConsumer(
+        js,
+        handler,
+        stream=stream,
+        subject=f"{stream}.>",
+        durable="itest-poison-worker",
+        max_deliver=2,
+        backoff=(0.2,),
+    )
+    try:
+        await consumer.start()
+        await producer.publish(f"{stream}.item", {"bad": True})
+        messages = 0
+        for _ in range(100):
+            messages = (await js.stream_info(producer.dlq_stream)).state.messages
+            if messages == 1:
+                break
+            await asyncio.sleep(0.1)
+        assert messages == 1, f"expected 1 dead letter, got {messages}"
+        await asyncio.sleep(1.0)
+        assert (await js.stream_info(producer.dlq_stream)).state.messages == 1
+        assert calls["n"] == 2, f"handler ran {calls['n']} times; expected max_deliver=2"
+    finally:
+        await consumer.stop()
+        for name in (stream, producer.dlq_stream):
+            with contextlib.suppress(Exception):
+                await js.delete_stream(name)
+        await nc.close()
