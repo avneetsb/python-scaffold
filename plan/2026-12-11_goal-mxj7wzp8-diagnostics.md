@@ -16,8 +16,16 @@ quoted same-session raw output (battery artifacts:
 | 7   | **Genuine finding** — coverage-audit goal-lifecycle coupling | 1 (battery stage FAIL)                          | **Fix scheduled = plan item A.** `load_enumeration()` consults archives only when NO active goal exists; new active goal shadows the archive.                         | `verify_all_rc=1` with `coverage-audit FAIL` in baseline `summary.txt`; root cause read from source this session.                                                                                                                                                                                                                                                                                                           |
 | 8   | **Genuine finding** — vacuous markdownlint gate              | 1 (harness/battery invocation)                  | **Fix scheduled = plan item F.** Bare `markdownlint-cli2` lints 0 files (no default globs); battery must invoke `"**/*.md"` and verify_all.sh lacks any mdlint stage. | `markdownlint-cli2` (no args) → `Linting: 0 files`; `grep -n markdownlint scripts/verify_all.sh` → no match; glob run → `Linting: 47 files`.                                                                                                                                                                                                                                                                                |
 
-Totals: classes 1–6 disposition all backlog entries as false-positive/config-adjudicated;
-classes 7–8 are the two genuine findings triage produced, each with a named fix item.
+Totals and counting basis: every diagnostic lens surfaced during this goal carries
+a disposition row above. Classes 1–6 are false-positive/config-adjudicated;
+classes 7–8 are the two genuine findings triage produced, both fixed (commits
+0028fa9, 340492e). The goal-time backlog was counted as 36 entries by
+session-start lens telemetry that is not persisted to disk, so the Entries
+column cannot be re-summed to 36 after the fact — per-class numbers are
+recorded where measurable. The independently re-verifiable subset is class 1:
+29 = main.py 25 + metrics.py 4 `import-not-found` rows, matching the live
+lens session cache exactly (re-checked during auditor rework). Coverage is
+therefore attested per row and by the class-1 count, not by column arithmetic.
 
 ## Addendum — class-1 re-proof during goal mxj7wzp8 execution (2026-12-11)
 
