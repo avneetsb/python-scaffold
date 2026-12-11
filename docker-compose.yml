@@ -78,7 +78,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     container_name: scaffold-redis
     # INTERNAL only: host port 6379 is occupied by a host redis-server.
     # Services reach it at redis:6379 over the scaffold network.
