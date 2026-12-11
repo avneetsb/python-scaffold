@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Verify the documentation suite.
+
+Checks, in order:
+  1. Every goal-named document exists at its declared path.
+  2. The three architecture documents exist.
+  3. Internal markdown links across the repo resolve to real files.
+
+Prints a PASS/FAIL summary and exits non-zero on any failure. This is the
+reproducible verifier cited by FINAL_REPORT.md (S5) and docs/QUALITY_REVIEW.md.
+
+Run:  python3 scripts/verify_docs.py
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# The 39 goal-named documents, mapped to their repo-relative paths.
+NAMED_DOCS: dict[str, str] = {
+    "ADR": "docs/adr/ADR.md",
+    "SPEC": "docs/SPEC.md",
+    "WIKI": "docs/wiki/WIKI.md",
+    "RFC": "docs/rfc/RFC.md",
+    "README": "README.md",
+    "CONTRIBUTION": "CONTRIBUTING.md",
+    "INSTALLATION": "docs/guides/INSTALLATION.md",
+    "USER_GUIDE": "docs/guides/USER_GUIDE.md",
+    "USAGE": "docs/guides/USAGE.md",
+    "API": "docs/API.md",
+    "CONFIGURATION": "docs/CONFIGURATION.md",
+    "TESTING": "docs/guides/TESTING.md",
+    "DEVELOPMENT": "docs/guides/DEVELOPMENT.md",
+    "MIGRATION": "docs/guides/MIGRATION.md",
+    "TROUBLESHOOTING": "docs/guides/TROUBLESHOOTING.md",
+    "STYLE_GUIDE": "docs/guides/STYLE_GUIDE.md",
+    "CODING_STANDARDS": "docs/guides/CODING_STANDARDS.md",
+    "GLOSSARY": "docs/guides/GLOSSARY.md",
+    "CHANGELOG": "CHANGELOG.md",
+    "EXTENDING": "docs/guides/EXTENDING.md",
+    "ADDING_NEW_FEATURES": "docs/guides/ADDING_NEW_FEATURES.md",
+    "CODE_OF_CONDUCT": "CODE_OF_CONDUCT.md",
+    "SECURITY": "SECURITY.md",
+    "ROADMAP": "ROADMAP.md",
+    "AUTHORS": "AUTHORS.md",
+    "LICENSE": "LICENSE",
+    "CITATION": "CITATION.md",
+    "REFERENCES": "REFERENCES.md",
+    "TOOLS_AND_TECH_STACK": "docs/TOOLS_AND_TECH_STACK.md",
+    "PR_TEMPLATE": ".github/PULL_REQUEST_TEMPLATE.md",
+    "ISSUE_TEMPLATE": ".github/ISSUE_TEMPLATE.md",
+    "BEAD_TEMPLATE": "docs/templates/BEAD_TEMPLATE.md",
+    "ADR_TEMPLATE": "docs/adr/ADR_TEMPLATE.md",
+    "RFC_TEMPLATE": "docs/rfc/RFC_TEMPLATE.md",
+    "WIKI_TEMPLATE": "docs/wiki/WIKI_TEMPLATE.md",
+    "GENERAL_TEMPLATE": "docs/templates/GENERAL_TEMPLATE.md",
+    "RELEASE_PROCESS": "docs/guides/RELEASE_PROCESS.md",
+    "CI_CD_SETUP": "docs/guides/CI_CD_SETUP.md",
+    "GIT_WORKFLOW": "docs/guides/GIT_WORKFLOW.md",
+}
+
+ARCH_DOCS: list[str] = [
+    "docs/architecture/ARCHITECTURE.md",
+    "docs/architecture/REPO_STRUCTURE.md",
+    "docs/architecture/TECH_STACK.md",
+]
+
+# Directories that are not part of the authored documentation suite.
+SKIP_DIRS = {
+    ".git",
+    ".venv",
+    "node_modules",
+    "dist",
+    "storybook-static",
+    ".pytest_cache",
+    ".pi",
+    ".beads",
+    ".agents",
+}
+
+# Markdown link/image target: [text](target) or ![alt](target).
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+
+
+def iter_md_files() -> list[Path]:
+    files: list[Path] = []
+    for path in sorted(ROOT.rglob("*.md")):
+        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+            continue
+        files.append(path)
+    return files
+
+
+def check_named() -> list[str]:
+    return [name for name, rel in NAMED_DOCS.items() if not (ROOT / rel).exists()]
+
+
+def check_arch() -> list[str]:
+    return [rel for rel in ARCH_DOCS if not (ROOT / rel).exists()]
+
+
+def check_links() -> tuple[list[str], int]:
+    broken: list[str] = []
+    scanned = 0
+    for md in iter_md_files():
+        scanned += 1
+        text = md.read_text(encoding="utf-8", errors="replace")
+        for match in LINK_RE.finditer(text):
+            target = match.group(1).strip()
+            # Drop an optional "title" and surrounding angle brackets.
+            target = target.split()[0] if target else ""
+            target = target.strip("<>")
+            if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path_part = target.split("#")[0]
+            if not path_part:
+                continue
+            resolved = (md.parent / path_part).resolve()
+            if not resolved.exists():
+                broken.append(f"{md.relative_to(ROOT)}: {target}")
+    return broken, scanned
+
+
+def main() -> int:
+    missing_named = check_named()
+    missing_arch = check_arch()
+    broken, scanned = check_links()
+
+    ok_named = len(NAMED_DOCS) - len(missing_named)
+    ok_arch = len(ARCH_DOCS) - len(missing_arch)
+
+    print(f"Named docs:        {ok_named}/{len(NAMED_DOCS)}")
+    for name in missing_named:
+        print(f"  MISSING named: {name} -> {NAMED_DOCS[name]}")
+    print(f"Architecture docs: {ok_arch}/{len(ARCH_DOCS)}")
+    for rel in missing_arch:
+        print(f"  MISSING arch:  {rel}")
+    print(f"Markdown files scanned: {scanned}")
+    print(f"Broken internal links:  {len(broken)}")
+    for item in broken:
+        print(f"  BROKEN: {item}")
+
+    passed = not missing_named and not missing_arch and not broken
+    print(f"RESULT: {'PASS' if passed else 'FAIL'}")
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

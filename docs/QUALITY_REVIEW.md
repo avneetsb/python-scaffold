@@ -21,7 +21,7 @@
 | Build (frontend) | `pnpm build`                                   | design-system built; ui-app main bundle gzip 56.60 kB                                  |
 | OpenAPI          | `GET /api/openapi.json`                        | openapi 3.1.0, title `example-service`, 5 paths — compliant                            |
 | Compose e2e      | `docker compose ps` + smoke                    | 10/11 healthy + loki running (distroless); `api/health` ok, `ml/health` ok, SPA served |
-| Docs             | `verify_docs.py`                               | 39/39 named docs, 3/3 architecture docs, 0 broken links (50 md scanned) — PASS         |
+| Docs             | `scripts/verify_docs.py`                       | 39/39 named docs, 3/3 architecture docs, 0 broken links (50 md scanned) — PASS         |
 
 ## Performance review (per component)
 

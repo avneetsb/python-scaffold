@@ -108,10 +108,11 @@ curl http://localhost/api/openapi.json  # OpenAPI 3.1.0, 5 paths
 
 ## 4. Tests run with results
 
-| Suite                               | Command                               | Result                             |
-| ----------------------------------- | ------------------------------------- | ---------------------------------- |
-| Python (unit + integration)         | `uv run pytest`                       | **71 passed, 0 failed, 6 skipped** |
-| Frontend (vitest + testing-library) | `pnpm --filter @scaffold/ui-app test` | **8 passed**                       |
+| Suite                                            | Command                                      | Result                             |
+| ------------------------------------------------ | -------------------------------------------- | ---------------------------------- |
+| Python (unit + integration)                      | `uv run pytest`                              | **71 passed, 0 failed, 6 skipped** |
+| Frontend (vitest + testing-library)              | `pnpm --filter @scaffold/ui-app test`        | **8 passed**                       |
+| Design-system kernels (vitest + testing-library) | `pnpm --filter @scaffold/design-system test` | **10 passed**                      |
 
 Integration tests run against real postgres/redis/nats through Docker Compose.
 The full gate matrix (lint, format, types, build, OpenAPI, compose, docs) is in
@@ -120,8 +121,8 @@ The full gate matrix (lint, format, types, build, OpenAPI, compose, docs) is in
 ## 5. Documentation created
 
 All 39 goal-named documents exist, plus the 3 architecture docs and the quality
-review — verified by `verify_docs.py`: **39/39 named docs, 3/3 architecture
-docs, 0 broken links across 51 markdown files, RESULT PASS.**
+review — verified by the committed `scripts/verify_docs.py`: **39/39 named docs,
+3/3 architecture docs, 0 broken links across 50 markdown files, RESULT PASS.**
 
 - Root meta-docs: README, LICENSE (MIT), CHANGELOG, CONTRIBUTING,
   CODE_OF_CONDUCT, SECURITY, ROADMAP, AUTHORS, CITATION, REFERENCES.
@@ -160,9 +161,13 @@ docs, 0 broken links across 51 markdown files, RESULT PASS.**
 
 - **Kernels are exported but not yet composed by catalog components.** The
   chart/control kernel layer (`src/components/kernels/`) is type-checked,
-  lint-clean, and bundled into the package, but the 209 catalog components
-  remain generated scaffold surfaces; wiring kernels into the catalog is future
-  work, and the kernels have no individual unit tests or Storybook stories yet.
+  lint-clean, bundled into the package, and covered by 10 render/interaction
+  unit tests (`pnpm --filter @scaffold/design-system test`). The 209 catalog
+  components remain generated scaffold surfaces; wiring kernels into the catalog
+  is future work. The kernels carry no individual Storybook stories because they
+  are an internal implementation layer (chart engine + control primitives)
+  consumed by the catalog components and apps — the user-facing documentation
+  surface is the 209 enumerated components, each with autodocs stories.
 
 ## 7. Completion status
 
