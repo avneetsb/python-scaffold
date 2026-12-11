@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-DOCKERFILE = Path(__file__).resolve().parents[1] / "Dockerfile"
+DOCKERFILE = Path(__file__).resolve().parents[3] / "infra" / "docker" / "python-service.Dockerfile"
 
 
 def _cmd() -> str:
