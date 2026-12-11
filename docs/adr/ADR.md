@@ -22,6 +22,9 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0001 | License: MIT                                      | Accepted |
 | 0002 | Metrics: Prometheus + Grafana                     | Accepted |
 | 0003 | Image pinning: runtime digests + exact build tags | Accepted |
+| 0004 | Authority matrix: battery as single gate source   | Accepted |
+| 0005 | SDLC stage map lives in a dedicated guide         | Accepted |
+| 0006 | Image strategy: non-root lean multi-stage runtime | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -87,6 +90,144 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
   dependabot bumps (CI rebuilds prove the lockfile-governed app layers).
   Compose refs get longer; readability is preserved by the tag beside each
   digest. Stack composition is unchanged — pinning form only.
+
+## ADR-0004 — Verification authority matrix: battery as single gate source
+
+- **Status:** Accepted
+- **Date:** 2026-12-11
+- **Deciders:** avbindra (operator direction; recorded during goal
+  mxj7wzp8 hardening)
+- **Beads:** goal mxj7wzp8 tasks t9-sdlc/t10-adrs; plan items F/G/H
+  (`plan/2026-12-11_goal-mxj7wzp8-hardening.md`)
+
+**Context:** The repo guidelines claim every rule is enforced by a named
+gate, but authorities had drifted apart: yamllint, zizmor, actionlint,
+shellcheck, markdownlint, pip-audit, pnpm audit, and the Storybook build
+were configured or claimed yet not wired into `scripts/verify_all.sh` or
+`.github/workflows/ci.yml`, and the CI header asserted a single source of
+truth it did not honor. Reproducibility requires local and CI to run
+identical stages so a green battery predicts a green pipeline.
+
+**Options considered:** (A) CI-only gates — no local burden, but red CI
+without local reproduction and no pre-flight path; (B) battery-only — one
+command locally, but no PR enforcement and regressions reach main;
+(C) battery as the single definition with CI mirroring it stage-for-stage —
+one edit point, green-local ≈ green-CI, every stage independently
+quotable; costs a five-job CI yaml surface plus explicit placement rules
+for stages that cannot run everywhere.
+
+**Decision:** Option C. `scripts/verify_all.sh` defines all 18 offline
+stages and the CI jobs (`python`, `frontend`, `authorities`, `docs`,
+`integration`) invoke the same commands; the parity table lives in
+`docs/guides/SDLC.md`. Placement rules: `coverage-audit` is local-only
+(it reads `.pi/goals` harness state, which is not committed by design);
+`clean-export-check.sh` stays on demand (it rebuilds every image; ~37 s
+warm-cache measured); the integration tier runs behind `RUN_INTEGRATION=1`
+locally and the compose-stack CI job remotely. Tool versions are pinned to
+match local and CI: yamllint 1.38.0 and zizmor 1.33.1 via
+`uv run --no-project --with` (PyPI latest == Homebrew, verified
+2026-12-11); actionlint v1.7.12 official release binary (immutable tag,
+amd64); shellcheck runner-provided (local equivalent 0.12.0, both clean);
+markdownlint-cli2 a root devDependency resolved from `pnpm-lock.yaml`;
+pip-audit via ephemeral `uv --with` where the exit code governs
+(unpublished workspace members print "Dependency not found" by design);
+pnpm audit gated at `--audit-level=high`. mypy is scoped to
+`libs/*/src services/*/src`: a package-wide run collides on duplicate bare
+conftest module names across service test dirs. Formatter precedence:
+where prettier and a markdown/YAML linter disagree about formatting,
+prettier (the CI-enforced formatter) wins, and every suppression carries
+written rationale in config (e.g. the yamllint `comments` rule disabled in
+`.yamllint.yaml`). Supply-chain freshness companion: dependabot cooldown
+`default-days: 7` on every updater ecosystem; security updates are never
+delayed by cooldown (zizmor `dependabot-cooldown` enforces the minimum).
+
+**Consequences:** Adding or renaming a gate happens in exactly one place
+and both surfaces stay honest because the parity table is audited by the
+docs stage. The CI authorities job carries explicit version pins — a bump
+requires re-verifying the local/CI version match and updating the comment.
+Local-only and on-demand stages are not PR-blocking; their triggers are
+documented in SDLC.md so nobody assumes coverage that is not there. mypy's
+scope excludes test-dir conftests; whole-package typechecking would need
+per-service mypy config or unique conftest names.
+
+## ADR-0005 — SDLC stage map lives in a dedicated guide
+
+- **Status:** Accepted
+- **Date:** 2026-12-11
+- **Deciders:** avbindra (operator direction; recorded during goal
+  mxj7wzp8 hardening)
+- **Beads:** goal mxj7wzp8 task t9-sdlc; plan item G (deviation recorded
+  in the plan's execution log)
+
+**Context:** Plan item G directed defining the five SDLC stages
+(plan/implement/verify/review/record) "in `docs/QUALITY_REVIEW.md`
+(extend existing)". Delivery found that QUALITY_REVIEW.md is a
+point-in-time gate-results artifact for epic `scaffold-xjx.9`; grafting a
+living process spec onto it would mix a measured record with a procedure,
+and the repo layout convention places process docs under `docs/guides/`.
+
+**Options considered:** (A) extend QUALITY_REVIEW.md as planned — matches
+the plan wording, but conflates artifact and spec in a file whose value is
+its dated measurements; (B) dedicated `docs/guides/SDLC.md` — matches the
+docs-layout convention, gives the stage map one canonical home whose
+existence is verifier-enforced; costs a recorded deviation plus
+cross-links so the documents cannot drift silently.
+
+**Decision:** Option B. `docs/guides/SDLC.md` canonically defines the five
+stages with tools, artifacts, and enforcing gate each, plus the
+battery↔CI parity table and closed-loop rules. It is registered as the
+40th NAMED_DOC in `scripts/verify_docs.py` and cross-linked from
+QUALITY_REVIEW.md (enforcement mechanisms) and DEVELOPMENT.md (quality
+gates). The deviation from item G's wording is recorded in the plan's
+execution log rather than edited away.
+
+**Consequences:** Stage changes land in one file; the docs verifier fails
+if SDLC.md disappears or its links break. QUALITY_REVIEW.md keeps its role
+as the measured-results artifact. Future process documentation follows the
+same pattern: a `docs/guides/` page registered in NAMED_DOCS.
+
+## ADR-0006 — Container image strategy: non-root lean multi-stage runtime
+
+- **Status:** Accepted
+- **Date:** 2026-12-11
+- **Deciders:** avbindra (operator direction; recorded during goal
+  mxj7wzp8 hardening)
+- **Beads:** goal mxj7wzp8 task t7-determinism (commit 915d332); recorded
+  here per plan item H ("image strategy")
+
+**Context:** Pre-hardening images were single-stage, ran as root, used
+floating base tags, and carried build toolchains into the runtime layer
+(measured 2.11 GB for ml-service, 496 MB for example-service). The
+determinism goal requires bit-identical rebuilds on any machine; the
+security posture requires no root runtime; and the port surface must be
+explicit for the compose network and Traefik routing.
+
+**Options considered:** (A) status quo — simplest Dockerfiles, but root
+runtime, mutable bases, no documented port surface, and bloated layers;
+(B) fully distroless runtime for every service — smallest attack surface,
+but it strips the debugging ergonomics this scaffold exists to teach and
+complicates the uv-based Python flows; (C) multi-stage builds with
+non-root runtimes on exact-tag slim/alpine bases, explicit EXPOSE ports,
+and size treated as an observable measured per build.
+
+**Decision:** Option C. Both Python services use
+`FROM python:3.12.16-slim AS builder` → slim runtime with a dedicated
+non-root account (`useradd -r -g app -u 10001 app`, `USER app`) and
+`EXPOSE 8000`. Both frontend images use `FROM node:22.24.0-alpine AS
+build` → `nginx:1.31.11-alpine` runtime running as `USER nginx`,
+listening on the unprivileged port 8080 (`EXPOSE 8080`, matching
+`nginx.conf`). Base tags are exact per ADR-0003; runtime refs in compose
+carry digest pins. Measured after hardening (docker images, 2026-12-11):
+example-service 307 MB, ml-service 1.1 GB, design-system 111 MB, ui-app
+103 MB — the ml-service weight is the MLflow dependency of the skeleton,
+accepted until a real model replaces it.
+
+**Consequences:** Containers run as non-root on unprivileged ports;
+compose healthchecks and Traefik probes are unaffected (HTTP-level).
+Image size regressions become visible in every clean-export proof instead
+of invisible. The ml-service footprint stays large by documented choice
+(MLflow in the skeleton); shrinking it belongs to the real-model work, not
+to this strategy.
 
 ## Process
 
