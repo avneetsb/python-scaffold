@@ -31,6 +31,7 @@ dev = [
     "aiosqlite>=0.20",
     "ml-service",
     "workflow-service",
+    "import-linter>=2.17",
 ]
 
 [tool.uv]
@@ -118,3 +119,24 @@ warn_unused_ignores = true
 warn_redundant_casts = true
 warn_unreachable = true
 no_implicit_optional = true
+
+[tool.importlinter]
+root_packages = [
+    "scaffold_agent", "scaffold_cache", "scaffold_config", "scaffold_core", "scaffold_db",
+    "scaffold_http", "scaffold_logging", "scaffold_queue", "scaffold_service",
+    "example_service", "ml_service", "workflow_service",
+]
+
+[[tool.importlinter.contracts]]
+name = "Shared libs never import services"
+type = "forbidden"
+source_modules = [
+    "scaffold_agent", "scaffold_cache", "scaffold_config", "scaffold_core", "scaffold_db",
+    "scaffold_http", "scaffold_logging", "scaffold_queue", "scaffold_service",
+]
+forbidden_modules = ["example_service", "ml_service", "workflow_service"]
+
+[[tool.importlinter.contracts]]
+name = "Services are independent of each other"
+type = "independence"
+modules = ["example_service", "ml_service", "workflow_service"]

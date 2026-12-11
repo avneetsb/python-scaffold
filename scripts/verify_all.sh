@@ -31,6 +31,8 @@ add() {
 add "ruff-check" "ruff check ."
 add "ruff-format" "ruff format --check ."
 add "pytest-unit" "uv run pytest"
+# Architecture contracts from pyproject [tool.importlinter] (scaffold-ogp.7.1.3).
+add "import-linter" "uv run lint-imports"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "uv run mypy libs/*/src services/*/src"
