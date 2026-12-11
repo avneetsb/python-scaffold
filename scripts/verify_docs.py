@@ -155,6 +155,35 @@ def check_llms() -> tuple[list[str], int]:
     return broken, total
 
 
+SPEC_SECTIONS = (
+    "Problem",
+    "Users",
+    "Outcomes",
+    "Non-goals",
+    "Acceptance scenarios",
+    "NFR budgets",
+    "Risks",
+    "Open questions with defaults",
+)
+GIVEN_WHEN_THEN = re.compile(r"\*\*Given\*\*.*\*\*When\*\*.*\*\*Then\*\*", re.DOTALL)
+
+
+def check_specs(root: Path) -> list[str]:
+    """Each spec in docs/specs has every required section, and its acceptance scenarios are
+    Given/When/Then. The specs index (README.md) is not a spec and is not checked."""
+    problems: list[str] = []
+    for path in sorted((root / "docs" / "specs").glob("*.md")):
+        if path.name == "README.md":
+            continue
+        text = path.read_text(encoding="utf-8")
+        for section in SPEC_SECTIONS:
+            if f"## {section}" not in text:
+                problems.append(f"{path.relative_to(root)}: missing section '{section}'")
+        if "## Acceptance scenarios" in text and not GIVEN_WHEN_THEN.search(text):
+            problems.append(f"{path.relative_to(root)}: acceptance scenarios need Given/When/Then")
+    return problems
+
+
 README = "README.md"
 
 
@@ -210,6 +239,7 @@ def main() -> int:
     llms_broken, llms_total = check_llms()
     llms_ok = llms_total - len(llms_broken)
     dangling = check_reachable()
+    spec_problems = check_specs(ROOT)
 
     ok_named = len(NAMED_DOCS) - len(missing_named)
     ok_arch = len(ARCH_DOCS) - len(missing_arch)
@@ -229,6 +259,9 @@ def main() -> int:
     for item in llms_broken:
         print(f"  BROKEN llms:   {item}")
     print(f"Dangling documents (not reachable from {README}): {len(dangling)}")
+    print(f"Spec section problems: {len(spec_problems)}")
+    for item in spec_problems:
+        print(f"  SPEC: {item}")
     for item in dangling:
         print(f"  DANGLING: {item}")
     passed = (
@@ -237,6 +270,7 @@ def main() -> int:
         and not broken
         and not llms_broken
         and not dangling
+        and not spec_problems
     )
     print(f"RESULT: {'PASS' if passed else 'FAIL'}")
     return 0 if passed else 1
