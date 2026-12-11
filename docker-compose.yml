@@ -246,7 +246,6 @@ services:
         SERVICE: example-service
         APP_FACTORY: example_service.main:create_app
         PRE_START: alembic -c /app/services/example-service/alembic.ini upgrade head
-    container_name: scaffold-example-service
     environment:
       POSTGRES_HOST: postgres
       POSTGRES_USER: ${POSTGRES_USER:-scaffold}
@@ -294,7 +293,6 @@ services:
       args:
         SERVICE: ml-service
         APP_FACTORY: ml_service.main:create_app
-    container_name: scaffold-ml-service
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
       ML_EXPERIMENT: ml-service-demo
@@ -333,7 +331,6 @@ services:
       args:
         SERVICE: example-service
         APP_FACTORY: example_service.main:create_app
-    container_name: scaffold-example-worker
     # Same image as the API, but runs the consumer loop only: no HTTP, no migrations.
     command: ["python", "-m", "example_service.worker"]
     environment:
@@ -360,7 +357,6 @@ services:
     build:
       context: .
       dockerfile: frontend/ui-app/Dockerfile
-    container_name: scaffold-ui-app
     labels:
       - traefik.enable=true
       - traefik.http.routers.ui.rule=PathPrefix(`/`)

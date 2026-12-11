@@ -1,0 +1,34 @@
+"""Application services are scalable: no fixed container names, no fixed host ports.
+
+Infrastructure services (postgres, redis, nats, ...) keep their names; app services are
+reached through Traefik, so `docker compose up --scale <app>=N` must work for them.
+"""
+
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+COMPOSE = Path(__file__).resolve().parents[1] / "docker-compose.yml"
+APP_SERVICES = {"example-service", "example-worker", "ml-service", "ui-app"}
+
+
+def _services() -> dict[str, dict[str, Any]]:
+    data = yaml.safe_load(COMPOSE.read_text())
+    return data["services"]
+
+
+def test_app_services_have_no_container_name() -> None:
+    services = _services()
+    named = [name for name in APP_SERVICES if "container_name" in services[name]]
+    assert named == [], f"app services still pin container_name: {named}"
+
+
+def test_app_services_publish_no_fixed_host_ports() -> None:
+    services = _services()
+    published = []
+    for name in APP_SERVICES:
+        for port in services[name].get("ports", []) or []:
+            if isinstance(port, str) and ":" in port:
+                published.append(f"{name}:{port}")
+    assert published == [], f"app services publish fixed host ports: {published}"
