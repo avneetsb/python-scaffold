@@ -6,12 +6,14 @@ speaking ``POST {base_url}/chat/completions``. The endpoint is configured by
 cloud provider is an environment change, not a code change.
 
 Chat completions is a POST and therefore is never retried by HttpClient, so a
-retry can never repeat a completion the server already billed.
+retry can never repeat a completion the server already billed. Streaming uses
+the same pooled client directly and is parsed from Server-Sent Events.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+import json
+from collections.abc import AsyncGenerator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -21,10 +23,15 @@ from scaffold_http.client import HttpClient, create_pooled_client
 
 _REQUIRED_ENV = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")
 _DEFAULT_POOL = PoolConfig(name="llm", max_size=10)
+_DONE = "[DONE]"
 
 
 class LLMSettingsError(ValueError):
     """Raised when a required LLM setting is missing from the environment."""
+
+
+class LLMStreamError(RuntimeError):
+    """Raised when the server reports an error in the middle of a stream."""
 
 
 @dataclass(frozen=True)
@@ -54,6 +61,14 @@ class ChatResult:
     total_tokens: int
 
 
+@dataclass(frozen=True)
+class StreamDelta:
+    """One typed piece of a streamed completion. ``text`` may be empty on the final event."""
+
+    text: str
+    finish_reason: str | None = None
+
+
 class LLMClient:
     """Async chat-completions client. Use as one instance per process."""
 
@@ -68,11 +83,18 @@ class LLMClient:
         kwargs: dict[str, Any] = {}
         if transport is not None:
             kwargs["transport"] = transport
-        self._http = HttpClient(create_pooled_client(pool, **kwargs))
+        self._raw = create_pooled_client(pool, **kwargs)
+        self._http = HttpClient(self._raw)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str], **kwargs: Any) -> LLMClient:
         return cls(LLMSettings.from_env(env), **kwargs)
+
+    def _endpoint(self) -> str:
+        return f"{self._settings.base_url.rstrip('/')}/chat/completions"
+
+    def _headers(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self._settings.api_key}"}
 
     async def chat(
         self,
@@ -85,14 +107,74 @@ class LLMClient:
             "messages": list(messages),
             **options,
         }
-        url = f"{self._settings.base_url.rstrip('/')}/chat/completions"
-        headers = {"Authorization": f"Bearer {self._settings.api_key}"}
-        response = await self._http.post_json(url, payload, headers=headers)
+        response = await self._http.post_json(self._endpoint(), payload, headers=self._headers())
         response.raise_for_status()
         return _parse_chat(response.json())
 
+    async def chat_stream(
+        self,
+        messages: Sequence[Mapping[str, Any]],
+        **options: Any,
+    ) -> AsyncGenerator[StreamDelta, None]:
+        """Yield typed deltas as the server streams them.
+
+        Ends at ``data: [DONE]``. A server error event raises LLMStreamError.
+        Closing the iterator early closes the HTTP response.
+        """
+        payload: dict[str, Any] = {
+            "model": self._settings.model,
+            "messages": list(messages),
+            "stream": True,
+            **options,
+        }
+        async with self._raw.stream(
+            "POST", self._endpoint(), json=payload, headers=self._headers()
+        ) as response:
+            response.raise_for_status()
+            async for line in response.aiter_lines():
+                data = _sse_data(line)
+                if data is None:
+                    continue
+                if data == _DONE:
+                    return
+                event = _decode_event(data)
+                if "error" in event:
+                    raise LLMStreamError(_error_message(event["error"]))
+                for choice in event.get("choices") or []:
+                    delta = choice.get("delta") or {}
+                    content = delta.get("content") or ""
+                    finish = choice.get("finish_reason")
+                    if content or finish:
+                        yield StreamDelta(text=content, finish_reason=finish)
+
     async def aclose(self) -> None:
-        await self._http.aclose()
+        await self._raw.aclose()
+
+
+def _sse_data(line: str) -> str | None:
+    """The payload of one SSE ``data:`` line, or None for comments, blanks and other fields."""
+    if not line or line.startswith(":"):
+        return None
+    if line.startswith("data:"):
+        return line[len("data:") :].strip()
+    return None
+
+
+def _decode_event(data: str) -> Mapping[str, Any]:
+    """Decode one SSE JSON payload; a malformed payload is a stream error, not a raw ValueError."""
+    try:
+        decoded = json.loads(data)
+    except json.JSONDecodeError as exc:
+        raise LLMStreamError(f"malformed stream event: {exc.msg}") from exc
+    if not isinstance(decoded, Mapping):
+        raise LLMStreamError("stream event is not a JSON object")
+    return decoded
+
+
+def _error_message(error: Any) -> str:
+    if isinstance(error, Mapping):
+        return str(error.get("message") or error)
+    return str(error)
 
 
 def _parse_chat(body: Mapping[str, Any]) -> ChatResult:
