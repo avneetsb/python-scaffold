@@ -31,8 +31,10 @@ weighted mix across its proving surfaces: pooled-DB health reads, cache-aside
 item lists, item creates (uuid-unique names), NATS event ingest, and
 TimescaleDB metric inserts. Prerequisite: `make up` with a healthy stack.
 
-    make load-test                                   # default: 10 users, 5/s spawn, 60s
-    LOAD_USERS=50 LOAD_DURATION=300s make load-test  # heavier profile
+```bash
+make load-test                                   # default: 10 users, 5/s spawn, 60s
+LOAD_USERS=50 LOAD_DURATION=300s make load-test  # heavier profile
+```
 
 Every run writes nearest-rank p50/p95/p99/max/count per endpoint plus an
 aggregate to `~/.agents/verification/load/<UTC timestamp>/` (`report.json` +
