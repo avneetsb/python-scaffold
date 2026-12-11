@@ -88,3 +88,27 @@ async def test_nonblocking_health_answers_while_train_runs() -> None:
         assert not train_task.done(), "/health waited for /train: event loop was blocked"
         train = await train_task
         assert train.status_code == 201
+
+
+def test_model_cache_avoids_registry_roundtrip_per_predict(client: Any, ops: Any) -> None:
+    """Repeated /predict within the TTL window reads the registry at most once."""
+    client.post("/train", json={"n_samples": 50, "epochs": 20})
+    calls = {"n": 0}
+    original = ops.load_latest
+
+    def counting() -> Any:
+        calls["n"] += 1
+        return original()
+
+    ops.load_latest = counting
+    for x in (1.0, 2.0, 3.0):
+        assert client.post("/predict", json={"x": x}).status_code == 200
+    assert calls["n"] <= 1
+
+
+def test_model_cache_invalidated_by_train(client: Any, ops: Any) -> None:
+    """A new /train clears the cache so the next /predict serves the new version."""
+    client.post("/train", json={"n_samples": 50, "epochs": 20})
+    assert client.post("/predict", json={"x": 1.0}).json()["model_version"] == "1"
+    client.post("/train", json={"n_samples": 50, "epochs": 20})
+    assert client.post("/predict", json={"x": 1.0}).json()["model_version"] == "2"

@@ -21,6 +21,9 @@ class Settings:
     epochs: int = 50
     learning_rate: float = 0.01
     seed: int = 7
+    # Seconds the latest registered model is served from memory before the
+    # registry is consulted again. /train invalidates the cache immediately.
+    model_ttl_s: float = 30.0
 
 
 def load_settings() -> Settings:
@@ -32,4 +35,5 @@ def load_settings() -> Settings:
         epochs=int(_env("ML_EPOCHS", "50")),
         learning_rate=float(_env("ML_LEARNING_RATE", "0.01")),
         seed=int(_env("ML_SEED", "7")),
+        model_ttl_s=float(_env("ML_MODEL_TTL_S", "30")),
     )

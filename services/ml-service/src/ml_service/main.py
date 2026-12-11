@@ -2,11 +2,17 @@
 
 Run with: ``uvicorn --factory ml_service.main:create_app`` — importing this
 module performs no IO; the factory wires settings and the MLflow backend.
+
+Blocking MLflow and training calls run in worker threads (``asyncio.to_thread``)
+so the event loop keeps serving ``/health`` and ``/predict`` while ``/train``
+is in flight. The latest registered model is cached in memory for
+``settings.model_ttl_s`` seconds; ``/train`` invalidates the cache.
 """
 
 from __future__ import annotations
 
 import asyncio
+import time
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, status
@@ -44,11 +50,29 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
     app.state.settings = settings
     app.state.ops = ops
 
+    # Latest-model cache. Only touched from the event loop thread, so no lock is
+    # needed; the registry read itself runs in a worker thread.
+    cache: dict[str, Any] = {"model": None, "expires": 0.0}
+
+    def invalidate_model_cache() -> None:
+        cache["model"] = None
+        cache["expires"] = 0.0
+
+    async def latest_model() -> dict[str, Any] | None:
+        """Return the latest registered model, consulting the registry at most once per TTL."""
+        now = time.monotonic()
+        if cache["expires"] > now:
+            return cache["model"]
+        data = await asyncio.to_thread(ops.load_latest)
+        cache["model"] = data
+        cache["expires"] = now + settings.model_ttl_s
+        return data
+
     @app.get("/health")
     async def health() -> dict[str, Any]:
         """Liveness + whether a model is registered. Never raises."""
         try:
-            latest = await asyncio.to_thread(ops.load_latest)
+            latest = await latest_model()
             return {"status": "ok", "model_registered": latest is not None}
         except Exception:
             return {"status": "degraded", "model_registered": False}
@@ -75,6 +99,8 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
                 status.HTTP_503_SERVICE_UNAVAILABLE,
                 f"MLflow unavailable: {exc}",
             ) from exc
+        # A new version was registered: drop the cached latest model immediately.
+        invalidate_model_cache()
         return {
             "run_id": record["run_id"],
             "model_name": settings.model_name,
@@ -86,7 +112,7 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
     async def predict(body: PredictRequest) -> dict[str, Any]:
         """Predict with the latest registered model version."""
         try:
-            data = await asyncio.to_thread(ops.load_latest)
+            data = await latest_model()
         except Exception as exc:
             raise HTTPException(
                 status.HTTP_503_SERVICE_UNAVAILABLE,
