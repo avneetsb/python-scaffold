@@ -1,0 +1,63 @@
+# Minimal CI enforcement for the scaffold gates (scaffold-lxf).
+# Mirrors the offline stages of `make verify` (scripts/verify_all.sh) so CI and
+# the local battery cannot drift apart in what they check. Integration tests
+# (RUN_INTEGRATION=1) and the component coverage audit stay LOCAL-only by
+# design: the former needs the live compose stack, the latter reads
+# .pi/goals/ which is gitignored.
+name: CI
+permissions:
+  contents: read # least privilege: CI only reads the repo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - name: Sync workspace dependencies
+        run: uv sync --frozen
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Ruff format check
+        run: uv run ruff format --check .
+      - name: Pytest (integration auto-skips without RUN_INTEGRATION=1)
+        run: uv run pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: ESLint
+        run: pnpm lint
+      - name: Prettier
+        run: pnpm format:check
+      - name: Typecheck design-system
+        run: pnpm --filter @scaffold/design-system typecheck
+      - name: Typecheck ui-app
+        run: pnpm --filter @scaffold/ui-app typecheck
+      - name: Vitest design-system
+        run: pnpm --filter @scaffold/design-system test
+      - name: Vitest ui-app
+        run: pnpm --filter @scaffold/ui-app test
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Docs verifier
+        run: python3 scripts/verify_docs.py
