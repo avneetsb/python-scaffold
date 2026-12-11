@@ -9,6 +9,11 @@ from collections.abc import Awaitable, Callable, Sequence
 from typing import Any, Protocol
 
 from nats.js import JetStreamContext
+from scaffold_core.correlation import (
+    CORRELATION_HEADER,
+    bind_correlation_id,
+    is_valid_correlation_id,
+)
 
 EventHandler = Callable[[bytes], Awaitable[None]]
 
@@ -146,13 +151,22 @@ class EventConsumer:
         except Exception:
             return None
 
+    async def _run_handler(self, msg: Any) -> None:
+        """Run the handler with the message's correlation id bound, when it carries one."""
+        cid = _correlation_of(msg)
+        if cid is None:
+            await self._handler(msg.data)
+            return
+        with bind_correlation_id(cid):
+            await self._handler(msg.data)
+
     async def _handle(self, msg: Any, sem: asyncio.Semaphore) -> None:
         msg_id = self._message_id(msg) if self._dedupe is not None else None
         try:
             if msg_id is not None and self._dedupe is not None and self._dedupe.seen(msg_id):
                 await msg.ack()
                 return
-            await self._handler(msg.data)
+            await self._run_handler(msg)
             if msg_id is not None and self._dedupe is not None:
                 self._dedupe.mark(msg_id)
             await msg.ack()
@@ -198,3 +212,14 @@ class EventConsumer:
         if self._sub is not None:
             await self._sub.unsubscribe()
             self._sub = None
+
+
+def _correlation_of(msg: Any) -> str | None:
+    headers = getattr(msg, "headers", None)
+    if not headers:
+        return None
+    value = headers.get(CORRELATION_HEADER)
+    if value is None:
+        return None
+    candidate = str(value)
+    return candidate if is_valid_correlation_id(candidate) else None

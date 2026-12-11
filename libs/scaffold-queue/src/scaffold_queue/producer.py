@@ -6,6 +6,7 @@ import json
 from typing import Any
 
 from nats.js import JetStreamContext
+from scaffold_core.correlation import CORRELATION_HEADER, current_correlation_id
 from scaffold_core.types import JSONValue
 
 
@@ -42,7 +43,11 @@ class EventProducer:
     async def publish(self, subject: str, payload: dict[str, JSONValue]) -> int:
         """Publish ``payload`` as JSON; returns the stream sequence number."""
         data = json.dumps(payload, sort_keys=True).encode()
-        ack = await self._js.publish(subject, data)
+        cid = current_correlation_id()
+        if cid is None:
+            ack = await self._js.publish(subject, data)
+        else:
+            ack = await self._js.publish(subject, data, headers={CORRELATION_HEADER: cid})
         return int(ack.seq)
 
 
