@@ -27,6 +27,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0006 | Image strategy: non-root lean multi-stage runtime | Accepted |
 | 0007 | LLM gateway: thin OpenAI-compatible client        | Accepted |
 | 0008 | Workflow engine: in-house Postgres + JetStream    | Accepted |
+| 0009 | Secrets: OpenBao wired via startup overlay        | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -310,6 +311,48 @@ in-house engine is the decision.
 for observability (ADR-0010). Bespoke-engine complexity is the accepted
 cost, bounded by the module cap and property tests; the triggers above make
 the exit explicit instead of gradual.
+
+## ADR-0009 — Secrets: OpenBao wired via startup overlay
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Deciders:** avbindra (agent-executed class R decision under goal
+  mxjdb3nj, plan `plan/2026-12-12_agentic-scaffold.md`)
+- **Beads:** scaffold-ogp.1.1.3 (decision d_secrets); consumed by
+  scaffold-ogp.3.1.2 (scaffold-service settings loader)
+
+**Context:** The stack lists OpenBao as the secrets component, but the
+wiring is dead code: `libs/scaffold-config`'s `OpenBaoClient` has no caller
+in any service (verified 2026-12-12: grep over services/*/src finds only
+example-service `config.py` storing `openbao_addr`/`openbao_mount` env
+fields, never invoking the client), and compose runs
+`openbao/openbao:2.7.3` with `-dev` (auto-init, in-memory storage, fixed
+root token) so nothing persists across restarts. Two sources of truth for
+"where secrets live": env vars (real) and OpenBao (aspirational).
+
+**Options considered:** (A) drop the OpenBao container and use `.env` /
+compose `environment` only — honest about today's reality and one fewer
+container, but loses the secrets-store function the stack declares and
+gives prod deployment nowhere to put real credentials; (B) wire OpenBao as
+an explicit startup overlay in the shared settings loader — the component
+earns its place, dev stays zero-friction, prod gets a real store; (C) keep
+the status quo — rejected: dead code plus an in-memory "store" is worse
+than either alternative.
+
+**Decision:** Option B. `scaffold-service`'s typed settings loader applies
+an optional OpenBao overlay at startup: env first, then KV v2 secrets from
+`OPENBAO_ADDR`/token override declared keys when the overlay is enabled.
+Dev keeps `-dev` mode (in-memory, seeded by `scripts/openbao-init.sh`);
+the prod compose override (P8) switches OpenBao to file storage with a
+persisted volume. Services never call `OpenBaoClient` directly — the
+overlay is the single integration point.
+
+**Consequences:** The secrets component becomes real without changing any
+service's local workflow (env still works standalone; overlay is opt-in per
+service via settings). P8's prod profile inherits a persistent secrets
+store instead of inventing one. Cost: one more startup step to test, and
+the overlay must fail closed (missing OpenBao in prod profile = refusal to
+start, not silent env fallback).
 
 ## Process
 
