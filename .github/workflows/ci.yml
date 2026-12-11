@@ -106,13 +106,21 @@ jobs:
         run: docker compose up -d postgres redis nats
       - name: Wait for services healthy
         run: |
+          # Failure-tolerant probes: GH runners execute run: blocks under
+          # `bash -e`, so a failing exec/test inside $() or a bare
+          # `[ ... ] && ok` would kill the loop on the first negative probe
+          # (root cause of run 48815778768 exit 2). Hence || true + if/fi.
           for i in $(seq 1 36); do
             pg=no; rd=no; nt=no
-            pgout=$(docker compose exec -T postgres pg_isready -U scaffold)
-            grep -q accepting <<< "$pgout" && pg=ok
-            pong=$(docker compose exec -T redis redis-cli ping 2>/dev/null)
-            [ "$pong" = "PONG" ] && rd=ok
-            bash -c '</dev/tcp/localhost/4222' 2>/dev/null && nt=ok
+            pgout=$(docker compose exec -T postgres pg_isready \
+              -U scaffold 2>/dev/null || true)
+            if grep -q accepting <<< "$pgout"; then pg=ok; fi
+            pong=$(docker compose exec -T redis redis-cli ping \
+              2>/dev/null || true)
+            if [ "$pong" = "PONG" ]; then rd=ok; fi
+            if bash -c '</dev/tcp/localhost/4222' 2>/dev/null; then
+              nt=ok
+            fi
             if [ "$pg" = ok ] && [ "$rd" = ok ] && [ "$nt" = ok ]; then
               echo "all healthy after $((i * 5))s"; exit 0
             fi
