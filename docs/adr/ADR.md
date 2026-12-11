@@ -20,6 +20,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | ADR  | Title        | Status   |
 | ---- | ------------ | -------- |
 | 0001 | License: MIT | Accepted |
+| 0002 | Metrics: Prometheus + Grafana | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -30,6 +31,23 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
   with reuse. Recorded as beads decision `scaffold-xjx.11`.
 - **Consequences:** Anyone may use, modify, and distribute the scaffold with
   attribution. See [LICENSE](../../LICENSE).
+
+
+## ADR-0002 — Metrics: Prometheus + Grafana
+
+- **Status:** Accepted
+- **Context:** The scaffold proved logs (Loki + Grafana) but had no metrics
+  function. Application development on the scaffold should get
+  request-rate/latency observability without per-service boilerplate.
+- **Decision:** example-service exposes `GET /metrics` via `prometheus-client`
+  (request count by method/route/status, latency histogram, build info);
+  `prom/prometheus:v3.17.0` scrapes it over the compose network with
+  ephemeral storage; Grafana remains the single visualization surface through
+  a provisioned `prometheus` datasource. Recorded as beads task `scaffold-c1m`.
+- **Consequences:** One new component (Prometheus) joins the fixed stack and
+  is registered in TECH_STACK.md. New services adopt the same
+  `example_service.metrics` pattern. Scraping stays local-only: no long-term
+  TSDB commitment.
 
 ## Process
 

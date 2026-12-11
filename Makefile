@@ -53,6 +53,11 @@ logs:
 ps:
 	docker compose ps
 
+metrics:
+	@echo "Prometheus UI:   http://localhost:9090/graph"
+	@echo "Grafana dashboard: http://localhost:3000/d/scaffold-example-service"
+	@echo "Raw scrape:      docker compose exec prometheus wget -qO- http://example-service:8000/metrics | head -20"
+
 clean:
 	find . -type d -name __pycache__ -not -path './.git/*' -exec rm -rf {} + 2>/dev/null || true
 	rm -rf .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage

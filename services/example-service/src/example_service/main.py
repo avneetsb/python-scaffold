@@ -16,6 +16,7 @@ from scaffold_logging import LokiHandler
 from example_service import api, errors
 from example_service.config import Settings, load_settings
 from example_service.deps import AppState, build_state
+from example_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
 
 
 def configure_logging(settings: Settings) -> None:
@@ -58,9 +59,13 @@ def create_app(state: AppState | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.app_state = state
+    app.add_middleware(MetricsMiddleware)
     errors.register_error_handlers(app)
     app.include_router(api.health_router)
     app.include_router(api.items_router)
     app.include_router(api.events_router)
     app.include_router(api.metrics_router)
+    # Registered after the domain routers: exact-path matching keeps the
+    # business API's /metrics/samples routes while this serves the scrape.
+    app.add_api_route(METRICS_PATH, metrics_response, include_in_schema=False)
     return app

@@ -186,6 +186,24 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    container_name: scaffold-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:9090/-/healthy >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.18.1
     container_name: scaffold-mlflow
