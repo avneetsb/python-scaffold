@@ -1,0 +1,57 @@
+---
+# Dependabot version updates (scaffold-e9a).
+# Ecosystem support verified 2026-12-11 via fetched docs:
+#  - uv: https://docs.astral.sh/uv/guides/integration/dependabot/ ("Dependabot
+#    supports updating uv.lock files") + GitHub supported-ecosystems table
+#    (row: uv -> `uv`, v0.11). Some uv use cases still broken upstream:
+#    astral-sh/uv#2512.
+#  - npm: dependabot-core npm_and_yarn lockfile parser includes pnpm-lock.yaml
+#    (DEFAULT_LOCKFILES); updater supports lockfileVersion 9.x — this repo's
+#    lockfile is 9.0 (verified by grep). Ecosystem table: "npm/pnpm/yarn ->
+#    npm, package.json + lockfiles".
+#  - github-actions: keeps action refs fresh; repo pins full SHAs with "# vN"
+#    comments, which dependabot reads as the current version.
+# Cooldown syntax per fetched dependabot-yml-reference; per-semver-class keys
+# apply to npm/uv only (github-actions unsupported — zizmor rule ecosystem
+# table mirroring docs.github.com configuration-of-cooldown). default-days 7
+# exceeds Dependabot's blanket 3-day implicit cooldown (changelog 2026-07-14)
+# and satisfies zizmor's dependabot-cooldown minimum. Security updates are
+# never delayed by cooldown.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    labels:
+      - "dependencies"
+      - "ci"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+      day: "monday"
+  - package-ecosystem: "npm"
+    # root workspace: package.json + pnpm-lock.yaml (lockfileVersion 9.0)
+    directory: "/"
+    labels:
+      - "dependencies"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    schedule:
+      interval: "weekly"
+      day: "monday"
+  - package-ecosystem: "uv"
+    # uv workspace root: pyproject.toml + uv.lock
+    directory: "/"
+    labels:
+      - "dependencies"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    schedule:
+      interval: "weekly"
+      day: "monday"
