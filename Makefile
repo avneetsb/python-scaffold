@@ -101,6 +101,9 @@ verify-full:
 eval:
 	uv run python tests/evals/run_evals.py
 
+agent-context:
+	python3 scripts/agent_context.py
+
 hooks:
 	@git config core.hooksPath scripts/hooks && chmod +x scripts/hooks/* && echo 'hooks: core.hooksPath=scripts/hooks'
 
