@@ -39,6 +39,12 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Build design-system
+        # ui-app's tsc resolves @scaffold/design-system via exports.types ->
+        # ./dist/index.d.ts (build artifact). Fresh checkouts have no dist/,
+        # so the library must be built before any typecheck/test step
+        # (root cause of red runs 48792821464 et al., bead scaffold-s3d).
+        run: pnpm --filter @scaffold/design-system build
       - name: ESLint
         run: pnpm lint
       - name: Prettier
