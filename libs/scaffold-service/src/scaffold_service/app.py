@@ -16,6 +16,7 @@ from fastapi import APIRouter, FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from scaffold_core import ScaffoldError
 
+from scaffold_service.correlation import CorrelationMiddleware
 from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
 
 logger = logging.getLogger("scaffold_service.app")
@@ -49,6 +50,7 @@ def create_service_app(
 
     app = FastAPI(title=title, version=version, description=description, lifespan=lifespan)
     app.add_middleware(MetricsMiddleware)
+    app.add_middleware(CorrelationMiddleware)
 
     @app.exception_handler(ScaffoldError)
     async def scaffold_error_handler(request: Request, exc: ScaffoldError) -> JSONResponse:

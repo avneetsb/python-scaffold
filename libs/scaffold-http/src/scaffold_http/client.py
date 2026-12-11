@@ -13,6 +13,7 @@ from collections.abc import Awaitable, Callable
 from typing import Any
 
 import httpx
+from scaffold_core.correlation import CORRELATION_HEADER, current_correlation_id
 from scaffold_core.pooling import PoolConfig
 
 # Methods safe to repeat without changing the outcome (RFC 9110 section 9.2.2).
@@ -77,6 +78,12 @@ class HttpClient:
         return self._rng() * ceiling
 
     async def _request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        cid = current_correlation_id()
+        if cid is not None:
+            headers = httpx.Headers(kwargs.get("headers") or {})
+            if CORRELATION_HEADER not in headers:
+                headers[CORRELATION_HEADER] = cid
+            kwargs["headers"] = headers
         retryable = method.upper() in IDEMPOTENT_METHODS
         attempt = 0
         while True:
