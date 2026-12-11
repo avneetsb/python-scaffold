@@ -241,7 +241,11 @@ services:
   example-service:
     build:
       context: .
-      dockerfile: services/example-service/Dockerfile
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: example-service
+        APP_FACTORY: example_service.main:create_app
+        PRE_START: alembic -c /app/services/example-service/alembic.ini upgrade head
     container_name: scaffold-example-service
     environment:
       POSTGRES_HOST: postgres
@@ -286,7 +290,10 @@ services:
   ml-service:
     build:
       context: .
-      dockerfile: services/ml-service/Dockerfile
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: ml-service
+        APP_FACTORY: ml_service.main:create_app
     container_name: scaffold-ml-service
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
@@ -322,7 +329,10 @@ services:
   example-worker:
     build:
       context: .
-      dockerfile: services/example-service/Dockerfile
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: example-service
+        APP_FACTORY: example_service.main:create_app
     container_name: scaffold-example-worker
     # Same image as the API, but runs the consumer loop only: no HTTP, no migrations.
     command: ["python", "-m", "example_service.worker"]
