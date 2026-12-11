@@ -37,6 +37,8 @@ add "import-linter" "uv run lint-imports"
 add "bead-lint" "python3 scripts/bead_lint.py --open"
 # Coverage ratchet: no package below its committed baseline (scaffold-ogp.7.1.2).
 add "coverage-ratchet" "python3 scripts/check_coverage.py"
+# Generated API clients are not stale against the committed snapshots (scaffold-ogp.8.2.2).
+add "gen-api-check" "bash scripts/gen_api_check.sh"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "uv run mypy libs/*/src services/*/src"

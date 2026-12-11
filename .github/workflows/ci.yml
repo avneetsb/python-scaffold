@@ -90,6 +90,9 @@ jobs:
       - name: UI bundle budget (size-limit)
         # Gzip budget for the app bundle; the limits live in frontend/ui-app/package.json (scaffold-ogp.8.1.2).
         run: pnpm --filter @scaffold/ui-app build && pnpm --filter @scaffold/ui-app size
+      - name: Generated API clients are fresh
+        # Fails on a stale committed client (scaffold-ogp.8.2.2).
+        run: bash scripts/gen_api_check.sh
       - name: Dependency audit
         # Hard gate since scaffold-jga: any high+ advisory fails CI.
         # Residual dev-only moderates live in the storybook transitive chain
