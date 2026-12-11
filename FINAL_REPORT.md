@@ -60,8 +60,11 @@ Top-level layout (verified via `ls`):
 ### Frontend
 
 - `frontend/design-system` — design tokens (CSS custom properties + TS),
-  primitives, a comprehensive component catalog, style language, color
-  guidelines, and Storybook docs.
+  primitives, a comprehensive 209-component catalog, style language, color
+  guidelines, and Storybook docs. Also exports a kernel layer
+  (`src/components/kernels/`): a real data-driven SVG chart engine (33 chart
+  types) and accessible control kernels (toggle/switch/checkbox/radio/rating/
+  slider/stepper/segmented/button-group), available for composition.
 - `frontend/ui-app` — React 18 + Vite + Tailwind SPA consuming the design
   system; production main bundle gzip 56.60 kB.
 
@@ -154,6 +157,12 @@ docs, 0 broken links across 51 markdown files, RESULT PASS.**
 - **Beads ledger is a passive export.** `.beads/issues.jsonl` is committed for
   portability; the Dolt store (`.beads/dolt/`) is the source of truth and was not
   pushed (no push authority in this session).
+
+- **Kernels are exported but not yet composed by catalog components.** The
+  chart/control kernel layer (`src/components/kernels/`) is type-checked,
+  lint-clean, and bundled into the package, but the 209 catalog components
+  remain generated scaffold surfaces; wiring kernels into the catalog is future
+  work, and the kernels have no individual unit tests or Storybook stories yet.
 
 ## 7. Completion status
 

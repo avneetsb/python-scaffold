@@ -1,4 +1,10 @@
-import type { ButtonHTMLAttributes, ElementType, InputHTMLAttributes, ReactNode } from "react";
+import type {
+  ButtonHTMLAttributes,
+  CSSProperties,
+  ElementType,
+  InputHTMLAttributes,
+  ReactNode,
+} from "react";
 
 export type PrimitiveVariant = "primary" | "secondary" | "ghost" | "danger";
 export type PrimitiveSize = "sm" | "md" | "lg";
@@ -59,6 +65,7 @@ export interface TextProps {
   weight?: "regular" | "medium" | "semibold" | "bold";
   tone?: "default" | "muted" | "subtle" | "brand" | "danger";
   className?: string;
+  style?: CSSProperties;
   children?: ReactNode;
 }
 
@@ -69,6 +76,7 @@ export function Text({
   weight = "regular",
   tone = "default",
   className,
+  style,
   children,
 }: TextProps) {
   const Tag: ElementType = as ?? "p";
@@ -81,5 +89,9 @@ export function Text({
   ]
     .filter(Boolean)
     .join(" ");
-  return <Tag className={classes}>{children}</Tag>;
+  return (
+    <Tag className={classes} style={style}>
+      {children}
+    </Tag>
+  );
 }
