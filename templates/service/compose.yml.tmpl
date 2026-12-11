@@ -1,19 +1,33 @@
+# {{service}} service. Included from the root docker-compose.yml.
+# Infrastructure ordering (postgres, nats, redis) is declared in the root file, because
+# an included file cannot depend on services defined outside it.
+services:
   {{service}}:
     build:
-      context: .
+      context: ../..
       dockerfile: infra/docker/python-service.Dockerfile
       args:
         SERVICE: {{service}}
         APP_FACTORY: {{pkg}}.main:create_app
     container_name: scaffold-{{service}}
     environment:
-      POSTGRES_HOST: postgres
       REDIS_URL: redis://redis:6379/0
       NATS_URL: nats://nats:4222
       SERVICE_SCHEMA: {{pkg}}
+      LOG_LEVEL: INFO
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.{{pkg}}.rule=PathPrefix(`/{{service}}`)
+      - traefik.http.routers.{{pkg}}.service={{pkg}}
+      - traefik.http.services.{{pkg}}.loadbalancer.server.port=8000
+      - traefik.http.middlewares.{{pkg}}-strip.stripprefix.prefixes=/{{service}}
+      - traefik.http.routers.{{pkg}}.middlewares={{pkg}}-strip
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/health/live')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
     networks:
       - scaffold
-    depends_on:
-      postgres:
-        condition: service_healthy
     restart: unless-stopped

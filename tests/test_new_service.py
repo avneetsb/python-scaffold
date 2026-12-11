@@ -65,3 +65,30 @@ def test_new_service_rejects_bad_name(tmp_path: Path) -> None:
     gen = _load_generator()
     with pytest.raises(ValueError):
         gen.generate("Bad Name!", root=tmp_path, lock=False)
+
+
+def test_new_service_compose_valid(tmp_path: Path) -> None:
+    """Generated compose: included from the root file, Traefik-routed, healthchecked."""
+    import yaml
+
+    gen = _load_generator()
+    root = tmp_path / "repo"
+    (root / "services").mkdir(parents=True)
+    (root / "pyproject.toml").write_text(
+        '[dependency-groups]\ndev = [\n    "scaffold-core",\n]\n\n'
+        "[tool.uv.sources]\nscaffold-core = { workspace = true }\n"
+    )
+    (root / "docker-compose.yml").write_text("name: scaffold\nservices: {}\n")
+
+    out = gen.generate("widget-api", root=root, lock=False)
+
+    root_compose = yaml.safe_load((root / "docker-compose.yml").read_text())
+    includes = root_compose.get("include", [])
+    assert "services/widget-api/compose.yml" in includes
+
+    svc = yaml.safe_load((out / "compose.yml").read_text())
+    service = svc["services"]["widget-api"]
+    labels = service["labels"]
+    assert "traefik.enable=true" in labels
+    assert any("PathPrefix(`/widget-api`)" in label for label in labels)
+    assert "/health/live" in " ".join(service["healthcheck"]["test"])

@@ -15,6 +15,7 @@ dev = [
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
     "mypy>=1.13",
+    "types-pyyaml>=6.0",
     # Workspace libs (installed editable so `uv run pytest` resolves them).
     "scaffold-core",
     "scaffold-service",

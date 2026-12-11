@@ -62,6 +62,24 @@ def _register(root: Path, name: str) -> None:
     path.write_text("".join(lines))
 
 
+def _include_compose(root: Path, name: str) -> None:
+    """Add services/<name>/compose.yml to the root compose `include:` list (idempotent)."""
+    path = root / "docker-compose.yml"
+    entry = f"  - services/{name}/compose.yml"
+    text = path.read_text() if path.exists() else "name: scaffold\nservices: {}\n"
+    if entry in text:
+        return
+    lines = text.splitlines(keepends=True)
+    if any(ln.rstrip() == "include:" for ln in lines):
+        at = next(i for i, ln in enumerate(lines) if ln.rstrip() == "include:") + 1
+        lines.insert(at, entry + "\n")
+    else:
+        if lines and not lines[-1].endswith("\n"):
+            lines.append("\n")
+        lines.append("include:\n" + entry + "\n")
+    path.write_text("".join(lines))
+
+
 def generate(name: str, *, root: Path = REPO_ROOT, lock: bool = True) -> Path:
     """Render the service into ``root/services/<name>`` and register it in the workspace."""
     if not _NAME.fullmatch(name):
@@ -72,6 +90,7 @@ def generate(name: str, *, root: Path = REPO_ROOT, lock: bool = True) -> Path:
         raise FileExistsError(f"{out} already exists")
     _render_tree(out, name, pkg)
     _register(root, name)
+    _include_compose(root, name)
     if lock:
         uv = shutil.which("uv")
         if uv is None:
