@@ -4,20 +4,27 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 from nats.js import JetStreamContext
 
 EventHandler = Callable[[bytes], Awaitable[None]]
 
+# Redelivery delays in seconds, indexed by attempt number (1-based, clamped to the
+# last entry). Chosen so a transient failure recovers quickly while a persistent
+# one stops hammering the handler well before max_deliver is reached.
+DEFAULT_BACKOFF: tuple[float, ...] = (1.0, 2.0, 5.0, 10.0, 30.0)
+
 
 class EventConsumer:
     """Subscribes to a JetStream subject and dispatches to a bounded worker pool.
 
-    At-least-once: a message is acked only after the handler returns; a handler
-    exception naks the message so JetStream redelivers it. Concurrency is
-    bounded by ``max_workers`` — pool sizes are configured, never implicit.
+    At-least-once: a message is acked only after the handler returns. A handler
+    exception naks the message with a backoff delay so JetStream redelivers it
+    later. Once a message has been delivered ``max_deliver`` times it is
+    terminated (no further redelivery). Concurrency is bounded by ``max_workers``
+    — pool sizes and retry limits are configured, never implicit.
     """
 
     def __init__(
@@ -29,15 +36,23 @@ class EventConsumer:
         subject: str = "events.>",
         durable: str = "scaffold-worker",
         max_workers: int = 4,
+        max_deliver: int = 5,
+        backoff: Sequence[float] = DEFAULT_BACKOFF,
     ) -> None:
         if max_workers <= 0:
             raise ValueError(f"max_workers must be > 0, got {max_workers}")
+        if max_deliver <= 0:
+            raise ValueError(f"max_deliver must be > 0, got {max_deliver}")
+        if not backoff or any(delay < 0 for delay in backoff):
+            raise ValueError("backoff must be a non-empty sequence of non-negative delays")
         self._js = js
         self._handler = handler
         self._stream = stream
         self._subject = subject
         self._durable = durable
         self._max_workers = max_workers
+        self._max_deliver = max_deliver
+        self._backoff = tuple(backoff)
         self._sub: Any = None
         self._pump: asyncio.Task[None] | None = None
         self._tasks: set[asyncio.Task[None]] = set()
@@ -46,6 +61,15 @@ class EventConsumer:
     @property
     def max_workers(self) -> int:
         return self._max_workers
+
+    @property
+    def max_deliver(self) -> int:
+        return self._max_deliver
+
+    def redelivery_delay(self, attempt: int) -> float:
+        """Delay before redelivering after the given 1-based failed attempt."""
+        index = min(max(attempt, 1), len(self._backoff)) - 1
+        return self._backoff[index]
 
     async def start(self) -> None:
         """Subscribe and begin dispatching messages."""
@@ -68,7 +92,13 @@ class EventConsumer:
             await self._handler(msg.data)
             await msg.ack()
         except Exception:
-            await msg.nak()
+            # num_delivered is 1 on the first delivery; fall back to 1 when the
+            # transport does not expose metadata.
+            attempt = int(getattr(getattr(msg, "metadata", None), "num_delivered", 1))
+            if attempt >= self._max_deliver:
+                await msg.term()
+            else:
+                await msg.nak(delay=self.redelivery_delay(attempt))
         finally:
             sem.release()
 

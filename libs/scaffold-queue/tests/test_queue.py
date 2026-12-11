@@ -16,7 +16,7 @@ class FakeMsg:
     async def ack(self) -> None:
         self.acked = True
 
-    async def nak(self) -> None:
+    async def nak(self, delay: float | None = None) -> None:
         self.nacked = True
 
 
@@ -149,3 +149,52 @@ async def test_producer_ensures_stream_when_missing() -> None:
     producer = EventProducer(cast(Any, js))
     await producer.ensure_stream()
     assert js.streams == ["events"]
+
+
+class _BackoffMsg:
+    """Fake JetStream message recording ack/nak/term with the delivery count."""
+
+    def __init__(self, num_delivered: int) -> None:
+        from types import SimpleNamespace
+
+        self.data = b"payload"
+        self.metadata = SimpleNamespace(num_delivered=num_delivered)
+        self.acked = False
+        self.naks: list[float | None] = []
+        self.terms = 0
+
+    async def ack(self) -> None:
+        self.acked = True
+
+    async def nak(self, delay: float | None = None) -> None:
+        self.naks.append(delay)
+
+    async def term(self) -> None:
+        self.terms += 1
+
+
+async def test_backoff_redelivers_with_growing_delay_until_max_deliver() -> None:
+    """A failing handler is naked with backoff delays, then terminated at max_deliver."""
+
+    from scaffold_queue.consumer import EventConsumer
+
+    async def boom(_: bytes) -> None:
+        raise RuntimeError("handler failure")
+
+    consumer = EventConsumer(
+        js=None,  # type: ignore[arg-type]
+        handler=boom,
+        max_deliver=3,
+        backoff=(1.0, 2.0, 4.0),
+    )
+    sem = asyncio.Semaphore(1)
+    msgs = [_BackoffMsg(n) for n in (1, 2, 3)]
+    for msg in msgs:
+        await sem.acquire()
+        await consumer._handle(msg, sem)  # type: ignore[arg-type]
+
+    assert msgs[0].naks == [1.0]
+    assert msgs[1].naks == [2.0]
+    assert msgs[2].naks == []
+    assert msgs[2].terms == 1
+    assert all(not m.acked for m in msgs)
