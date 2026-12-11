@@ -129,6 +129,7 @@ This repo is configured for agentic development out of the box across
 - [CLAUDE.md](CLAUDE.md): Claude Code entry point.
 - [Copilot instructions](.github/copilot-instructions.md): GitHub Copilot entry point.
 - [Research and reuse skill](skills/research-and-reuse/SKILL.md): search existing helpers and docs before writing new code.
+- [Intake skill](skills/intake/SKILL.md): turn a one-line idea into an accepted spec in `docs/specs/`.
 - [Agent security threat model](docs/architecture/AGENT_SECURITY.md): threats, controls and residual risks for the agent runtime.
 - [llms.txt](llms.txt): machine-readable index; its links are script-checked by
   `scripts/verify_docs.py` so every entry resolves.
