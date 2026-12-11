@@ -34,6 +34,8 @@ jobs:
         run: uv run mypy libs/*/src services/*/src
       - name: Pytest (integration auto-skips without RUN_INTEGRATION=1)
         run: uv run pytest
+      - name: Coverage ratchet
+        run: uv run python scripts/check_coverage.py
       - name: Dependency audit (pip-audit)
         # Workspace members (libs/*, ml-service) are not published to PyPI and
         # print "Dependency not found" lines by design; the exit code governs

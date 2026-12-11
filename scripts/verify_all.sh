@@ -35,6 +35,8 @@ add "pytest-unit" "uv run pytest"
 add "import-linter" "uv run lint-imports"
 # Open beads carry every template field and a real DoD (scaffold-ogp.6.4.7).
 add "bead-lint" "python3 scripts/bead_lint.py --open"
+# Coverage ratchet: no package below its committed baseline (scaffold-ogp.7.1.2).
+add "coverage-ratchet" "python3 scripts/check_coverage.py"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "uv run mypy libs/*/src services/*/src"
