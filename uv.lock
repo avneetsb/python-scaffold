@@ -3691,10 +3691,14 @@ version = "0.1.0"
 source = { editable = "libs/scaffold-service" }
 dependencies = [
     { name = "scaffold-core" },
+    { name = "scaffold-logging" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "scaffold-core", editable = "libs/scaffold-core" }]
+requires-dist = [
+    { name = "scaffold-core", editable = "libs/scaffold-core" },
+    { name = "scaffold-logging", editable = "libs/scaffold-logging" },
+]
 
 [[package]]
 name = "scikit-learn"

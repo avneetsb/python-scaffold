@@ -3,7 +3,7 @@ name = "scaffold-service"
 version = "0.1.0"
 description = "Shared service foundation: settings, lifecycle, health and observability wiring for scaffold microservices."
 requires-python = ">=3.12"
-dependencies = ["scaffold-core"]
+dependencies = ["scaffold-core", "scaffold-logging"]
 
 [build-system]
 requires = ["hatchling"]
