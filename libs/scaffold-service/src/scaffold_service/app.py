@@ -1,0 +1,91 @@
+"""One factory for scaffold services: health, metrics, errors, lifespan.
+
+Readiness is pluggable: each named check is an async callable returning truthy
+when healthy. A failing check returns 503 and names itself in the body, so an
+orchestrator can see which dependency is unready without reading logs.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
+from contextlib import asynccontextmanager
+from typing import Any
+
+from fastapi import APIRouter, FastAPI, Request, status
+from fastapi.responses import JSONResponse
+from scaffold_core import ScaffoldError
+
+from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
+
+logger = logging.getLogger("scaffold_service.app")
+
+Hook = Callable[[], Awaitable[None]]
+Check = Callable[[], Awaitable[object]]
+
+
+def create_service_app(
+    *,
+    title: str,
+    version: str,
+    description: str,
+    on_startup: Sequence[Hook] = (),
+    on_shutdown: Sequence[Hook] = (),
+    readiness_checks: Mapping[str, Check] | None = None,
+    routers: Sequence[APIRouter] = (),
+) -> FastAPI:
+    """Build a FastAPI app with the standard platform endpoints and error handling."""
+    checks = dict(readiness_checks or {})
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        for hook in on_startup:
+            await hook()
+        try:
+            yield
+        finally:
+            for hook in on_shutdown:
+                await hook()
+
+    app = FastAPI(title=title, version=version, description=description, lifespan=lifespan)
+    app.add_middleware(MetricsMiddleware)
+
+    @app.exception_handler(ScaffoldError)
+    async def scaffold_error_handler(request: Request, exc: ScaffoldError) -> JSONResponse:
+        logger.exception("scaffold error on %s %s", request.method, request.url.path)
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={"error": "internal_error", "detail": "a platform error occurred"},
+        )
+
+    @app.exception_handler(Exception)
+    async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
+        logger.exception("unhandled error on %s %s", request.method, request.url.path)
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={"error": "internal_error", "detail": "unexpected server error"},
+        )
+
+    @app.get("/health/live")
+    async def live() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/health/ready")
+    async def ready() -> JSONResponse:
+        results: dict[str, str] = {}
+        for name, check in checks.items():
+            try:
+                healthy = await check()
+                results[name] = "ok" if healthy else "unhealthy"
+            except Exception as exc:
+                results[name] = f"error: {type(exc).__name__}"
+        all_ok = all(value == "ok" for value in results.values())
+        body: dict[str, Any] = {"status": "ok" if all_ok else "unready", "checks": results}
+        code = status.HTTP_200_OK if all_ok else status.HTTP_503_SERVICE_UNAVAILABLE
+        return JSONResponse(status_code=code, content=body)
+
+    for router in routers:
+        app.include_router(router)
+    # Registered after the domain routers: the bare scrape path is served here.
+    app.add_api_route(METRICS_PATH, metrics_response, include_in_schema=False)
+    return app
