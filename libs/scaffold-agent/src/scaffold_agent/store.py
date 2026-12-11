@@ -26,6 +26,8 @@ class RunStore(Protocol):
 
     async def claim_step(self, run_id: str, step: str, owner: str) -> bool: ...
 
+    async def release_step(self, run_id: str, step: str, owner: str) -> None: ...
+
     async def complete_step(
         self, run_id: str, step: str, owner: str, prompt_ref: str | None = None
     ) -> RunEvent: ...
@@ -85,6 +87,14 @@ class InMemoryRunStore:
         self._claims[key] = owner
         await self.append_event(run_id, "step.started", {"step": step})
         return True
+
+    async def release_step(self, run_id: str, step: str, owner: str) -> None:
+        self._log(run_id)
+        key = (run_id, step)
+        holder = self._claims.get(key)
+        if holder != owner:
+            raise PermissionError(f"step '{step}' is held by {holder!r}, not {owner!r}")
+        del self._claims[key]
 
     async def complete_step(
         self, run_id: str, step: str, owner: str, prompt_ref: str | None = None
