@@ -1,0 +1,19 @@
+  {{service}}:
+    build:
+      context: .
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: {{service}}
+        APP_FACTORY: {{pkg}}.main:create_app
+    container_name: scaffold-{{service}}
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_URL: redis://redis:6379/0
+      NATS_URL: nats://nats:4222
+      SERVICE_SCHEMA: {{pkg}}
+    networks:
+      - scaffold
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
