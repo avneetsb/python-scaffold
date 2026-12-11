@@ -25,6 +25,7 @@ dev = [
     "scaffold-queue",
     "scaffold-logging",
     "scaffold-http",
+    "scaffold-agent",
     # Services + test-only deps (installed editable for `uv run pytest`).
     "example-service",
     "aiosqlite>=0.20",
@@ -45,6 +46,7 @@ scaffold-cache = { workspace = true }
 scaffold-queue = { workspace = true }
 scaffold-logging = { workspace = true }
 scaffold-http = { workspace = true }
+scaffold-agent = { workspace = true }
 example-service = { workspace = true }
 ml-service = { workspace = true }
 
