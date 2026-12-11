@@ -92,3 +92,39 @@ def test_new_service_compose_valid(tmp_path: Path) -> None:
     assert "traefik.enable=true" in labels
     assert any("PathPrefix(`/widget-api`)" in label for label in labels)
     assert "/health/live" in " ".join(service["healthcheck"]["test"])
+
+
+def test_new_service_generated_passes(tmp_path: Path) -> None:
+    """A generated service is green out of the box: ruff, mypy, and its own tests."""
+    import os
+    import shutil
+    import subprocess
+
+    gen = _load_generator()
+    root = tmp_path / "repo"
+    (root / "services").mkdir(parents=True)
+    (root / "pyproject.toml").write_text(
+        '[dependency-groups]\ndev = [\n    "scaffold-core",\n]\n\n'
+        "[tool.uv.sources]\nscaffold-core = { workspace = true }\n"
+    )
+    (root / "docker-compose.yml").write_text("name: scaffold\nservices: {}\n")
+    out = gen.generate("widget-api", root=root, lock=False)
+
+    repo = Path(__file__).resolve().parents[1]
+    env = {**os.environ, "PYTHONPATH": str(out / "src")}
+
+    uv = shutil.which("uv")
+    assert uv is not None, "uv must be on PATH to run the generated-service checks"
+
+    def run(*args: str) -> subprocess.CompletedProcess[str]:
+        # S603/S607: fixed argv with the resolved uv path; the args are literals in this test.
+        return subprocess.run(  # noqa: S603
+            [uv, "run", *args], cwd=repo, env=env, capture_output=True, text=True, check=False
+        )
+
+    lint = run("ruff", "check", str(out))
+    assert lint.returncode == 0, lint.stdout + lint.stderr
+    types = run("mypy", str(out / "src" / "widget_api"))
+    assert types.returncode == 0, types.stdout + types.stderr
+    tests = run("pytest", str(out / "tests"), "-q", "-p", "no:cacheprovider")
+    assert tests.returncode == 0, tests.stdout + tests.stderr
