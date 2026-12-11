@@ -84,6 +84,13 @@ class SqlRunStore:
             )
             return tuple(parse_event(json.loads(row.body)) for row in rows)
 
+    async def list_runs(self) -> list[tuple[str, str]]:
+        async with self._sessions() as session:
+            rows = await session.execute(
+                select(RunRow.run_id, RunRow.workflow).order_by(RunRow.run_id)
+            )
+            return [(run_id, workflow) for run_id, workflow in rows.all()]
+
     async def claim_step(self, run_id: str, step: str, owner: str) -> bool:
         async with self._sessions() as session:
             try:
