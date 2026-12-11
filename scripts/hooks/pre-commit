@@ -1,0 +1,51 @@
+#!/usr/bin/env sh
+# Repo pre-commit gate (scaffold-ogp.6.4.3). Runs the repo checks on staged content, then chains to
+# the beads pre-commit hook. Never bypass with --no-verify: a refusal is a tooling blocker to fix.
+set -u
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+fail=0
+
+# 1. Secret scan on added lines only.
+secret_hits=$(git diff --cached -U0 | grep -E '^\+[^+]' | grep -iE \
+  -e 'AKIA[0-9A-Z]{16}' \
+  -e 'BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY' \
+  -e '(password|secret|token|api[_-]?key)["'\'' ]*[:=]["'\'' ]*[A-Za-z0-9/+_-]{12,}' || true)
+if [ -n "$secret_hits" ]; then
+  echo "pre-commit: staged content matches a secret pattern; remove it and use env/config." >&2
+  fail=1
+fi
+
+# 2. Python: ruff lint and format on staged files.
+py_files=$(git diff --cached --name-only --diff-filter=ACM -- '*.py')
+if [ -n "$py_files" ]; then
+  # shellcheck disable=SC2086
+  ruff check --no-cache $py_files || fail=1
+  # shellcheck disable=SC2086
+  ruff format --check --no-cache $py_files || fail=1
+fi
+
+# 3. Prettier on staged web and markdown files, when the repo has prettier installed.
+web_files=$(git diff --cached --name-only --diff-filter=ACM -- '*.md' '*.json' '*.ts' '*.tsx' '*.js' '*.css' '*.yml' '*.yaml')
+if [ -n "$web_files" ]; then
+  if [ -x "$root/node_modules/.bin/prettier" ]; then
+    # shellcheck disable=SC2086
+    "$root/node_modules/.bin/prettier" --check $web_files >/dev/null 2>&1 || {
+      echo "pre-commit: prettier check failed on staged files (run prettier --write)." >&2
+      fail=1
+    }
+  else
+    echo "pre-commit: prettier not installed (node_modules/.bin/prettier missing); skipped." >&2
+  fi
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: blocked by repo checks." >&2
+  exit 1
+fi
+
+# 4. Chain to the beads pre-commit hook (managed by beads; not edited here).
+if [ -x "$root/.beads/hooks/pre-commit" ]; then
+  exec "$root/.beads/hooks/pre-commit" "$@"
+fi
+exit 0

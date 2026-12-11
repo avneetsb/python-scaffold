@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Pass-through to the beads pre-push hook (core.hooksPath points here; scaffold-ogp.6.4.3).
+root=$(git rev-parse --show-toplevel) || exit 0
+if [ -x "$root/.beads/hooks/pre-push" ]; then
+  exec "$root/.beads/hooks/pre-push" "$@"
+fi
+exit 0

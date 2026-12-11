@@ -1,7 +1,7 @@
 # python-scaffold — developer task runner.
 # `make help` lists targets. Python tooling is ruff; frontend tooling is eslint + prettier.
 
-.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval accept
+.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval accept hooks
 
 help:
 	@echo "Targets:"
@@ -83,6 +83,9 @@ verify-full:
 
 eval:
 	uv run python tests/evals/run_evals.py
+
+hooks:
+	@git config core.hooksPath scripts/hooks && chmod +x scripts/hooks/* && echo 'hooks: core.hooksPath=scripts/hooks'
 
 accept:
 	@[ -n "$(SPEC)" ] || (echo 'usage: make accept SPEC=<slug>' >&2; exit 2)
