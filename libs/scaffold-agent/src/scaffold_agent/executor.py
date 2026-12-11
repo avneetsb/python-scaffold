@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 
+from scaffold_agent.budget import BudgetExceededError, BudgetGuard
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import StepSpec, Workflow
 
@@ -49,7 +50,12 @@ async def _attempt(spec: StepSpec) -> str | None:
 
 
 async def run_workflow(
-    wf: Workflow, store: RunStore, run_id: str, *, owner: str
+    wf: Workflow,
+    store: RunStore,
+    run_id: str,
+    *,
+    owner: str,
+    budget: BudgetGuard | None = None,
 ) -> ExecutionResult:
     try:
         await store.events(run_id)
@@ -71,6 +77,15 @@ async def run_workflow(
         missing = [dep for dep in spec.depends_on if dep not in done]
         if missing:
             raise StepFailedError(name, f"dependency '{missing[0]}' is not complete")
+        if budget is not None:
+            try:
+                budget.check()
+            except BudgetExceededError as exc:
+                await store.append_event(
+                    run_id, "run.failed", {"error": f"budget_exceeded: {exc.kind}"}
+                )
+                raise
+            budget.record_step()
         if not await store.claim_step(run_id, name, owner):
             skipped.append(name)
             break
