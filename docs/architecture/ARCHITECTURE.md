@@ -69,6 +69,25 @@ working shape. The example is `example-service`; the pattern is the point.
    one command. No Kubernetes, no Helm.
 10. **Graceful error handling + edge cases.** Every task has logging, edge-case
     handling, graceful errors, and a performance/accuracy review.
+11. **Steps are idempotent.** Delivery is at least once, so a step that already
+    succeeded is acknowledged without running again. Enforced in
+    `libs/scaffold-agent/src/scaffold_agent/dispatch.py` (ADR-0008).
+12. **Every request and log line carries a correlation id.** The id is propagated
+    through the request and the logs so one run can be traced end to end. Enforced
+    in `libs/scaffold-service` (`correlation.py`) (ADR-0010).
+13. **Run budgets stop work before the next step.** Steps, tokens, cost and
+    wall-clock are checked before each step is claimed. Enforced in
+    `libs/scaffold-agent/src/scaffold_agent/budget.py` (ADR-0007).
+14. **Services never import each other.** Shared code goes through `libs/`. Enforced
+    mechanically by the import-linter contracts in `pyproject.toml`
+    (`[tool.importlinter]`, run by `make check` and the battery).
+15. **Services are stateless.** Durable state lives in Postgres, Redis or NATS, not
+    in process memory, so any replica can serve any request. Enforced by review and
+    by the two-replica scale proof (`make load-test`); no static check yet.
+16. **Auth and deployment stay single-user and single-host.** A single API key guards
+    domain routes (`libs/scaffold-auth`) and the production profile runs on one host
+    behind Traefik TLS (ADR-0011). Multi-tenant auth and multi-host deployment are out
+    of scope.
 
 ## Performance posture
 
