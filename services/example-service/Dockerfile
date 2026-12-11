@@ -1,5 +1,5 @@
 # example-service — FastAPI boilerplate microservice (scaffold pattern proof).
-FROM python:3.12-slim
+FROM python:3.12.16-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.11.31 /uv /usr/local/bin/uv
 

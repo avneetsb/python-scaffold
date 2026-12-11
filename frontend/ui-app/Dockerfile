@@ -1,6 +1,6 @@
 # @scaffold/ui-app — React+Vite+Tailwind SPA, served by nginx with SPA fallback.
 # Build context is the repo root (pnpm workspace).
-FROM node:22-alpine AS build
+FROM node:22.24.0-alpine AS build
 WORKDIR /app
 RUN corepack enable
 
@@ -16,7 +16,7 @@ COPY frontend/ui-app frontend/ui-app
 RUN pnpm --filter @scaffold/design-system build
 RUN CI=true pnpm --filter @scaffold/ui-app build
 
-FROM nginx:alpine
+FROM nginx:1.31.11-alpine
 COPY frontend/ui-app/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/frontend/ui-app/dist /usr/share/nginx/html
 EXPOSE 80

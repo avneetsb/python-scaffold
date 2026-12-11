@@ -1,6 +1,6 @@
 # @scaffold/design-system — Storybook documentation site (static).
 # Build context is the repo root (pnpm workspace).
-FROM node:22-alpine AS build
+FROM node:22.24.0-alpine AS build
 WORKDIR /app
 RUN corepack enable
 
@@ -13,7 +13,7 @@ RUN pnpm install --frozen-lockfile --filter @scaffold/design-system...
 COPY frontend/design-system frontend/design-system
 RUN CI=true pnpm --filter @scaffold/design-system storybook:build
 
-FROM nginx:alpine
+FROM nginx:1.31.11-alpine
 COPY --from=build /app/frontend/design-system/storybook-static /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

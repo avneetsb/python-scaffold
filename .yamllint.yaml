@@ -11,8 +11,10 @@ rules:
   # comments to a single space; yamllint's comments rule demands >=2 and the
   # two tools fight irreconcilably. Prettier owns formatting — rule disabled.
   comments: disable
+  # Digest-pinned compose refs (`repo:tag@sha256:…`, ADR-0003) run 100-140
+  # chars by construction; 150 keeps the gate meaningful while tolerating them.
   line-length:
-    max: 100
+    max: 150
     level: warning
 
 ignore: |

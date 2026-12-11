@@ -1,5 +1,5 @@
 # ml-service — training + inference skeleton with MLflow tracking.
-FROM python:3.12-slim
+FROM python:3.12.16-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.11.31 /uv /usr/local/bin/uv
 

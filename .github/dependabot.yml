@@ -55,3 +55,48 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+
+  - package-ecosystem: "docker"
+    # Build-base tags: exact patch pins per ADR-0003 (docs/adr/ADR.md). No
+    # cooldown key: per-ecosystem cooldown support for docker is unverified;
+    # revisit when dependabot documents it. Dependabot-core gained tag ->
+    # tag@sha256 rewrite output (#14071, merged 2026-02-04); hosted rollout
+    # unverified — that is the documented upgrade path for these bases.
+    directory: "/services/example-service"
+    labels:
+      - "dependencies"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+  - package-ecosystem: "docker"
+    directory: "/services/ml-service"
+    labels:
+      - "dependencies"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+  - package-ecosystem: "docker"
+    directory: "/frontend/ui-app"
+    labels:
+      - "dependencies"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+  - package-ecosystem: "docker"
+    directory: "/frontend/design-system"
+    labels:
+      - "dependencies"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+  - package-ecosystem: "docker-compose"
+    # Runtime stack: compose refs pin repo:exact-tag@sha256 (digest governs
+    # the pull; the tag stays as readable documentation — ADR-0003). The
+    # docker_compose updater handles digest-bearing values (core#15100,
+    # merged 2026-05-22). Refresh fallback: docker buildx imagetools inspect.
+    directory: "/"
+    labels:
+      - "dependencies"
+    schedule:
+      interval: "weekly"
+      day: "monday"

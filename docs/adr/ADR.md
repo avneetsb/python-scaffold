@@ -17,10 +17,11 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 
 ## Index
 
-| ADR  | Title                         | Status   |
-| ---- | ----------------------------- | -------- |
-| 0001 | License: MIT                  | Accepted |
-| 0002 | Metrics: Prometheus + Grafana | Accepted |
+| ADR  | Title                                             | Status   |
+| ---- | ------------------------------------------------- | -------- |
+| 0001 | License: MIT                                      | Accepted |
+| 0002 | Metrics: Prometheus + Grafana                     | Accepted |
+| 0003 | Image pinning: runtime digests + exact build tags | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -47,6 +48,45 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
   is registered in TECH_STACK.md. New services adopt the same
   `example_service.metrics` pattern. Scraping stays local-only: no long-term
   TSDB commitment.
+
+## ADR-0003 — Image pinning: runtime digests, exact build-base tags
+
+- **Status:** Accepted
+- **Context:** The determinism goal requires any machine to reproduce the same
+  environment. Inventory (2026-12-11, resolved against the live registry):
+  9 compose runtime refs — 7 tag-exact, 2 floating (`redis:7-alpine`,
+  `nats:2.15-alpine`); 6 Dockerfile `FROM` refs, all floating
+  (`node:22-alpine` ×2, `nginx:alpine` ×2, `python:3.12-slim` ×2); plus two
+  `COPY --from=ghcr.io/astral-sh/uv:0.11.31` refs (already exact). Zero
+  digests. GitHub Actions were already SHA-pinned; application dependencies
+  are locked via `uv.lock` / `pnpm-lock.yaml` (`--frozen` everywhere).
+- **Options considered:** (A) tag-exact everywhere + dependabot freshness —
+  leaves the runtime surface on mutable tags; (B) `@sha256` digests on every
+  ref including build bases — strongest bit-identity but opaque refs and a
+  manual refresh burden while hosted-dependabot digest output
+  (dependabot-core#14071, merged 2026-02-04) is unverified on GitHub's
+  rollout; (C) hybrid — digest-pin the runtime surface, keep build bases on
+  exact tags.
+- **Decision:** Option C. Compose runtime images pin
+  `repo:exact-tag@sha256:…` — the digest governs the pull, the tag stays as
+  human-readable documentation. Floating families resolved to concrete
+  versions: redis 7.4.12, nats 2.15.3, node 22.24.0, nginx 1.31.11, python
+  3.12.16 (each verified to exist with a matching digest via
+  `docker buildx imagetools inspect`). Dockerfile bases use exact patch tags
+  with no floating families remaining. Dependabot gains `docker` (four
+  service/frontend directories) and `docker-compose` (root) ecosystems.
+  Refresh procedure: `docker buildx imagetools inspect <repo:tag>` prints the
+  current digest — update the compose ref in the same PR as any tag bump.
+  Upgrade path: when hosted dependabot ships #14071-style rewrites, migrate
+  build bases to digests too. A bounded-judgment evaluation over this
+  inventory ranked C 0.41 / B 0.36 / A 0.24; C was chosen because it targets
+  the runtime surface the reproduction goal covers while keeping build bases
+  automatable. Recorded as beads task `scaffold-krm`.
+- **Consequences:** Any machine pulling this stack gets bit-identical runtime
+  images; residual risk is limited to exact-tag moves of build bases between
+  dependabot bumps (CI rebuilds prove the lockfile-governed app layers).
+  Compose refs get longer; readability is preserved by the tag beside each
+  digest. Stack composition is unchanged — pinning form only.
 
 ## Process
 
