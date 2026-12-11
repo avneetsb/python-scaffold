@@ -45,9 +45,7 @@ def upgrade() -> None:
         ).scalar()
         if has_timescale:
             conn.execute(
-                sa.text(
-                    "SELECT create_hypertable('metric_sample', 'time', if_not_exists => TRUE)"
-                )
+                sa.text("SELECT create_hypertable('metric_sample', 'time', if_not_exists => TRUE)")
             )
 
 
