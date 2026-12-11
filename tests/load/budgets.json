@@ -1,0 +1,6 @@
+{
+  "description": "p95 response-time budgets per endpoint, in milliseconds. Checked by tests/load/budget.py after a locust --csv run.",
+  "endpoints": {
+    "GET /api/health": {"p95_ms": 100}
+  }
+}
