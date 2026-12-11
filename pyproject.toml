@@ -110,6 +110,7 @@ asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests", "libs", "services"]
 pythonpath = ["."]
 addopts = "-ra --import-mode=importlib"
+markers = ["acceptance: a spec acceptance scenario, selected by make accept SPEC=<slug>"]
 
 [tool.mypy]
 python_version = "3.12"
