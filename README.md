@@ -123,6 +123,7 @@ This repo is configured for agentic development out of the box across
 - [AGENTS.md](AGENTS.md): canonical agent rules for pi, codex and antigravity.
 - [CLAUDE.md](CLAUDE.md): Claude Code entry point.
 - [Copilot instructions](.github/copilot-instructions.md): GitHub Copilot entry point.
+- [Agent security threat model](docs/architecture/AGENT_SECURITY.md): threats, controls and residual risks for the agent runtime.
 - [llms.txt](llms.txt): machine-readable index; its links are script-checked by
   `scripts/verify_docs.py` so every entry resolves.
 

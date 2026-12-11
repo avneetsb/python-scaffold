@@ -19,6 +19,7 @@ README.
 - [Repository structure](architecture/REPO_STRUCTURE.md): the enforced directory tree.
 - [Technology stack](architecture/TECH_STACK.md): the fixed component-per-function stack and rationale.
 - [Spike: agent memory](architecture/spikes/agent-memory.md): exploratory research on agent memory.
+- [Agent security threat model](architecture/AGENT_SECURITY.md): threats, controls and residual risks for the agent runtime.
 
 ## Guides
 
