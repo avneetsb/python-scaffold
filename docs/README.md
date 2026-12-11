@@ -57,8 +57,13 @@ Operate:
 
 - [Wiki](wiki/WIKI.md): longer-form knowledge base; [Wiki template](wiki/WIKI_TEMPLATE.md).
 
+## Specs
+
+- [Specs directory](specs/README.md): accepted specs, one file per slug.
+
 ## Templates
 
+- [Spec template](templates/SPEC_TEMPLATE.md): the canonical shape for a product idea.
 - [Bead template](templates/BEAD_TEMPLATE.md): issue shape for beads-tracked work.
 - [General template](templates/GENERAL_TEMPLATE.md): generic document shape.
 
