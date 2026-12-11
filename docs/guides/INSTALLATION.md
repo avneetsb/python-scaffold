@@ -29,6 +29,28 @@ pnpm install                # frontend workspace
 ./scripts/openbao-init.sh
 ```
 
+## Cold build from a clean checkout
+
+The whole environment rebuilds with one committed command — `docker compose
+up -d --build` — assuming no host state. That claim is proven by
+`scripts/clean-export-check.sh`: it exports `git archive HEAD` (no `.env`, no
+local files), builds every image, waits for healthchecks, and probes the
+Traefik routes; measured ~37 s with warm BuildKit cache on 2026-12-11.
+
+```bash
+# from a pristine checkout
+cp .env.example .env                    # defaults work locally
+docker compose up -d --build --wait     # THE single command: builds + healthy
+make ps                                 # every service reports healthy
+curl -s http://localhost/api/health     # example-service via Traefik
+curl -s http://localhost/ml/health      # ml-service via Traefik
+curl -s http://localhost/               # ui-app SPA served
+make verify                             # 18-stage offline quality battery
+```
+
+Editing code additionally needs the dev toolchains from Setup (`uv sync`,
+`pnpm install`, `./scripts/openbao-init.sh`); running the stack does not.
+
 ## Verify
 
 ```bash

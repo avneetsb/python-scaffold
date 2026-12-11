@@ -73,6 +73,10 @@ This repo is configured for agentic development out of the box across
 **pi, codex, claude, antigravity and copilot**. See `AGENTS.md`, `CLAUDE.md`,
 and `.github/copilot-instructions.md`.
 
+A machine-readable index for LLM agents lives at
+[`llms.txt`](llms.txt); its links are script-checked by
+`scripts/verify_docs.py` so every entry resolves.
+
 ## Documentation
 
 The enforced documentation suite lives in [`docs/`](docs/). Start with

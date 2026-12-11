@@ -87,6 +87,11 @@ SKIP_DIRS = {
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
 
+# Root machine-readable index for LLM agents (llmstxt.org convention);
+# its links are resolved here so a stale entry fails the battery.
+LLMS_TXT = "llms.txt"
+
+
 def iter_md_files() -> list[Path]:
     files: list[Path] = []
     for path in sorted(ROOT.rglob("*.md")):
@@ -126,10 +131,35 @@ def check_links() -> tuple[list[str], int]:
     return broken, scanned
 
 
+def check_llms() -> tuple[list[str], int]:
+    """Resolve every relative target linked from the root llms.txt."""
+    path = ROOT / LLMS_TXT
+    if not path.exists():
+        return [f"{LLMS_TXT}: file missing"], 0
+    text = path.read_text(encoding="utf-8", errors="replace")
+    broken: list[str] = []
+    total = 0
+    for match in LINK_RE.finditer(text):
+        target = match.group(1).strip()
+        target = target.split()[0] if target else ""
+        target = target.strip("<>")
+        if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        path_part = target.split("#")[0]
+        if not path_part:
+            continue
+        total += 1
+        if not (ROOT / path_part).exists():
+            broken.append(f"{LLMS_TXT}: {target}")
+    return broken, total
+
+
 def main() -> int:
     missing_named = check_named()
     missing_arch = check_arch()
     broken, scanned = check_links()
+    llms_broken, llms_total = check_llms()
+    llms_ok = llms_total - len(llms_broken)
 
     ok_named = len(NAMED_DOCS) - len(missing_named)
     ok_arch = len(ARCH_DOCS) - len(missing_arch)
@@ -145,7 +175,10 @@ def main() -> int:
     for item in broken:
         print(f"  BROKEN: {item}")
 
-    passed = not missing_named and not missing_arch and not broken
+    print(f"llms.txt links:      {llms_ok}/{llms_total}")
+    for item in llms_broken:
+        print(f"  BROKEN llms:   {item}")
+    passed = not missing_named and not missing_arch and not broken and not llms_broken
     print(f"RESULT: {'PASS' if passed else 'FAIL'}")
     return 0 if passed else 1
 

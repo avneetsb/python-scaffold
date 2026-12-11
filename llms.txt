@@ -1,0 +1,56 @@
+# python-scaffold
+
+> Domain-agnostic microservice platform scaffold: a Python (uv) monorepo plus
+> a pnpm frontend workspace, proven end to end by one example service
+> (FastAPI + Postgres/TimescaleDB + Redis + NATS JetStream + Loki + MLflow),
+> local-only via Docker Compose, no authentication. Rules: one component per
+> function, shared code in `libs/`, governed schema via ORM + Alembic
+> migrations, work tracked in beads (`bd`). Every gate referenced below is
+> wired into `scripts/verify_all.sh` and mirrored by CI.
+
+## Start here
+
+- [README](README.md): what the scaffold is, quick start, repository layout.
+- [Installation](docs/guides/INSTALLATION.md): prerequisites, setup, and the cold-build walkthrough from a clean checkout.
+- [Usage](docs/guides/USAGE.md): run the example service end to end.
+
+## Architecture
+
+- [Architecture overview](docs/architecture/ARCHITECTURE.md): system topology, request paths, and the enforced rules.
+- [Repository structure](docs/architecture/REPO_STRUCTURE.md): the enforced directory tree and where code lives.
+- [Technology stack](docs/architecture/TECH_STACK.md): the fixed component-per-function stack, pinned versions, and rationale.
+- [Spec](docs/SPEC.md): functional specification of the scaffolded capabilities.
+- [API](docs/API.md): the example service's API surface.
+- [Configuration](docs/CONFIGURATION.md): environment and configuration contracts.
+- [Tools and tech stack](docs/TOOLS_AND_TECH_STACK.md): toolchain inventory beyond the runtime stack.
+
+## Build and develop
+
+- [Development](docs/guides/DEVELOPMENT.md): daily loop, quality gates, and the verify battery.
+- [SDLC](docs/guides/SDLC.md): plan/implement/verify/review/record stages and battery-CI parity.
+- [Extending](docs/guides/EXTENDING.md): add shared libs, services, and frontend packages.
+- [Adding new features](docs/guides/ADDING_NEW_FEATURES.md): beads-tracked feature workflow, idea to commit.
+- [Coding standards](docs/guides/CODING_STANDARDS.md): code-level rules every component follows.
+- [Style guide](docs/guides/STYLE_GUIDE.md): prose and documentation style.
+- [Testing](docs/guides/TESTING.md): unit vs integration strategy and gates.
+- [Migration](docs/guides/MIGRATION.md): schema and data migration procedure.
+- [Glossary](docs/guides/GLOSSARY.md): domain and platform vocabulary.
+
+## Operate
+
+- [CI/CD setup](docs/guides/CI_CD_SETUP.md): pipeline jobs, branch protection, dependabot, and audits.
+- [Git workflow](docs/guides/GIT_WORKFLOW.md): branches, conventional commits, and the PR flow.
+- [Release process](docs/guides/RELEASE_PROCESS.md): versioning and release steps.
+- [User guide](docs/guides/USER_GUIDE.md): operating the stack day to day.
+- [Troubleshooting](docs/guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
+
+## Decisions and quality
+
+- [ADR index](docs/adr/ADR.md): accepted architecture decisions — license, metrics, image pinning, authority matrix, SDLC placement, image strategy.
+- [Quality review](docs/QUALITY_REVIEW.md): measured gate results and the per-component performance/accuracy review.
+- [RFC process](docs/rfc/RFC.md): proposal flow for stack and rule changes.
+
+## Agent entry points
+
+- [AGENTS.md](AGENTS.md): canonical agent rules for pi, codex, and antigravity.
+- [CLAUDE.md](CLAUDE.md): Claude Code entry point.
