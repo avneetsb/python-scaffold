@@ -3604,6 +3604,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "scaffold-core" },
     { name = "scaffold-http" },
+    { name = "scaffold-queue" },
 ]
 
 [package.metadata]
@@ -3612,6 +3613,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
     { name = "scaffold-http", editable = "libs/scaffold-http" },
+    { name = "scaffold-queue", editable = "libs/scaffold-queue" },
 ]
 
 [[package]]

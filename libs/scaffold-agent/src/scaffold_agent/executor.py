@@ -34,7 +34,7 @@ class ExecutionResult:
     skipped: tuple[str, ...]
 
 
-async def _attempt(spec: StepSpec) -> str | None:
+async def attempt_step(spec: StepSpec) -> str | None:
     """Run one step under its retry policy. Return None on success, else the last failure."""
     last = "no attempt made"
     for _ in range(spec.retries + 1):
@@ -89,7 +89,7 @@ async def run_workflow(
         if not await store.claim_step(run_id, name, owner):
             skipped.append(name)
             break
-        error = await _attempt(spec)
+        error = await attempt_step(spec)
         if error is not None:
             await store.release_step(run_id, name, owner)
             await store.append_event(
