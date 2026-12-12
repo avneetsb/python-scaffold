@@ -1,6 +1,14 @@
 import { useId, useState, type KeyboardEvent } from "react";
 
 import { stepOption } from "./combo-boxes";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "palette";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-palette-root] input { min-height: 44px; }",
+);
 
 export interface PaletteCommand {
   id: string;
@@ -72,39 +80,42 @@ export function CommandPalettes({
   }
 
   return (
-    <div role="dialog" aria-label="Command palette">
-      <input
-        role="combobox"
-        aria-label="Search commands"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
-          setActive(-1);
-        }}
-        onFocus={() => setOpen(true)}
-        onKeyDown={onKeyDown}
-      />
-      {open && matches.length > 0 ? (
-        <ul id={listId} role="listbox" aria-label="Commands">
-          {matches.map((c, i) => (
-            <li
-              key={c.id}
-              id={optionId(i)}
-              role="option"
-              aria-selected={i === active}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => run(c)}
-            >
-              {c.label}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+    <div data-palette-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <div role="dialog" aria-label="Command palette">
+        <input
+          role="combobox"
+          aria-label="Search commands"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+            setActive(-1);
+          }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={onKeyDown}
+        />
+        {open && matches.length > 0 ? (
+          <ul id={listId} role="listbox" aria-label="Commands">
+            {matches.map((c, i) => (
+              <li
+                key={c.id}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === active}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => run(c)}
+              >
+                {c.label}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }
