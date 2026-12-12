@@ -15,11 +15,10 @@ import pytest
 from scaffold_agent.approval import decide
 from scaffold_agent.executor import run_workflow
 from scaffold_agent.prompts import PromptRegistry
+from scaffold_agent.reference import PROMPTS_ROOT, build_research_and_summarize
 from scaffold_agent.ssrf import HttpFetcher
 from scaffold_agent.store import InMemoryRunStore
 from scaffold_agent.testing import FakeLLM
-
-from workflow_service.reference import PROMPTS_ROOT, build_research_and_summarize
 
 PAGE = "The quick brown fox. It jumps over the lazy dog."
 

@@ -29,8 +29,13 @@ class _Fetcher(Protocol):
     async def fetch(self, url: str) -> str: ...
 
 
+class _ChatResult(Protocol):
+    @property
+    def text(self) -> str: ...
+
+
 class _Model(Protocol):
-    async def chat(self, messages: list[dict[str, str]], **options: object) -> object: ...
+    async def chat(self, messages: list[dict[str, str]], **options: object) -> _ChatResult: ...
 
 
 def build_research_and_summarize(
@@ -52,7 +57,7 @@ def build_research_and_summarize(
         page = ctx.outputs.get("fetch") or await fetcher.fetch(url)
         prompt = prompts.load("summarize").render(content=page)
         result = await llm.chat([{"role": "user", "content": prompt}])
-        return str(getattr(result, "text"))
+        return str(result.text)
 
     @wf.step("publish", depends_on=("summarize",), requires_approval=True)
     async def publish(ctx: StepContext) -> None:

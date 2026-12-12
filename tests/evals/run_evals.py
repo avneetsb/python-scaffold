@@ -18,10 +18,10 @@ from scaffold_agent.approval import ApprovalRejectedError, decide
 from scaffold_agent.budget import Budget, BudgetExceededError, BudgetGuard
 from scaffold_agent.executor import StepFailedError, run_workflow
 from scaffold_agent.prompts import PromptRegistry
+from scaffold_agent.reference import PROMPTS_ROOT, build_research_and_summarize
 from scaffold_agent.ssrf import HttpFetcher
 from scaffold_agent.store import InMemoryRunStore
 from scaffold_agent.testing import CassetteClient
-from workflow_service.reference import PROMPTS_ROOT, build_research_and_summarize
 
 REPO = Path(__file__).resolve().parents[2]
 CASES = REPO / "tests/evals/cases"
