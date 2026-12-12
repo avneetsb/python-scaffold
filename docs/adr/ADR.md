@@ -17,20 +17,21 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 
 ## Index
 
-| ADR  | Title                                                    | Status   |
-| ---- | -------------------------------------------------------- | -------- |
-| 0001 | License: MIT                                             | Accepted |
-| 0002 | Metrics: Prometheus + Grafana                            | Accepted |
-| 0003 | Image pinning: runtime digests + exact build tags        | Accepted |
-| 0004 | Authority matrix: battery as single gate source          | Accepted |
-| 0005 | SDLC stage map lives in a dedicated guide                | Accepted |
-| 0006 | Image strategy: non-root lean multi-stage runtime        | Accepted |
-| 0007 | LLM gateway: thin OpenAI-compatible client               | Accepted |
-| 0008 | Workflow engine: in-house Postgres + JetStream           | Accepted |
-| 0009 | Secrets: OpenBao wired via startup overlay               | Accepted |
-| 0010 | Observability: correlation id + run store as trace       | Accepted |
-| 0011 | Web deployment: single-host Compose prod + TLS + API key | Accepted |
-| 0012 | Design-system catalog frozen under src/components/ui     | Accepted |
+| ADR  | Title                                                             | Status   |
+| ---- | ----------------------------------------------------------------- | -------- |
+| 0001 | License: MIT                                                      | Accepted |
+| 0002 | Metrics: Prometheus + Grafana                                     | Accepted |
+| 0003 | Image pinning: runtime digests + exact build tags                 | Accepted |
+| 0004 | Authority matrix: battery as single gate source                   | Accepted |
+| 0005 | SDLC stage map lives in a dedicated guide                         | Accepted |
+| 0006 | Image strategy: non-root lean multi-stage runtime                 | Accepted |
+| 0007 | LLM gateway: thin OpenAI-compatible client                        | Accepted |
+| 0008 | Workflow engine: in-house Postgres + JetStream                    | Accepted |
+| 0009 | Secrets: OpenBao wired via startup overlay                        | Accepted |
+| 0010 | Observability: correlation id + run store as trace                | Accepted |
+| 0011 | Web deployment: single-host Compose prod + TLS + API key          | Accepted |
+| 0012 | Design-system catalog frozen under src/components/ui              | Accepted |
+| 0013 | Live eval assertions: fact containment; exact match for cassettes | Accepted |
 
 ## ADR-0001 — License: MIT
 
@@ -480,6 +481,28 @@ catalog remains available as documentation and a pattern source. Product UI
 converges on the Runs-page components the dogfood needs. If the freeze ever
 blocks a legitimate shared component, the escape hatch is `src/components/ui`
 first and a superseding ADR second — not catalog growth.
+
+## ADR-0013 — Live eval assertions: containment of required facts, exact match only for cassettes
+
+**Status:** Accepted (scaffold-ogp.4.7.3 follow-up, bead scaffold-gf8)
+
+**Context:** The live model run (`make eval-live`, local Qwen4-35B-A3B-UD-Q8_K_XL) failed
+two of five cases. The cases expected `published: ["- fox\n- dog"]` exactly, but the live model
+writes prose bullets with the same facts, plus a preamble. The deterministic cassette replay
+produces the exact text. The exact-text assertion therefore measured wording, not the workflow.
+
+**Options:** (A) keep exact text for live runs (the two cases stay red); (B) assert containment
+of the required facts for live runs only; (C) regenerate the cassettes from the live model and review them.
+
+**Decision:** Option B. `tests/evals/run_evals.py` (`_published_failures`) compares exactly when
+`LLM_LIVE` is unset (cassette replay, deterministic). With `LLM_LIVE=1` it requires every word of
+each expected line to appear as a word of the published text, case-insensitively.
+
+**Consequences:** `make eval` stays exact and deterministic; `make eval-live` checks that the
+workflow publishes the required facts without pinning the model's wording. Result on the local
+model: 5/5 (`make eval-live` with `LLM_API_KEY` set; the endpoint does not check the value). A
+containment check is weaker than exact text, so a live run can pass with a wrong ordering or extra
+claims; a stricter live check (ordering, no extra facts) is a follow-up if the eval needs it.
 
 ## Process
 

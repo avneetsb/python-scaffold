@@ -8,3 +8,5 @@ mlflow-skinny | reviewed | same upstream as mlflow (Apache-2.0).
 mlflow-tracing | reviewed | same upstream as mlflow (Apache-2.0).
 skops | reviewed | owner decision 4A (accept). LICENSE text read in the installed 0.16.0 dist-info: MIT License, Copyright 2021 Hugging Face Inc.; transitive via mlflow.
 huey | reviewed | owner decision 4A (accept). LICENSE text read in the installed 3.5.4 dist-info: MIT License, Copyright 2017 Charles Leifer; transitive via mlflow.
+zope.event | reviewed | scaffold-ogp.b72 option A (owner decision 2026-12-12 under standing directive): LICENSE.txt read in the installed 6.2 dist-info: Zope Public License 2.1 (permissive, OSI-approved); transitive via gevent (load extra).
+zope.interface | reviewed | scaffold-ogp.b72 option A: LICENSE.txt read in the installed 8.7 dist-info: Zope Public License 2.1 (permissive, OSI-approved); transitive via gevent (load extra).

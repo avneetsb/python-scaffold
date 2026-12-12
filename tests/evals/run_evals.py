@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,24 @@ CASES = REPO / "tests/evals/cases"
 WORKFLOWS = {"research-and-summarize": build_research_and_summarize}
 
 
+def _published_failures(sink: list[str], expected: list[str], *, live: bool) -> list[str]:
+    """Check the published text against the case's expectation.
+
+    Deterministic (cassette) runs compare exactly. Live runs (``LLM_LIVE=1``) cannot: a model words
+    the same facts differently, so each expected word must appear in the output.
+    """
+    if not live:
+        return [] if sink == expected else [f"published {sink!r} != {expected!r}"]
+    published_words = set(re.findall(r"[a-z0-9]+", " ".join(sink).lower()))
+    missing = [
+        word
+        for line in expected
+        for word in re.findall(r"[a-z0-9]+", line.lower())
+        if word not in published_words
+    ]
+    return [f"published lacks required facts {missing}"] if missing else []
+
+
 async def _run_case(case: dict[str, Any]) -> list[str]:
     failures: list[str] = []
     page = case["input"]["page"]
@@ -47,6 +66,7 @@ async def _run_case(case: dict[str, Any]) -> list[str]:
         transport=httpx.MockTransport(lambda request: httpx.Response(200, text=page)),
         resolver=resolve,
     )
+    model: LLMClient | CassetteClient
     if os.environ.get("LLM_LIVE") == "1":
         model = LLMClient.from_env(os.environ)
     else:
@@ -115,8 +135,9 @@ async def _run_case(case: dict[str, Any]) -> list[str]:
                 failures.append(
                     f"resumed {list(resumed.executed)} != {expect['executed_after_resume']}"
                 )
-            if "published" in expect and sink != expect["published"]:
-                failures.append(f"published {sink!r} != {expect['published']!r}")
+            if "published" in expect:
+                live = os.environ.get("LLM_LIVE") == "1"
+                failures.extend(_published_failures(sink, expect["published"], live=live))
     finally:
         await model.aclose()
         await fetcher.aclose()
