@@ -31,7 +31,9 @@ class WorkflowUser(HttpUser):
             "workflow": WORKFLOW,
             "input": {"url": "https://example.com/load"},
         }
-        with self.client.post("/workflows/runs", json=body, name="POST /workflows/runs") as resp:
+        with self.client.post(
+            "/workflows/runs", json=body, name="POST /workflows/runs", catch_response=True
+        ) as resp:
             if resp.status_code == 201:
                 self.run_ids.append(run_id)
                 del self.run_ids[:-50]
