@@ -1,0 +1,10 @@
+# Reviewed package-specific license decisions (scaffold-ogp.7.3.5). Format: name | status | reason.
+# status "reviewed": the license text was read and accepted.
+# status "pending-owner": the license cannot be verified upstream; the owner must accept or replace it.
+kiwisolver | reviewed | free-text license file; the terms are the Modified BSD (classifier: BSD License).
+matplotlib | reviewed | free-text license agreement; PSF-based terms (classifier: Python Software Foundation License).
+mlflow | reviewed | Apache-2.0 with a Databricks copyright line in the license field.
+mlflow-skinny | reviewed | same upstream as mlflow (Apache-2.0).
+mlflow-tracing | reviewed | same upstream as mlflow (Apache-2.0).
+skops | pending-owner | transitive via mlflow; PyPI records no license. Owner decides: accept or replace.
+huey | pending-owner | transitive via mlflow; PyPI records no license. Owner decides: accept or replace.

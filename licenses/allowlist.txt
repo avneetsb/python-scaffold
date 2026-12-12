@@ -1,0 +1,26 @@
+# Licenses the workspace may depend on (scaffold-ogp.7.3.5). One SPDX-style identifier per line.
+MIT
+MIT License
+Apache-2.0
+Apache Software License
+BSD-2-Clause
+BSD-3-Clause
+BSD License
+ISC
+ISC License (ISCL)
+PSF-2.0
+Python Software Foundation License
+MPL-2.0
+Unlicense
+0BSD
+CC0-1.0
+BlueOak-1.0.0
+BSD 2-Clause License
+MIT-CMU
+MIT-0
+Python-2.0
+Mozilla Public License 2.0 (MPL 2.0)
+CC-BY-4.0
+Zlib
+OFL-1.1
+Apache 2.0
