@@ -25,7 +25,11 @@ export interface RunSummary {
 
 export interface RunsApi {
   listRuns: () => Promise<RunSummary[]>;
-  startRun: (runId: string, workflow: string) => Promise<StartedRun>;
+  startRun: (
+    runId: string,
+    workflow: string,
+    input?: Record<string, unknown>,
+  ) => Promise<StartedRun>;
   decide: (runId: string, step: string, approved: boolean) => Promise<void>;
   streamUrl: (runId: string) => string;
 }
@@ -54,6 +58,7 @@ export function pendingApproval(events: RunEvent[]): PendingApproval | null {
 export function RunsPage({ api }: { api: RunsApi }) {
   const [workflow, setWorkflow] = useState("");
   const [runId, setRunId] = useState("");
+  const [url, setUrl] = useState("");
   const [started, setStarted] = useState<StartedRun | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +85,10 @@ export function RunsPage({ api }: { api: RunsApi }) {
     setStarting(true);
     setError(null);
     try {
-      setStarted(await api.startRun(runId, workflow));
+      const input = url.trim() ? { url: url.trim() } : undefined;
+      setStarted(
+        input ? await api.startRun(runId, workflow, input) : await api.startRun(runId, workflow),
+      );
       void refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -101,6 +109,9 @@ export function RunsPage({ api }: { api: RunsApi }) {
       >
         <label>
           Workflow <input value={workflow} onChange={(e) => setWorkflow(e.target.value)} />
+        </label>
+        <label>
+          Input URL <input value={url} onChange={(e) => setUrl(e.target.value)} />
         </label>
         <label>
           Run id <input value={runId} onChange={(e) => setRunId(e.target.value)} />

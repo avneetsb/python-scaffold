@@ -81,3 +81,21 @@ describe("RunsPage", () => {
     expect(screen.getByTestId("history-old-2")).toHaveTextContent(/failed/);
   });
 });
+
+describe("RunsPage input", () => {
+  it("passes a typed URL to the run as its input", async () => {
+    const api = fakeApi();
+    render(<RunsPage api={api} />);
+    fireEvent.change(screen.getByLabelText(/workflow/i), {
+      target: { value: "research-and-summarize" },
+    });
+    fireEvent.change(screen.getByLabelText(/run id/i), { target: { value: "r-url" } });
+    fireEvent.change(screen.getByLabelText(/url/i), { target: { value: "https://example.com/a" } });
+    fireEvent.click(screen.getByRole("button", { name: /start run/i }));
+    await waitFor(() =>
+      expect(api.startRun).toHaveBeenCalledWith("r-url", "research-and-summarize", {
+        url: "https://example.com/a",
+      }),
+    );
+  });
+});
