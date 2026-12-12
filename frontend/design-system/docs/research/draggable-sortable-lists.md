@@ -25,7 +25,7 @@ W3C WCAG 2.2, Understanding reflow (read in full, 2026-12-12, https://www.w3.org
    movements). A pointer drag handle would be an addition, not a replacement, so the buttons stay the required path.
 2. Buttons at the ends are disabled, so a move cannot go past the first or last item. The rule matches moveItem, which
    returns the list unchanged at the ends.
-3. The new position is announced in a polite live region ("X is now at position N of M"), so a screen reader user hears
+3. The new position is announced in a polite live region (`<item> is now at position N of M`), so a screen reader user hears
    the result of each move.
 4. Every button is at least 44 by 44 CSS pixels (WCAG 2.2 enhanced target size).
 5. The list is an ordered list (`ol`), so the position is part of the structure.

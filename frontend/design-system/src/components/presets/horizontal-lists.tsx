@@ -19,8 +19,8 @@ export interface HorizontalListsProps {
  * items that are off screen, and items snap to the start edge. An empty row says so (ADR-0014).
  */
 export function HorizontalLists({
-  items = ["Inbox", "Sent", "Drafts", "Archive", "Trash"],
-  emptyText = "No items",
+  items = ["Inbox", "Sent", "Drafts"],
+  emptyText = "Nothing here yet",
   label = "Shortcuts",
   loading = false,
   error,

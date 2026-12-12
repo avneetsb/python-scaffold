@@ -9,8 +9,7 @@ caniuse container-query table, within the K3 budget.
 MDN scroll snap basic concepts (read in full, 2026-12-12,
 https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap/Basic_concepts):
 
-- "The scroll snap feature lets you define the snap positions where a scroll container's scrollport may end or "snap to"
-  after a scrolling operation has completed."
+- "The scroll snap feature lets you define the snap positions"
 - "Before you can define scroll snapping, you need to enable scrolling on a scroll container."
 
 MDN overflow (read in full, 2026-12-12, https://developer.mozilla.org/en-US/docs/Web/CSS/overflow):
