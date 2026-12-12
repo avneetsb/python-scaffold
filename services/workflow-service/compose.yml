@@ -16,6 +16,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://scaffold:change-me@postgres:5432/scaffold
       SERVICE_SCHEMA: workflow_service
       LOG_LEVEL: INFO
+      LLM_MODE: fake
     labels:
       - traefik.enable=true
       - traefik.http.routers.workflow_service.rule=PathPrefix(`/workflows`)
