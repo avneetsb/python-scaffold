@@ -32,3 +32,21 @@ Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report
 
 - Paginate `GET /workflows/runs` and re-measure.
 - Add a workflow p95 budget once the list endpoint is paginated.
+
+## Scale-out evidence: two example-service replicas
+
+Run: `make load-test` after `docker compose up -d --scale example-service=2 --wait`, behind
+Traefik, 899 requests, zero failures. Artifact: `/Users/avbindra/.agents/verification/load/20261211T223210Z/` (`report.json`, `summary.md`).
+
+| Endpoint                          | Count | Avg ms | p50 ms | p95 ms | p99 ms | Max ms |
+| --------------------------------- | ----- | ------ | ------ | ------ | ------ | ------ |
+| GET /api/health (GET)             | 214   | 4.8    | 4.6    | 8.2    | 11.4   | 14.5   |
+| GET /api/items (GET, cache-aside) | 303   | 4.5    | 4.2    | 8.8    | 11.9   | 16.6   |
+| POST /api/events (POST)           | 157   | 4.0    | 3.6    | 7.1    | 13.9   | 21.0   |
+| POST /api/items (POST)            | 84    | 8.7    | 9.3    | 12.1   | 19.6   | 19.6   |
+| POST /api/metrics/samples (POST)  | 141   | 7.6    | 7.8    | 11.5   | 12.5   | 19.4   |
+| AGGREGATE                         | 899   | 5.4    | 4.7    | 10.8   | 13.8   | 21.0   |
+
+Caveat recorded at closure of scaffold-ogp.5.3.3: the scale command recreated both replicas
+during that run, so the run includes an outage window. The replica count was confirmed healthy
+afterwards (two replica JSON lines). A clean rerun without the recreate is an open follow-up.
