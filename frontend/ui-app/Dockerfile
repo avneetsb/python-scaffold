@@ -2,7 +2,7 @@
 # Build context is the repo root (pnpm workspace).
 FROM node:26.13.1-alpine AS build
 WORKDIR /app
-RUN corepack enable
+RUN npm install -g pnpm@11.17.0
 
 # Workspace manifests + shared tsconfig first for layer caching.
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json ./
