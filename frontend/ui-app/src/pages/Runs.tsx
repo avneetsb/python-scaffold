@@ -7,6 +7,8 @@
 import { useEffect, useState } from "react";
 
 import { type RunStreamState, useRunStream } from "../api/useRunStream";
+import { ApprovalCard } from "../components/ApprovalCard";
+import type { RunEvent } from "../api/useRunStream";
 import { RunTimeline } from "../components/RunTimeline";
 
 export interface StartedRun {
@@ -26,6 +28,27 @@ export interface RunsApi {
   startRun: (runId: string, workflow: string) => Promise<StartedRun>;
   decide: (runId: string, step: string, approved: boolean) => Promise<void>;
   streamUrl: (runId: string) => string;
+}
+
+export interface PendingApproval {
+  step: string;
+  reason: string;
+}
+
+/** The step still waiting for an owner decision: the latest request with no later decision for it. */
+export function pendingApproval(events: RunEvent[]): PendingApproval | null {
+  let pending: PendingApproval | null = null;
+  for (const event of events) {
+    const data = event.data as { payload?: Record<string, unknown> } | null;
+    const payload: Record<string, unknown> = data?.payload ?? {};
+    const step = typeof payload.step === "string" ? payload.step : null;
+    if (event.type === "approval.requested" && step !== null) {
+      pending = { step, reason: String(payload.reason ?? "") };
+    } else if (event.type === "approval.decided" && pending !== null && pending.step === step) {
+      pending = null;
+    }
+  }
+  return pending;
 }
 
 export function RunsPage({ api }: { api: RunsApi }) {
@@ -51,6 +74,7 @@ export function RunsPage({ api }: { api: RunsApi }) {
   }, []);
 
   const stream: RunStreamState = useRunStream(started?.run_id ?? null, api.streamUrl);
+  const pending = pendingApproval(stream.events);
 
   async function start() {
     setStarting(true);
@@ -97,6 +121,13 @@ export function RunsPage({ api }: { api: RunsApi }) {
             Run <code>{started.run_id}</code> ({started.workflow}) is {started.status}.
           </p>
           <p className="text-sm text-gray-600">Stream: {stream.status}</p>
+          {pending ? (
+            <ApprovalCard
+              runId={started.run_id}
+              step={pending.step}
+              decide={(approved) => api.decide(started.run_id, pending.step, approved)}
+            />
+          ) : null}
           <RunTimeline events={stream.events} />
         </div>
       ) : (
