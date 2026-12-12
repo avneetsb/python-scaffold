@@ -57,7 +57,11 @@ class StepDispatcher:
             return
         if not await self._store.claim_step(run_id, step, self._owner):
             return
-        ctx = StepContext(run_id, completed_outputs(await self._store.events(run_id)))
+        ctx = StepContext(
+            run_id,
+            completed_outputs(await self._store.events(run_id)),
+            run_input=await self._store.run_input(run_id),
+        )
         error, output = await attempt_step(spec, ctx)
         if error is not None:
             await self._store.release_step(run_id, step, self._owner)

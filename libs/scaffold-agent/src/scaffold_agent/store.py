@@ -16,7 +16,11 @@ from scaffold_agent.events import EventLog, RunEvent, parse_event
 
 
 class RunStore(Protocol):
-    async def create_run(self, run_id: str, workflow: str) -> None: ...
+    async def create_run(
+        self, run_id: str, workflow: str, input: dict[str, Any] | None = None
+    ) -> None: ...
+
+    async def run_input(self, run_id: str) -> dict[str, Any] | None: ...
 
     async def append_event(
         self, run_id: str, type_name: str, payload: dict[str, Any]
@@ -43,6 +47,7 @@ class InMemoryRunStore:
         self._logs: dict[str, EventLog] = {}
         self._claims: dict[tuple[str, str], str] = {}
         self._done: set[tuple[str, str]] = set()
+        self._inputs: dict[str, dict[str, Any]] = {}
 
     def _log(self, run_id: str) -> EventLog:
         try:
@@ -50,9 +55,13 @@ class InMemoryRunStore:
         except KeyError as exc:
             raise KeyError(f"unknown run '{run_id}'") from exc
 
-    async def create_run(self, run_id: str, workflow: str) -> None:
+    async def create_run(
+        self, run_id: str, workflow: str, input: dict[str, Any] | None = None
+    ) -> None:
         if run_id in self._logs:
             raise ValueError(f"run '{run_id}' already exists")
+        if input is not None:
+            self._inputs[run_id] = dict(input)
         log = EventLog()
         log.append(
             parse_event(
@@ -66,6 +75,11 @@ class InMemoryRunStore:
             )
         )
         self._logs[run_id] = log
+
+    async def run_input(self, run_id: str) -> dict[str, Any] | None:
+        self._log(run_id)
+        stored = self._inputs.get(run_id)
+        return None if stored is None else dict(stored)
 
     async def append_event(self, run_id: str, type_name: str, payload: dict[str, Any]) -> RunEvent:
         log = self._log(run_id)

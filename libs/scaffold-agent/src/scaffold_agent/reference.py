@@ -49,8 +49,9 @@ def build_research_and_summarize(
     wf = Workflow(WORKFLOW_NAME)
 
     @wf.step("fetch", retries=1, timeout_seconds=30.0)
-    async def fetch() -> str:
-        return await fetcher.fetch(url)
+    async def fetch(ctx: StepContext) -> str:
+        target = str((ctx.run_input or {}).get("url") or url)
+        return await fetcher.fetch(target)
 
     @wf.step("summarize", depends_on=("fetch",), retries=1, timeout_seconds=120.0)
     async def summarize(ctx: StepContext) -> str:

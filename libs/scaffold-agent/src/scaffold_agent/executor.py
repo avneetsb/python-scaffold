@@ -39,6 +39,7 @@ class StepContext:
 
     run_id: str
     outputs: Mapping[str, str] = field(default_factory=dict)
+    run_input: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
