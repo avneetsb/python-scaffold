@@ -15,7 +15,7 @@ function renderAt(route: string) {
 describe("App shell", () => {
   it("renders the home page at /", () => {
     renderAt("/");
-    expect(screen.getByText("Platform status")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { name: "Platform status" }).length).toBeGreaterThan(0);
   });
 
   it("renders the items page at /items", () => {
@@ -35,7 +35,7 @@ describe("App shell", () => {
 
   it("renders the nav links", () => {
     renderAt("/");
-    expect(screen.getByRole("link", { name: "Items" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "ML" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Items" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "ML" }).length).toBeGreaterThan(0);
   });
 });

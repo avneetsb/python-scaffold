@@ -21,7 +21,7 @@ describe("homepage showcase coverage", () => {
       .filter(([name, value]) => isComponentExport(name, value))
       .map(([name]) => name)
       .sort();
-    const shown = new Set(SHOWCASE_COMPONENTS);
+    const shown = new Set<string>(SHOWCASE_COMPONENTS);
     const missing = exported.filter((name) => !shown.has(name));
     expect(exported.length).toBeGreaterThan(0);
     expect(missing).toEqual([]);
