@@ -66,6 +66,7 @@ def build_runs_router(
     fanout: RunFanout,
     workflows: Mapping[str, Workflow],
     start: Callable[[str, str], Awaitable[None]] | None = None,
+    resume: Callable[[str, str], Awaitable[None]] | None = None,
 ) -> APIRouter:
     router = APIRouter(prefix="/runs", tags=["runs"])
 
@@ -123,6 +124,8 @@ def build_runs_router(
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         await fanout.publish(event)
+        if body.approved and resume is not None:
+            await resume(run_id, body.step)
         return await _view(run_id)
 
     @router.get("/{run_id}/events")

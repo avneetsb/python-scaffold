@@ -40,6 +40,13 @@ def create_app() -> FastAPI:
     workflows = registry()
     jetstream: dict[str, Any] = {}
 
+    async def resume_run(run_id: str, step: str) -> None:
+        """An approved gated step is requested again so the worker runs it."""
+        js = jetstream.get("js")
+        if js is None:
+            raise RuntimeError("NATS is not attached; the approved step cannot be resumed")
+        await js.publish(STEP_SUBJECT, encode_step_request(run_id, step))
+
     async def start_run(run_id: str, workflow: str) -> None:
         """Publish each root step (no dependencies) so the worker begins the run."""
         js = jetstream.get("js")
@@ -76,7 +83,10 @@ def create_app() -> FastAPI:
         title="workflow-service",
         version="0.1.0",
         description="workflow-service: a scaffold microservice.",
-        routers=[api.router, build_runs_router(store, fanout, workflows, start=start_run)],
+        routers=[
+            api.router,
+            build_runs_router(store, fanout, workflows, start=start_run, resume=resume_run),
+        ],
     )
     app.router.lifespan_context = lifespan
     return app

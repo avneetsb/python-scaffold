@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 from collections.abc import Awaitable, Callable
 
+from scaffold_agent.approval import approval_state, request_approval
 from scaffold_agent.executor import StepContext, StepFailedError, attempt_step, completed_outputs
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import Workflow
@@ -63,6 +64,18 @@ class StepDispatcher:
         history = await self._store.events(run_id)
         if any(e.type == "step.succeeded" and e.payload.step == step for e in history):
             return
+        if spec.requires_approval:
+            status = approval_state(history, step)
+            if status == "none":
+                await request_approval(self._store, run_id, step)
+                return
+            if status == "pending":
+                return
+            if status == "rejected":
+                await self._store.append_event(
+                    run_id, "run.failed", {"error": f"approval rejected for step '{step}'"}
+                )
+                return
         if not await self._store.claim_step(run_id, step, self._owner):
             return
         ctx = StepContext(
