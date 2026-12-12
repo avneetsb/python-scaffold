@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
+
 import pytest
 
 from workflow_service.nats_bus import BusNotConnectedError, NatsCoreBus
@@ -51,3 +53,34 @@ async def test_nats_bus_subscription_unsubscribes() -> None:
 async def test_nats_bus_refuses_use_before_attach() -> None:
     with pytest.raises(BusNotConnectedError):
         await NatsCoreBus().publish("run.r1", b"x")
+
+
+class _Msg:
+    def __init__(self, data: bytes) -> None:
+        self.data = data
+
+
+class _DeliveringNats(_FakeNats):
+    def __init__(self) -> None:
+        super().__init__()
+        self.delivered: Callable[[_Msg], Awaitable[None]] | None = None
+
+    async def subscribe(self, subject: str, cb: object) -> _FakeSub:
+        self.delivered = cb  # type: ignore[assignment]
+        return self.sub
+
+
+async def test_subscription_callback_receives_the_message_bytes() -> None:
+    bus = NatsCoreBus()
+    fake = _DeliveringNats()
+    bus.attach(fake)
+    received: list[bytes] = []
+
+    async def cb(data: bytes) -> None:
+        received.append(data)
+
+    await bus.subscribe("runs.r1.events", cb)
+    # The NATS client hands the subscription callback a Msg, never raw bytes.
+    assert fake.delivered is not None
+    await fake.delivered(_Msg(b'{"type":"step.started"}'))
+    assert received == [b'{"type":"step.started"}']

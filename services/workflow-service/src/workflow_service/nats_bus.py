@@ -47,5 +47,10 @@ class NatsCoreBus:
         await self._require().publish(subject, payload)
 
     async def subscribe(self, subject: str, callback: Callback) -> _NatsSubscription:
-        sub = await self._require().subscribe(subject, cb=callback)
+        async def deliver(msg: Any) -> None:
+            # The NATS client calls subscription callbacks with a Msg; the CoreBus contract
+            # delivers its payload bytes. Passing the Msg through made every live event raise.
+            await callback(msg.data)
+
+        sub = await self._require().subscribe(subject, cb=deliver)
         return _NatsSubscription(sub)
