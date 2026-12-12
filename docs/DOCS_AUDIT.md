@@ -24,7 +24,7 @@ Every Markdown document under `docs/` and at the repository root, classified **k
 | `docs/QUALITY_REVIEW.md`                    | keep    | Quality review record linked from the hub (5 inbound links).                                                                     |
 | `docs/README.md`                            | keep    | Documentation hub: every doc must be reachable from it (10 inbound links).                                                       |
 | `docs/SPEC.md`                              | merge   | Overlaps the spec template and specs directory; fold into docs/specs/README.md.                                                  |
-| `docs/TOOLS_AND_TECH_STACK.md`              | merge   | Duplicates docs/architecture/TECH_STACK.md (9 inbound links there); keep one.                                                    |
+| `docs/TOOLS_AND_TECH_STACK.md`              | merge   | Merged into docs/architecture/TECH_STACK.md (vendor docs section) and deleted in scaffold-ogp.10.1.3.                            |
 | `docs/adr/ADR.md`                           | keep    | Decision log; append-only record (15 inbound links).                                                                             |
 | `docs/adr/ADR_TEMPLATE.md`                  | keep    | Template for new ADR entries (4 inbound links).                                                                                  |
 | `docs/architecture/AGENT_SECURITY.md`       | keep    | Agent security boundaries referenced by the operating model (2 inbound links).                                                   |

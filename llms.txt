@@ -22,7 +22,6 @@
 - [Spec](docs/SPEC.md): functional specification of the scaffolded capabilities.
 - [API](docs/API.md): the example service's API surface.
 - [Configuration](docs/CONFIGURATION.md): environment and configuration contracts.
-- [Tools and tech stack](docs/TOOLS_AND_TECH_STACK.md): toolchain inventory beyond the runtime stack.
 
 ## Build and develop
 

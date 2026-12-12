@@ -45,7 +45,6 @@ NAMED_DOCS: dict[str, str] = {
     "ROADMAP": "ROADMAP.md",
     "LICENSE": "LICENSE",
     "REFERENCES": "REFERENCES.md",
-    "TOOLS_AND_TECH_STACK": "docs/TOOLS_AND_TECH_STACK.md",
     "PR_TEMPLATE": ".github/PULL_REQUEST_TEMPLATE.md",
     "ISSUE_TEMPLATE": ".github/ISSUE_TEMPLATE.md",
     "BEAD_TEMPLATE": "docs/templates/BEAD_TEMPLATE.md",

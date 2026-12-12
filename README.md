@@ -82,7 +82,7 @@ The full enforced tree and the rules for where code lives are in
 
 One component per function. Full rationale in
 [Technology stack](docs/architecture/TECH_STACK.md) and the
-[Tools and tech stack inventory](docs/TOOLS_AND_TECH_STACK.md).
+[Tools and tech stack inventory](docs/architecture/TECH_STACK.md).
 
 ## Development
 

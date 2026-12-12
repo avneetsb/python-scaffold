@@ -42,3 +42,24 @@ is added here with an ADR.
 | Formatter         | ruff format                      | Prettier (`.prettierrc.json`)           |
 | Types             | mypy (configured)                | TypeScript (`tsconfig.base.json`)       |
 | Tests             | pytest                           | per-package (Vitest)                    |
+
+## Vendor documentation
+
+Official documentation for each runtime component (merged from the former tools page, scaffold-ogp.10.1.3).
+
+| Function         | Component                    | Docs                                                  |
+| ---------------- | ---------------------------- | ----------------------------------------------------- |
+| API              | FastAPI                      | [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) |
+| ORM + migrations | SQLAlchemy + Alembic         | [sqlalchemy.org](https://www.sqlalchemy.org/)         |
+| Database         | PostgreSQL + TimescaleDB     | [timescale.com](https://www.timescale.com/)           |
+| Cache            | Redis                        | [redis.io](https://redis.io/)                         |
+| Queue            | NATS JetStream               | [docs.nats.io](https://docs.nats.io/)                 |
+| Gateway          | Traefik                      | [traefik.io](https://traefik.io/)                     |
+| Secrets          | OpenBao                      | [openbao.org](https://openbao.org/)                   |
+| Logging          | Grafana Loki + Grafana       | [grafana.com](https://grafana.com/)                   |
+| ML tracking      | MLflow                       | [mlflow.org](https://mlflow.org/)                     |
+| UI               | React + TS + Vite + Tailwind | [react.dev](https://react.dev/)                       |
+
+Task runner: run `make help` for the current targets; `Makefile` is the source of truth.
+
+See [REFERENCES.md](../../REFERENCES.md) for the full list of projects and standards.

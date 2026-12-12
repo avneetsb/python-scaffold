@@ -10,7 +10,6 @@ README.
 - [Spec](SPEC.md): functional specification of the scaffolded capabilities.
 - [API](API.md): the example service's API surface.
 - [Configuration](CONFIGURATION.md): environment and configuration contracts.
-- [Tools and tech stack](TOOLS_AND_TECH_STACK.md): toolchain inventory beyond the runtime stack.
 - [Quality review](QUALITY_REVIEW.md): measured gate results and the per-component review.
 
 ## Architecture
