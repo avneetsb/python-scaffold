@@ -50,6 +50,14 @@ gen-api:
 gen-api-check:
 	bash scripts/gen_api_check.sh
 
+# Docs gate on its own, for changed-path selection (scaffold-ogp.6.4.4).
+docs-check:
+	python3 scripts/verify_docs.py
+
+# Print or run the smallest gate set for changed paths: CHANGED="a b" make changed-gates [RUN=1].
+changed-gates:
+	python3 scripts/changed_gates.py $(if $(RUN),--run,--print) $(CHANGED)
+
 typecheck:
 	uv run mypy libs/*/src services/*/src
 	pnpm --filter @scaffold/design-system typecheck
