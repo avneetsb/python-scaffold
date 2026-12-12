@@ -15,17 +15,25 @@ import os
 import signal
 import socket
 from collections.abc import Awaitable, Callable, Mapping
-from typing import Any
+from typing import Any, Protocol
 
 from scaffold_agent.dispatch import StepDispatcher, encode_step_request
+from scaffold_agent.events import RunEvent
+from scaffold_agent.fanout import RunFanout
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import Workflow
 from scaffold_queue.consumer import EventConsumer
+
+from workflow_service.nats_bus import NatsCoreBus
 
 logger = logging.getLogger("workflow_service.worker")
 
 STEP_SUBJECT = "events.step.requested"
 DURABLE = "workflow-worker"
+
+
+class EventPublisher(Protocol):
+    async def publish(self, event: RunEvent) -> None: ...
 
 
 def build_handler(
@@ -34,6 +42,7 @@ def build_handler(
     *,
     owner: str,
     publish_ready: Callable[[str, str], Awaitable[None]] | None = None,
+    fanout: EventPublisher | None = None,
 ) -> Callable[[bytes], Awaitable[None]]:
     async def handle(data: bytes) -> None:
         try:
@@ -47,9 +56,15 @@ def build_handler(
         workflow = str(events[0].model_dump()["payload"]["workflow"])
         if workflow not in workflows:
             raise KeyError(f"workflow '{workflow}' is not registered in this worker")
+        before = await store.events(run_id)
+        last_seq = before[-1].seq if before else 0
         await StepDispatcher(
             workflows[workflow], store, owner=owner, on_ready=publish_ready
         ).handle(data)
+        if fanout is not None:
+            for event in await store.events(run_id):
+                if event.seq > last_seq:
+                    await fanout.publish(event)
 
     return handle
 
@@ -60,6 +75,7 @@ def build_consumer(
     store: RunStore,
     *,
     owner: str,
+    fanout: EventPublisher | None = None,
 ) -> EventConsumer:
     async def publish_ready(run_id: str, step: str) -> None:
         """A dependent step became ready: request it on the subject this worker drains."""
@@ -67,7 +83,7 @@ def build_consumer(
 
     return EventConsumer(
         js,
-        build_handler(workflows, store, owner=owner, publish_ready=publish_ready),
+        build_handler(workflows, store, owner=owner, publish_ready=publish_ready, fanout=fanout),
         subject=STEP_SUBJECT,
         durable=DURABLE,
     )
@@ -100,7 +116,12 @@ async def run() -> None:
     for sig in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(sig, stop.set)
 
-    consumer = build_consumer(nc.jetstream(), registry(), store, owner=socket.gethostname())
+    core_bus = NatsCoreBus()
+    core_bus.attach(nc)
+    fanout = RunFanout(store, core_bus)
+    consumer = build_consumer(
+        nc.jetstream(), registry(), store, owner=socket.gethostname(), fanout=fanout
+    )
     await consumer.start()
     logger.info("worker started; consuming %s", STEP_SUBJECT)
     try:
