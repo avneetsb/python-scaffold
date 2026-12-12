@@ -22,6 +22,7 @@ from typing import Any
 
 from scaffold_agent.approval import ApprovalRejectedError, approval_state, request_approval
 from scaffold_agent.budget import BudgetExceededError, BudgetGuard
+from scaffold_agent.errors import PermanentStepError
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import StepSpec, Workflow
 
@@ -76,6 +77,8 @@ async def attempt_step(spec: StepSpec, ctx: StepContext) -> tuple[str | None, st
             result = await asyncio.wait_for(_call(spec, ctx), timeout=spec.timeout_seconds)
         except TimeoutError:
             last = f"timed out after {spec.timeout_seconds}s"
+        except PermanentStepError:
+            raise
         except Exception as exc:
             last = f"{type(exc).__name__}: {exc}"
         else:
@@ -137,7 +140,13 @@ async def run_workflow(
         if not await store.claim_step(run_id, name, owner):
             skipped.append(name)
             break
-        error, output = await attempt_step(spec, StepContext(run_id, dict(outputs)))
+        try:
+            error, output = await attempt_step(spec, StepContext(run_id, dict(outputs)))
+        except PermanentStepError as exc:
+            await store.append_event(
+                run_id, "run.failed", {"error": f"step '{name}' failed permanently: {exc}"}
+            )
+            raise StepFailedError(name, str(exc)) from exc
         if error is not None:
             await store.release_step(run_id, name, owner)
             await store.append_event(

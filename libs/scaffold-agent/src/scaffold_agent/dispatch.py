@@ -19,6 +19,7 @@ import json
 from collections.abc import Awaitable, Callable
 
 from scaffold_agent.approval import approval_state, request_approval
+from scaffold_agent.errors import PermanentStepError
 from scaffold_agent.executor import StepContext, StepFailedError, attempt_step, completed_outputs
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import Workflow
@@ -83,7 +84,13 @@ class StepDispatcher:
             completed_outputs(await self._store.events(run_id)),
             run_input=await self._store.run_input(run_id),
         )
-        error, output = await attempt_step(spec, ctx)
+        try:
+            error, output = await attempt_step(spec, ctx)
+        except PermanentStepError as exc:
+            await self._store.append_event(
+                run_id, "run.failed", {"error": f"step '{step}' failed permanently: {exc}"}
+            )
+            return
         if error is not None:
             await self._store.release_step(run_id, step, self._owner)
             raise StepFailedError(step, error)

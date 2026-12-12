@@ -18,6 +18,7 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
+from scaffold_agent.errors import PermanentStepError
 from scaffold_agent.tools import ToolSpec
 
 Resolver = Callable[[str], Awaitable[list[str]]]
@@ -31,7 +32,7 @@ _EXTRA_FORBIDDEN = (
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
 
 
-class SSRFBlockedError(PermissionError):
+class SSRFBlockedError(PermanentStepError, PermissionError):
     """Raised when a URL targets a forbidden host, scheme, or address."""
 
 
