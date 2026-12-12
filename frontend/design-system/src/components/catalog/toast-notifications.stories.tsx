@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { ToastNotifications } from "./toast-notifications";
+import { ToastNotifications } from "../presets/toast-notifications";
 
 const meta = {
   title: "Catalog/Data/Toast notifications",
@@ -12,8 +12,37 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const MESSAGES = [
+  { id: "saved", text: "Changes saved" },
+  { id: "synced", text: "Synced with the server" },
+];
+
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { messages: MESSAGES },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { messages: [] },
+};
+
+export const Light: Story = {
+  args: { messages: MESSAGES },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { messages: MESSAGES },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

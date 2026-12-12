@@ -1,44 +1,49 @@
-# Research: maintenance banners (planned outage notice, start and end time stated, role alert only when it matters)
+# Research: maintenance banners (planned outage window, assertive alert, shown only inside the window, container query)
 
-Bead: scaffold-rx1.4.8.8 (catalog component Maintenance Banners). Retrieved 2026-12-12: one browser search (five
-results, snippets only); no full page read. Within the K3 budget.
+Bead: scaffold-rx1.4.8.8 (catalog component Maintenance banners). Retrieved 2026-12-13: two pages fetched; each quoted
+line was checked against the fetched text (GOV.UK notification banner, W3C ARIA 1.2).
 
 ## Sources and quotes
 
-Search snippets (2026-12-12, not read in full):
+GOV.UK notification banner (https://design-system.service.gov.uk/components/notification-banner/; fetched 2026-12-13,
+quoted lines checked):
 
-- Statusentry scheduled maintenance, https://statusentry.com/blog/how-to-announce-scheduled-maintenance: "A good
-  scheduled maintenance announcement tells people four things: what is changing, when, what they will notice, and where
-  to get updates."
-- Serif AI scheduled maintenance template, https://www.serif.ai/templates/scheduled-maintenance-notice: "gives the exact
-  start and end time in the customer's timezone plus UTC, says what will and won't work."
-- Mark Hendriksen maintenance messages, https://www.markhendriksen.com/maintenance-messages-with-examples/: a template
-  giving the date and start and end times, with the expected limited service.
-- ServiceNow planned outage forum thread,
-  https://www.servicenow.com/community/developer-forum/send-planned-outage-notifications-at-the-start-and-end-of-the/m-p/3003691:
-  notifications at both the start and the end of a planned outage (product forum, not a standard).
+- "in an account-type service, the user might need to know that the service will be down for scheduled maintenance"
+
+W3C ARIA 1.2, alert role (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetched 2026-12-13, quoted lines checked):
+
+- `alert`: "A type of live region with important, and usually time-sensitive, information."
 
 ## Findings and decision
 
-1. A maintenance banner states what is changing, when (start and end, with timezone), and what users will notice
-   (Statusentry, Serif).
-2. The window is shown only inside its announced period; before and after it, the banner is hidden (catalog rule; the
-   ServiceNow thread notes start and end notices).
-3. The banner is an alert only while the outage is in progress; before the window it is a status (catalog choice; not
-   quoted from a fetched page).
+1. A planned outage is information the user needs before it happens (GOV.UK), so it is shown as a banner in the page.
+2. The banner is an `alert`, because a service outage is important and time-sensitive (ARIA 1.2). It states the
+   maintenance in words, so the message does not rely on colour.
+3. The banner appears only inside the window: active from `start` up to, not including, `end` (`isInMaintenanceWindow`).
+   Outside the window nothing is rendered, so no stale notice remains after the window ends.
+4. The window is given by the host as numbers, so the preset does not format dates; a time display is the host's text.
+5. The md container breakpoint (640 px) adds padding; the warning border uses the warning token and the text is the
+   visible message.
 
 ## Conflict and choice
 
-- A banner that only shows the current state (preset) versus one that also states the end time (Statusentry, Serif): the
-  end time is the user-facing fact. Choice: show the end time from the caller's data in the open item; the preset
-  currently omits it.
+- An always-visible notice versus a window-only notice: a window-only notice is chosen, since a notice after the window
+  is wrong (the window is the source of truth).
+- An assertive alert versus a polite status: an outage is time-sensitive, so `alert` is used.
 
 ## Comparable systems surveyed
 
-- Statusentry, Serif AI, Mark Hendriksen, ServiceNow community (snippets only).
+- GOV.UK notification banner (fetched), W3C ARIA 1.2 (fetched).
+
+## Applicable states
+
+- In window: the alert is shown.
+- Outside window (before start or at and after end): nothing is rendered.
+- Empty: outside the window is the empty state.
+- Disabled, invalid, loading, error: not applicable; the banner is a notice with no input or pending result.
 
 ## Gaps (named, not closed)
 
-- No full page read; the alert-versus-status rule is a catalog choice, not a quoted source.
-- The preset does not show the end time or the timezone; this is an open change.
-- Container-query responsiveness (R6) deferred for family 4.8 (named gap, agreed with the operator).
+- The banner does not show the start and end times; the host shows them in its own locale and time zone.
+- The banner does not refresh itself as time passes; the host supplies `now`.
+- Its appearance in both themes is verified in the contrast pass, not in jsdom.

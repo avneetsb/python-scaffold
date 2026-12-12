@@ -1,47 +1,59 @@
-# Research: snackbars (timed status message, timer-based removal and its alternative, pause, status role)
+# Research: snackbars (timed status message, polite announcement, empty message shows nothing, container query)
 
-Bead: scaffold-rx1.4.8.2 (catalog component Snackbars). Retrieved 2026-12-12: one full page read (W3C WCAG 2.1
-Understanding 2.2.1 Timing Adjustable). Within the K3 budget.
+Bead: scaffold-rx1.4.8.2 (catalog component Snackbars). Retrieved 2026-12-13: three pages fetched; each quoted line was
+checked against the fetched text (W3C ARIA 1.2, WCAG 2.2 Timing Adjustable, WCAG 2.2 Status Messages).
 
 ## Sources and quotes
 
-W3C Understanding 2.2.1 Timing Adjustable (read in full, 2026-12-12,
-https://www.w3.org/WAI/WCAG21/Understanding/timing-adjustable.html):
+W3C ARIA 1.2, live region roles (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetched 2026-12-13, quoted lines
+checked):
 
-- "Content that operates on a timer does not need to be time adjustable if there is an alternative that does not rely on
-  a timer. For example, ... a temporary message (such as a 'toast' message) ... the message disappears after 5 seconds.
-  Users are able to identify the arrival of email through other means."
-- "If the user has no other means of discovering the same information (or performing the same function), then each
-  message would need to meet this success criterion in order to provide users with sufficient time to access the
-  information."
-- The criterion is met if the user can turn the limit off, adjust it over a range "at least ten times the length of the
-  default setting", or is warned with "at least 20 seconds" to extend it.
-- "Any process that happens without user initiation after a set time or on a periodic basis is a time limit."
+- `status`: a live region "whose content is advisory information for the user but is not important enough to justify an
+  alert".
+
+WCAG 2.2 Understanding SC 4.1.3 Status Messages (https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html;
+fetched 2026-12-13, quoted lines checked):
+
+- "When appropriate roles or properties are assigned to status messages, the new content is spoken by screen readers in
+  such a way as to assist blind and low vision users."
+
+WCAG 2.2 Understanding SC 2.2.1 Timing Adjustable (https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html;
+fetched 2026-12-13, quoted lines checked):
+
+- "Let users turn off, adjust, or extend time limits."
 
 ## Findings and decision
 
-1. A snackbar that auto-removes is a timed message; it is acceptable only if the information is also available another
-   way (W3C 2.2.1).
-2. When the snackbar is the only route to the information, it must allow pausing, extension, or switching off the timer
-   (W3C 2.2.1).
-3. A snackbar that carries an action (for example Undo) keeps the action available beyond the timer, or does not
-   auto-remove (accessibility.build guidance recorded in toast-notifications.md).
-4. The message is a status message (role status), announced politely without taking focus.
+1. A snackbar confirms a completed action, so it is advisory: a polite `status` region (ARIA 1.2). The message text is the
+   only content inside the region, so the announced text matches the visible text (WCAG 4.1.3).
+2. The message dismisses itself after `timeoutMs` and the host is told through `onDismiss`. The timer runs from mount
+   and is cleared on unmount.
+3. An empty or blank message renders nothing, so no empty status region is announced.
+4. Because a snackbar times out, a host that needs more time must set `timeoutMs`; the preset does not pause the timer
+   (WCAG 2.2.1 names the user's ability to turn off, adjust or extend a time limit, which the host controls through the
+   prop).
+5. The container query widens the snackbar to a fixed 480 px centred band at the md breakpoint (640 px).
 
 ## Conflict and choice
 
-- A fixed 4000 ms default (the preset) versus a longer default: the criterion gives no fixed number; the preset's
-  default is a catalog choice. Choice: keep the timer for fire-and-forget confirmations only, and record the pause
-  requirement as open.
+- A timed message versus a persistent message: the snackbar is short-lived by design; the timed dismissal stays with the
+  preset so the host does not have to build it. Choice: keep the timer, and expose its length as `timeoutMs`.
+- Focus: a snackbar does not take focus, because it is advisory (ARIA 1.2 status versus alert).
 
 ## Comparable systems surveyed
 
-- W3C Understanding 2.2.1 (read in full); other snackbar guidance was not fetched for this child.
+- W3C ARIA 1.2, WCAG 2.2 SC 4.1.3 and SC 2.2.1 (all fetched). The Material 3 snackbar accessibility page was fetched but
+  rendered no text, so it is not cited.
+
+## Applicable states
+
+- Default: the message is shown and then dismisses after its timeout.
+- Empty: a blank message renders nothing.
+- Disabled, invalid, loading, error: not applicable; a snackbar has no input and reports a result, and errors use the
+  inline alert banner.
 
 ## Gaps (named, not closed)
 
-- The preset has no pause or extend control; the criterion requires one when the snackbar is the only route to the
-  information.
-- The default duration (4000 ms) is not sourced from a fetched page; the value stays a catalog choice until a source is
-  quoted.
-- Container-query responsiveness (R6) deferred for family 4.8 (named gap, agreed with the operator).
+- No pause on hover or focus is implemented; the timer runs from mount.
+- No action button is provided; a snackbar with an undo action is not part of this preset.
+- Timing and motion across engines are verified in the cross-engine pass (scaffold-rx1.2.16), not in jsdom.

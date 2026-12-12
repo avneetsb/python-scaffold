@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Snackbars } from "./snackbars";
+import { Snackbars } from "../presets/snackbars";
 
 const meta = {
   title: "Catalog/Data/Snackbars",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { message: "Message sent", timeoutMs: 60000 },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { message: "" },
+};
+
+export const Light: Story = {
+  args: { message: "Message sent", timeoutMs: 60000 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { message: "Message sent", timeoutMs: 60000 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

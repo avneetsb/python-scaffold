@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { MaintenanceBanners } from "./maintenance-banners";
+import { MaintenanceBanners } from "../presets/maintenance-banners";
 
 const meta = {
   title: "Catalog/Data/Maintenance banners",
@@ -12,8 +12,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const InWindow: Story = {
+  args: { now: 150, start: 100, end: 200 },
 };
 
-export const Empty: Story = {};
+export const OutsideWindow: Story = {
+  args: { now: 50, start: 100, end: 200 },
+};
+
+export const Light: Story = {
+  args: { now: 150, start: 100, end: 200 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { now: 150, start: 100, end: 200 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
