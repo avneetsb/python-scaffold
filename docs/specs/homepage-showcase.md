@@ -51,7 +51,7 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 - Homepage first contentful paint at most 2 seconds on the local stack, measured on the initial shell load. Catalog sections are lazy-loaded below the fold and do not count toward first paint. Measured with a browser
   timing check against `http://localhost/` in the smoke test.
-- Component coverage 100 percent of exported design-system components: every hand-written primitive, surface, and kernel export, and every catalog component file (211 files, 767 exports, counted 2026-12-12). Measured by the coverage test
+- Component coverage 100 percent of exported design-system components: every hand-written primitive, surface, and kernel export, and every catalog component file (229 components, counted 2026-12-12 by scripts/gen_showcase_manifest.py; stories and tests excluded). Measured by the coverage test
   in the acceptance scenarios.
 - The initial bundle (entry chunk) adds no more than 150 KB gzipped over the current homepage. Each catalog category chunk is lazy-loaded and no more than 150 KB gzipped. Measured by the
   production build size report for the ui-app.
