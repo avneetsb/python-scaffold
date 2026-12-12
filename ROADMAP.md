@@ -19,15 +19,15 @@ about deepening that proof, not about shipping a product.
 
 ## Near term
 
-- [ ] CI pipeline (lint, format-check, test, build) wired in `.github/workflows`.
+- [x] CI pipeline (lint, format-check, test, build) wired in `.github/workflows`.
 - [ ] Grafana dashboards provisioned as code for the example service.
 - [ ] A second example service spawned from the scaffold to prove reusability.
 - [ ] Performance and accuracy baselines recorded per task.
 
 ## Ideas / not committed
 
-- [ ] Optional authentication reference implementation (would need an ADR —
-      authN/authZ is currently out of scope by design).
+- [x] Single-user API-key authentication (`libs/scaffold-auth`, ADR-0011).
+- [ ] Multi-tenant authentication and authorization (out of scope by design).
 - [ ] Kubernetes manifests (currently Docker Compose only, by design).
 - [ ] Contract testing between services.
 - [ ] Automated dependency and license auditing.
