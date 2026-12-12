@@ -1,6 +1,8 @@
 # Docs audit
 
-Every Markdown document under `docs/` and at the repository root, classified **keep**, **merge** or **delete** with its evidence. Inbound-link counts come from a repository-wide search for each document's file name. Nothing is deleted by this audit: a _delete_ verdict is a proposal for a reviewed follow-up change (scaffold-ogp.10.1.1).
+Every Markdown document under `docs/` and at the repository root, classified **keep**, **merge** or **delete** with its evidence.
+Inbound-link counts come from a repository-wide search for each document's file name. Nothing is deleted by this audit: a _delete_ verdict
+is a proposal for a reviewed follow-up change (scaffold-ogp.10.1.1).
 
 | Document                                    | Verdict | Rationale                                                                                                                                                                              |
 | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

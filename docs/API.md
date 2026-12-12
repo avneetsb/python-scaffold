@@ -46,3 +46,9 @@ Source: `services/workflow-service/openapi.json`
 | `GET` | `/health/live` | Live |
 | `GET` | `/health/ready` | Ready |
 | `GET` | `/ping` | Ping |
+| `GET` | `/runs` | List Runs |
+| `POST` | `/runs` | Create Run |
+| `GET` | `/runs/{run_id}` | Get Run |
+| `POST` | `/runs/{run_id}/approve` | Approve Step |
+| `POST` | `/runs/{run_id}/cancel` | Cancel Run |
+| `GET` | `/runs/{run_id}/events` | Stream Events |

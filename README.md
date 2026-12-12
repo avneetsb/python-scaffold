@@ -129,7 +129,8 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 ## Services
 
 - [workflow-service](services/workflow-service/README.md): the run API, worker and reference workflow.
-- [Summarise prompt v1](services/workflow-service/prompts/summarize/v1.md): the versioned prompt the reference workflow renders.
+- [link-summarizer](services/link-summarizer/README.md): the dogfood service; its acceptance scenarios are in [the spec](docs/specs/link-summarizer.md).
+- [Summarise prompt v1](libs/scaffold-agent/prompts/summarize/v1.md): the versioned prompt the shared research-and-summarize workflow renders.
 
 ## Frontend
 

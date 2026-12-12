@@ -23,3 +23,7 @@ frontend/ui-app/src/api/generated/
 
 # Generated from the OpenAPI snapshots by scripts/gen_api_docs.py (scaffold-ogp.10.2.1); regenerated, never hand-formatted.
 docs/API.md
+
+# Playwright run output (scaffold-ogp.8.4.1): generated, never hand-formatted.
+frontend/ui-app/test-results
+frontend/ui-app/playwright-report
