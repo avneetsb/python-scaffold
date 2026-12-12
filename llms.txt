@@ -41,7 +41,7 @@
 - [CI/CD setup](docs/guides/CI_CD_SETUP.md): pipeline jobs, branch protection, dependabot, and audits.
 - [Git workflow](docs/guides/GIT_WORKFLOW.md): branches, conventional commits, and the PR flow.
 - [Release process](docs/guides/RELEASE_PROCESS.md): versioning and release steps.
-- [User guide](docs/guides/USER_GUIDE.md): operating the stack day to day.
+- [User guide](docs/guides/USAGE.md): operating the stack day to day.
 - [Troubleshooting](docs/guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
 
 ## Decisions and quality

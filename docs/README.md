@@ -39,7 +39,7 @@ Build and develop:
 Operate:
 
 - [Usage](guides/USAGE.md): run the example service end to end.
-- [User guide](guides/USER_GUIDE.md): operating the stack day to day.
+- [User guide](guides/USAGE.md): operating the stack day to day.
 - [Troubleshooting](guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
 - [CI/CD setup](guides/CI_CD_SETUP.md): pipeline jobs, branch protection, dependabot, audits.
 - [Git workflow](guides/GIT_WORKFLOW.md): branches, conventional commits, and the PR flow.

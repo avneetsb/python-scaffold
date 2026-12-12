@@ -106,7 +106,7 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 
 ## Operate
 
-- [User guide](docs/guides/USER_GUIDE.md): operating the stack day to day.
+- [User guide](docs/guides/USAGE.md): operating the stack day to day.
 - [Troubleshooting](docs/guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
 - [Configuration](docs/CONFIGURATION.md): environment and configuration contracts.
 - [Spec](docs/SPEC.md): functional specification of the scaffolded capabilities.

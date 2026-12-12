@@ -28,7 +28,6 @@ NAMED_DOCS: dict[str, str] = {
     "README": "README.md",
     "CONTRIBUTION": "CONTRIBUTING.md",
     "INSTALLATION": "docs/guides/INSTALLATION.md",
-    "USER_GUIDE": "docs/guides/USER_GUIDE.md",
     "USAGE": "docs/guides/USAGE.md",
     "API": "docs/API.md",
     "CONFIGURATION": "docs/CONFIGURATION.md",
