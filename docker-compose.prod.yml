@@ -80,6 +80,10 @@ services:
       resources:
         limits:
           memory: 512M
+    labels:
+      - traefik.http.middlewares.ratelimit.ratelimit.average=20
+      - traefik.http.middlewares.ratelimit.ratelimit.burst=40
+      - traefik.http.routers.example.middlewares=ratelimit
   ml-service:
     read_only: true
     cap_drop:

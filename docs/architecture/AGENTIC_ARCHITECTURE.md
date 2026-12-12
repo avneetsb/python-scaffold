@@ -47,7 +47,12 @@ flowchart LR
    `run.cancelled`. Enforced in `services/workflow-service/src/workflow_service/api_runs.py`
    (`stream_events`). The browser client deduplicates replayed ids (`frontend/ui-app/src/api/useRunStream.ts`).
 
-6. **Production exposes only what it must.** Data services publish no host ports, containers are
+6. **Request spikes and run cost are bounded separately.** The production profile applies a Traefik
+   `ratelimit` middleware to the example API router: an average of 20 requests per second with a burst
+   of 40 (scaffold-ogp.9.2.3). That bounds abusive or spiky traffic at the edge. The run budget guard
+   (invariant 4) bounds model cost per run (steps, tokens, wall-clock). The two caps are independent:
+   a rate-limited request never starts a run, and a run can exhaust its budget even at a low request rate.
+7. **Production exposes only what it must.** Data services publish no host ports, containers are
    read-only with dropped capabilities, and the API key guards domain routes. See ADR-0011 (single-host
    Compose prod, TLS and API key) and `docker-compose.prod.yml`.
 
