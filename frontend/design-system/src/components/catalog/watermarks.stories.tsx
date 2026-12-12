@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Watermarks } from "./watermarks";
+import { Watermarks } from "../presets/watermarks";
 
 const meta = {
   title: "Catalog/Data/Watermarks",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { text: "DRAFT", opacity: 0.15 },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { text: "" },
+};
+
+export const Light: Story = {
+  args: { text: "DRAFT", opacity: 0.15 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { text: "DRAFT", opacity: 0.15 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

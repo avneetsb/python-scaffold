@@ -1,3 +1,12 @@
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "footnotes";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-footnotes-root] li { padding-block: var(--ds-space-2); }",
+);
+
 /** Number for a footnote in order of first reference, starting at 1; a repeated reference keeps its number. */
 export function footnoteNumbers(references: readonly string[]): Map<string, number> {
   const numbers = new Map<string, number>();
@@ -21,14 +30,35 @@ export function Footnotes({
   label = "Notes",
 }: FootnotesProps) {
   return (
-    <section aria-label={label}>
-      <ol>
-        {notes.map((n) => (
-          <li key={n.id} id={`note-${n.id}`}>
-            {n.text} <a href={`#ref-${n.id}`}>Back</a>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <div
+      data-footnotes-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
+      <section aria-label={label} style={{ color: "var(--ds-text)" }}>
+        {notes.length === 0 ? (
+          <p>No notes.</p>
+        ) : (
+          <ol>
+            {notes.map((n) => (
+              <li key={n.id} id={`note-${n.id}`}>
+                {n.text}{" "}
+                <a
+                  href={`#ref-${n.id}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: "44px",
+                    minWidth: "44px",
+                  }}
+                >
+                  Back
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
   );
 }
