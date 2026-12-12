@@ -13,7 +13,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { text: "Saved just now", scrollY: 90 },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { text: "", scrollY: 90 },
+};
+
+export const Hidden: Story = {
+  args: { scrollY: 10 },
+};
+
+export const Light: Story = {
+  args: { text: "Saved just now", scrollY: 90 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { text: "Saved just now", scrollY: 90 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
