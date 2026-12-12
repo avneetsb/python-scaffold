@@ -23,7 +23,7 @@ Baseline status, from MDN: `showModal()` and `<dialog>` have been "available acr
 
 - `popover`: below Chrome 116, Firefox 125 or Safari 17.0 the overlay kernel uses `<dialog>` (showModal) where it is
   available, and a script-positioned `div` with focus management below that. The overlay API stays the same.
-- `<dialog>`: the overlay kernel's focus trap and inert handling are JavaScript, so behaviour does not depend on the
+- `<dialog>`: the overlay kernel's focus trap and inert handling are JavaScript, so behavior does not depend on the
   native dialog alone.
 - `:has()`: no kernel depends on it. Where a style uses it, a class-based rule carries the same meaning.
 - `@container`: viewport media queries carry the single-column layout (rs-responsive).

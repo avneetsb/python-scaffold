@@ -27,4 +27,12 @@ describe("NumericSteppers behaviour", () => {
       true,
     );
   });
+
+  it("adapts to its container: the md container rule is emitted and the root is an inline-size container", () => {
+    const { container } = render(<NumericSteppers label="Quantity" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container stepper (min-width: 640px)");
+    const root = container.querySelector("[data-stepper-root]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
 });

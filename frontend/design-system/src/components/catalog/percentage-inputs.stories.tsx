@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { PercentageInputs } from "./percentage-inputs";
+import { PercentageInputs } from "../presets/percentage-inputs";
 
 const meta = {
   title: "Catalog/Data/Percentage inputs",
@@ -12,8 +12,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const Discount: Story = {
+  args: { label: "Discount", defaultValue: 15 },
 };
 
-export const Empty: Story = {};
+export const Disabled: Story = {
+  args: { label: "Discount", disabled: true },
+};
+
+export const Light: Story = {
+  args: { label: "Discount" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Discount" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

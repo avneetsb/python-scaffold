@@ -20,4 +20,12 @@ describe("GhostButtons (research ghost-buttons.md)", () => {
       (screen.getByRole("button", { name: "View details" }) as HTMLButtonElement).disabled,
     ).toBe(true);
   });
+
+  it("adapts to its container: the md container rule is emitted and the wrapper is an inline-size container", () => {
+    const { container } = render(<GhostButtons label="Cancel" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container ghost-button (min-width: 640px)");
+    const wrap = container.firstElementChild as HTMLElement;
+    expect(wrap.style.containerType).toBe("inline-size");
+  });
 });

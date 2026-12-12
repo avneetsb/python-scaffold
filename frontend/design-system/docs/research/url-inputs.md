@@ -5,7 +5,7 @@ the K3 budget.
 
 ## Sources and quotes
 
-Browser behaviour (learned, not used):
+Browser behavior (learned, not used):
 
 - MDN input type url, https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/url: the value is
   validated "to ensure that it's either empty or a properly-formatted URL"; `:valid` and `:invalid` are applied; "This
@@ -50,5 +50,5 @@ Hint and accessibility (learned, not used):
 ## Gaps (named, not closed)
 
 - Whether a URL resolves is out of scope; no network check is made.
-- The `pattern` path is not used, so the mobile keyboard behaviour is verified only from the Wufoo source, not on a
+- The `pattern` path is not used, so the mobile keyboard behavior is verified only from the Wufoo source, not on a
   device.

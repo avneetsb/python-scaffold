@@ -1,4 +1,12 @@
 import { useId, useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "multi-line";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-multi-root] textarea { padding: 12px; }",
+);
 
 /** Whether text is within its length limit and how many characters remain. */
 export function textBudget(text: string, limit: number): { remaining: number; over: boolean } {
@@ -27,7 +35,8 @@ export function MultiLineTextAreas({
   const id = useId();
   const countId = `${id}-count`;
   return (
-    <div>
+    <div data-multi-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <label htmlFor={id}>{label}</label>
       <textarea
         id={id}

@@ -38,7 +38,7 @@ Automated engine (axe-core, this pass):
    - Keyboard contract per APG pattern, written as explicit test cases (Down, Up, Home, End, Enter, Space, Escape, Tab,
      typeahead for listboxes; roving tab stop for tabs and radio groups). These cases are our own, derived from the APG
      patterns in listbox.md and overlay.md. They are not an external rule set.
-   - Browser behaviour in Chromium, Firefox and WebKit, via the Playwright matrix (k-xbrowser; D1 accepted as dev-only).
+   - Browser behavior in Chromium, Firefox and WebKit, via the Playwright matrix (k-xbrowser; D1 accepted as dev-only).
 2. Rule statements are written in the ACT Rules Format style (purpose, applicability, expectation, assumptions) for each
    kernel's keyboard and ARIA contract. That keeps the tests documentable and comparable with external rules, without
    adopting an external engine.

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { ButtonGroups } from "./button-groups";
+import { ButtonGroups } from "../presets/button-groups";
 
 const meta = {
   title: "Catalog/Data/Button groups",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Alignment" },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { label: "Alignment", items: [] },
+};
+
+export const Light: Story = {
+  args: { label: "Alignment" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Alignment" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

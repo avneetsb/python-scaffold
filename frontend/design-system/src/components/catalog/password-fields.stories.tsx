@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { PasswordFields } from "./password-fields";
+import { PasswordFields } from "../presets/password-fields";
 
 const meta = {
   title: "Catalog/Data/Password fields",
@@ -12,8 +12,36 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const NewPassword: Story = {
+  args: { label: "Password", autoComplete: "new-password" },
 };
 
-export const Empty: Story = {};
+export const SignIn: Story = {
+  args: { label: "Password", autoComplete: "current-password" },
+};
+
+export const Disabled: Story = {
+  args: { label: "Password", disabled: true },
+};
+
+export const Light: Story = {
+  args: { label: "Password" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Password" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

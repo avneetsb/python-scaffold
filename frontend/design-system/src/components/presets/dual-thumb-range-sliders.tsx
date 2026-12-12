@@ -1,6 +1,14 @@
 import { useState } from "react";
 
 import { RangeSlider } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "dual-range";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-dual-root] input { min-height: 44px; }",
+);
 
 export interface DualThumbRangeSlidersProps {
   label?: string;
@@ -33,7 +41,12 @@ export function DualThumbRangeSliders({
   }
 
   return (
-    <div className="ds-stack-1">
+    <div
+      className="ds-stack-1"
+      data-dual-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <RangeSlider
         label={label}
         min={min}

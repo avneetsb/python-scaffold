@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { ColorPickers } from "./color-pickers";
+import { ColorPickers } from "../presets/color-pickers";
 
 const meta = {
   title: "Catalog/Data/Color pickers",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Brand colour" },
 };
 
-export const Empty: Story = {};
+export const Shorthand: Story = {
+  args: { label: "Brand colour", initial: "#abc" },
+};
+
+export const Light: Story = {
+  args: { label: "Brand colour" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Brand colour" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "color";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-color-root] input { min-height: 44px; }",
+);
 
 /** Normalises a hex colour to lower-case #rrggbb; shorthand #rgb expands; anything else is null. */
 export function parseHex(input: string): string | null {
@@ -34,7 +42,8 @@ export function ColorPickers({
   }
 
   return (
-    <div>
+    <div data-color-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <label>
         {label}
         <input value={draft} aria-invalid={invalid} onChange={(e) => commit(e.target.value)} />

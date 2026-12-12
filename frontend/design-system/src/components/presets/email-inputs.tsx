@@ -1,6 +1,14 @@
 import { useId, useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "email";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-email-root] input { padding-inline: 12px; }",
+);
 
 export interface EmailInputsProps {
   label?: string;
@@ -30,7 +38,8 @@ export function EmailInputs({
   const errorId = useId();
 
   return (
-    <div>
+    <div data-email-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <Input
         type="email"
         label={label}

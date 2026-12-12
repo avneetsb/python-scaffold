@@ -22,4 +22,12 @@ describe("ToggleButtons (research toggle-buttons.md)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Bold" }));
     expect(onChange).toHaveBeenLastCalledWith(false);
   });
+
+  it("adapts to its container: the md container rule is emitted and the root is an inline-size container", () => {
+    const { container } = render(<ToggleButtons label="Bold" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container toggle-button (min-width: 640px)");
+    const root = container.querySelector("[data-toggle-root]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
 });

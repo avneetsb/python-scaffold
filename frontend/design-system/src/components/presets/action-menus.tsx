@@ -1,6 +1,14 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { menuIndex } from "./dropdown-menus";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "action";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-action-root] button { min-height: 44px; }",
+);
 
 export interface ActionMenusProps {
   actions?: ReadonlyArray<{ id: string; label: string; disabled?: boolean }>;
@@ -64,33 +72,36 @@ export function ActionMenus({
   }
 
   return (
-    <div onKeyDown={onKeyDown}>
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {label}
-      </button>
-      {open ? (
-        <ul id={menuId} ref={menuRef} role="menu" aria-label={label}>
-          {actions.map((action) => (
-            <li key={action.id} role="none">
-              <button
-                type="button"
-                role="menuitem"
-                disabled={action.disabled}
-                onClick={() => choose(action.id)}
-              >
-                {action.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+    <div data-action-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <div onKeyDown={onKeyDown}>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? menuId : undefined}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {label}
+        </button>
+        {open ? (
+          <ul id={menuId} ref={menuRef} role="menu" aria-label={label}>
+            {actions.map((action) => (
+              <li key={action.id} role="none">
+                <button
+                  type="button"
+                  role="menuitem"
+                  disabled={action.disabled}
+                  onClick={() => choose(action.id)}
+                >
+                  {action.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }

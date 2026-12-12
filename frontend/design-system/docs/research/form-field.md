@@ -36,7 +36,7 @@ Description and instructions (this pass; learned, not used):
 1. Association (form-field bead): the label is bound to the control by id. The description and error ids are joined into
    aria-describedby in reading order, description then error (MDN, W3C instructions).
 2. Error state (form-field bead): an invalid control gets aria-invalid="true" and the error text is linked through
-   aria-describedby (Deque). The error is shown as text, so colour is not the only signal (W3C 3.3.1).
+   aria-describedby (Deque). The error is shown as text, so color is not the only signal (W3C 3.3.1).
 3. Announcement (form-field bead): the error is placed in a role="alert" region so it is announced when it appears (W3C ARIA19,
    WebAIM). The error is shown after interaction or submit, not on focus into an untouched field, which avoids the premature
    "Invalid entry" announcement the Chrome guide describes.
@@ -52,4 +52,4 @@ Description and instructions (this pass; learned, not used):
 - aria-errormessage is not used: the Deque source notes it is not yet widely supported.
 - Screen reader output was not tested with a real assistive technology; that belongs to the cross-engine and a11y matrix (scaffold-rx1.2.16,
   scaffold-rx1.2.17).
-- The exact timing of error display is specified here from the cited guidance; the component's behaviour test covers wiring, not timing.
+- The exact timing of error display is specified here from the cited guidance; the component's behavior test covers wiring, not timing.

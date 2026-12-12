@@ -53,5 +53,5 @@ Default and opt-out (learned, not used):
 
 ## Gaps (named, not closed)
 
-- Arrow-key behaviour in each engine is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+- Arrow-key behavior in each engine is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
 - The radio preset does not ship a clear-selection control; that is a separate decision for the caller.

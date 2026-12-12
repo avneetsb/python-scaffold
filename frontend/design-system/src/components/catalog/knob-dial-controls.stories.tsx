@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { KnobDialControls } from "./knob-dial-controls";
+import { KnobDialControls } from "../presets/knob-dial-controls";
 
 const meta = {
   title: "Catalog/Data/Knob/Dial controls",
@@ -13,7 +13,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Volume", value: 50, min: 0, max: 100 },
 };
 
-export const Empty: Story = {};
+export const Light: Story = {
+  args: { label: "Volume", value: 50, min: 0, max: 100 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Volume", value: 50, min: 0, max: 100 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

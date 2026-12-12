@@ -1,4 +1,12 @@
 import { useState, type KeyboardEvent } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "tag";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-tag-root] input { min-height: 44px; }",
+);
 
 /** Adds a tag if it is new, non-empty and the limit is not reached; returns the list unchanged otherwise. */
 export function addTag(tags: readonly string[], raw: string, limit: number): string[] {
@@ -28,7 +36,8 @@ export function TagInputs({ limit = 3, onChange, label = "Keywords" }: TagInputs
   }
 
   return (
-    <div>
+    <div data-tag-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <ul aria-label={label}>
         {tags.map((t) => (
           <li key={t}>{t}</li>

@@ -20,4 +20,12 @@ describe("FloatingActionButtons (research floating-action-buttons.md)", () => {
     fireEvent.click(screen.getByRole("button", { name: /Create order/ }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it("adapts to its container: the md container rule is emitted and the wrapper is an inline-size container", () => {
+    const { container } = render(<FloatingActionButtons label="Create" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container fab (min-width: 640px)");
+    const wrap = container.querySelector("[data-fab-wrap]") as HTMLElement;
+    expect(wrap.style.containerType).toBe("inline-size");
+  });
 });

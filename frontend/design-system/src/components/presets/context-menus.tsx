@@ -1,6 +1,14 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { menuIndex } from "./dropdown-menus";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "context";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-context-root] p { padding: 12px; }",
+);
 
 export interface ContextMenusProps {
   items?: readonly string[];
@@ -62,31 +70,34 @@ export function ContextMenus({
   }
 
   return (
-    <div
-      ref={areaRef}
-      tabIndex={0}
-      aria-label={label}
-      aria-haspopup="menu"
-      aria-expanded={open}
-      aria-controls={open ? menuId : undefined}
-      onContextMenu={(event) => {
-        event.preventDefault();
-        setOpen(true);
-      }}
-      onKeyDown={onKeyDown}
-    >
-      <p>Right-click this area</p>
-      {open ? (
-        <ul id={menuId} ref={menuRef} role="menu" aria-label={label}>
-          {items.map((item) => (
-            <li key={item} role="none">
-              <button type="button" role="menuitem" onClick={() => choose(item)}>
-                {item}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+    <div data-context-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <div
+        ref={areaRef}
+        tabIndex={0}
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        onContextMenu={(event) => {
+          event.preventDefault();
+          setOpen(true);
+        }}
+        onKeyDown={onKeyDown}
+      >
+        <p>Right-click this area</p>
+        {open ? (
+          <ul id={menuId} ref={menuRef} role="menu" aria-label={label}>
+            {items.map((item) => (
+              <li key={item} role="none">
+                <button type="button" role="menuitem" onClick={() => choose(item)}>
+                  {item}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }

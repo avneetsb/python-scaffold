@@ -40,7 +40,7 @@ Comparable design systems (this pass):
 
 ## Findings and decision
 
-1. Modal behaviour is one contract across the three systems and the APG: focus moves in on open, Tab stays inside, the
+1. Modal behavior is one contract across the three systems and the APG: focus moves in on open, Tab stays inside, the
    page behind is inert or hidden from assistive technology, Esc dismisses, and focus returns to the trigger on close.
    The overlay kernel implements that contract in JavaScript, so it does not depend on the native dialog alone
    (rs-browser).
@@ -57,7 +57,7 @@ Comparable design systems (this pass):
 
 ## Gaps (named, not closed)
 
-- The inert-background behaviour needs a per-engine test (k-xbrowser and k-a11y), because the APG wording and the
+- The inert-background behavior needs a per-engine test (k-xbrowser and k-a11y), because the APG wording and the
   browser implementation of `inert` may differ.
 - Anchor positioning support was read from the Baseline grid and caniuse excerpts; the exact per-engine release for
   Safari 27 is as stated by that grid.

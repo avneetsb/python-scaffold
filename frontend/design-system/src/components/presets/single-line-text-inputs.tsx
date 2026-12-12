@@ -1,6 +1,14 @@
 import { useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "single-line";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-single-root] input { padding-inline: 12px; }",
+);
 
 /**
  * SingleLineTextInputs (research single-line-text-inputs.md): a visible label, no placeholder
@@ -34,7 +42,12 @@ export function SingleLineTextInputs({
   const current = value ?? internal;
 
   return (
-    <div className="ds-stack-1">
+    <div
+      className="ds-stack-1"
+      data-single-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <Input
         label={label}
         value={current}

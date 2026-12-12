@@ -26,4 +26,12 @@ describe("IconButtons (research icon-buttons.md)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it("adapts to its container: the md container rule is emitted and the wrapper is an inline-size container", () => {
+    const { container } = render(<IconButtons label="Close" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container icon-button (min-width: 640px)");
+    const wrap = container.querySelector("[data-icon-wrap]") as HTMLElement;
+    expect(wrap.style.containerType).toBe("inline-size");
+  });
 });

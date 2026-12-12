@@ -45,4 +45,12 @@ describe("DropdownMenus keyboard and ARIA", () => {
     expect(onSelect).toHaveBeenCalledWith("Duplicate");
     expect(document.activeElement).toBe(trigger);
   });
+
+  it("adapts to its container: the md container rule is emitted and the root is an inline-size container", () => {
+    const { container } = render(<DropdownMenus label="Actions" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container dropdown (min-width: 640px)");
+    const root = container.querySelector("[data-dropdown-root]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
 });

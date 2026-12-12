@@ -1,4 +1,12 @@
 import { useState, type KeyboardEvent } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "split-button";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-split-root] button { padding-inline: 16px; }",
+);
 
 /**
  * SplitButtons (research split-buttons.md): a primary action and a menu half. Each half is its
@@ -35,7 +43,8 @@ export function SplitButtons({
   }
 
   return (
-    <div>
+    <div data-split-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <button type="button" style={target} onClick={() => choose(primary)}>
         {primary}
       </button>

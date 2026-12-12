@@ -50,4 +50,4 @@ Size and reflow (learned, not used):
 ## Gaps (named, not closed)
 
 - Rich-text editing and auto-grow height measurement are out of scope; the auto-grow path is not shipped.
-- Reflow behaviour is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+- Reflow behavior is verified in the cross-engine pass (scaffold-rx1.2.16), not here.

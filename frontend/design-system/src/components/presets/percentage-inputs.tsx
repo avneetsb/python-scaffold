@@ -1,6 +1,14 @@
 import { useId, useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "percentage";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-percent-root] input { padding-inline: 12px; }",
+);
 
 export interface PercentageInputsProps {
   label?: string;
@@ -33,7 +41,12 @@ export function PercentageInputs({
   const suffixId = useId();
 
   return (
-    <div className="ds-flex ds-items-end ds-gap-1">
+    <div
+      className="ds-flex ds-items-end ds-gap-1"
+      data-percent-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <Input
         type="text"
         inputMode="decimal"

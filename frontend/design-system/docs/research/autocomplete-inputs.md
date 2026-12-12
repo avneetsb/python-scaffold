@@ -15,9 +15,9 @@ Pattern (learned, not used):
 - W3C Understanding 3.2.1 On Focus, https://w3c.github.io/wcag/understanding/on-focus: focus must not "initiate a change
   of context".
 
-Behaviour (learned, not used):
+Behavior (learned, not used):
 
-- vocab.design typeahead, https://vocab.design/typeahead: "Typeahead is a behaviour, not a control"; each keystroke
+- vocab.design typeahead, https://vocab.design/typeahead: "Typeahead is a behavior, not a control"; each keystroke
   re-runs the lookup.
 - Bugwise autocomplete, https://bugwise.kairoom.dev/components/autocomplete/: decide whether the user must pick from the
   list or may type free text; a server search "is slow, can fail, and answers in an unpredictable order".

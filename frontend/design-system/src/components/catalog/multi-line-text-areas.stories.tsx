@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { MultiLineTextAreas } from "./multi-line-text-areas";
+import { MultiLineTextAreas } from "../presets/multi-line-text-areas";
 
 const meta = {
   title: "Catalog/Data/Multi-line text areas",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Notes", limit: 200 },
 };
 
-export const Empty: Story = {};
+export const NearLimit: Story = {
+  args: { label: "Notes", limit: 10 },
+};
+
+export const Light: Story = {
+  args: { label: "Notes", limit: 200 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Notes", limit: 200 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

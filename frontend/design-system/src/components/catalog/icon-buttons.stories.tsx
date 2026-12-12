@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { IconButtons } from "./icon-buttons";
+import { IconButtons } from "../presets/icon-buttons";
 
 const meta = {
   title: "Catalog/Data/Icon buttons",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Close" },
 };
 
-export const Empty: Story = {};
+export const Disabled: Story = {
+  args: { label: "Close", disabled: true },
+};
+
+export const Light: Story = {
+  args: { label: "Close" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Close" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

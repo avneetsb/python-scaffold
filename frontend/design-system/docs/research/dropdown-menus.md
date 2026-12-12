@@ -40,7 +40,7 @@ Placement and menus (learned, not used):
 
 1. Native `select` for a single choice from about seven to fifteen options (USWDS, CSS-Tricks); radio buttons for fewer
    (USWDS).
-2. A custom select-only combobox only when native styling or behaviour is not enough, following the APG keyboard model
+2. A custom select-only combobox only when native styling or behavior is not enough, following the APG keyboard model
    (APG, CSS-Tricks).
 3. Options are announced with name, state and position (APG listbox).
 4. Placement flips when the menu would be cut off by the screen edge (SAP).
@@ -49,7 +49,7 @@ Placement and menus (learned, not used):
 ## Conflict and choice
 
 - Native `select` (CSS-Tricks, USWDS) versus custom select-only combobox (APG): the native control is the default and
-  gives correct behaviour on every platform. Choice: native select for the preset; the APG custom pattern is a later
+  gives correct behavior on every platform. Choice: native select for the preset; the APG custom pattern is a later
   option for a styled menu.
 
 ## Comparable systems surveyed (learned, not used)

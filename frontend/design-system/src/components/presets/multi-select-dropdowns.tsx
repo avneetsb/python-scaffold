@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "multi-select";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-multi-root] label { padding-inline: 8px; }",
+);
 
 /** Adds the option if absent, removes it if present; the result keeps the option order of the list. */
 export function toggleOption(
@@ -29,24 +37,27 @@ export function MultiSelectDropdowns({
   const [selected, setSelected] = useState<string[]>(options.filter((o) => initial.includes(o)));
   if (options.length === 0) return <p aria-label={label}>No channels to choose from.</p>;
   return (
-    <fieldset aria-label={label}>
-      {options.map((option) => {
-        const on = selected.includes(option);
-        return (
-          <label key={option}>
-            <input
-              type="checkbox"
-              checked={on}
-              onChange={() => {
-                const next = toggleOption(options, selected, option);
-                setSelected(next);
-                onChange?.(next);
-              }}
-            />
-            {option}
-          </label>
-        );
-      })}
-    </fieldset>
+    <div data-multi-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <fieldset aria-label={label}>
+        {options.map((option) => {
+          const on = selected.includes(option);
+          return (
+            <label key={option}>
+              <input
+                type="checkbox"
+                checked={on}
+                onChange={() => {
+                  const next = toggleOption(options, selected, option);
+                  setSelected(next);
+                  onChange?.(next);
+                }}
+              />
+              {option}
+            </label>
+          );
+        })}
+      </fieldset>
+    </div>
   );
 }

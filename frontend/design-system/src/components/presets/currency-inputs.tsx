@@ -1,6 +1,14 @@
 import { useId, useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "currency";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-currency-root] input { padding-inline: 12px; }",
+);
 
 export interface CurrencyInputsProps {
   label?: string;
@@ -36,7 +44,8 @@ export function CurrencyInputs({
   const hintId = useId();
 
   return (
-    <div>
+    <div data-currency-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <Input
         label={label}
         value={text}

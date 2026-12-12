@@ -51,5 +51,5 @@ Threshold and effort (learned, not used):
 
 ## Gaps (named, not closed)
 
-- Virtualised long lists are out of scope; the preset takes a short local list.
+- Virtualized long lists are out of scope; the preset takes a short local list.
 - Screen-reader announcement of filtered counts is verified in the cross-engine pass (scaffold-rx1.2.16), not here.

@@ -62,4 +62,4 @@ Comparable design systems (this pass):
 ## Gaps (named, not closed)
 
 - Screen-reader announcements for the active option are checked per engine in k-a11y, not here.
-- Touch behaviour of the listbox is out of this record's scope.
+- Touch behavior of the listbox is out of this record's scope.

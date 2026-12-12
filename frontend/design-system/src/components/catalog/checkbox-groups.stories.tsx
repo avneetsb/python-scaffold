@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { CheckboxGroups } from "./checkbox-groups";
+import { CheckboxGroups } from "../presets/checkbox-groups";
 
 const meta = {
   title: "Catalog/Data/Checkbox groups",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Notify me by" },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { label: "Notify me by", options: [] },
+};
+
+export const Light: Story = {
+  args: { label: "Notify me by" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Notify me by" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

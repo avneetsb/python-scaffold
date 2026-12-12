@@ -1,6 +1,14 @@
 import { useId, useState } from "react";
 
+import { containerRule } from "../kernels/responsive";
 import { filterOptions } from "./combo-boxes";
+
+const CONTAINER_NAME = "autocomplete";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-autocomplete-root] input { padding-inline: 12px; }",
+);
 
 export interface AutocompleteInputsProps {
   suggestions?: readonly string[];
@@ -23,7 +31,11 @@ export function AutocompleteInputs({
   const inputId = useId();
   const matches = text.trim() === "" ? [] : filterOptions(suggestions, text).slice(0, 5);
   return (
-    <div>
+    <div
+      data-autocomplete-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <label htmlFor={inputId}>{label}</label>
       <input
         id={inputId}

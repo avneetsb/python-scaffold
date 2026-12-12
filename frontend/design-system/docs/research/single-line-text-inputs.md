@@ -49,5 +49,5 @@ Mobile size (this pass; learned, not used):
 
 ## Gaps (named, not closed)
 
-- The clear-button and password-reveal behaviours are not covered by these sources.
-- The font-size rule is a mobile Safari behaviour; the cross-engine check belongs to scaffold-rx1.2.16.
+- The clear-button and password-reveal behaviors are not covered by these sources.
+- The font-size rule is a mobile Safari behavior; the cross-engine check belongs to scaffold-rx1.2.16.

@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "buttons";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-buttons-action] { padding-inline: 16px; }",
+);
 
 /**
  * Buttons (research buttons.md): a native button with default, loading, error and
@@ -32,9 +40,11 @@ export function Buttons({
   const [count, setCount] = useState(0);
   const inactive = effective === "disabled" || effective === "loading";
   return (
-    <div>
+    <div style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <button
         type="button"
+        data-buttons-action
         disabled={effective === "disabled"}
         aria-busy={state === "loading" ? true : undefined}
         aria-invalid={state === "error" ? true : undefined}

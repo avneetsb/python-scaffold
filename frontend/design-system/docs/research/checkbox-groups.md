@@ -46,7 +46,7 @@ Layout and wording (learned, not used):
 ## Conflict and choice
 
 - Cloud Four injects the error into the legend; Client-Side Form uses `aria-describedby` on the fieldset. Choice: both
-  are avoided in favour of a visible error paragraph linked by `aria-describedby` on the fieldset, which the research
+  are avoided in favor of a visible error paragraph linked by `aria-describedby` on the fieldset, which the research
   says is reliable in current screen readers, plus the visible text for those that do not read descriptions. The legend
   is never changed to carry the error, so the group name stays stable.
 

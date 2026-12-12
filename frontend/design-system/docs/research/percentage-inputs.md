@@ -25,7 +25,7 @@ Stored value and display (learned, not used):
 
 Text versus number (learned, not used):
 
-- zanlib number inputs, https://zanlib.dev/blog/number-inputs-in-react/: `type="text"` "is generally favoured even for
+- zanlib number inputs, https://zanlib.dev/blog/number-inputs-in-react/: `type="text"` "is generally favored even for
   pure number inputs"; `min`, `max` and `step` "don't constrain typed or pasted input".
 
 Slider versus exact entry (learned, not used):

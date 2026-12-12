@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { PhoneNumberInputs } from "./phone-number-inputs";
+import { PhoneNumberInputs } from "../presets/phone-number-inputs";
 
 const meta = {
   title: "Catalog/Data/Phone number inputs",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Phone number" },
 };
 
-export const Empty: Story = {};
+export const Disabled: Story = {
+  args: { label: "Phone number", disabled: true },
+};
+
+export const Light: Story = {
+  args: { label: "Phone number" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Phone number" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

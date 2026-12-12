@@ -63,4 +63,4 @@ rendered in the DOM".
 
 - Variable-height measurement accuracy and scroll jumps are performance claims; they are tested by k-virtual and the
   perf gate, not by this record.
-- Browser behaviour of overflow-anchor outside Chrome is not captured here (rs-browser).
+- Browser behavior of overflow-anchor outside Chrome is not captured here (rs-browser).

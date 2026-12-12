@@ -25,7 +25,7 @@ Platform (MDN):
 - light-dark(), https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark: "To enable
   support for the `light-dark()` CSS function, the `color-scheme` must have a value of `light dark`, usually set on the
   `:root` pseudo-class."
-- MDN issue on color-scheme triggering the media query, https://github.com/mdn/content/issues/35738: the behaviour works
+- MDN issue on color-scheme triggering the media query, https://github.com/mdn/content/issues/35738: the behavior works
   "only if there is no `prefers-color-scheme: light` media query" (a known ordering trap).
 
 Practice (web.dev):

@@ -1,5 +1,13 @@
 import { useState } from "react";
 import { ToggleButton } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "toggle-button";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-toggle-root] button { padding-inline: 16px; }",
+);
 
 /**
  * ToggleButtons (research toggle-buttons.md): a button that stays pressed until pressed again.
@@ -25,16 +33,19 @@ export function ToggleButtons({
   const [inner, setInner] = useState(defaultPressed);
   const on = pressed ?? inner;
   return (
-    <ToggleButton
-      pressed={on}
-      disabled={disabled}
-      onChange={(next: boolean) => {
-        setInner(next);
-        onChange?.(next);
-      }}
-    >
-      <span aria-hidden="true">{on ? "✓ " : ""}</span>
-      {label}
-    </ToggleButton>
+    <div data-toggle-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <ToggleButton
+        pressed={on}
+        disabled={disabled}
+        onChange={(next: boolean) => {
+          setInner(next);
+          onChange?.(next);
+        }}
+      >
+        <span aria-hidden="true">{on ? "✓ " : ""}</span>
+        {label}
+      </ToggleButton>
+    </div>
   );
 }

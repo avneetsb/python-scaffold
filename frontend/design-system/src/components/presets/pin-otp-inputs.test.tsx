@@ -37,4 +37,12 @@ describe("PINOTPInputs", () => {
     rerender(<PINOTPInputs length={4} value="1234" />);
     expect(screen.getByText("Complete: 4 digits entered.")).toBeTruthy();
   });
+
+  it("adapts to its container: the md container rule is emitted and the root is an inline-size container", () => {
+    const { container } = render(<PINOTPInputs label="PIN" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container pin-otp (min-width: 640px)");
+    const root = container.querySelector("[data-pin-root]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
 });

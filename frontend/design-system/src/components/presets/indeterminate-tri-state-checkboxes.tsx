@@ -1,6 +1,14 @@
 import { useState } from "react";
 
 import { Checkbox } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "tri-state";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-tri-root] label { padding-inline: 8px; }",
+);
 
 export interface IndeterminateTriStateCheckboxesProps {
   label?: string;
@@ -32,7 +40,12 @@ export function IndeterminateTriStateCheckboxes({
   }
 
   return (
-    <fieldset className="ds-stack-1">
+    <fieldset
+      className="ds-stack-1"
+      data-tri-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <Checkbox
         label={label}
         checked={all}

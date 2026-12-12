@@ -34,7 +34,7 @@ Requirements versus strength (learned, not used):
 
 - Client-Side Form password strength meters,
   https://www.client-side-form.com/accessibility-and-error-ux/aria-live-regions-for-form-errors/accessible-password-strength-meters/:
-  requirements are "validation: pass or fail"; strength is "advice, not validation"; NIST SP 800-63B "favours length
+  requirements are "validation: pass or fail"; strength is "advice, not validation"; NIST SP 800-63B "favors length
   minimums, checking against breached-password lists, and allowing" long entries.
 
 ## Findings and decision
@@ -50,7 +50,7 @@ Requirements versus strength (learned, not used):
 ## Conflict and choice
 
 - A strength meter gives visible feedback, but it is advice, not a rule. Choice: show the requirement list as pass or
-  fail, and show a strength reading only as advice with a text label, not colour alone.
+  fail, and show a strength reading only as advice with a text label, not color alone.
 
 ## Comparable systems surveyed (learned, not used)
 

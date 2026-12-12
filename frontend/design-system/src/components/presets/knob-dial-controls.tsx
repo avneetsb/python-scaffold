@@ -1,3 +1,12 @@
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "knob";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-knob-root] div { min-width: 44px; min-height: 44px; }",
+);
+
 /** Value clamped to [min, max]; a non-finite value resolves to min. */
 export function clampKnob(value: number, min: number, max: number): number {
   if (!Number.isFinite(value) || max <= min) return min;
@@ -28,20 +37,23 @@ export function KnobDialControls({
 }: KnobDialControlsProps) {
   const current = clampKnob(value, min, max);
   return (
-    <div
-      role="slider"
-      tabIndex={0}
-      aria-label={label}
-      aria-valuemin={min}
-      aria-valuemax={max}
-      aria-valuenow={current}
-      data-angle={knobAngle(current, min, max)}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowUp" || e.key === "ArrowRight")
-          onChange?.(clampKnob(current + 1, min, max));
-        if (e.key === "ArrowDown" || e.key === "ArrowLeft")
-          onChange?.(clampKnob(current - 1, min, max));
-      }}
-    />
+    <div data-knob-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <div
+        role="slider"
+        tabIndex={0}
+        aria-label={label}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={current}
+        data-angle={knobAngle(current, min, max)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowUp" || e.key === "ArrowRight")
+            onChange?.(clampKnob(current + 1, min, max));
+          if (e.key === "ArrowDown" || e.key === "ArrowLeft")
+            onChange?.(clampKnob(current - 1, min, max));
+        }}
+      />
+    </div>
   );
 }

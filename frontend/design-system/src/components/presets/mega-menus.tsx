@@ -1,4 +1,12 @@
 import { useId, useState, type KeyboardEvent } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "mega";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-mega-root] button { min-height: 44px; }",
+);
 
 export interface MegaMenusProps {
   groups?: ReadonlyArray<{ id: string; title: string; links: readonly string[] }>;
@@ -30,31 +38,34 @@ export function MegaMenus({ groups = DEFAULT_GROUPS, label = "Browse" }: MegaMen
   }
 
   return (
-    <nav aria-label={label} onKeyDown={onKeyDown}>
-      <ul className="ds-flex ds-gap-4">
-        {groups.map((group) => (
-          <li key={group.id}>
-            <button
-              id={buttonId(group.id)}
-              type="button"
-              aria-expanded={group.id === openId}
-              aria-controls={group.id === openId ? panelId : undefined}
-              onClick={() => setOpenId((current) => (current === group.id ? null : group.id))}
-            >
-              {group.title}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {open ? (
-        <div id={panelId} role="region" aria-label={open.title}>
-          <ul>
-            {open.links.map((link) => (
-              <li key={link}>{link}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </nav>
+    <div data-mega-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <nav aria-label={label} onKeyDown={onKeyDown}>
+        <ul className="ds-flex ds-gap-4">
+          {groups.map((group) => (
+            <li key={group.id}>
+              <button
+                id={buttonId(group.id)}
+                type="button"
+                aria-expanded={group.id === openId}
+                aria-controls={group.id === openId ? panelId : undefined}
+                onClick={() => setOpenId((current) => (current === group.id ? null : group.id))}
+              >
+                {group.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {open ? (
+          <div id={panelId} role="region" aria-label={open.title}>
+            <ul>
+              {open.links.map((link) => (
+                <li key={link}>{link}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </nav>
+    </div>
   );
 }

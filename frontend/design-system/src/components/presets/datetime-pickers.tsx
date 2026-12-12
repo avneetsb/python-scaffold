@@ -2,6 +2,14 @@ import { useState } from "react";
 
 import { isAllowedDate } from "./date-pickers";
 import { isValidTime } from "./time-pickers";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "datetime";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-datetime-root] input { min-height: 44px; }",
+);
 
 /** A date and time together are valid only when both parts are valid; the combined value is "date time". */
 export function combineDatetime(date: string, time: string): string | null {
@@ -24,25 +32,28 @@ export function DatetimePickers({ onChange, label = "Appointment" }: DatetimePic
   }
 
   return (
-    <fieldset aria-label={label}>
-      <input
-        type="date"
-        aria-label="Date"
-        value={date}
-        onChange={(e) => {
-          setDate(e.target.value);
-          update(e.target.value, time);
-        }}
-      />
-      <input
-        aria-label="Time"
-        placeholder="HH:MM"
-        value={time}
-        onChange={(e) => {
-          setTime(e.target.value);
-          update(date, e.target.value);
-        }}
-      />
-    </fieldset>
+    <div data-datetime-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <fieldset aria-label={label}>
+        <input
+          type="date"
+          aria-label="Date"
+          value={date}
+          onChange={(e) => {
+            setDate(e.target.value);
+            update(e.target.value, time);
+          }}
+        />
+        <input
+          aria-label="Time"
+          placeholder="HH:MM"
+          value={time}
+          onChange={(e) => {
+            setTime(e.target.value);
+            update(date, e.target.value);
+          }}
+        />
+      </fieldset>
+    </div>
   );
 }

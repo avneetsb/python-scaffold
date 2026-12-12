@@ -1,4 +1,12 @@
 import { useId, useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "radio-card";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-cards-root] .ds-card { padding: 16px; }",
+);
 
 export interface RadioCardsProps {
   label?: string;
@@ -39,27 +47,30 @@ export function RadioCards({
   if (options.length === 0) return <p aria-label={label}>No plans to choose from.</p>;
 
   return (
-    <div role="radiogroup" aria-label={label} className="ds-grid ds-gap-2 ds-grid-md-2">
-      {options.map((option) => (
-        <label
-          key={option.value}
-          className={`ds-block ds-card ds-clickable${current === option.value ? " ds-card--selected" : ""}`}
-        >
-          <input
-            type="radio"
-            className="ds-sr-only"
-            name={name}
-            value={option.value}
-            checked={current === option.value}
-            disabled={disabled}
-            onChange={() => choose(option.value)}
-          />
-          <span className="ds-block ds-font-semibold">{option.title}</span>
-          {option.description ? (
-            <span className="ds-block ds-text-sm">{option.description}</span>
-          ) : null}
-        </label>
-      ))}
+    <div data-cards-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <div role="radiogroup" aria-label={label} className="ds-grid ds-gap-2 ds-grid-md-2">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className={`ds-block ds-card ds-clickable${current === option.value ? " ds-card--selected" : ""}`}
+          >
+            <input
+              type="radio"
+              className="ds-sr-only"
+              name={name}
+              value={option.value}
+              checked={current === option.value}
+              disabled={disabled}
+              onChange={() => choose(option.value)}
+            />
+            <span className="ds-block ds-font-semibold">{option.title}</span>
+            {option.description ? (
+              <span className="ds-block ds-text-sm">{option.description}</span>
+            ) : null}
+          </label>
+        ))}
+      </div>
     </div>
   );
 }

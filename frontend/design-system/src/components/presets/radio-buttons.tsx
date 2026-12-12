@@ -1,4 +1,12 @@
 import { RadioGroup } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "radio";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-radio-root] label { padding-inline: 8px; }",
+);
 
 export interface RadioButtonsProps {
   label?: string;
@@ -29,15 +37,18 @@ export function RadioButtons({
 }: RadioButtonsProps) {
   if (options.length === 0) return <p aria-label={label}>No options available.</p>;
   return (
-    <RadioGroup
-      label={label}
-      name={name}
-      options={options}
-      value={value}
-      defaultValue={defaultValue ?? options[0]?.value}
-      disabled={disabled}
-      orientation={orientation}
-      onChange={onChange}
-    />
+    <div data-radio-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <RadioGroup
+        label={label}
+        name={name}
+        options={options}
+        value={value}
+        defaultValue={defaultValue ?? options[0]?.value}
+        disabled={disabled}
+        orientation={orientation}
+        onChange={onChange}
+      />
+    </div>
   );
 }

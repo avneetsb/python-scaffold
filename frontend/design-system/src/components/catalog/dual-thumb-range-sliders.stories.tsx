@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { DualThumbRangeSliders } from "./dual-thumb-range-sliders";
+import { DualThumbRangeSliders } from "../presets/dual-thumb-range-sliders";
 
 const meta = {
   title: "Catalog/Data/Dual-thumb range sliders",
@@ -13,7 +13,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Amount", defaultValue: [100, 500] },
 };
 
-export const Empty: Story = {};
+export const Light: Story = {
+  args: { label: "Amount", defaultValue: [100, 500] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Amount", defaultValue: [100, 500] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

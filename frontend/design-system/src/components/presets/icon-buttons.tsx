@@ -1,4 +1,12 @@
 import { IconButton } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "icon-button";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-icon-wrap] { min-width: 48px; min-height: 48px; }",
+);
 
 /**
  * IconButtons (research icon-buttons.md): an icon-only action. The label is the accessible
@@ -19,7 +27,18 @@ export function IconButtons({
   onClick,
 }: IconButtonsProps) {
   return (
-    <span title={label} style={{ display: "inline-flex", minWidth: "48px", minHeight: "48px" }}>
+    <span
+      data-icon-wrap
+      title={label}
+      style={{
+        display: "inline-flex",
+        minWidth: "48px",
+        minHeight: "48px",
+        containerType: "inline-size",
+        containerName: CONTAINER_NAME,
+      }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <IconButton label={label} icon={icon} disabled={disabled} onClick={onClick} />
     </span>
   );

@@ -1,4 +1,12 @@
 import { CheckboxGroup } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "checkbox-group";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-group-root] label { padding-inline: 8px; }",
+);
 
 export interface CheckboxGroupsProps {
   label?: string;
@@ -24,12 +32,15 @@ export function CheckboxGroups({
 }: CheckboxGroupsProps) {
   if (options.length === 0) return <p aria-label={label}>No options available.</p>;
   return (
-    <CheckboxGroup
-      label={label}
-      options={options}
-      value={value}
-      disabled={disabled}
-      onChange={onChange}
-    />
+    <div data-group-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <CheckboxGroup
+        label={label}
+        options={options}
+        value={value}
+        disabled={disabled}
+        onChange={onChange}
+      />
+    </div>
   );
 }

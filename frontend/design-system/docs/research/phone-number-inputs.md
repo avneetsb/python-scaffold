@@ -43,7 +43,7 @@ Formatting and validation (learned, not used):
 3. `type="tel"` plus `autocomplete="tel"` (or `tel-national` where a country code is separate) for the keypad and
    autofill (MDN, DEV). Validation is done in code.
 4. Format only for presentation, on blur, never rewriting the field while typing (i18nagent).
-5. A country-code control is a separate labelled select (Royal London, Evil Martians).
+5. A country-code control is a separate labeled select (Royal London, Evil Martians).
 
 ## Conflict and choice
 

@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "cascade";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-cascade-root] select { min-height: 44px; }",
+);
 
 export type CascadeOptions = Record<string, readonly string[]>;
 
@@ -22,7 +30,8 @@ export function CascadingDropdowns({
   const children = childOptions(tree, parent);
 
   return (
-    <div>
+    <div data-cascade-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <select
         aria-label="Region"
         value={parent}

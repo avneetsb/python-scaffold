@@ -19,18 +19,18 @@ Hex field and swatches (learned, not used):
   (hex code or name)"; "provide named color labels (e.g., 'Ocean Blue') not just hex codes"; "Support direct hex input";
   "show an inline error for malformed values".
 - Auric Artisan color picker, https://auricartisan.com/accessibility-patterns/color-picker/: three native ways to set
-  one colour: the browser colour input, a hex field that explains its format, and "preset swatches that are radio
+  one color: the browser color input, a hex field that explains its format, and "preset swatches that are radio
   buttons with names"; the contrast against white and black "is written as a ratio and a verdict, not shown as a color".
 - Fluent UI SwatchPicker, https://storybooks.fluentui.dev/react/?path=%2Fdocs%2Fcomponents-swatchpicker--docs: at most
-  eight swatches per row; "a grid layout when there are more than 4 swatches"; a tooltip for each colour; non-text
+  eight swatches per row; "a grid layout when there are more than 4 swatches"; a tooltip for each color; non-text
   contrast of at least 3:1 for an icon on a swatch.
 - Fluent SwatchPicker spec,
   https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-swatch-picker/library/docs/Spec.md:
-  arrow keys move across swatches; Escape returns a previewed colour.
+  arrow keys move across swatches; Escape returns a previewed color.
 
 Synced hex entry (learned, not used):
 
-- hyzer ColorInput, https://design.hyzer.sh/docs/components/color-input: a labelled native picker "paired with a synced
+- hyzer ColorInput, https://design.hyzer.sh/docs/components/color-input: a labeled native picker "paired with a synced
   hex field for exact keyboard entry"; the hex field "commits on blur or Enter"; an entry it cannot read "restores the
   current value".
 
@@ -41,11 +41,11 @@ Synced hex entry (learned, not used):
    (hyzer, UX Patterns).
 3. Named swatches as a radio group, with arrow-key movement (Auric, Fluent).
 4. The current value is shown as text beside the swatch (UX Patterns).
-5. The contrast result is a ratio and a verdict in text, not colour alone (Auric).
+5. The contrast result is a ratio and a verdict in text, not color alone (Auric).
 
 ## Conflict and choice
 
-- A native colour input (MDN) can vary by platform; a fully custom picker gives control but needs more keyboard work.
+- A native color input (MDN) can vary by platform; a fully custom picker gives control but needs more keyboard work.
   Choice: native input plus synced hex field; the swatch set is a separate, optional radio group.
 
 ## Comparable systems surveyed (learned, not used)
@@ -55,4 +55,4 @@ Synced hex entry (learned, not used):
 ## Gaps (named, not closed)
 
 - The contrast formula and the 3:1 check are implemented by the token kernel (theme.ts), not re-derived here.
-- Platform colour picker appearance is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+- Platform color picker appearance is verified in the cross-engine pass (scaffold-rx1.2.16), not here.

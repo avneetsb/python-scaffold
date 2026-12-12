@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { MultiSelectChips } from "./multi-select-chips";
+import { MultiSelectChips } from "../presets/multi-select-chips";
 
 const meta = {
   title: "Catalog/Data/Multi-select chips",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Labels", options: ["Urgent", "Billing", "Bug"], initial: ["Billing"] },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { label: "Labels", options: [] },
+};
+
+export const Light: Story = {
+  args: { label: "Labels", options: ["Urgent", "Billing", "Bug"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Labels", options: ["Urgent", "Billing", "Bug"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

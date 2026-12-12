@@ -30,7 +30,7 @@ Layout and locale (this pass; learned, not used):
 - Pool Ortega, https://www.poolortega.com/en/blog/calendar-week-start-intl-locale: "If the week starts on Sunday, the
   offset is just that number. If it starts on Monday, everything shifts by one." (leading offset of day 1).
 - CSS-Tricks, https://css-tricks.com/making-calendars-with-accessibility-and-internationalization-in-mind/: weekday
-  names are formatted with Intl.DateTimeFormat in both long and short forms, so the grid is labelled for the user's
+  names are formatted with Intl.DateTimeFormat in both long and short forms, so the grid is labeled for the user's
   locale.
 
 ## Findings and decision

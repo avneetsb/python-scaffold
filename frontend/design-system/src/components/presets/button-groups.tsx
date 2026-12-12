@@ -1,4 +1,12 @@
 import { ButtonGroup } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "button-group";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-group-root] button { padding-inline: 16px; }",
+);
 
 /**
  * ButtonGroups (research button-groups.md): related actions side by side, reached with one tab
@@ -22,7 +30,8 @@ export function ButtonGroups({
 }: ButtonGroupsProps) {
   if (items.length === 0) return <p aria-label={label}>No actions available.</p>;
   return (
-    <div>
+    <div data-group-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <ButtonGroup label={label}>
         {items.map((item, index) => (
           <button

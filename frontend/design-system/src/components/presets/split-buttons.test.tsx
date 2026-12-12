@@ -23,4 +23,12 @@ describe("SplitButtons (research split-buttons.md)", () => {
     render(<SplitButtons options={["a", "b", "c", "d", "e", "f"]} />);
     expect(screen.getByRole("note").textContent).toContain("More than 5 menu items");
   });
+
+  it("adapts to its container: the md container rule is emitted and the root is an inline-size container", () => {
+    const { container } = render(<SplitButtons primary="Publish" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container split-button (min-width: 640px)");
+    const root = container.querySelector("[data-split-root]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
 });

@@ -1,6 +1,14 @@
 import { useId, useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "password";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-password-root] input { padding-inline: 12px; }",
+);
 
 export interface PasswordFieldsProps {
   label?: string;
@@ -44,7 +52,12 @@ export function PasswordFields({
   const inputId = useId();
 
   return (
-    <div className="ds-stack-1">
+    <div
+      className="ds-stack-1"
+      data-password-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <Input
         id={inputId}
         type={visible ? "text" : "password"}

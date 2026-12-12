@@ -55,6 +55,6 @@ Separate or combined (learned, not used):
 
 ## Gaps (named, not closed)
 
-- Screen-reader behaviour of the chosen separate fields is verified in the cross-engine pass (scaffold-rx1.2.16), not
+- Screen-reader behavior of the chosen separate fields is verified in the cross-engine pass (scaffold-rx1.2.16), not
   here.
 - Time-zone conversion is out of scope; the component reports local time without an offset.

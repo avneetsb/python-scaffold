@@ -49,9 +49,9 @@ Comparable design system (Carbon, this pass):
    per component. Live tickers, order blotters and price ladders opt in; ordinary tables do not. This is a deliberate
    departure from Carbon for trading surfaces, recorded here so it can be reviewed.
 3. No layout shift: the flash is a background tint or an outline on the value cell only. The cell keeps its box, so
-   neighbouring text does not move.
+   neighboring text does not move.
 4. Reduced motion: under prefers-reduced-motion the tint is removed and the final state is shown at once. The change is
-   still visible as a direction marker (up or down arrow, plus the sign), so colour is not the only cue. That follows
+   still visible as a direction marker (up or down arrow, plus the sign), so color is not the only cue. That follows
    the COLOR_GUIDELINES rule that state is never conveyed by hue alone.
 5. Final state always correct without animation (Carbon motion starter): the rendered value is set first, and the flash
    is a decoration on top of it.

@@ -14,7 +14,7 @@ W3C APG slider (multi-thumb) pattern, read 2026-12-12, https://www.w3.org/WAI/AR
 - Each thumb has role slider with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`; dependent `aria-valuemin` and
   `aria-valuemax` are "updated when the value changes".
 - "If a value of aria-valuenow is not user-friendly ... the aria-valuetext property is set to a string"; a visible label
-  is referenced by `aria-labelledby`.
+  is referenced by `aria-labeledby`.
 - Touch assistive technology "may not yet generate the necessary output"; test on touch devices before production.
 
 accessibility.build slider guide, search snippet, https://accessibility.build/guides/accessible-slider: a
@@ -38,7 +38,7 @@ for claims).
 
 - A single slider with two thumbs (APG) versus two native range inputs in a wrapper (CSS-Tricks): the APG multi-thumb
   pattern requires each thumb to carry its own slider semantics and bounds, which two native inputs provide. Choice: two
-  native range inputs in a labelled group, with the cross bounds enforced in code, which is the APG rule of non-crossing
+  native range inputs in a labeled group, with the cross bounds enforced in code, which is the APG rule of non-crossing
   thumbs.
 
 ## Comparable systems surveyed (learned, not used)
@@ -47,6 +47,6 @@ for claims).
 
 ## Gaps (named, not closed)
 
-- Touch-based assistive technology behaviour is flagged by APG as untested; it needs a device test (scaffold-rx1.2.16),
+- Touch-based assistive technology behavior is flagged by APG as untested; it needs a device test (scaffold-rx1.2.16),
   not claimed here.
 - The browser search was used for the context; only the APG page was read in full.

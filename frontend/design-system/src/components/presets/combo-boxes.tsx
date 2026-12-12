@@ -1,4 +1,12 @@
 import { useId, useState, type KeyboardEvent } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "combo";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-combo-root] input { min-height: 44px; }",
+);
 
 /** Options whose text contains the query, case-insensitively, in their original order. An empty query keeps all. */
 export function filterOptions(options: readonly string[], query: string): string[] {
@@ -59,7 +67,8 @@ export function ComboBoxes({
   }
 
   return (
-    <div>
+    <div data-combo-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <label>
         {label}
         <input

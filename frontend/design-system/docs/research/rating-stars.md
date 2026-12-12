@@ -1,4 +1,4 @@
-# Research: rating stars (radio group, per-star text, read-only summary, not colour alone)
+# Research: rating stars (radio group, per-star text, read-only summary, not color alone)
 
 Bead: scaffold-rx1.4.5.7 (catalog component Rating Stars). Retrieved 2026-12-12 with web_search (three queries), within
 the K3 budget.
@@ -19,7 +19,7 @@ Labels and read-only (learned, not used):
 
 - TheUI rating, https://www.theui.dev/docs/rating: an editable rating is "a group of radio buttons"; each star carries
   text "3 of 5"; the group is named by `ariaLabel`; a read-only rating is "a single image with its score in the label,
-  so it is read at once instead of star by star"; "The score is never colour alone".
+  so it is read at once instead of star by star"; "The score is never color alone".
 - UI SDK rating, https://ui-sdk.dev/docs/react/components/rating: half stars with `step={0.5}`, each half a radio named
   "2.5 stars"; touch has no hover preview.
 - Compound star rating,
@@ -31,9 +31,9 @@ Labels and read-only (learned, not used):
 
 1. Editable rating: a radio group with a visible label, arrow keys to move, Space or click to choose (APG, TheUI).
 2. Each star has text ("3 of 5"), so the score is not conveyed by icon alone (TheUI).
-3. Read-only rating: a single labelled image or text with the score, read at once (TheUI).
+3. Read-only rating: a single labeled image or text with the score, read at once (TheUI).
 4. Scale of five; half stars only with a stated precision (UI SDK, MUI).
-5. The score is never colour alone; the filled part is a different shape or text (TheUI).
+5. The score is never color alone; the filled part is a different shape or text (TheUI).
 
 ## Conflict and choice
 

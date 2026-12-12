@@ -52,5 +52,5 @@ Instructions and accessibility (learned, not used):
 
 ## Gaps (named, not closed)
 
-- Caret behaviour while a mask reformats is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+- Caret behavior while a mask reformats is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
 - Locale-specific phone and card rules are out of scope for the component.

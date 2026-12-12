@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "date-range";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-range-root] input { min-height: 44px; }",
+);
 
 /** A range is valid when both ends are YYYY-MM-DD and the end is on or after the start. */
 export function isValidRange(start: string, end: string): boolean {
@@ -24,27 +32,30 @@ export function DateRangePickers({ onChange, label = "Stay" }: DateRangePickersP
   }
 
   return (
-    <fieldset aria-label={label}>
-      <input
-        type="date"
-        aria-label="Start"
-        value={start}
-        onChange={(e) => {
-          setStart(e.target.value);
-          update(e.target.value, end);
-        }}
-      />
-      <input
-        type="date"
-        aria-label="End"
-        value={end}
-        aria-invalid={!ok}
-        onChange={(e) => {
-          setEnd(e.target.value);
-          update(start, e.target.value);
-        }}
-      />
-      {ok ? null : <p role="alert">The end date must be on or after the start date.</p>}
-    </fieldset>
+    <div data-range-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <fieldset aria-label={label}>
+        <input
+          type="date"
+          aria-label="Start"
+          value={start}
+          onChange={(e) => {
+            setStart(e.target.value);
+            update(e.target.value, end);
+          }}
+        />
+        <input
+          type="date"
+          aria-label="End"
+          value={end}
+          aria-invalid={!ok}
+          onChange={(e) => {
+            setEnd(e.target.value);
+            update(start, e.target.value);
+          }}
+        />
+        {ok ? null : <p role="alert">The end date must be on or after the start date.</p>}
+      </fieldset>
+    </div>
   );
 }

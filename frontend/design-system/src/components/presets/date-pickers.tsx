@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "date";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-date-root] input { min-height: 44px; }",
+);
 
 /** A date is valid when it is a real calendar day in YYYY-MM-DD form and lies between min and max inclusive. */
 export function isAllowedDate(value: string, min?: string, max?: string): boolean {
@@ -33,25 +41,28 @@ export function DatePickers({
   const ok = value === "" || isAllowedDate(value, min, max);
 
   return (
-    <label>
-      {label}
-      <input
-        type="date"
-        value={value}
-        min={min}
-        max={max}
-        aria-invalid={!ok}
-        onChange={(e) => {
-          const next = e.target.value;
-          setValue(next);
-          if (isAllowedDate(next, min, max)) onChange?.(next);
-        }}
-      />
-      {ok ? null : (
-        <span role="alert">
-          Choose a date between {min ?? "any"} and {max ?? "any"}.
-        </span>
-      )}
-    </label>
+    <div data-date-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <label>
+        {label}
+        <input
+          type="date"
+          value={value}
+          min={min}
+          max={max}
+          aria-invalid={!ok}
+          onChange={(e) => {
+            const next = e.target.value;
+            setValue(next);
+            if (isAllowedDate(next, min, max)) onChange?.(next);
+          }}
+        />
+        {ok ? null : (
+          <span role="alert">
+            Choose a date between {min ?? "any"} and {max ?? "any"}.
+          </span>
+        )}
+      </label>
+    </div>
   );
 }

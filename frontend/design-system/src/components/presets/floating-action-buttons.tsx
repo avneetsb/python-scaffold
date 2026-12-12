@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 import { FloatingActionButton } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "fab";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-fab-wrap] > button { margin-inline-start: auto; }",
+);
 
 /**
  * FloatingActionButtons (research floating-action-buttons.md): the one primary action
@@ -22,5 +30,10 @@ export function FloatingActionButtons({
   onClick,
 }: FloatingActionButtonsProps) {
   if (unavailable) return null;
-  return <FloatingActionButton label={label} icon={icon} onClick={onClick} />;
+  return (
+    <div data-fab-wrap style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <FloatingActionButton label={label} icon={icon} onClick={onClick} />
+    </div>
+  );
 }

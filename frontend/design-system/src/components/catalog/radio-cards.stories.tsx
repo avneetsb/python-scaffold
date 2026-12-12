@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { RadioCards } from "./radio-cards";
+import { RadioCards } from "../presets/radio-cards";
 
 const meta = {
   title: "Catalog/Data/Radio cards",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Plan" },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { label: "Plan", options: [] },
+};
+
+export const Light: Story = {
+  args: { label: "Plan" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Plan" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

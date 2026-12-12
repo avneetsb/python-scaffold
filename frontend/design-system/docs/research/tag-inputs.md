@@ -1,4 +1,4 @@
-# Research: tag inputs (add on Enter or delimiter, labelled tag list, remove control, single tab stop, duplicates and max)
+# Research: tag inputs (add on Enter or delimiter, labeled tag list, remove control, single tab stop, duplicates and max)
 
 Bead: scaffold-rx1.4.6.6 (catalog component Tag Inputs). Retrieved 2026-12-12 with the browser search and two page
 reads, within the K3 budget.
@@ -32,7 +32,7 @@ remove button".
 
 1. Add on Enter or a delimiter; the typed text becomes a tag, and text left in the box becomes a tag on blur (Web
    Awesome).
-2. The tags are a labelled list; each tag's remove control has its own name (Web Awesome, Carbon close icon).
+2. The tags are a labeled list; each tag's remove control has its own name (Web Awesome, Carbon close icon).
 3. Backspace or Delete removes the focused tag, with a hidden description of that (Web Awesome).
 4. Duplicates are ignored, and a rejected entry is explained in visible text, not silently dropped (Web Awesome).
 5. A `max` tag count is enforced in code (Web Awesome).

@@ -1,4 +1,12 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "dropdown";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-dropdown-root] button { min-height: 44px; }",
+);
 
 export interface DropdownMenusProps {
   items?: readonly string[];
@@ -68,28 +76,31 @@ export function DropdownMenus({
   }
 
   return (
-    <div onKeyDown={onKeyDown}>
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {label}
-      </button>
-      {open ? (
-        <ul id={menuId} ref={menuRef} role="menu" aria-label={label}>
-          {items.map((item) => (
-            <li key={item} role="none">
-              <button type="button" role="menuitem" onClick={() => choose(item)}>
-                {item}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+    <div data-dropdown-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <div onKeyDown={onKeyDown}>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? menuId : undefined}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {label}
+        </button>
+        {open ? (
+          <ul id={menuId} ref={menuRef} role="menu" aria-label={label}>
+            {items.map((item) => (
+              <li key={item} role="none">
+                <button type="button" role="menuitem" onClick={() => choose(item)}>
+                  {item}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "like";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-like-root] button { min-height: 44px; min-width: 44px; }",
+);
 
 /** The count after a like is toggled: liking adds one, unliking removes one, and it never goes below zero. */
 export function toggledCount(count: number, liked: boolean): { count: number; liked: boolean } {
@@ -20,16 +28,19 @@ export function LikeUpvoteCounters({
 }: LikeUpvoteCountersProps) {
   const [state, setState] = useState({ count: initialCount, liked: initiallyLiked });
   return (
-    <button
-      type="button"
-      aria-pressed={state.liked}
-      onClick={() => {
-        const next = toggledCount(state.count, state.liked);
-        setState(next);
-        onToggle?.(next.liked, next.count);
-      }}
-    >
-      Like ({state.count})
-    </button>
+    <div data-like-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <button
+        type="button"
+        aria-pressed={state.liked}
+        onClick={() => {
+          const next = toggledCount(state.count, state.liked);
+          setState(next);
+          onToggle?.(next.liked, next.count);
+        }}
+      >
+        Like ({state.count})
+      </button>
+    </div>
   );
 }

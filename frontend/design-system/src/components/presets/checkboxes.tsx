@@ -1,4 +1,12 @@
 import { Checkbox } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "checkbox";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-checkbox-root] label { padding-inline: 8px; }",
+);
 
 export interface CheckboxesProps {
   label?: string;
@@ -17,12 +25,15 @@ export function Checkboxes({
   onChange,
 }: CheckboxesProps) {
   return (
-    <Checkbox
-      label={label}
-      checked={checked}
-      defaultChecked={defaultChecked}
-      disabled={disabled}
-      onChange={onChange}
-    />
+    <div data-checkbox-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <Checkbox
+        label={label}
+        checked={checked}
+        defaultChecked={defaultChecked}
+        disabled={disabled}
+        onChange={onChange}
+      />
+    </div>
   );
 }

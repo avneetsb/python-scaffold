@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { ComboBoxes } from "./combo-boxes";
+import { ComboBoxes } from "../presets/combo-boxes";
 
 const meta = {
   title: "Catalog/Data/Combo boxes",
@@ -13,7 +13,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "City", options: ["Berlin", "Bordeaux", "Boston", "Tokyo"] },
 };
 
-export const Empty: Story = {};
+export const Light: Story = {
+  args: { label: "City", options: ["Berlin", "Bordeaux", "Boston", "Tokyo"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "City", options: ["Berlin", "Bordeaux", "Boston", "Tokyo"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

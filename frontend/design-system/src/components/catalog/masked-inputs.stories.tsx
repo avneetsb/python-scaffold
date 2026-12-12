@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { MaskedInputs } from "./masked-inputs";
+import { MaskedInputs } from "../presets/masked-inputs";
 
 const meta = {
   title: "Catalog/Data/Masked inputs",
@@ -12,8 +12,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const Phone: Story = {
+  args: { label: "Phone", mask: "(999) 999-9999" },
 };
 
-export const Empty: Story = {};
+export const DateOfBirth: Story = {
+  args: { label: "Date of birth", mask: "99/99/9999" },
+};
+
+export const Light: Story = {
+  args: { label: "Phone", mask: "(999) 999-9999" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Phone", mask: "(999) 999-9999" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

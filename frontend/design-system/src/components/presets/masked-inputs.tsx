@@ -1,4 +1,12 @@
 import { useId, useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "masked";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-masked-root] input { padding-inline: 12px; }",
+);
 
 /**
  * Applies a mask to raw input: each "9" in the mask takes one digit from the input, and the literal
@@ -41,7 +49,8 @@ export function MaskedInputs({
   const inputId = useId();
   const hintId = useId();
   return (
-    <div>
+    <div data-masked-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <label htmlFor={inputId}>{label}</label>
       <p id={hintId} className="ds-text-xs">
         Format: {mask.replace(/9/g, "#")}

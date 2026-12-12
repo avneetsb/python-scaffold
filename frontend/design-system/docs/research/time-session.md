@@ -47,4 +47,4 @@ Parsing parts (this pass; learned, not used):
 ## Gaps (named, not closed)
 
 - Daylight-saving transition days are not tested separately in time.test.ts; the winter and summer fixtures cover the offset difference only.
-- Exchange holidays are not modelled; the session calendar in the instrument module has no holiday list.
+- Exchange holidays are not modeled; the session calendar in the instrument module has no holiday list.

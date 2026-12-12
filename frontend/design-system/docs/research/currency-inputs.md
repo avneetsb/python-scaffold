@@ -32,7 +32,7 @@ Locale parsing (learned, not used):
 - css-is-awesome i18n recipes, https://cssisawesome.com/docs/recipes/i18n-number-currency/: "1,234.5 in en-US is 1.234,5
   in de-DE"; a hand-written `toFixed()` breaks for other locales; use `Intl.NumberFormat`.
 - numberparrot, https://kwy404.github.io/numberparrot/parse-localized-number-javascript.html: `parseFloat` on a
-  localised string gives the wrong value; fr-FR uses a narrow no-break space (U+202F) as the group separator.
+  localized string gives the wrong value; fr-FR uses a narrow no-break space (U+202F) as the group separator.
 - randombits parsing, https://randombits.dev/articles/number-localization/parsing: read the group and decimal symbols
   from `formatToParts` before parsing.
 
@@ -48,7 +48,7 @@ Locale parsing (learned, not used):
 
 ## Conflict and choice
 
-- `type="number"` gives validation and min/max but breaks localised grouping (Felinesoft, numberparrot); a text field
+- `type="number"` gives validation and min/max but breaks localized grouping (Felinesoft, numberparrot); a text field
   with `inputmode="decimal"` and locale parsing keeps the separators correct. Choice: text field with locale parsing.
   The min and max checks are done in code.
 

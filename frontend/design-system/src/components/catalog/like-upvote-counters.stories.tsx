@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { LikeUpvoteCounters } from "./like-upvote-counters";
+import { LikeUpvoteCounters } from "../presets/like-upvote-counters";
 
 const meta = {
   title: "Catalog/Data/Like/Upvote counters",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { initialCount: 12 },
 };
 
-export const Empty: Story = {};
+export const Liked: Story = {
+  args: { initialCount: 12, initiallyLiked: true },
+};
+
+export const Light: Story = {
+  args: { initialCount: 12 },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { initialCount: 12 },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -1,6 +1,14 @@
 import { useId, useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "url";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-url-root] input { padding-inline: 12px; }",
+);
 
 export interface URLInputsProps {
   label?: string;
@@ -40,7 +48,12 @@ export function URLInputs({
   const describedBy = invalid ? `${hintId} ${errorId}` : hintId;
 
   return (
-    <div className="ds-stack-1">
+    <div
+      className="ds-stack-1"
+      data-url-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
       <Input
         type="url"
         label={label}

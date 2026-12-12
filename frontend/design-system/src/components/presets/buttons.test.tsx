@@ -37,4 +37,13 @@ describe("Buttons states (research buttons.md)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(onClick).toHaveBeenNthCalledWith(2, 2);
   });
+
+  it("adapts to its container: the md container rule is emitted and the wrapper is an inline-size container", () => {
+    const { container } = render(<Buttons label="Save" />);
+    const style = container.querySelector("style")?.textContent ?? "";
+    expect(style).toContain("@container buttons (min-width: 640px)");
+    expect(style).toContain("[data-buttons-action]");
+    const wrapper = container.firstElementChild as HTMLElement;
+    expect(wrapper.style.containerType).toBe("inline-size");
+  });
 });

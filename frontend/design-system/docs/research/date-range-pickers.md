@@ -7,7 +7,7 @@ within the K3 budget.
 
 Structure and hints (learned, not used):
 
-- USWDS date range picker, https://designsystem.digital.gov/components/date-range-picker/: separate labelled start and
+- USWDS date range picker, https://designsystem.digital.gov/components/date-range-picker/: separate labeled start and
   end fields with a hint "mm/dd/yyyy"; the page lists known WCAG issues, which this record treats as open.
 - Turas date picker, https://www.turasdesignsystem.nhs.scot/form-components/date-picker/: "only restrict date choices
   when there is a clear reason to do so"; "explain why users cannot select a date"; "use separate date pickers for a
@@ -27,7 +27,7 @@ Linked fields (learned, not used):
 
 Calendar and presets (learned, not used):
 
-- UX Patterns Guide date range picker, https://uxpatternsguide.com/patterns/date-range-picker/: "separate labelled start
+- UX Patterns Guide date range picker, https://uxpatternsguide.com/patterns/date-range-picker/: "separate labeled start
   and end date fields with persistent format hints, a calendar trigger, and a shared calendar menu"; "applies or cancels
   the complete range deliberately".
 - Neon UI DateRangePicker, https://ui.neon.com/base-components/date-range-picker: a preset rail beside the month grid; a

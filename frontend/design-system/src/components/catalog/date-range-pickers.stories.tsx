@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { DateRangePickers } from "./date-range-pickers";
+import { DateRangePickers } from "../presets/date-range-pickers";
 
 const meta = {
   title: "Catalog/Data/Date-range pickers",
@@ -13,7 +13,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Stay" },
 };
 
-export const Empty: Story = {};
+export const Light: Story = {
+  args: { label: "Stay" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Stay" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

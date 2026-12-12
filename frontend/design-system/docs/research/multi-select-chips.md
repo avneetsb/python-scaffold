@@ -11,10 +11,10 @@ Keyboard and roles (learned, not used):
   activates, selects, or deselects the focused chip"; "Backspace or Delete removes currently focused" input chips; chips
   "should use a Button role".
 - APA chip pattern, https://www.apa-a11y.com/en/patterns/chip: "Interactive chips must be buttons"; the remove button is
-  labelled, "aria-label="Remove ..."; "When multiple chips are grouped together, use role="group" or role="listbox" with
+  labeled, "aria-label="Remove ..."; "When multiple chips are grouped together, use role="group" or role="listbox" with
   an aria-label".
 - Material Web chip docs, https://github.com/material-components/material-web/blob/main/docs/components/chip.md: a chip
-  set takes `aria-labelledby`, and a chip may carry a more descriptive `aria-label`.
+  set takes `aria-labeledby`, and a chip may carry a more descriptive `aria-label`.
 
 Toggle and remove (learned, not used):
 
@@ -34,7 +34,7 @@ Choice of control (learned, not used):
 1. Each chip is a `button` with `aria-pressed` for selection (Tessina, APA); the label does not change when pressed.
 2. Space and Enter toggle the focused chip; Backspace and Delete remove where removal is offered (M3).
 3. A remove control has its own name ("Remove <label>") (UI Bible, APA).
-4. The chip set has a group label (`aria-labelledby` or `aria-label`) (APA, Material Web).
+4. The chip set has a group label (`aria-labeledby` or `aria-label`) (APA, Material Web).
 5. The unselected border reaches 3:1 non-text contrast (UI Bible, M3).
 
 ## Conflict and choice

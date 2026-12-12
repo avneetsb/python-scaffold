@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "transfer";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-transfer-root] button { min-height: 44px; }",
+);
 
 /** Moves the chosen items from one list to the other, preserving the source order; unknown items are ignored. */
 export function transfer(
@@ -43,7 +51,8 @@ export function DualListTransferBoxes({
   }
 
   return (
-    <div>
+    <div data-transfer-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
       <ul aria-label="Available">
         {left.map((item) => (
           <li key={item}>

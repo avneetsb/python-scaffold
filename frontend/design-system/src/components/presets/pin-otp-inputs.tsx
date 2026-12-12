@@ -1,6 +1,14 @@
 import { useId } from "react";
 
+import { containerRule } from "../kernels/responsive";
 import { DsSurface, type DsSurfaceProps } from "../surface";
+
+const CONTAINER_NAME = "pin-otp";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-pin-root] input { padding-inline: 12px; }",
+);
 
 /** Keeps only digits, and at most `length` of them. */
 export function pinDigits(value: string, length: number): string {
@@ -38,23 +46,26 @@ export function PINOTPInputs({
   const state = pinState(value, length);
   const statusId = useId();
   return (
-    <DsSurface component="pin-otp-inputs" label={label} {...surface}>
-      <div role="group" aria-label={label}>
-        <input
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          aria-label={`${label} (${length} digits)`}
-          aria-describedby={statusId}
-          value={state.digits}
-          onChange={(e) => onChange?.(pinDigits(e.target.value, length))}
-        />
-        <p id={statusId}>
-          {state.complete
-            ? `Complete: ${length} digits entered.`
-            : `${state.filled} of ${length} digits entered.`}
-        </p>
-      </div>
-    </DsSurface>
+    <div data-pin-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <DsSurface component="pin-otp-inputs" label={label} {...surface}>
+        <div role="group" aria-label={label}>
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            aria-label={`${label} (${length} digits)`}
+            aria-describedby={statusId}
+            value={state.digits}
+            onChange={(e) => onChange?.(pinDigits(e.target.value, length))}
+          />
+          <p id={statusId}>
+            {state.complete
+              ? `Complete: ${length} digits entered.`
+              : `${state.filled} of ${length} digits entered.`}
+          </p>
+        </div>
+      </DsSurface>
+    </div>
   );
 }

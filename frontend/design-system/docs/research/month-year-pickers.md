@@ -11,7 +11,7 @@ Value and native input (learned, not used):
   a string whose value is in the format `YYYY-MM`"; the feature "is not Baseline" in some widely used browsers.
 - Simple Code month picker, https://geraldnguyen.github.io/posts/2022/12/simple-code-effective-ui-month-picker/: the
   built-in `type="month"` gives "less control over the picker's appearance, but the code is much cleaner", and
-  localisation is free; `min`, `max` restrict the range.
+  localization is free; `min`, `max` restrict the range.
 
 Grid and value (learned, not used):
 
@@ -33,7 +33,7 @@ Dropdowns and steppers (learned, not used):
 
 ## Findings and decision
 
-1. Native `type="month"` with the value `YYYY-MM`, the platform's picker and localisation (MDN, Simple Code).
+1. Native `type="month"` with the value `YYYY-MM`, the platform's picker and localization (MDN, Simple Code).
 2. Typed entry is allowed alongside the picker (Nova).
 3. Bounds with `min` and `max`; out-of-range months are refused, not silently moved (Simple Code, Protocore).
 4. The stored value is a month string; a first-of-month date is derived in code when a date is needed (Vega).

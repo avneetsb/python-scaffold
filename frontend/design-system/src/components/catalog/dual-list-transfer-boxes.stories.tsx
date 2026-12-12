@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { DualListTransferBoxes } from "./dual-list-transfer-boxes";
+import { DualListTransferBoxes } from "../presets/dual-list-transfer-boxes";
 
 const meta = {
   title: "Catalog/Data/Dual-list transfer boxes",
@@ -13,7 +13,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { available: ["Reports", "Billing", "Audit"], selected: ["Dashboard"] },
 };
 
-export const Empty: Story = {};
+export const Light: Story = {
+  args: { available: ["Reports", "Billing", "Audit"], selected: ["Dashboard"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { available: ["Reports", "Billing", "Audit"], selected: ["Dashboard"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

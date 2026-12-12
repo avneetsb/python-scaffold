@@ -18,7 +18,7 @@ Pattern and keyboard (learned, not used):
 Native input (learned, not used):
 
 - MDN input type date, https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date: the appearance
-  "varies based on the browser and operating system"; the value is normalised to `yyyy-mm-dd`.
+  "varies based on the browser and operating system"; the value is normalized to `yyyy-mm-dd`.
 - Can I Use date and time input types, https://caniuse.com/input-datetime: support widely available across modern
   browsers.
 - Pikaday, https://pikaday.dbushell.com/: "If you absolutely must use a calendar widget then it's wise to use the native
@@ -37,7 +37,7 @@ Format and dual path (learned, not used):
 
 ## Findings and decision
 
-1. Native `type="date"` as the default input: keyboard, mobile picker and value normalisation come from the platform
+1. Native `type="date"` as the default input: keyboard, mobile picker and value normalization come from the platform
    (MDN, Pikaday).
 2. Visible format hint linked by `aria-describedby` (USWDS, Carbon); the hint names the format for the platform used.
 3. Dual path: typing and a calendar both work; a calendar, where shipped, is a dialog that focuses the current or
@@ -48,7 +48,7 @@ Format and dual path (learned, not used):
 ## Conflict and choice
 
 - A custom segmented date entry (BC) versus the native input (MDN, Pikaday): the native input gives the most reliable
-  keyboard and mobile behaviour across engines. Choice: native input with a format hint; a custom calendar dialog is a
+  keyboard and mobile behavior across engines. Choice: native input with a format hint; a custom calendar dialog is a
   later, separate step.
 
 ## Comparable systems surveyed (learned, not used)

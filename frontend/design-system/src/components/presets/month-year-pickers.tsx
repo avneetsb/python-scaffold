@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "month-year";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-month-root] input { min-height: 44px; }",
+);
 
 /** A month is valid as YYYY-MM with the month 01 to 12. */
 export function isValidMonth(value: string): boolean {
@@ -26,26 +34,29 @@ export function MonthYearPickers({
       (min === undefined || value >= min) &&
       (max === undefined || value <= max));
   return (
-    <label>
-      {label}
-      <input
-        type="month"
-        value={value}
-        min={min}
-        max={max}
-        aria-invalid={!inRange}
-        onChange={(e) => {
-          const next = e.target.value;
-          setValue(next);
-          if (
-            isValidMonth(next) &&
-            (min === undefined || next >= min) &&
-            (max === undefined || next <= max)
-          )
-            onChange?.(next);
-        }}
-      />
-      {inRange ? null : <span role="alert">Choose a month in range.</span>}
-    </label>
+    <div data-month-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <label>
+        {label}
+        <input
+          type="month"
+          value={value}
+          min={min}
+          max={max}
+          aria-invalid={!inRange}
+          onChange={(e) => {
+            const next = e.target.value;
+            setValue(next);
+            if (
+              isValidMonth(next) &&
+              (min === undefined || next >= min) &&
+              (max === undefined || next <= max)
+            )
+              onChange?.(next);
+          }}
+        />
+        {inRange ? null : <span role="alert">Choose a month in range.</span>}
+      </label>
+    </div>
   );
 }

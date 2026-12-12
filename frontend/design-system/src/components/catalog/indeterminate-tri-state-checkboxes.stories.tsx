@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { IndeterminateTriStateCheckboxes } from "./indeterminate-tri-state-checkboxes";
+import { IndeterminateTriStateCheckboxes } from "../presets/indeterminate-tri-state-checkboxes";
 
 const meta = {
   title: "Catalog/Data/Indeterminate tri-state checkboxes",
@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Select all", items: ["Email", "SMS", "Push"] },
 };
 
-export const Empty: Story = {};
+export const Disabled: Story = {
+  args: { label: "Select all", items: ["Email", "SMS", "Push"], disabled: true },
+};
+
+export const Light: Story = {
+  args: { label: "Select all", items: ["Email", "SMS", "Push"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Select all", items: ["Email", "SMS", "Push"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

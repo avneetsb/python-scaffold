@@ -1,4 +1,12 @@
 import { Rating } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "rating";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-rating-root] button { min-width: 44px; min-height: 44px; }",
+);
 
 export interface RatingStarsProps {
   value?: number;
@@ -19,13 +27,16 @@ export function RatingStars({
   label = "Rating",
 }: RatingStarsProps) {
   return (
-    <Rating
-      value={value}
-      defaultValue={defaultValue}
-      max={max}
-      disabled={disabled}
-      onChange={onChange}
-      label={label}
-    />
+    <div data-rating-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <Rating
+        value={value}
+        defaultValue={defaultValue}
+        max={max}
+        disabled={disabled}
+        onChange={onChange}
+        label={label}
+      />
+    </div>
   );
 }

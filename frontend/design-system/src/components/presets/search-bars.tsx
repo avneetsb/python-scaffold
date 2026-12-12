@@ -1,4 +1,12 @@
 import { useId, useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "search-bar";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-search-root] input { padding-inline: 12px; }",
+);
 
 export interface SearchBarsProps {
   label?: string;
@@ -32,12 +40,15 @@ export function SearchBars({
   return (
     <form
       role="search"
+      data-search-root
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
       className="ds-flex ds-items-center ds-gap-2"
       onSubmit={(event) => {
         event.preventDefault();
         onSearch?.(current);
       }}
     >
+      <style>{CONTAINER_CSS}</style>
       <label className="ds-sr-only" htmlFor={inputId}>
         {label}
       </label>

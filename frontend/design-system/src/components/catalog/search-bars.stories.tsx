@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { SearchBars } from "./search-bars";
+import { SearchBars } from "../presets/search-bars";
 
 const meta = {
   title: "Catalog/Data/Search bars",
@@ -13,7 +13,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { label: "Search", placeholder: "Search…" },
 };
 
-export const Empty: Story = {};
+export const WithQuery: Story = {
+  args: { label: "Search", defaultValue: "AAPL" },
+};
+
+export const Disabled: Story = {
+  args: { label: "Search", disabled: true },
+};
+
+export const Light: Story = {
+  args: { label: "Search" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { label: "Search" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

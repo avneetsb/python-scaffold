@@ -1,6 +1,14 @@
 import { useState } from "react";
 
 import { Input } from "../primitives";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "phone";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-phone-root] input { padding-inline: 12px; }",
+);
 
 export interface PhoneNumberInputsProps {
   label?: string;
@@ -36,20 +44,23 @@ export function PhoneNumberInputs({
   const shown = editing ? (value ?? internal) : formatUsPhone(digits);
 
   return (
-    <Input
-      type="tel"
-      label={label}
-      value={shown}
-      inputMode="numeric"
-      autoComplete="tel-national"
-      disabled={disabled}
-      onFocus={() => setEditing(true)}
-      onBlur={() => setEditing(false)}
-      onChange={(event) => {
-        const next = event.target.value.replace(/\D/g, "").slice(0, 10);
-        if (value === undefined) setInternal(event.target.value);
-        onChange?.(next);
-      }}
-    />
+    <div data-phone-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <Input
+        type="tel"
+        label={label}
+        value={shown}
+        inputMode="numeric"
+        autoComplete="tel-national"
+        disabled={disabled}
+        onFocus={() => setEditing(true)}
+        onBlur={() => setEditing(false)}
+        onChange={(event) => {
+          const next = event.target.value.replace(/\D/g, "").slice(0, 10);
+          if (value === undefined) setInternal(event.target.value);
+          onChange?.(next);
+        }}
+      />
+    </div>
   );
 }

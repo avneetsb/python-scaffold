@@ -1,4 +1,12 @@
 import { RangeSlider } from "../kernels/controls";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "range";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-range-root] input { min-height: 44px; }",
+);
 
 export interface RangeSlidersProps {
   label?: string;
@@ -21,14 +29,17 @@ export function RangeSliders({
   onChange,
 }: RangeSlidersProps) {
   return (
-    <RangeSlider
-      label={label}
-      min={min}
-      max={max}
-      step={step}
-      defaultValue={defaultValue}
-      disabled={disabled}
-      onChange={onChange}
-    />
+    <div data-range-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <RangeSlider
+        label={label}
+        min={min}
+        max={max}
+        step={step}
+        defaultValue={defaultValue}
+        disabled={disabled}
+        onChange={onChange}
+      />
+    </div>
   );
 }
