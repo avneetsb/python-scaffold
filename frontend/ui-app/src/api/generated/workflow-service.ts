@@ -156,6 +156,10 @@ export interface components {
         };
         /** CreateRunBody */
         CreateRunBody: {
+            /** Input */
+            input?: {
+                [key: string]: unknown;
+            } | null;
             /** Run Id */
             run_id: string;
             /** Workflow */

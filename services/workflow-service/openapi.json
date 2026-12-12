@@ -22,6 +22,18 @@
       },
       "CreateRunBody": {
         "properties": {
+          "input": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input"
+          },
           "run_id": {
             "title": "Run Id",
             "type": "string"

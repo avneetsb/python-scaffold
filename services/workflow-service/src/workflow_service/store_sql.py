@@ -25,6 +25,7 @@ class RunRow(Base):
     run_id: Mapped[str] = mapped_column(String(128), primary_key=True)
     workflow: Mapped[str] = mapped_column(String(128))
     status: Mapped[str] = mapped_column(String(32), default="running", index=True)
+    input_json: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class EventRow(Base):
@@ -59,16 +60,33 @@ class SqlRunStore:
     def __init__(self, engine: AsyncEngine) -> None:
         self._sessions = async_sessionmaker(engine, expire_on_commit=False)
 
-    async def create_run(self, run_id: str, workflow: str) -> None:
+    async def create_run(
+        self, run_id: str, workflow: str, input: dict[str, Any] | None = None
+    ) -> None:
         async with self._sessions() as session:
             try:
                 async with session.begin():
                     if await session.get(RunRow, run_id) is not None:
                         raise ValueError(f"run '{run_id}' already exists")
-                    session.add(RunRow(run_id=run_id, workflow=workflow, status="running"))
+                    input_json = None if input is None else json.dumps(input, sort_keys=True)
+                    session.add(
+                        RunRow(
+                            run_id=run_id,
+                            workflow=workflow,
+                            status="running",
+                            input_json=input_json,
+                        )
+                    )
                     await _append(session, run_id, "run.created", {"workflow": workflow})
             except IntegrityError as exc:
                 raise ValueError(f"run '{run_id}' already exists") from exc
+
+    async def run_input(self, run_id: str) -> dict[str, Any] | None:
+        async with self._sessions() as session:
+            row = await session.get(RunRow, run_id)
+            if row is None or row.input_json is None:
+                return None
+            return dict(json.loads(row.input_json))
 
     async def append_event(self, run_id: str, type_name: str, payload: dict[str, Any]) -> RunEvent:
         async with self._sessions() as session:

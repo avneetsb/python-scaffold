@@ -27,6 +27,7 @@ _TERMINAL = frozenset({"failed", "cancelled", "succeeded"})
 class CreateRunBody(BaseModel):
     workflow: str
     run_id: str
+    input: dict[str, Any] | None = None
 
 
 class ApproveBody(BaseModel):
@@ -87,7 +88,7 @@ def build_runs_router(
         if body.workflow not in workflows:
             raise HTTPException(status_code=404, detail=f"unknown workflow '{body.workflow}'")
         try:
-            await store.create_run(body.run_id, workflow=body.workflow)
+            await store.create_run(body.run_id, workflow=body.workflow, input=body.input)
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         for event in await store.events(body.run_id):
