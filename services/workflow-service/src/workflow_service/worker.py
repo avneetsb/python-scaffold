@@ -17,7 +17,7 @@ import socket
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Any
 
-from scaffold_agent.dispatch import StepDispatcher
+from scaffold_agent.dispatch import StepDispatcher, encode_step_request
 from scaffold_agent.store import RunStore
 from scaffold_agent.workflow import Workflow
 from scaffold_queue.consumer import EventConsumer
@@ -33,6 +33,7 @@ def build_handler(
     store: RunStore,
     *,
     owner: str,
+    publish_ready: Callable[[str, str], Awaitable[None]] | None = None,
 ) -> Callable[[bytes], Awaitable[None]]:
     async def handle(data: bytes) -> None:
         try:
@@ -46,7 +47,9 @@ def build_handler(
         workflow = str(events[0].model_dump()["payload"]["workflow"])
         if workflow not in workflows:
             raise KeyError(f"workflow '{workflow}' is not registered in this worker")
-        await StepDispatcher(workflows[workflow], store, owner=owner).handle(data)
+        await StepDispatcher(
+            workflows[workflow], store, owner=owner, on_ready=publish_ready
+        ).handle(data)
 
     return handle
 
@@ -58,9 +61,13 @@ def build_consumer(
     *,
     owner: str,
 ) -> EventConsumer:
+    async def publish_ready(run_id: str, step: str) -> None:
+        """A dependent step became ready: request it on the subject this worker drains."""
+        await js.publish(STEP_SUBJECT, encode_step_request(run_id, step))
+
     return EventConsumer(
         js,
-        build_handler(workflows, store, owner=owner),
+        build_handler(workflows, store, owner=owner, publish_ready=publish_ready),
         subject=STEP_SUBJECT,
         durable=DURABLE,
     )

@@ -44,10 +44,18 @@ def _decode(data: bytes) -> tuple[str, str]:
 
 
 class StepDispatcher:
-    def __init__(self, wf: Workflow, store: RunStore, *, owner: str) -> None:
+    def __init__(
+        self,
+        wf: Workflow,
+        store: RunStore,
+        *,
+        owner: str,
+        on_ready: Callable[[str, str], Awaitable[None]] | None = None,
+    ) -> None:
         self._wf = wf
         self._store = store
         self._owner = owner
+        self._on_ready = on_ready
 
     async def handle(self, data: bytes) -> None:
         run_id, step = _decode(data)
@@ -67,6 +75,21 @@ class StepDispatcher:
             await self._store.release_step(run_id, step, self._owner)
             raise StepFailedError(step, error)
         await self._store.complete_step(run_id, step, self._owner, output=output)
+        await self._announce_ready(run_id)
+
+    async def _announce_ready(self, run_id: str) -> None:
+        """Announce each step whose dependencies have all succeeded and that has not run yet."""
+        if self._on_ready is None:
+            return
+        history = await self._store.events(run_id)
+        done = {e.payload.step for e in history if e.type == "step.succeeded"}
+        started = {e.payload.step for e in history if e.type == "step.started"} | done
+        for name in self._wf.step_names():
+            if name in done or name in started:
+                continue
+            depends = self._wf.spec(name).depends_on
+            if depends and all(dep in done for dep in depends):
+                await self._on_ready(run_id, name)
 
 
 def dead_letter_handler(store: RunStore) -> Callable[[bytes], Awaitable[None]]:
