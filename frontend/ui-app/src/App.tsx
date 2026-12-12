@@ -5,6 +5,8 @@ import { EventsPage } from "./pages/Events";
 import { HomePage } from "./pages/Home";
 import { ItemsPage } from "./pages/Items";
 import { ModelsPage } from "./pages/Models";
+import { RunsPage } from "./pages/Runs";
+import { workflowApi } from "./api/client";
 
 export default function App() {
   return (
@@ -14,6 +16,7 @@ export default function App() {
         <Route path="/items" element={<ItemsPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/models" element={<ModelsPage />} />
+        <Route path="/runs" element={<RunsPage api={workflowApi} />} />
       </Routes>
     </Layout>
   );

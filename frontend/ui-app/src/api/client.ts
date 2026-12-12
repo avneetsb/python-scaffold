@@ -84,3 +84,21 @@ export const mlApi = {
       body: JSON.stringify({ x }),
     }),
 };
+
+/**
+ * workflow-service run API (via the /workflows Traefik route, which strips the prefix).
+ * Request bodies match the generated workflow-service types (CreateRunBody, ApproveBody).
+ */
+export const workflowApi = {
+  startRun: (runId: string, workflow: string) =>
+    request<{ run_id: string; workflow: string; status: string }>("/workflows/runs", {
+      method: "POST",
+      body: JSON.stringify({ run_id: runId, workflow }),
+    }),
+  decide: (runId: string, step: string, approved: boolean, actor = "owner") =>
+    request<void>(`/workflows/runs/${encodeURIComponent(runId)}/approve`, {
+      method: "POST",
+      body: JSON.stringify({ actor, approved, step }),
+    }),
+  streamUrl: (runId: string) => `/workflows/runs/${encodeURIComponent(runId)}/events`,
+};
