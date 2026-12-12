@@ -115,6 +115,13 @@ verify-full:
 eval:
 	uv run python tests/evals/run_evals.py
 
+# Live-LLM smoke (scaffold-ogp.4.7.3): runs the same cases against a real model.
+# Defaults target the owner's local endpoint (no paid key); the key placeholder is only
+# required by the client's settings check, so set LLM_API_KEY to any non-empty value from the
+# environment. Override LLM_BASE_URL / LLM_MODEL there too.
+eval-live:
+	LLM_LIVE=1 LLM_BASE_URL=$${LLM_BASE_URL:-http://127.0.0.1:1234/v1} LLM_MODEL=$${LLM_MODEL:-Qwen4-35B-A3B-UD-Q8_K_XL} LLM_API_KEY="$${LLM_API_KEY:?set LLM_API_KEY (any non-empty value; the local endpoint does not check it)}" uv run python tests/evals/run_evals.py
+
 # Deploy the prod profile; the real run is human gate H1 and refuses without DEPLOY_CONFIRM=H1 (scaffold-ogp.9.3.2).
 deploy:
 	bash scripts/deploy.sh

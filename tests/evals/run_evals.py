@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ import httpx
 from scaffold_agent.approval import ApprovalRejectedError, decide
 from scaffold_agent.budget import Budget, BudgetExceededError, BudgetGuard
 from scaffold_agent.executor import StepFailedError, run_workflow
+from scaffold_agent.llm_client import LLMClient
 from scaffold_agent.prompts import PromptRegistry
 from scaffold_agent.reference import PROMPTS_ROOT, build_research_and_summarize
 from scaffold_agent.ssrf import HttpFetcher
@@ -45,7 +47,10 @@ async def _run_case(case: dict[str, Any]) -> list[str]:
         transport=httpx.MockTransport(lambda request: httpx.Response(200, text=page)),
         resolver=resolve,
     )
-    model = CassetteClient(REPO / case["cassette"], mode="replay")
+    if os.environ.get("LLM_LIVE") == "1":
+        model = LLMClient.from_env(os.environ)
+    else:
+        model = CassetteClient(REPO / case["cassette"], mode="replay")
     sink: list[str] = []
     wf = WORKFLOWS[case["workflow"]](
         fetcher=fetcher,
