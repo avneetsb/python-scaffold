@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "sidebar";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-sidebar-root] button { min-height: 44px; }",
+);
 
 export interface SidebarsProps {
   items?: readonly string[];
@@ -23,19 +31,22 @@ export function Sidebars({
   }
 
   return (
-    <aside aria-label={label} data-collapsed={collapsed}>
-      <button type="button" aria-expanded={!collapsed} onClick={toggle}>
-        {collapsed ? "Expand" : "Collapse"}
-      </button>
-      {collapsed ? null : items.length === 0 ? (
-        <p>No pages in this section.</p>
-      ) : (
-        <ul>
-          {items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      )}
-    </aside>
+    <div data-sidebar-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <aside aria-label={label} data-collapsed={collapsed}>
+        <button type="button" aria-expanded={!collapsed} onClick={toggle}>
+          {collapsed ? "Expand" : "Collapse"}
+        </button>
+        {collapsed ? null : items.length === 0 ? (
+          <p>No pages in this section.</p>
+        ) : (
+          <ul>
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
+      </aside>
+    </div>
   );
 }
