@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { DsSurface, type DsSurfaceProps } from "../surface";
 
 /** Keeps only digits, and at most `length` of them. */
@@ -34,6 +36,7 @@ export function PINOTPInputs({
   ...surface
 }: PINOTPInputsProps) {
   const state = pinState(value, length);
+  const statusId = useId();
   return (
     <DsSurface component="pin-otp-inputs" label={label} {...surface}>
       <div role="group" aria-label={label}>
@@ -42,11 +45,11 @@ export function PINOTPInputs({
           inputMode="numeric"
           autoComplete="one-time-code"
           aria-label={`${label} (${length} digits)`}
-          aria-describedby="pin-status"
+          aria-describedby={statusId}
           value={state.digits}
           onChange={(e) => onChange?.(pinDigits(e.target.value, length))}
         />
-        <p id="pin-status">
+        <p id={statusId}>
           {state.complete
             ? `Complete: ${length} digits entered.`
             : `${state.filled} of ${length} digits entered.`}

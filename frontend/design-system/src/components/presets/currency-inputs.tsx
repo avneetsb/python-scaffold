@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { Input } from "../primitives";
 
@@ -16,7 +16,12 @@ export function formatCurrency(amount: number, currency = "USD"): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
 }
 
-/** CurrencyInputs: a money amount that is shown formatted and reports a number (ADR-0014). */
+/**
+ * CurrencyInputs (research currency-inputs.md): a text field with inputmode decimal (not
+ * type number, which breaks localised grouping), the currency code kept visible in a hint
+ * linked by aria-describedby, and a formatted display that is applied on blur. The amount
+ * is reported as a number; storage in minor units is left to the caller.
+ */
 export function CurrencyInputs({
   label = "Amount",
   value,
@@ -28,21 +33,28 @@ export function CurrencyInputs({
   const [internal, setInternal] = useState(defaultValue);
   const amount = value ?? internal;
   const [text, setText] = useState(formatCurrency(amount, currency));
+  const hintId = useId();
 
   return (
-    <Input
-      label={label}
-      value={text}
-      inputMode="decimal"
-      disabled={disabled}
-      onChange={(event) => {
-        const parsed = Number(event.target.value.replace(/[^0-9.-]/g, ""));
-        const next = Number.isFinite(parsed) ? parsed : 0;
-        setText(event.target.value);
-        if (value === undefined) setInternal(next);
-        onChange?.(next);
-      }}
-      onBlur={() => setText(formatCurrency(amount, currency))}
-    />
+    <div>
+      <Input
+        label={label}
+        value={text}
+        inputMode="decimal"
+        disabled={disabled}
+        aria-describedby={hintId}
+        onChange={(event) => {
+          const parsed = Number(event.target.value.replace(/[^0-9.-]/g, ""));
+          const next = Number.isFinite(parsed) ? parsed : 0;
+          setText(event.target.value);
+          if (value === undefined) setInternal(next);
+          onChange?.(next);
+        }}
+        onBlur={() => setText(formatCurrency(amount, currency))}
+      />
+      <p id={hintId} className="ds-text-xs">
+        Amount in {currency}
+      </p>
+    </div>
   );
 }

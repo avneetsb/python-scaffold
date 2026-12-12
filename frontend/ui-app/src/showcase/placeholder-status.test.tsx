@@ -13,7 +13,8 @@ describe("component showcase labels placeholders", () => {
       container
         .querySelector(`[data-showcase-component="${name}"]`)
         ?.getAttribute("data-showcase-status");
-    expect(status("ChoroplethMaps")).toBe("placeholder");
+    // ADR-0016 (D7) removed the nine third-party components, so none is listed as a placeholder.
+    expect(status("ChoroplethMaps")).toBeUndefined();
     expect(status("ChartPanels")).toBe("implemented");
   });
 

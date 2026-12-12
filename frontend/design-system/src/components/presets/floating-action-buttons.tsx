@@ -1,18 +1,26 @@
+import type { ReactNode } from "react";
 import { FloatingActionButton } from "../kernels/controls";
 
+/**
+ * FloatingActionButtons (research floating-action-buttons.md): the one primary action
+ * of a screen. A FAB is never rendered disabled: when its action is unavailable the FAB
+ * is not shown at all (Material Design 3). The label is the accessible name, so an
+ * icon-only FAB still announces its action (APG names; Material Web).
+ */
 export interface FloatingActionButtonsProps {
   label?: string;
-  icon?: React.ReactNode;
-  disabled?: boolean;
+  icon?: ReactNode;
+  /** When true, the action is unavailable and the FAB is not rendered. */
+  unavailable?: boolean;
   onClick?: () => void;
 }
 
-/** FloatingActionButtons: the one primary action of a screen, kept above the content (kernel control, ADR-0014). */
 export function FloatingActionButtons({
   label = "Create",
   icon = "+",
-  disabled = false,
+  unavailable = false,
   onClick,
 }: FloatingActionButtonsProps) {
-  return <FloatingActionButton label={label} icon={icon} disabled={disabled} onClick={onClick} />;
+  if (unavailable) return null;
+  return <FloatingActionButton label={label} icon={icon} onClick={onClick} />;
 }

@@ -2,6 +2,11 @@ import { useState } from "react";
 
 import { Input } from "../primitives";
 
+/**
+ * SingleLineTextInputs (research single-line-text-inputs.md): a visible label, no placeholder
+ * standing in for the label, an autocomplete token that states the field's purpose (WCAG 1.3.5),
+ * and a 16 px font so iOS Safari does not zoom on focus (CSS-Tricks).
+ */
 export interface SingleLineTextInputsProps {
   label?: string;
   value?: string;
@@ -9,6 +14,8 @@ export interface SingleLineTextInputsProps {
   placeholder?: string;
   maxLength?: number;
   disabled?: boolean;
+  /** An autocomplete token from the WCAG input-purpose list, for example "email" or "name". */
+  autoComplete?: string;
   onChange?: (value: string) => void;
 }
 
@@ -20,6 +27,7 @@ export function SingleLineTextInputs({
   placeholder,
   maxLength = 60,
   disabled = false,
+  autoComplete = "off",
   onChange,
 }: SingleLineTextInputsProps) {
   const [internal, setInternal] = useState(defaultValue);
@@ -33,6 +41,8 @@ export function SingleLineTextInputs({
         placeholder={placeholder}
         maxLength={maxLength}
         disabled={disabled}
+        autoComplete={autoComplete}
+        style={{ fontSize: "16px" }}
         onChange={(event) => {
           if (value === undefined) setInternal(event.target.value);
           onChange?.(event.target.value);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { Input } from "../primitives";
 
@@ -7,6 +7,8 @@ export interface PasswordFieldsProps {
   value?: string;
   defaultValue?: string;
   disabled?: boolean;
+  /** "new-password" for registration, "current-password" for sign-in (MDN, Chrome). */
+  autoComplete?: "new-password" | "current-password";
   onChange?: (value: string) => void;
 }
 
@@ -23,28 +25,35 @@ export function passwordStrength(password: string): number {
 const STRENGTH_LABEL = ["Very weak", "Weak", "Fair", "Good", "Strong"];
 
 /**
- * PasswordFields: a masked password field with a show/hide toggle and a strength meter that is
- * computed from the value, not guessed (ADR-0014).
+ * PasswordFields (research password-fields.md): a masked field with a visible show/hide button
+ * tied to the input by aria-controls, spellcheck and autocapitalize off, the autocomplete token
+ * the caller states, and a strength reading that is advice in text, not a pass/fail rule.
  */
 export function PasswordFields({
   label = "Password",
   value,
   defaultValue = "",
   disabled = false,
+  autoComplete = "new-password",
   onChange,
 }: PasswordFieldsProps) {
   const [internal, setInternal] = useState(defaultValue);
   const [visible, setVisible] = useState(false);
   const current = value ?? internal;
   const strength = passwordStrength(current);
+  const inputId = useId();
 
   return (
     <div className="ds-stack-1">
       <Input
+        id={inputId}
         type={visible ? "text" : "password"}
         label={label}
         value={current}
         disabled={disabled}
+        autoComplete={autoComplete}
+        spellCheck={false}
+        autoCapitalize="none"
         onChange={(event) => {
           if (value === undefined) setInternal(event.target.value);
           onChange?.(event.target.value);
@@ -53,6 +62,8 @@ export function PasswordFields({
       <button
         type="button"
         className="ds-text-xs ds-underline"
+        aria-controls={inputId}
+        aria-pressed={visible}
         onClick={() => setVisible((v) => !v)}
       >
         {visible ? "Hide password" : "Show password"}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 /** Whether text is within its length limit and how many characters remain. */
 export function textBudget(text: string, limit: number): { remaining: number; over: boolean } {
@@ -12,7 +12,11 @@ export interface MultiLineTextAreasProps {
   label?: string;
 }
 
-/** MultiLineTextAreas: a note of several lines with a live count of characters left; over the limit is flagged (ADR-0014). */
+/**
+ * MultiLineTextAreas (research multi-line-text-areas.md): a visible label (never a placeholder
+ * as name), a counter linked by aria-describedby, 16 px text so iOS does not zoom, and
+ * vertical resize only (resize: none would remove the handle some users rely on).
+ */
 export function MultiLineTextAreas({
   limit = 200,
   onChange,
@@ -20,19 +24,24 @@ export function MultiLineTextAreas({
 }: MultiLineTextAreasProps) {
   const [text, setText] = useState("");
   const { remaining, over } = textBudget(text, limit);
+  const id = useId();
+  const countId = `${id}-count`;
   return (
     <div>
+      <label htmlFor={id}>{label}</label>
       <textarea
-        aria-label={label}
+        id={id}
         rows={4}
         value={text}
         aria-invalid={over}
+        aria-describedby={countId}
+        style={{ fontSize: "16px", resize: "vertical" }}
         onChange={(e) => {
           setText(e.target.value);
           onChange?.(e.target.value);
         }}
       />
-      <p role={over ? "alert" : "status"} data-remaining={remaining}>
+      <p id={countId} role={over ? "alert" : "status"} data-remaining={remaining}>
         {over ? `${-remaining} over the limit` : `${remaining} characters left`}
       </p>
     </div>

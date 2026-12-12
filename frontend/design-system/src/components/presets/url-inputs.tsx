@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { Input } from "../primitives";
 
@@ -20,7 +20,11 @@ export function isWebUrl(text: string): boolean {
   }
 }
 
-/** URLInputs: a web address field that accepts only absolute http or https URLs (ADR-0014). */
+/**
+ * URLInputs (research url-inputs.md): type="url" for the keyboard, a scheme check because the
+ * browser accepts "a:", a visible hint with the expected format linked by aria-describedby,
+ * autocapitalize off, and an error that is real text linked to the field.
+ */
 export function URLInputs({
   label = "Website",
   value,
@@ -31,6 +35,9 @@ export function URLInputs({
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
   const invalid = current.length > 0 && !isWebUrl(current);
+  const hintId = useId();
+  const errorId = useId();
+  const describedBy = invalid ? `${hintId} ${errorId}` : hintId;
 
   return (
     <div className="ds-stack-1">
@@ -40,13 +47,19 @@ export function URLInputs({
         value={current}
         invalid={invalid}
         disabled={disabled}
+        autoComplete="url"
+        autoCapitalize="off"
+        aria-describedby={describedBy}
         onChange={(event) => {
           if (value === undefined) setInternal(event.target.value);
           onChange?.(event.target.value);
         }}
       />
+      <p id={hintId} className="ds-text-xs">
+        Use the format https://example.org
+      </p>
       {invalid ? (
-        <p role="alert" className="ds-text-xs ds-text-danger-strong">
+        <p id={errorId} role="alert" className="ds-text-xs ds-text-danger-strong">
           Enter a full address starting with https://.
         </p>
       ) : null}

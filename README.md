@@ -136,6 +136,7 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 
 ## Frontend
 
+- [Design-system research index](frontend/design-system/docs/research/README.md): per-component and finance research records.
 - [Color guidelines](frontend/design-system/docs/COLOR_GUIDELINES.md): design-system colour rules.
 - [Style language](frontend/design-system/docs/STYLE_LANGUAGE.md): design-system visual language.
 

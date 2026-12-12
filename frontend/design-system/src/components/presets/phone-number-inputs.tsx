@@ -18,7 +18,11 @@ export function formatUsPhone(digits: string): string {
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
 }
 
-/** PhoneNumberInputs: a US phone field that formats as you type and keeps only the digits. */
+/**
+ * PhoneNumberInputs (research phone-number-inputs.md): a single tel field that accepts any
+ * familiar format while typing, so the caret never jumps. The display is formatted only on
+ * blur (presentation), and the value reported to onChange is always the digits.
+ */
 export function PhoneNumberInputs({
   label = "Phone number",
   value,
@@ -26,20 +30,25 @@ export function PhoneNumberInputs({
   disabled = false,
   onChange,
 }: PhoneNumberInputsProps) {
-  const [internal, setInternal] = useState(formatUsPhone(defaultValue));
-  const current = value !== undefined ? formatUsPhone(value) : internal;
+  const [internal, setInternal] = useState(defaultValue);
+  const [editing, setEditing] = useState(false);
+  const digits = (value ?? internal).replace(/\D/g, "").slice(0, 10);
+  const shown = editing ? (value ?? internal) : formatUsPhone(digits);
 
   return (
     <Input
       type="tel"
       label={label}
-      value={current}
+      value={shown}
       inputMode="numeric"
+      autoComplete="tel-national"
       disabled={disabled}
+      onFocus={() => setEditing(true)}
+      onBlur={() => setEditing(false)}
       onChange={(event) => {
-        const digits = event.target.value.replace(/\D/g, "").slice(0, 10);
-        if (value === undefined) setInternal(formatUsPhone(digits));
-        onChange?.(digits);
+        const next = event.target.value.replace(/\D/g, "").slice(0, 10);
+        if (value === undefined) setInternal(event.target.value);
+        onChange?.(next);
       }}
     />
   );

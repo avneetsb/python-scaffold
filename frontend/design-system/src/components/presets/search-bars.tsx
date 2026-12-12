@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export interface SearchBarsProps {
   label?: string;
@@ -10,8 +10,9 @@ export interface SearchBarsProps {
 }
 
 /**
- * SearchBars: a search field that submits on Enter and clears with its clear button. Clearing
- * reports an empty query to onSearch so the results can reset (ADR-0014).
+ * SearchBars (research search-bars.md): a search landmark (role="search"), a real label, Enter
+ * submits, Esc or the clear button empties the field and reports an empty query to onSearch so
+ * results can reset. The id is per instance, so several bars can share a page.
  */
 export function SearchBars({
   label = "Search",
@@ -23,7 +24,7 @@ export function SearchBars({
 }: SearchBarsProps) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
-
+  const inputId = useId();
   function set(next: string) {
     if (value === undefined) setInternal(next);
   }
@@ -37,17 +38,24 @@ export function SearchBars({
         onSearch?.(current);
       }}
     >
-      <label className="ds-sr-only" htmlFor="search-bar-input">
+      <label className="ds-sr-only" htmlFor={inputId}>
         {label}
       </label>
       <input
-        id="search-bar-input"
+        id={inputId}
         type="search"
         className="ds-input"
         placeholder={placeholder}
         value={current}
         disabled={disabled}
         onChange={(event) => set(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && current.length > 0) {
+            event.preventDefault();
+            set("");
+            onSearch?.("");
+          }
+        }}
       />
       {current.length > 0 ? (
         <button

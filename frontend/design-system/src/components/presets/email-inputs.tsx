@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { Input } from "../primitives";
 
@@ -12,7 +12,11 @@ export interface EmailInputsProps {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** EmailInputs: an email address field that reports whether the address is well formed (ADR-0014). */
+/**
+ * EmailInputs (research email-inputs.md): type="email" for the keyboard, autocomplete="email",
+ * spellcheck off, a 254-character maximum (GOV.UK), and an error that is real text tied to the
+ * field by aria-describedby. The form is not validated by the browser (the custom text is shown instead).
+ */
 export function EmailInputs({
   label = "Email address",
   value,
@@ -23,15 +27,20 @@ export function EmailInputs({
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
   const invalid = current.length > 0 && !EMAIL.test(current);
+  const errorId = useId();
 
   return (
-    <div className="ds-stack-1">
+    <div>
       <Input
         type="email"
         label={label}
         value={current}
         invalid={invalid}
         aria-invalid={invalid}
+        aria-describedby={invalid ? errorId : undefined}
+        autoComplete="email"
+        spellCheck={false}
+        maxLength={254}
         disabled={disabled}
         onChange={(event) => {
           if (value === undefined) setInternal(event.target.value);
@@ -39,7 +48,7 @@ export function EmailInputs({
         }}
       />
       {invalid ? (
-        <p role="alert" className="ds-text-xs ds-text-danger-strong">
+        <p id={errorId} role="alert" className="ds-text-xs ds-text-danger-strong">
           Enter an email address like name@example.com.
         </p>
       ) : null}

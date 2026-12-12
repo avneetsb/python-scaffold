@@ -27,21 +27,9 @@ OUT = ROOT / "frontend" / "ui-app" / "src" / "showcase" / "manifest.ts"
 EXPORT = re.compile(r"^export (?:function|const) ([A-Z][A-Za-z0-9_]*)\b", re.MULTILINE)
 # A generated shell renders the generic base with a fixed component id and label; nothing else.
 SHELL = re.compile(r"<DsSurface\s+component=\"[^\"]+\"\s+label=\"[^\"]+\"")
-# Tranche 7 (ADR-0015): third-party-dependent components awaiting an owner dependency decision.
-# They stay labelled as placeholders on the homepage but are excluded from the in-scope count.
-TRANCHE7 = frozenset(
-    {
-        "ChoroplethMaps",
-        "CodeEditors",
-        "DragAndDropDropzones",
-        "FileUploaders",
-        "GeospatialMaps",
-        "MarkdownEditors",
-        "PDFViewers",
-        "RichTextEditors",
-        "SignaturePads",
-    }
-)
+# Tranche 7 (ADR-0015) is removed by ADR-0016 decision D7: the nine third-party-dependent
+# components are deleted from the catalog, so no placeholder remains excluded from the count.
+TRANCHE7 = frozenset()
 
 
 def source_files() -> list[Path]:

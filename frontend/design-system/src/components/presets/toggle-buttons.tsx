@@ -1,5 +1,12 @@
+import { useState } from "react";
 import { ToggleButton } from "../kernels/controls";
 
+/**
+ * ToggleButtons (research toggle-buttons.md): a button that stays pressed until pressed again.
+ * The accessible label never changes between states (APG). The pressed state is also shown by
+ * a visible tick mark in an aria-hidden span, so it is not carried by colour alone (Carbon) and
+ * the accessible name stays the label. Enter and Space flip the state through the kernel control.
+ */
 export interface ToggleButtonsProps {
   label?: string;
   pressed?: boolean;
@@ -8,7 +15,6 @@ export interface ToggleButtonsProps {
   onChange?: (pressed: boolean) => void;
 }
 
-/** ToggleButtons: a button that stays pressed until pressed again; the state is reported (kernel control, ADR-0014). */
 export function ToggleButtons({
   label = "Bold",
   pressed,
@@ -16,13 +22,18 @@ export function ToggleButtons({
   disabled = false,
   onChange,
 }: ToggleButtonsProps) {
+  const [inner, setInner] = useState(defaultPressed);
+  const on = pressed ?? inner;
   return (
     <ToggleButton
-      pressed={pressed}
-      defaultPressed={defaultPressed}
+      pressed={on}
       disabled={disabled}
-      onChange={onChange}
+      onChange={(next: boolean) => {
+        setInner(next);
+        onChange?.(next);
+      }}
     >
+      <span aria-hidden="true">{on ? "✓ " : ""}</span>
       {label}
     </ToggleButton>
   );

@@ -17,22 +17,23 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 
 ## Index
 
-| ADR  | Title                                                             | Status             |
-| ---- | ----------------------------------------------------------------- | ------------------ |
-| 0001 | License: MIT                                                      | Accepted           |
-| 0002 | Metrics: Prometheus + Grafana                                     | Accepted           |
-| 0003 | Image pinning: runtime digests + exact build tags                 | Accepted           |
-| 0004 | Authority matrix: battery as single gate source                   | Accepted           |
-| 0005 | SDLC stage map lives in a dedicated guide                         | Accepted           |
-| 0006 | Image strategy: non-root lean multi-stage runtime                 | Accepted           |
-| 0007 | LLM gateway: thin OpenAI-compatible client                        | Accepted           |
-| 0008 | Workflow engine: in-house Postgres + JetStream                    | Accepted           |
-| 0009 | Secrets: OpenBao wired via startup overlay                        | Accepted           |
-| 0010 | Observability: correlation id + run store as trace                | Accepted           |
-| 0011 | Web deployment: single-host Compose prod + TLS + API key          | Accepted           |
-| 0012 | Design-system catalog frozen under src/components/ui              | Superseded by 0014 |
-| 0013 | Live eval assertions: fact containment; exact match for cassettes | Accepted           |
-| 0014 | Design-system catalog: implement the components; supersedes 0012  | Accepted           |
+| ADR  | Title                                                                                                   | Status             |
+| ---- | ------------------------------------------------------------------------------------------------------- | ------------------ |
+| 0001 | License: MIT                                                                                            | Accepted           |
+| 0002 | Metrics: Prometheus + Grafana                                                                           | Accepted           |
+| 0003 | Image pinning: runtime digests + exact build tags                                                       | Accepted           |
+| 0004 | Authority matrix: battery as single gate source                                                         | Accepted           |
+| 0005 | SDLC stage map lives in a dedicated guide                                                               | Accepted           |
+| 0006 | Image strategy: non-root lean multi-stage runtime                                                       | Accepted           |
+| 0007 | LLM gateway: thin OpenAI-compatible client                                                              | Accepted           |
+| 0008 | Workflow engine: in-house Postgres + JetStream                                                          | Accepted           |
+| 0009 | Secrets: OpenBao wired via startup overlay                                                              | Accepted           |
+| 0010 | Observability: correlation id + run store as trace                                                      | Accepted           |
+| 0011 | Web deployment: single-host Compose prod + TLS + API key                                                | Accepted           |
+| 0012 | Design-system catalog frozen under src/components/ui                                                    | Superseded by 0014 |
+| 0013 | Live eval assertions: fact containment; exact match for cassettes                                       | Accepted           |
+| 0014 | Design-system catalog: implement the components; supersedes 0012                                        | Accepted           |
+| 0016 | Design-system uplift: architecture, owner decisions D1 and D7, and supersession of scaffold-85f.7 scope | Proposed           |
 
 ## ADR-0001 — License: MIT
 
@@ -568,3 +569,39 @@ needs its own dependency decision before it is implemented.
 2. Draft context, options, decision, and consequences.
 3. Open a pull request; maintainers review and set the status.
 4. Accepted ADRs are immutable — supersede with a new ADR rather than editing.
+
+## ADR-0016 — Design-system uplift: architecture, owner decisions D1 and D7, and supersession of scaffold-85f.7 scope
+
+- **Status:** Proposed
+- **Date:** 2026-12-12
+- **Deciders:** owner
+
+**Context:** The design-system catalog has 231 entries and 9 placeholders (tranche 7), measured by
+`python3 scripts/gen_showcase_manifest.py --check`. Of 204 hand-written presets, 39 are 20 lines or fewer.
+ADR-0014 describes tranches 2 to 6 as implemented; the presets for those tranches are thin wrappers and do not
+meet the owner's bar for research, responsiveness, dark theme, or cross-browser support. The tokens have no
+`prefers-color-scheme` rule and no container query. The runtime has no dependencies. Bead `scaffold-85f.7`
+(tranche 7) is blocked on an owner dependency decision. ADR-0015 deferred tranche 7 pending that decision.
+
+**Decision:**
+
+1. Architecture D1 to D10, as recorded in `plan/2026-12-12_design-system-finance-uplift.md` section 4: no
+   third-party runtime dependency; layering tokens, primitives, kernels, presets, catalog; one theme system with
+   light default and dark via `[data-theme="dark"]` and `prefers-color-scheme`; container-query responsiveness; a
+   browser policy covering Chrome, Safari and Firefox with a documented fallback per feature; financial numerics
+   by integer minor units and `Intl`; a transport-agnostic live feed; and accessibility by APG pattern.
+2. Owner decision D1 (answered 2026-12-12, option a): accept `@playwright/test` as a dev-only cross-engine test
+   tool in the design-system devDependencies. Runtime dependencies stay empty.
+3. Owner decision D7 (answered 2026-12-12): remove all nine ADR-0015 third-party-dependent components:
+   `rich-text-editors`, `code-editors`, `markdown-editors`, `pdf-viewers`, `geospatial-maps`, `choropleth-maps`,
+   `signature-pads`, `file-uploaders` and `drag-and-drop-dropzones`. This supersedes ADR-0015's deferral of
+   tranche 7 for these nine components.
+4. This record supersedes the scope of bead `scaffold-85f.7`. That bead is not closed by this ADR; it is
+   superseded by the beads tree under epic `scaffold-rx1` (see the plan, section 9).
+5. ADR-0014's decision text is not edited. Its status line carries the pointer to this record and ADR-0015.
+
+**Consequences:** Presets are rebuilt against research records, kernels and tests (one bead per component). Nine
+catalog entries are removed, which lowers the manifest count from 231 to 222 and removes the nine placeholders.
+Financial modules are added as new catalog components. Each new component needs an entry in
+`scripts/components.json`. Owner acceptance of this record (Proposed to Accepted) is pending; the status
+changes only at owner review, per the ADR process.

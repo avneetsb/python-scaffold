@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { filterOptions } from "./combo-boxes";
 
@@ -8,23 +8,33 @@ export interface AutocompleteInputsProps {
   onSelect?: (value: string) => void;
 }
 
-/** AutocompleteInputs: free text with suggestions drawn from the list; picking one fills the field and reports it (ADR-0014). */
+/**
+ * AutocompleteInputs (research autocomplete-inputs.md): APG list autocomplete with manual
+ * selection. A visible label, aria-controls and aria-expanded tie the field to its listbox, and
+ * focus alone never selects a value (WCAG 3.2.1). The local list is short, as the research advises.
+ */
 export function AutocompleteInputs({
   suggestions = ["Alice", "Alan", "Bianca", "Ben"],
   label = "Assignee",
   onSelect,
 }: AutocompleteInputsProps) {
   const [text, setText] = useState("");
+  const listId = useId();
+  const inputId = useId();
   const matches = text.trim() === "" ? [] : filterOptions(suggestions, text).slice(0, 5);
   return (
     <div>
+      <label htmlFor={inputId}>{label}</label>
       <input
-        aria-label={label}
+        id={inputId}
         aria-autocomplete="list"
+        aria-controls={listId}
+        aria-expanded={matches.length > 0}
+        autoComplete="off"
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
-      <ul role="listbox" aria-label={`${label} suggestions`}>
+      <ul id={listId} role="listbox" aria-label={`${label} suggestions`}>
         {matches.map((m) => (
           <li key={m} role="option">
             <button

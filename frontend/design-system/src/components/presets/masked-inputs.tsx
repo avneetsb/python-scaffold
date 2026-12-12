@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 /**
  * Applies a mask to raw input: each "9" in the mask takes one digit from the input, and the literal
@@ -23,26 +23,40 @@ export function applyMask(raw: string, mask: string): string {
 export interface MaskedInputsProps {
   mask?: string;
   label?: string;
+  /** Receives the displayed (masked) value; the caller unmasks it with rawDigits when sending. */
   onChange?: (value: string) => void;
 }
 
-/** MaskedInputs: a field that formats what is typed to a pattern such as a phone or card number (ADR-0014). */
+/**
+ * MaskedInputs (research masked-inputs.md): a fixed-structure field. The format is a visible hint
+ * linked by aria-describedby (not a placeholder), the label is visible, and copy, paste and
+ * correction keep working because the mask only reformats what is typed.
+ */
 export function MaskedInputs({
   mask = "(999) 999-9999",
   label = "Phone",
   onChange,
 }: MaskedInputsProps) {
   const [value, setValue] = useState("");
+  const inputId = useId();
+  const hintId = useId();
   return (
-    <input
-      aria-label={label}
-      inputMode="numeric"
-      value={value}
-      onChange={(e) => {
-        const next = applyMask(e.target.value, mask);
-        setValue(next);
-        onChange?.(next);
-      }}
-    />
+    <div>
+      <label htmlFor={inputId}>{label}</label>
+      <p id={hintId} className="ds-text-xs">
+        Format: {mask.replace(/9/g, "#")}
+      </p>
+      <input
+        id={inputId}
+        aria-describedby={hintId}
+        inputMode="numeric"
+        value={value}
+        onChange={(e) => {
+          const next = applyMask(e.target.value, mask);
+          setValue(next);
+          onChange?.(next);
+        }}
+      />
+    </div>
   );
 }

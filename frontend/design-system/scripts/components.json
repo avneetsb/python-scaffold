@@ -1,9 +1,5 @@
 [
   {
-    "id": "scaffold-xjx.5.215",
-    "name": "PDF viewers"
-  },
-  {
     "id": "scaffold-xjx.5.214",
     "name": "Invoice previews"
   },
@@ -162,14 +158,6 @@
   {
     "id": "scaffold-xjx.5.175",
     "name": "Treemaps"
-  },
-  {
-    "id": "scaffold-xjx.5.174",
-    "name": "Geospatial maps"
-  },
-  {
-    "id": "scaffold-xjx.5.173",
-    "name": "Choropleth maps"
   },
   {
     "id": "scaffold-xjx.5.172",
@@ -680,24 +668,12 @@
     "name": "Dropdown menus"
   },
   {
-    "id": "scaffold-xjx.5.45",
-    "name": "Drag-and-drop dropzones"
-  },
-  {
-    "id": "scaffold-xjx.5.44",
-    "name": "File uploaders"
-  },
-  {
     "id": "scaffold-xjx.5.43",
     "name": "Like/Upvote counters"
   },
   {
     "id": "scaffold-xjx.5.42",
     "name": "Rating stars"
-  },
-  {
-    "id": "scaffold-xjx.5.41",
-    "name": "Signature pads"
   },
   {
     "id": "scaffold-xjx.5.40",
@@ -786,18 +762,6 @@
   {
     "id": "scaffold-xjx.5.19",
     "name": "Search bars"
-  },
-  {
-    "id": "scaffold-xjx.5.18",
-    "name": "Code editors"
-  },
-  {
-    "id": "scaffold-xjx.5.17",
-    "name": "Markdown editors"
-  },
-  {
-    "id": "scaffold-xjx.5.16",
-    "name": "Rich text editors (WYSIWYG)"
   },
   {
     "id": "scaffold-xjx.5.15",

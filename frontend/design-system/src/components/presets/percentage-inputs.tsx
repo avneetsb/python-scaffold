@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { Input } from "../primitives";
 
@@ -16,7 +16,11 @@ export function clampPercent(value: number): number {
   return Math.min(100, Math.max(0, value));
 }
 
-/** PercentageInputs: a percentage field that clamps to 0 through 100 and reports a number (ADR-0014). */
+/**
+ * PercentageInputs (research percentage-inputs.md): a text field with inputmode decimal (not
+ * type number, which does not constrain typed input and shows decimals), a visible % suffix
+ * linked by aria-describedby, and a value clamped to 0 through 100 in code.
+ */
 export function PercentageInputs({
   label = "Discount",
   value,
@@ -26,25 +30,25 @@ export function PercentageInputs({
 }: PercentageInputsProps) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
+  const suffixId = useId();
 
   return (
     <div className="ds-flex ds-items-end ds-gap-1">
       <Input
-        type="number"
+        type="text"
+        inputMode="decimal"
         label={label}
         value={current}
-        min={0}
-        max={100}
-        step="any"
         disabled={disabled}
+        aria-describedby={suffixId}
         onChange={(event) => {
           const next = clampPercent(Number(event.target.value));
           if (value === undefined) setInternal(next);
           onChange?.(next);
         }}
       />
-      <span className="ds-pb-2 ds-text-sm" aria-hidden="true">
-        %
+      <span id={suffixId} className="ds-pb-2 ds-text-sm">
+        percent
       </span>
     </div>
   );
