@@ -41,7 +41,7 @@ test("a service that is unreachable shows an unavailable state and the page stil
   await expect(page.getByTestId("homepage-showcase")).toBeVisible();
 });
 
-test("the approval demo shows the approve and reject card, and either choice completes the run", async ({
+test("the approval demo shows the approve and reject card, and approval completes the run", async ({
   page,
 }) => {
   await page.goto("/");
@@ -55,6 +55,18 @@ test("the approval demo shows the approve and reject card, and either choice com
     "succeeded",
     { timeout: 30_000 },
   );
+});
+
+test("rejecting the demo run completes it without publishing", async ({ page }) => {
+  await page.goto("/");
+  const demo = page.locator('[data-showcase-demo="approval"]');
+  await demo.getByRole("button", { name: "Start demo run" }).click();
+  await expect(demo.getByRole("button", { name: /^reject$/i })).toBeVisible({ timeout: 30_000 });
+  await demo.getByRole("button", { name: /^reject$/i }).click();
+  const status = demo.locator("[data-showcase-run-status]");
+  await expect(status).toBeVisible({ timeout: 30_000 });
+  // A rejected publish step never reaches a succeeded status.
+  await expect(status).not.toHaveAttribute("data-showcase-run-status", "succeeded");
 });
 
 test("the homepage first contentful paint is at most 2000 ms", async ({ page }) => {
@@ -76,8 +88,14 @@ test("the homepage first contentful paint is at most 2000 ms", async ({ page }) 
   expect(fcp).toBeLessThanOrEqual(2000);
 });
 
-test("the homepage links to Storybook", async ({ page }) => {
+test("the homepage links to Storybook, and Storybook answers at that address", async ({
+  page,
+  request,
+}) => {
   await page.goto("/");
   const link = page.getByRole("link", { name: "Open Storybook" });
   await expect(link).toHaveAttribute("href", "http://localhost:6006");
+  // Reachability, not just the href: Storybook must serve its index.
+  const response = await request.get("http://localhost:6006/");
+  expect(response.status()).toBe(200);
 });

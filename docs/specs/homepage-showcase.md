@@ -49,12 +49,16 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## NFR budgets
 
-- Homepage first contentful paint at most 2 seconds on the local stack, measured on the initial shell load. Catalog sections are lazy-loaded below the fold and do not count toward first paint. Measured with a browser
-  timing check against `http://localhost/` in the smoke test.
-- Component coverage 100 percent of exported design-system components: every hand-written primitive, surface, and kernel export, and every catalog component file (229 components, counted 2026-12-12 by scripts/gen_showcase_manifest.py; stories and tests excluded). Measured by the coverage test
-  in the acceptance scenarios.
-- The initial bundle (entry chunk) adds no more than 150 KB gzipped over the current homepage. Each catalog category chunk is lazy-loaded and no more than 150 KB gzipped. Measured by the
-  production build size report for the ui-app.
+- Homepage first contentful paint at most 2 seconds on the local stack, measured on the initial
+  shell load. Catalog sections are lazy-loaded below the fold and do not count toward first paint.
+  Measured with a browser timing check against `http://localhost/` in the smoke test.
+- Component coverage 100 percent of exported design-system components: every hand-written
+  primitive, surface, and kernel export, and every catalog component file (229 components, counted
+  2026-12-12 by scripts/gen_showcase_manifest.py; stories and tests excluded). Measured by the
+  coverage test in the acceptance scenarios.
+- The initial bundle (entry chunk) adds no more than 150 KB gzipped over the current homepage. Each
+  catalog category chunk is lazy-loaded and no more than 150 KB gzipped. Measured by the production
+  build size report for the ui-app.
 
 ## Risks
 
@@ -67,8 +71,10 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## Open questions with defaults
 
-- **Question:** Which components are shown? **Decision (owner, 2026-12-12, option B):** render every catalog export, with catalog sections lazy-loaded so the initial-load budgets hold. **Previous default:** every component exported from
-  `frontend/design-system`, plus the ui-app's own components.
+- **Question:** Which components are shown? **Decision (owner, 2026-12-12, option B):** render every
+  catalog export, with catalog sections lazy-loaded so the initial-load budgets hold. **Previous
+  default:** every component exported from `frontend/design-system`, plus the ui-app's own
+  components.
 - **Question:** Which features are shown? **Default:** the five ui-app pages (Home, Items, Models,
   Runs, Events), each as a demo card linking to its real page.
 - **Question:** Do the demos call live services or use fixtures? **Default:** live services, with a

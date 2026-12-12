@@ -69,9 +69,7 @@ def test_unreachable_service_shows_unavailable_and_page_still_loads() -> None:
 @acceptance
 @spec_homepage_showcase
 def test_approval_demo_completes_after_approval() -> None:
-    _run_e2e(
-        "the approval demo shows the approve and reject card, and either choice completes the run"
-    )
+    _run_e2e("the approval demo shows the approve and reject card, and approval completes the run")
 
 
 @acceptance
