@@ -18,5 +18,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    // Playwright owns e2e/ (scaffold-ogp.8.4.1); vitest runs only the unit suite.
+    exclude: ["**/node_modules/**", "**/dist/**", "e2e/**"],
   },
 });

@@ -43,8 +43,26 @@ export interface EventSourceLike {
   onopen: (() => void) | null;
   onmessage: ((ev: MessageEvent) => void) | null;
   onerror: (() => void) | null;
+  addEventListener: (type: string, listener: (ev: MessageEvent) => void) => void;
   close: () => void;
 }
+
+/**
+ * Event names the server sends (the SSE `event:` line, one per event type). The browser's
+ * onmessage only fires for unnamed events, so each name is subscribed explicitly.
+ */
+export const KNOWN_EVENT_TYPES: readonly string[] = [
+  "run.created",
+  "run.succeeded",
+  "run.failed",
+  "run.cancelled",
+  "step.started",
+  "step.succeeded",
+  "approval.requested",
+  "approval.decided",
+  "tool.called",
+  "token",
+];
 
 export interface RunStreamOptions {
   runId: string;
@@ -93,7 +111,7 @@ export function createRunStream(options: RunStreamOptions): RunStream {
       attempt = 0;
       update({ status: "open" });
     };
-    s.onmessage = (ev: MessageEvent) => {
+    const onEvent = (ev: MessageEvent) => {
       const payload = safeParse(ev.data);
       const type = typeof payload?.type === "string" ? payload.type : "message";
       const next = reduceRunEvent(current.events, { id: ev.lastEventId, type, data: payload });
@@ -104,6 +122,8 @@ export function createRunStream(options: RunStreamOptions): RunStream {
         update({ status: "closed" });
       }
     };
+    s.onmessage = onEvent;
+    for (const type of KNOWN_EVENT_TYPES) s.addEventListener(type, onEvent);
     s.onerror = () => {
       s.close();
       if (stopped) return;

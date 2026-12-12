@@ -23,12 +23,21 @@ class FakeEventSource {
   onopen: (() => void) | null = null;
   onmessage: ((ev: { data: string; lastEventId: string }) => void) | null = null;
   onerror: (() => void) | null = null;
+  listeners: Record<string, Array<(ev: { data: string; lastEventId: string }) => void>> = {};
   constructor(public url: string) {
     FakeEventSource.instances.push(this);
+  }
+  addEventListener(type: string, listener: (ev: { data: string; lastEventId: string }) => void) {
+    (this.listeners[type] ??= []).push(listener);
   }
   close() {
     this.closed = true;
   }
+}
+
+function emitNamed(source: FakeEventSource, id: number, type: string) {
+  const ev = { data: JSON.stringify({ type, seq: id }), lastEventId: String(id) };
+  for (const listener of source.listeners[type] ?? []) listener(ev);
 }
 
 function emit(source: FakeEventSource, id: number, type: string) {
@@ -124,5 +133,21 @@ describe("useRunStream controller", () => {
     emit(second, 2, "step.succeeded");
     emit(second, 3, "run.succeeded");
     expect(stream.state().events.map((e: RunEvent) => e.id)).toEqual(["1", "2", "3"]);
+  });
+});
+
+describe("named SSE events", () => {
+  it("reduces events the server sends with an event name", () => {
+    const states: Array<{ events: Array<{ type: string }> }> = [];
+    const stream = createRunStream({
+      runId: "r-named",
+      url: (id) => `/workflows/runs/${id}/events`,
+      EventSourceImpl: FakeEventSource as unknown as new (url: string) => EventSourceLike,
+      onChange: (state) => states.push(state),
+    });
+    const source = FakeEventSource.instances[0] as FakeEventSource;
+    emitNamed(source, 1, "step.started");
+    expect(states.at(-1)?.events.map((e) => e.type)).toEqual(["step.started"]);
+    stream.close();
   });
 });
