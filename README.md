@@ -112,6 +112,7 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 - [Spec](docs/SPEC.md): functional specification of the scaffolded capabilities.
 - [Quality review](docs/QUALITY_REVIEW.md): measured gate results and the per-component review.
 - [Performance baseline](docs/PERFORMANCE.md): measured p50/p95/p99 per endpoint from real load runs.
+- [Final report](docs/FINAL_REPORT.md): what is verified, what the owner decided, and what remains open.
 - [Changelog](CHANGELOG.md), [Roadmap](ROADMAP.md).
 
 ## Decisions, research and knowledge

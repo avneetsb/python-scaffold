@@ -20,12 +20,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs: generated API reference (`scripts/gen_api_docs.py`), docs audit (`docs/DOCS_AUDIT.md`),
   idea-to-product runbook, and a spec template with a checker.
 
+- Workflow run path works end to end: runs start, steps dispatch and announce their dependents,
+  approval gates a step and approving or rejecting resumes it, and live SSE follows the worker
+  (`LLM_MODE=fake` for local runs, the input URL reaches the fetch step).
+- `make load-test PROFILE=workflow`: Locust profile for the run API, with a shared latency
+  reporter writing `report.json` and `summary.md` (`docs/PERFORMANCE.md`).
+- `make eval-live`: runs the eval cases against a live model via `LLM_LIVE=1`.
+- Nightly browser smoke through Traefik (`.github/workflows/nightly.yml`, `e2e` job).
+- `libs/scaffold-agent`: shared research-and-summarize workflow and prompt, used by services.
+- Licence gate with reviewed exceptions (`licenses/exceptions.txt`).
+
 ### Changed
 
 - Storybook build moved to the nightly workflow and `--full` battery (per-push CI keeps the fast tier).
 - `make check` is the fast tier (lint, types, unit tests) and completes in about 10 seconds.
 - Removed unused documents (AUTHORS, CITATION, CODE_OF_CONDUCT, GENERAL_TEMPLATE, the wiki pages)
   and merged USER_GUIDE into USAGE and TOOLS_AND_TECH_STACK into architecture/TECH_STACK.
+
+### Fixed
+
+- A permanent step failure (for example an SSRF-refused URL) is not retried; the run fails at once.
+- A rejected approval fails its run instead of leaving it waiting.
+- The NATS bus adapter delivers message bytes to subscribers; the run stream subscribes to the
+  server's named events.
+- Creating a run starts its root steps; the worker runs with `LLM_MODE=fake` in the local stack.
 
 ## [0.1.0] - 2026-12-11
 
