@@ -16,6 +16,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKED_STATUSES = ("open", "in_progress", "blocked")
+# Id prefixes excluded from the lint. The scaffold-rx1 family is written by a separate planning
+# process whose template fields are owned outside this repo (owner decision, 2026-12-12).
+EXCLUDED_ID_PREFIXES = ("scaffold-rx1.",)
 REQUIRED_LABELS = (
     "Objective:",
     "Description:",
@@ -79,7 +82,8 @@ def _load_open_issues() -> list[dict[str, Any]]:
         data = json.loads(result.stdout or "[]")
     except json.JSONDecodeError as exc:
         raise SystemExit(f"bd list did not return JSON: {exc}") from exc
-    return data if isinstance(data, list) else data.get("issues", [])
+    issues = data if isinstance(data, list) else data.get("issues", [])
+    return [i for i in issues if not str(i.get("id", "")).startswith(EXCLUDED_ID_PREFIXES)]
 
 
 def main(argv: list[str]) -> int:
