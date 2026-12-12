@@ -13,7 +13,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { items: ["Alpha", "Beta", "Gamma"] },
+  args: {
+    flows: [
+      { from: "Coal", to: "Power", value: 30 },
+      { from: "Gas", to: "Power", value: 20 },
+      { from: "Power", to: "Homes", value: 40 },
+    ],
+  },
 };
 
 export const Empty: Story = {};

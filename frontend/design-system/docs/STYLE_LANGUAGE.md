@@ -55,3 +55,28 @@ inside a card).
 Dark mode is a token override (`[data-theme="dark"]`), never a component
 branch. Because components consume tokens, they theme automatically. See
 [COLOR_GUIDELINES.md](./COLOR_GUIDELINES.md#theming) for which tokens flip.
+
+## Utility classes, charts, and interaction patterns
+
+The catalog presets do not use Tailwind. Layout and spacing come from the `ds-` utility classes in
+[`src/styles/base.css`](../src/styles/base.css) (`ds-flex`, `ds-gap-2`, `ds-card`, `ds-skeleton`, and so on). Each
+utility reads a design token, so a theme change flows through without touching presets. The build concatenates
+`tokens.css` and `base.css` into `dist/design-system.css`, which the `@scaffold/design-system/styles.css` export names.
+
+Chart series colours come from the chart tokens (`--ds-color-chart-1` to `-8`, mirrored as `colors.chart`). The
+palette is the Okabe-Ito set, chosen so that adjacent series stay distinguishable under the common colour-vision
+deficiencies. Bar and single-series line charts label each value directly, and pie and donut slices label themselves
+when they are wide enough to hold the text. A legend is not needed for these charts.
+
+Interactive presets follow the WAI-ARIA Authoring Practices patterns:
+
+- **Tabs:** a tablist with roving focus, and each tab controls its panel (`aria-controls`, `aria-labelledby`).
+- **Dialogs and sheets:** focus moves into the panel on open, Tab stays inside it, and focus returns to the trigger on
+  close. Escape dismisses the panel.
+- **Combobox and command palette:** ArrowDown and ArrowUp move a highlighted option announced through
+  `aria-activedescendant`, Enter chooses it, and Escape closes the list.
+- **Menus:** focus moves to the first enabled item on open, arrow keys and Home and End move between items, and focus
+  returns to the trigger when the menu closes. Disabled items are skipped.
+
+Every list-style preset states its empty case in words (for example "No filters applied." or "No recent activity.")
+instead of rendering an empty container. Presets with options hide their controls when there is nothing to choose.

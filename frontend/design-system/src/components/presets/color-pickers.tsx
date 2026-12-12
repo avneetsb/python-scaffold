@@ -1,0 +1,46 @@
+import { useState } from "react";
+
+/** Normalises a hex colour to lower-case #rrggbb; shorthand #rgb expands; anything else is null. */
+export function parseHex(input: string): string | null {
+  const s = input.trim().toLowerCase();
+  const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(s);
+  if (short) return `#${short[1]}${short[1]}${short[2]}${short[2]}${short[3]}${short[3]}`;
+  return /^#[0-9a-f]{6}$/.test(s) ? s : null;
+}
+
+export interface ColorPickersProps {
+  initial?: string;
+  onChange?: (hex: string) => void;
+  label?: string;
+}
+
+/** ColorPickers: a colour entered as hex; only a valid colour is applied and reported, an invalid entry is flagged (ADR-0014). */
+export function ColorPickers({
+  initial = "#2563eb",
+  onChange,
+  label = "Brand colour",
+}: ColorPickersProps) {
+  const [value, setValue] = useState(parseHex(initial) ?? "#000000");
+  const [draft, setDraft] = useState(initial);
+  const invalid = parseHex(draft) === null;
+
+  function commit(next: string) {
+    setDraft(next);
+    const parsed = parseHex(next);
+    if (parsed !== null) {
+      setValue(parsed);
+      onChange?.(parsed);
+    }
+  }
+
+  return (
+    <div>
+      <label>
+        {label}
+        <input value={draft} aria-invalid={invalid} onChange={(e) => commit(e.target.value)} />
+      </label>
+      <span aria-hidden="true" style={{ background: value }} data-color={value} />
+      {invalid ? <p role="alert">Enter a colour like #1a2b3c.</p> : null}
+    </div>
+  );
+}

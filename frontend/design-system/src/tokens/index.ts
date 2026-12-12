@@ -34,6 +34,7 @@ export const colors = {
   warning: { 500: "#f59e0b", 600: "#d97706" },
   danger: { 500: "#ef4444", 600: "#dc2626" },
   info: { 500: "#3b82f6", 600: "#2563eb" },
+  chart: ["#0072b2", "#d55e00", "#009e73", "#cc79a7", "#56b4e9", "#e69f00", "#475569", "#94a3b8"],
 } as const;
 
 export const spacing = {

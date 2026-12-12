@@ -13,7 +13,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { items: ["Alpha", "Beta", "Gamma"] },
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
 };
 
 export const Empty: Story = {};

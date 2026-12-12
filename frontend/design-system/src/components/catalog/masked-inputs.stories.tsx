@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { MaskedInputs } from "./masked-inputs";
 
 const meta = {
-  title: "Catalog/Components/Masked inputs",
+  title: "Catalog/Data/Masked inputs",
   component: MaskedInputs,
   tags: ["autodocs"],
 } satisfies Meta<typeof MaskedInputs>;
@@ -12,12 +12,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-
-export const Secondary: Story = {
-  args: { variant: "secondary" },
+export const Default: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
 };
 
-export const Disabled: Story = {
-  args: { disabled: true },
-};
+export const Empty: Story = {};

@@ -22,7 +22,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "vite build && tsc --emitDeclarationOnly -p tsconfig.build.json",
+    "build": "vite build && tsc --emitDeclarationOnly -p tsconfig.build.json && cat src/tokens/tokens.css src/styles/base.css > dist/design-system.css",
     "generate": "node scripts/generate-components.mjs",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build -o storybook-static",
