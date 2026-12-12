@@ -24,6 +24,7 @@ export type ChartType =
   | "gauge"
   | "histogram"
   | "stackedBar"
+  | "groupedBar"
   | "stackedArea"
   | "multiLine"
   | "heatmap"
@@ -69,18 +70,12 @@ export interface ChartProps {
   description?: string;
   color?: string;
   className?: string;
+  /** Axis titles for cartesian charts; defaults are derived from the chart type. */
+  xAxisTitle?: string;
+  yAxisTitle?: string;
 }
 
-const PALETTE = [
-  colors.brand[500],
-  colors.info[500],
-  colors.success[500],
-  colors.warning[500],
-  colors.danger[500],
-  colors.brand[700],
-  colors.neutral[600],
-  colors.neutral[400],
-];
+const PALETTE = colors.chart;
 
 function normalize(data: readonly (number | ChartPoint)[] = []): ChartPoint[] {
   return data.map((d) => (typeof d === "number" ? { value: d } : d));
@@ -200,6 +195,16 @@ function BarChart({
             </rect>
             <text
               x={x + bw / 2}
+              y={Math.max(y - 4, pad.t + 8)}
+              textAnchor="middle"
+              fontSize={9}
+              fontWeight={600}
+              fill={colors.neutral[700]}
+            >
+              {p.value}
+            </text>
+            <text
+              x={x + bw / 2}
               y={height - 8}
               textAnchor="middle"
               fontSize={9}
@@ -276,6 +281,20 @@ function LineArea({
                 <title>{`${p.label ?? i}: ${p.value}`}</title>
               </circle>
             ))}
+            {!multi &&
+              sp.map((p, i) => (
+                <text
+                  key={i}
+                  x={sx(i, sp.length)}
+                  y={sy(p.value) - 6}
+                  textAnchor="middle"
+                  fontSize={9}
+                  fontWeight={600}
+                  fill={colors.neutral[700]}
+                >
+                  {p.value}
+                </text>
+              ))}
           </g>
         );
       })}
@@ -306,16 +325,31 @@ function PieDonut({
         const sweep = (Math.abs(p.value) / total) * 360;
         const path = arcPath(cx, cy, r, rInner, angle, angle + sweep - (sweep >= 360 ? 0.01 : 0));
         angle += sweep;
+        const mid = angle - sweep / 2;
+        const [lx, ly] = polar(cx, cy, donut ? (r + rInner) / 2 : r * 0.62, mid);
         return (
-          <path
-            key={i}
-            d={path}
-            fill={PALETTE[i % PALETTE.length]}
-            stroke={colors.neutral[0]}
-            strokeWidth={1}
-          >
-            <title>{`${p.label ?? i}: ${p.value}`}</title>
-          </path>
+          <g key={i}>
+            <path
+              d={path}
+              fill={PALETTE[i % PALETTE.length]}
+              stroke={colors.neutral[0]}
+              strokeWidth={1}
+            >
+              <title>{`${p.label ?? i}: ${p.value}`}</title>
+            </path>
+            {sweep >= 20 && (
+              <text
+                x={lx}
+                y={ly}
+                textAnchor="middle"
+                fontSize={9}
+                fontWeight={600}
+                fill={colors.neutral[0]}
+              >
+                {`${p.label ?? i} ${p.value}`}
+              </text>
+            )}
+          </g>
         );
       })}
       {donut && (
@@ -428,6 +462,57 @@ function Gauge({
       <text x={cx} y={cy + 14} textAnchor="middle" fontSize={8} fill={colors.neutral[500]}>
         {points[0]?.label ?? ""}
       </text>
+    </g>
+  );
+}
+
+/** Grouped bars: one bar per series at each point, side by side, scaled to the largest single value. */
+function GroupedBars({
+  series,
+  width,
+  height,
+}: {
+  series: Array<{ name: string; data: ChartPoint[] }>;
+  width: number;
+  height: number;
+}) {
+  const pad = { l: 36, r: 12, t: 12, b: 24 };
+  const iw = width - pad.l - pad.r;
+  const ih = height - pad.t - pad.b;
+  const n = Math.max(...series.map((s) => s.data.length), 1);
+  const max = Math.max(...series.flatMap((s) => s.data.map((p) => p.value)), 1);
+  const groupW = iw / n;
+  const barW = (groupW * 0.8) / Math.max(series.length, 1);
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i}>
+          {series.map((ser, si) => {
+            const v = ser.data[i]?.value ?? 0;
+            const h = (v / max) * ih;
+            return (
+              <rect
+                key={si}
+                x={pad.l + i * groupW + groupW * 0.1 + si * barW}
+                y={pad.t + ih - h}
+                width={barW}
+                height={Math.max(h, 0.5)}
+                fill={PALETTE[si % PALETTE.length]}
+              >
+                <title>{`${ser.name} @ ${i}: ${v}`}</title>
+              </rect>
+            );
+          })}
+          <text
+            x={pad.l + i * groupW + groupW / 2}
+            y={height - 8}
+            textAnchor="middle"
+            fontSize={10}
+          >
+            {series[0]?.data[i]?.label ?? String(i + 1)}
+          </text>
+        </g>
+      ))}
     </g>
   );
 }
@@ -1255,6 +1340,12 @@ function renderChart(
       ) : (
         <BarChart points={data} width={width} height={height} color={color} />
       );
+    case "groupedBar":
+      return series.length ? (
+        <GroupedBars series={series} width={width} height={height} />
+      ) : (
+        <BarChart points={data} width={width} height={height} color={color} />
+      );
     case "pie":
       return <PieDonut points={data} width={width} height={height} />;
     case "donut":
@@ -1308,6 +1399,84 @@ function renderChart(
 }
 
 /** Chart — a real, accessible, data-driven SVG visualization. */
+/** Chart types that plot against two numeric or categorical axes. */
+const CARTESIAN = new Set<ChartType>([
+  "bar",
+  "column",
+  "histogram",
+  "line",
+  "area",
+  "stackedArea",
+  "multiLine",
+  "stackedBar",
+  "groupedBar",
+  "scatter",
+  "bubble",
+  "candlestick",
+  "ohlc",
+  "boxPlot",
+  "violin",
+  "waterfall",
+  "depth",
+  "bullet",
+  "parallelCoordinates",
+  "heatmap",
+]);
+
+/** Default axis titles for cartesian chart types; other types take the generic "Category" and "Value". */
+export function defaultAxisTitles(type: ChartType): { x: string; y: string } {
+  switch (type) {
+    case "histogram":
+      return { x: "Bin", y: "Count" };
+    case "scatter":
+    case "bubble":
+      return { x: "X value", y: "Y value" };
+    case "candlestick":
+    case "ohlc":
+      return { x: "Period", y: "Price" };
+    case "waterfall":
+      return { x: "Step", y: "Change" };
+    case "depth":
+      return { x: "Price", y: "Cumulative size" };
+    case "parallelCoordinates":
+      return { x: "Dimension", y: "Value" };
+    case "heatmap":
+      return { x: "Column", y: "Row" };
+    default:
+      return { x: "Category", y: "Value" };
+  }
+}
+
+/** Visible measure caption for chart types that have no axes, so every chart states what it measures. */
+export function measureCaption(type: ChartType): string {
+  switch (type) {
+    case "pie":
+    case "donut":
+    case "sunburst":
+    case "treemap":
+    case "funnel":
+    case "sankey":
+      return "Share of total";
+    case "radar":
+      return "Value by dimension";
+    case "gauge":
+      return "Percent of range";
+    case "sparkline":
+      return "Trend";
+    case "network":
+      return "Connections";
+    case "flowchart":
+    case "orgChart":
+      return "Hierarchy";
+    case "geospatial":
+    case "choropleth":
+      return "Value by region";
+    default:
+      return "Value";
+  }
+}
+
+/** Chart — a real, accessible, data-driven SVG visualization with its axis titles or measure caption. */
 export function Chart({
   type,
   data,
@@ -1318,18 +1487,26 @@ export function Chart({
   description,
   color = colors.brand[500],
   className,
+  xAxisTitle,
+  yAxisTitle,
 }: ChartProps) {
   const points = normalize(data);
   const normSeries = series.map((s) => ({ name: s.name, data: normalize(s.data) }));
   const reactId = useId();
   const desc =
     description ?? `${type} chart of ${points.length} data point${points.length === 1 ? "" : "s"}`;
+  const cartesian = CARTESIAN.has(type);
+  const defaults = defaultAxisTitles(type);
+  const left = cartesian ? 16 : 0;
+  const top = title ? 8 : 0;
+  const bottom = 18;
+  const chartHeight = height - top;
   return (
     <svg
       className={["ds-chart", className].filter(Boolean).join(" ")}
-      viewBox={`0 0 ${width} ${height}`}
-      width={width}
-      height={height}
+      viewBox={`0 0 ${width + left} ${height + bottom}`}
+      width={width + left}
+      height={height + bottom}
       role="img"
       aria-label={title ? `${title}: ${desc}` : desc}
       data-chart-type={type}
@@ -1340,9 +1517,40 @@ export function Chart({
           {title}
         </text>
       )}
-      <g transform={`translate(0, ${title ? 8 : 0})`}>
-        {renderChart(type, points, normSeries, width, height - (title ? 8 : 0), color)}
+      <g transform={`translate(${left}, ${top})`}>
+        {renderChart(type, points, normSeries, width, chartHeight, color)}
       </g>
+      {cartesian ? (
+        <>
+          <text
+            transform={`translate(9, ${top + chartHeight / 2}) rotate(-90)`}
+            textAnchor="middle"
+            fontSize={10}
+            fill={colors.neutral[600]}
+          >
+            {yAxisTitle ?? defaults.y}
+          </text>
+          <text
+            x={left + width / 2}
+            y={top + chartHeight + 16}
+            textAnchor="middle"
+            fontSize={10}
+            fill={colors.neutral[600]}
+          >
+            {xAxisTitle ?? defaults.x}
+          </text>
+        </>
+      ) : (
+        <text
+          x={left + width / 2}
+          y={top + chartHeight + 16}
+          textAnchor="middle"
+          fontSize={10}
+          fill={colors.neutral[600]}
+        >
+          {measureCaption(type)}
+        </text>
+      )}
       <desc id={`${reactId}-desc`}>{desc}</desc>
     </svg>
   );

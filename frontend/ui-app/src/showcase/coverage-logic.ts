@@ -19,5 +19,5 @@ export function findMissingComponents(
   return Object.entries(exported)
     .filter(([name, value]) => isComponentExport(name, value) && !shown.has(name))
     .map(([name]) => name)
-    .sort();
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }

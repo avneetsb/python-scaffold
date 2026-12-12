@@ -17,21 +17,22 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 
 ## Index
 
-| ADR  | Title                                                             | Status   |
-| ---- | ----------------------------------------------------------------- | -------- |
-| 0001 | License: MIT                                                      | Accepted |
-| 0002 | Metrics: Prometheus + Grafana                                     | Accepted |
-| 0003 | Image pinning: runtime digests + exact build tags                 | Accepted |
-| 0004 | Authority matrix: battery as single gate source                   | Accepted |
-| 0005 | SDLC stage map lives in a dedicated guide                         | Accepted |
-| 0006 | Image strategy: non-root lean multi-stage runtime                 | Accepted |
-| 0007 | LLM gateway: thin OpenAI-compatible client                        | Accepted |
-| 0008 | Workflow engine: in-house Postgres + JetStream                    | Accepted |
-| 0009 | Secrets: OpenBao wired via startup overlay                        | Accepted |
-| 0010 | Observability: correlation id + run store as trace                | Accepted |
-| 0011 | Web deployment: single-host Compose prod + TLS + API key          | Accepted |
-| 0012 | Design-system catalog frozen under src/components/ui              | Accepted |
-| 0013 | Live eval assertions: fact containment; exact match for cassettes | Accepted |
+| ADR  | Title                                                             | Status             |
+| ---- | ----------------------------------------------------------------- | ------------------ |
+| 0001 | License: MIT                                                      | Accepted           |
+| 0002 | Metrics: Prometheus + Grafana                                     | Accepted           |
+| 0003 | Image pinning: runtime digests + exact build tags                 | Accepted           |
+| 0004 | Authority matrix: battery as single gate source                   | Accepted           |
+| 0005 | SDLC stage map lives in a dedicated guide                         | Accepted           |
+| 0006 | Image strategy: non-root lean multi-stage runtime                 | Accepted           |
+| 0007 | LLM gateway: thin OpenAI-compatible client                        | Accepted           |
+| 0008 | Workflow engine: in-house Postgres + JetStream                    | Accepted           |
+| 0009 | Secrets: OpenBao wired via startup overlay                        | Accepted           |
+| 0010 | Observability: correlation id + run store as trace                | Accepted           |
+| 0011 | Web deployment: single-host Compose prod + TLS + API key          | Accepted           |
+| 0012 | Design-system catalog frozen under src/components/ui              | Superseded by 0014 |
+| 0013 | Live eval assertions: fact containment; exact match for cassettes | Accepted           |
+| 0014 | Design-system catalog: implement the components; supersedes 0012  | Accepted           |
 
 ## ADR-0001 — License: MIT
 
@@ -503,6 +504,63 @@ workflow publishes the required facts without pinning the model's wording. Resul
 model: 5/5 (`make eval-live` with `LLM_API_KEY` set; the endpoint does not check the value). A
 containment check is weaker than exact text, so a live run can pass with a wrong ordering or extra
 claims; a stricter live check (ordering, no extra facts) is a follow-up if the eval needs it.
+
+## ADR-0014 — Design-system catalog: implement the components; supersede the freeze (ADR-0012)
+
+**Status:** Accepted (owner decision A, 2026-12-12). **Current state:** tranches 2 to 6 are
+implemented; nine tranche-7 placeholders remain pending an owner dependency decision (see ADR-0015).
+
+**Context:** ADR-0012 froze the design-system catalog as a read-only generated reference. The
+showcase work then showed that 209 of the 229 exported components are generated placeholder shells:
+each one renders the generic `DsSurface` with a fixed label and has no behaviour. The generator
+named by ADR-0012 (`scripts/generate-components.mjs`) is absent from the repository, so the shells
+cannot be regenerated. The homepage now labels them "placeholder, not implemented".
+
+**Options considered:** (A) implement the 209 components for real, superseding ADR-0012; (B) keep
+the labelled placeholders; (C) remove the placeholders from the homepage. The owner chose A.
+
+**Decision:** Implement the catalog components for real, in tranches. A component counts as
+implemented only when it has its own behaviour and semantics: state, keyboard and ARIA behaviour
+where the control needs it, props with typed defaults, composition from the design-system
+primitives and kernels (reuse first), and a unit test. A file that only wraps `DsSurface` remains a
+placeholder and is labelled as one. The hand-written catalog replaces the generated shells; the
+missing generator is not reinstated. Components whose real behaviour needs a third-party dependency
+(maps, PDF viewers, code and rich-text editors) need a separate owner decision on the dependency and
+its licence before they are implemented.
+
+**Consequences:** The showcase's placeholder count falls as tranches land, and the generated
+`PLACEHOLDER_COMPONENTS` list is the measure of progress. The catalog is no longer a frozen
+reference. The work is tracked as beads under a tranche epic, one epic per family group.
+
+## ADR-0015 — Design-system catalog: outcome of ADR-0014; tranche 7 deferred
+
+**Status:** Accepted (owner decision 3A, 2026-12-12). Tranche 7 stays excluded from this goal. It remains open
+and needs a separate owner decision on each dependency and its licence before any of its components is
+implemented. This record supersedes the status and current-state claims in ADR-0014. ADR-0014's decision text is not
+edited, per the ADR process; only its status line carries a pointer to this record, and its Context describes the state before implementation began.
+
+**Context:** ADR-0014 chose to implement the catalog for real, in tranches. The state since then:
+`scripts/gen_showcase_manifest.py` reports 231 components with 9 placeholders. All nine are tranche 7
+(third-party-dependent: maps, code and rich-text editors, PDF viewer, signature pads, uploaders, and two
+components that need file-drop or markdown dependencies). The generator now also reports the in-scope
+placeholder count: `in-scope placeholders: 0`, with the nine tranche-7 names excluded by an explicit list in
+the generator. The generator `frontend/design-system/scripts/generate-components.mjs` exists (run with `pnpm generate`)
+and re-exports the hand-written modules in `frontend/design-system/src/components/presets/`, so regeneration
+does not overwrite them.
+
+**Decision:**
+
+1. Tranche 7 is deferred. Its nine components stay labelled "placeholder, not implemented" on the homepage.
+   The goal's success criterion 1 excludes tranche 7. Implementing any tranche-7 component needs the owner's
+   dependency and licence decision first; the operator has not yet made that decision.
+2. The ADR-0014 status and current-state claims are superseded by this record.
+3. No other owner exception was granted. The unrelated services (`services/workflow-service` and others), the
+   `uv.lock` file, and the untracked `pyrightconfig.json` files are outside this goal and are not part of the
+   design-system commit.
+
+**Consequences:** The catalog is no longer a frozen reference, and its progress is measured by the manifest's
+placeholder list. Tranches 2 to 6 are implemented with state and behaviour tests. Any future tranche-7 component
+needs its own dependency decision before it is implemented.
 
 ## Process
 

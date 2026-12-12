@@ -9,7 +9,7 @@
  * Re-run after editing the list: `pnpm generate`.
  */
 /* eslint-disable no-undef -- build script runs under Node, not the browser. */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -199,9 +199,58 @@ export const Disabled: Story = {
 `;
 }
 
-// Regenerate from scratch so removed components do not linger.
-rmSync(catalogDir, { recursive: true, force: true });
+// Chart entries are implemented in src/components/presets (hand-written, not generated). The catalog
+// file re-exports the preset, so regeneration keeps the real data contract instead of a placeholder.
+// Implemented components are the hand-written modules in presets/. Deriving the set from the directory
+// means a new implementation is picked up automatically and no list has to be kept in step by hand.
+const presetsDir = resolve(here, "../src/components/presets");
+const SUPPORT_MODULES = new Set(["chart-preset", "prepare"]);
+const PRESET_KEBABS = new Set(
+  existsSync(presetsDir)
+    ? readdirSync(presetsDir)
+        .filter((f) => f.endsWith(".tsx") && !/\.(test|stories)\.tsx$/.test(f))
+        .map((f) => f.replace(/\.tsx$/, ""))
+        .filter((k) => !SUPPORT_MODULES.has(k))
+    : [],
+);
+
+function presetComponentFile({ pascal, kebab }) {
+  return `export { ${pascal}, type ${pascal}Props } from "../presets/${kebab}";\n`;
+}
+
+function presetStoryFile({ pascal, kebab, name }) {
+  return `import type { Meta, StoryObj } from "@storybook/react";
+
+import { ${pascal} } from "./${kebab}";
+
+const meta = {
+  title: "Catalog/Data/${escapeStr(name)}",
+  component: ${pascal},
+  tags: ["autodocs"],
+} satisfies Meta<typeof ${pascal}>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+};
+
+export const Empty: Story = {};
+`;
+}
+
+// Hand-written catalog modules: the generator never deletes or overwrites these, and re-exports them.
+const HAND_WRITTEN = ["chart-panels", "control-groups"];
+const isHandWritten = (file) =>
+  HAND_WRITTEN.some((k) => [`${k}.tsx`, `${k}.stories.tsx`, `${k}.test.tsx`].includes(file));
+
+// Regenerate generated files from scratch so removed components do not linger; keep hand-written ones.
 mkdirSync(catalogDir, { recursive: true });
+for (const file of readdirSync(catalogDir)) {
+  if (!isHandWritten(file)) rmSync(resolve(catalogDir, file), { recursive: true, force: true });
+}
 
 const seenKebab = new Map();
 const seenPascal = new Map();
@@ -226,6 +275,15 @@ for (const entry of entries) {
   seenKebab.set(kebab, name);
   seenPascal.set(pascal, name);
   const data = isData(name);
+  if (PRESET_KEBABS.has(kebab)) {
+    writeFileSync(resolve(catalogDir, `${kebab}.tsx`), presetComponentFile({ pascal, kebab }));
+    writeFileSync(
+      resolve(catalogDir, `${kebab}.stories.tsx`),
+      presetStoryFile({ pascal, kebab, name }),
+    );
+    barrel.push(`export * from "./${kebab}";`);
+    continue;
+  }
   writeFileSync(resolve(catalogDir, `${kebab}.tsx`), componentFile({ pascal, kebab, name, data }));
   writeFileSync(
     resolve(catalogDir, `${kebab}.stories.tsx`),
@@ -234,5 +292,10 @@ for (const entry of entries) {
   barrel.push(`export * from "./${kebab}";`);
 }
 
+for (const k of HAND_WRITTEN) {
+  if (seenKebab.has(k))
+    throw new Error(`generated component collides with hand-written module "${k}"`);
+  barrel.push(`export * from "./${k}";`);
+}
 writeFileSync(resolve(catalogDir, "index.ts"), `${barrel.join("\n")}\n`);
 console.log(`generated ${entries.length} components + stories + barrel in src/components/catalog`);

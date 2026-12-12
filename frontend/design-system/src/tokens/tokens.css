@@ -43,6 +43,16 @@
   --ds-color-info-500: #3b82f6;
   --ds-color-info-600: #2563eb;
 
+  /* ---- Color: chart series (Okabe-Ito, colour-blind safe) ---- */
+  --ds-color-chart-1: #0072b2;
+  --ds-color-chart-2: #d55e00;
+  --ds-color-chart-3: #009e73;
+  --ds-color-chart-4: #cc79a7;
+  --ds-color-chart-5: #56b4e9;
+  --ds-color-chart-6: #e69f00;
+  --ds-color-chart-7: #475569;
+  --ds-color-chart-8: #94a3b8;
+
   /* ---- Color: surfaces & text (theme-aware) ---- */
   --ds-surface: var(--ds-color-neutral-0);
   --ds-surface-muted: var(--ds-color-neutral-50);

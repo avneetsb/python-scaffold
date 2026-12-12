@@ -9,8 +9,8 @@ design-system package; this page is the summary.
   properties + a typed TS mirror).
 - **Style language:** `frontend/design-system/docs/STYLE_LANGUAGE.md`.
 - **Color guidelines:** `frontend/design-system/docs/COLOR_GUIDELINES.md`.
-- **Component catalog:** the 209-component Storybook
-  (`pnpm --filter @scaffold/design-system storybook:build`).
+- **Component catalog:** the design-system catalog (231 components, 9 tranche-7 placeholders; see
+  ADR-0015). Build the Storybook with `pnpm --filter @scaffold/design-system storybook:build`.
 
 ## Principles
 

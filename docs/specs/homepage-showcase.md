@@ -28,8 +28,8 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## Non-goals
 
-- Adding new components to the design-system catalog. The catalog is frozen (ADR-0012); the
-  showcase composes existing components only.
+- Implementing the nine tranche-7 placeholders (third-party dependencies awaiting an owner decision,
+  ADR-0015). The showcase labels them as placeholders and composes the implemented components.
 - Changing the behaviour of the Items, Models, Runs, or Events pages.
 - Public hosting, authentication, or any production deployment (H1 is out of scope).
 - Replacing Storybook.
@@ -58,12 +58,12 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## Risks
 
-| Risk                                               | Likelihood | Impact | Mitigation                                                                           |
-| -------------------------------------------------- | ---------- | ------ | ------------------------------------------------------------------------------------ |
-| Demo run triggers real side effects                | Low        | High   | Canned input and a workflow with no outbound calls; checked by the approval scenario |
-| Homepage grows slow as components are added        | Medium     | Medium | Lazy-load each feature section; the FCP budget is checked in smoke                   |
-| Coverage test drifts from the real component list  | Medium     | Medium | The test reads the design-system export list, not a hand-kept array                  |
-| Catalog freeze violated by new showcase components | Low        | Medium | Showcase composes existing components only; ADR-0012 applies                         |
+| Risk                                              | Likelihood | Impact | Mitigation                                                                           |
+| ------------------------------------------------- | ---------- | ------ | ------------------------------------------------------------------------------------ |
+| Demo run triggers real side effects               | Low        | High   | Canned input and a workflow with no outbound calls; checked by the approval scenario |
+| Homepage grows slow as components are added       | Medium     | Medium | Lazy-load each feature section; the FCP budget is checked in smoke                   |
+| Coverage test drifts from the real component list | Medium     | Medium | The test reads the design-system export list, not a hand-kept array                  |
+| Manifest drifts from the design-system exports    | Low        | Medium | `gen_showcase_manifest.py --check` and the ui-app coverage test fail on drift        |
 
 ## Open questions with defaults
 
@@ -81,6 +81,17 @@ what the scaffold offers. No public users and no authentication (local-only scaf
   error, and so on).
 - **Question:** Does the homepage link to Storybook? **Default:** yes, as a link at the bottom of the
   page, with Storybook unchanged.
+- **Reopened question (2026-12-12), status updated 2026-12-12:** the owner chose option A: implement the
+  catalog for real (ADR-0014). Measured by `python3 scripts/gen_showcase_manifest.py`: 231 components,
+  9 still placeholders, all tranche 7. Hand-written implementations live in
+  `frontend/design-system/src/components/presets/`; the generator
+  `frontend/design-system/scripts/generate-components.mjs` re-exports them, so regeneration does not
+  overwrite them.
+  Tranche 3 (grouped bars, bubble, Gantt, parallel coordinates, network, Sankey, org chart, flowchart) and the
+  form and display components (PIN/OTP, receipt) are implemented with behaviour tests. Still open: tranche 7
+  (third-party editors, PDF viewer, maps, signature pads, uploads), which waits on a dependency decision. The
+  homepage labels any remaining placeholder "placeholder, not implemented" and states the count. The accepted
+  NFR wording is unchanged.
 - **Question:** How is coverage verified? **Default:** the coverage test named in the acceptance
   scenarios, plus a smoke check that `http://localhost/` returns HTTP 200.
 

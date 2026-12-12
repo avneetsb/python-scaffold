@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Tags } from "./tags";
 
 const meta = {
-  title: "Catalog/Components/Tags",
+  title: "Catalog/Data/Tags",
   component: Tags,
   tags: ["autodocs"],
 } satisfies Meta<typeof Tags>;
@@ -12,12 +12,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-
-export const Secondary: Story = {
-  args: { variant: "secondary" },
+export const Default: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
 };
 
-export const Disabled: Story = {
-  args: { disabled: true },
-};
+export const Empty: Story = {};

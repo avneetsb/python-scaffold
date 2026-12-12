@@ -229,3 +229,205 @@ body {
 .ds-text--danger {
   color: var(--ds-color-danger-600);
 }
+
+/* ---- Layout and utility classes used by presets (token-backed, no Tailwind) ---- */
+.ds-flex {
+  display: flex;
+}
+.ds-inline-flex {
+  display: inline-flex;
+}
+.ds-grid {
+  display: grid;
+}
+.ds-block {
+  display: block;
+}
+.ds-flex-col {
+  flex-direction: column;
+}
+.ds-flex-wrap {
+  flex-wrap: wrap;
+}
+.ds-flex-1 {
+  flex: 1 1 0%;
+}
+.ds-items-center {
+  align-items: center;
+}
+.ds-items-end {
+  align-items: flex-end;
+}
+.ds-justify-center {
+  justify-content: center;
+}
+.ds-justify-around {
+  justify-content: space-around;
+}
+.ds-gap-1 {
+  gap: var(--ds-space-1);
+}
+.ds-gap-2 {
+  gap: var(--ds-space-2);
+}
+.ds-gap-4 {
+  gap: var(--ds-space-4);
+}
+.ds-pb-2 {
+  padding-bottom: var(--ds-space-2);
+}
+.ds-text-sm {
+  font-size: var(--ds-text-sm);
+}
+.ds-font-semibold {
+  font-weight: var(--ds-weight-semibold);
+}
+.ds-border-t {
+  border-top: 1px solid var(--ds-border);
+}
+.ds-sticky-top {
+  position: sticky;
+  top: 0;
+}
+.ds-h-3 {
+  height: 0.75rem;
+}
+.ds-h-4 {
+  height: 1rem;
+}
+.ds-h-8 {
+  height: 2rem;
+}
+.ds-w-8 {
+  width: 2rem;
+}
+.ds-rounded {
+  border-radius: var(--ds-radius-sm);
+}
+.ds-rounded-full {
+  border-radius: 9999px;
+}
+.ds-card {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  padding: var(--ds-space-4);
+  background: var(--ds-surface);
+}
+.ds-skeleton-bg {
+  background: var(--ds-surface-sunken);
+}
+.ds-skeleton {
+  background: var(--ds-surface-sunken);
+  animation: ds-pulse 1.5s ease-in-out infinite;
+}
+@keyframes ds-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton {
+    animation: none;
+  }
+}
+@media (min-width: 768px) {
+  .ds-grid-md-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ds-sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+.ds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Selectable card state (radio cards) ---- */
+.ds-clickable {
+  cursor: pointer;
+}
+.ds-card--selected {
+  border: 2px solid var(--ds-color-brand-500);
+  background: var(--ds-color-brand-50);
+}
+
+/* ---- Token utilities used by presets (replace Tailwind-style names; every value is a design token) ---- */
+.ds-text-xs {
+  font-size: var(--ds-text-xs);
+}
+.ds-stack-1 > * + * {
+  margin-top: var(--ds-space-1);
+}
+.ds-underline {
+  text-decoration: underline;
+}
+.ds-text-danger-strong {
+  color: var(--ds-color-danger-600);
+}
+.ds-inline-block {
+  display: inline-block;
+}
+.ds-full-height {
+  height: 100%;
+}
+.ds-vdivider {
+  display: inline-block;
+  height: 100%;
+  width: 1px;
+  background: currentColor;
+}
+.ds-pl-4 {
+  padding-left: var(--ds-space-4);
+}
+.ds-scroll-x {
+  overflow-x: auto;
+}
+.ds-divide-y > * + * {
+  border-top: 1px solid var(--ds-color-neutral-200);
+}
+.ds-sticky-bottom {
+  position: sticky;
+  bottom: 0;
+}
+.ds-fixed {
+  position: fixed;
+}
+.ds-bg-transparent {
+  background: transparent;
+}
+
+/* ---- Empty state inside a catalog surface (used by chart and table presets) ---- */
+.ds-surface__empty {
+  margin: 0;
+  padding: var(--ds-space-4);
+  color: var(--ds-color-neutral-500);
+  font-size: var(--ds-text-sm);
+  text-align: center;
+}
+
+/* ---- Form-control hooks: layout and a visible keyboard focus ring (brand token) ---- */
+.ds-switch-field,
+.ds-checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+.ds-switch:focus-visible,
+.ds-checkbox-field input:focus-visible {
+  outline: 2px solid var(--ds-color-brand-600);
+  outline-offset: 2px;
+}

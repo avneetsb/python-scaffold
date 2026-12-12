@@ -77,6 +77,21 @@ This file is the agent configuration for **pi**, **codex**, and **antigravity**
 (all read `AGENTS.md`). Claude Code reads `CLAUDE.md`; GitHub Copilot reads
 `.github/copilot-instructions.md`.
 
+### Design-system catalog
+
+The catalog is no longer frozen (ADR-0014; current state in ADR-0015). It has 231 components: 222 are
+implemented with behaviour tests, and the nine tranche-7 components are labelled "placeholder, not implemented"
+on the homepage until the owner decides their third-party dependencies.
+
+- Hand-written implementations: `frontend/design-system/src/components/presets/` (plus `kernels/` and
+  `primitives.tsx`). Each implemented component has a behaviour test that changes an input and asserts the output.
+- Regenerate the catalog re-exports with `pnpm generate` in `frontend/design-system`
+  (`scripts/generate-components.mjs`). It re-exports the presets and does not overwrite them.
+- Check the homepage manifest with `python3 scripts/gen_showcase_manifest.py --check`; the generator's last line
+  reports the in-scope placeholder count, which must be 0. Tranche 7 is excluded by an explicit list in that script.
+- To add a component: implement it under `presets/`, add a behaviour test, then regenerate the manifest with
+  `python3 scripts/gen_showcase_manifest.py`. Do not add a tranche-7 component without the owner's dependency decision.
+
 ## Quick Reference
 
 ```bash
