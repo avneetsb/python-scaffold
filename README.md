@@ -111,6 +111,7 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 - [Configuration](docs/CONFIGURATION.md): environment and configuration contracts.
 - [Spec](docs/SPEC.md): functional specification of the scaffolded capabilities.
 - [Quality review](docs/QUALITY_REVIEW.md): measured gate results and the per-component review.
+- [Performance baseline](docs/PERFORMANCE.md): measured p50/p95/p99 per endpoint from real load runs.
 - [Changelog](CHANGELOG.md), [Roadmap](ROADMAP.md).
 
 ## Decisions, research and knowledge
