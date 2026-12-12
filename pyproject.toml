@@ -35,6 +35,7 @@ dev = [
     "import-linter>=2.17",
     "hypothesis>=6.173.2",
     "pip-licenses>=6.0.1",
+    "link-summarizer",
 ]
 
 [tool.uv]
@@ -56,6 +57,7 @@ scaffold-agent = { workspace = true }
 example-service = { workspace = true }
 ml-service = { workspace = true }
 workflow-service = { workspace = true }
+link-summarizer = { workspace = true }
 
 # Workspace members are the shared libs and the services. Member pyproject.toml
 # files land with each package in its milestone; globs keep this valid as they appear.
