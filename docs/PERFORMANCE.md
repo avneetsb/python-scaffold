@@ -6,7 +6,9 @@ Each row comes from a real Locust run. Latency is per endpoint, in milliseconds.
 ## Workflow profile (`make load-test PROFILE=workflow`)
 
 Run: 10 users, 60 s, local compose stack behind Traefik, `LLM_MODE=fake`.
-Note on timestamps: the artifact directory is stamped when the run starts; the report header is stamped when the test stops, so the two differ by the run length. Run parameters: `LOAD_USERS` defaults to 10 and `LOAD_DURATION` to 60s in `scripts/load-test.sh`; `LLM_MODE: fake` is set for the API and the worker in `services/workflow-service/compose.yml`.
+Note on timestamps: the artifact directory is stamped when the run starts; the report header is stamped when the test stops, so the two
+differ by the run length. Run parameters: `LOAD_USERS` defaults to 10 and `LOAD_DURATION` to 60s in `scripts/load-test.sh`; `LLM_MODE: fake`
+is set for the API and the worker in `services/workflow-service/compose.yml`.
 
 Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report.json`, `summary.md`).
 

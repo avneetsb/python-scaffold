@@ -176,3 +176,22 @@ review — verified by the committed `scripts/verify_docs.py`: **39/39 named doc
   closed; license decision (MIT) recorded.
 - Final verification gate (quality epic 9): all gates green — see
   `docs/QUALITY_REVIEW.md`.
+
+## 8. Current status: goal scaffold-ogp (2026-12-12)
+
+This section supersedes section 7 for the `scaffold-ogp` goal. Section 7 describes the earlier
+`scaffold-xjx` goal and is kept as history.
+
+- Battery: `make verify-full` PASS (24 stages) on the committed tree at the time of the run; see
+  the artifact path recorded on bead `scaffold-ogp.11.2.1`.
+- Dogfood: `make accept SPEC=link-summarizer` reports 4 of 4 scenarios PASS.
+- Load: `make load-test PROFILE=workflow` exits 0; the performance baseline is in
+  `docs/PERFORMANCE.md`.
+- Live LLM smoke: `make eval-live` against the owner's local model runs 3 of 5 cases; two cases
+  use exact-text assertions (decision pending, bead `scaffold-gf8`).
+- Licence gate: `python3 scripts/check_licenses.py` exits 0 in the default environment; the ZPL-2.1
+  question is open (bead `scaffold-b72`).
+- Open by design: `scaffold-g2h` (deferred maintenance batch) and deferred carriers `scaffold-gf8`,
+  `scaffold-b72`, `scaffold-6co`, `scaffold-34o`, `scaffold-sn7`.
+- Not performed (class X): a real production deploy (H1), a paid LLM key, and push beyond the
+  owner-authorised branch.
