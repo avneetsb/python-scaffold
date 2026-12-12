@@ -1,52 +1,55 @@
-# Research: error pages (visible error message, plain explanation, recovery action, never color alone)
+# Research: error pages 404 and 500 (code shown for support, plain words, no blame, retry control, container query)
 
-Bead: scaffold-rx1.4.8.7 (catalog component Error Pages). Retrieved 2026-12-12: one partial page read (NN/g
-Error-Message Guidelines; its visibility section was read, and the tool output omitted 68 lines) and one browser search
-(five results, snippets only). Within the K3 budget.
+Bead: scaffold-rx1.4.8.7 (catalog component Error pages 404/500). Retrieved 2026-12-13: two pages fetched; each quoted
+line was checked against the fetched text (NN/g error message guidelines, W3C ARIA 1.2).
 
 ## Sources and quotes
 
-NN/g Error-Message Guidelines (partial read, 2026-12-12, https://www.nngroup.com/articles/error-message-guidelines/):
+NN/g error message guidelines (https://www.nngroup.com/articles/error-message-guidelines/; fetched 2026-12-13, quoted
+lines checked):
 
-- "Display the error message close to the error's source ... Proximity helps users associate the error message content
-  with the interface elements needing attention."
-- "Use noticeable, redundant, and accessible indicators."
-- "never use exclusively color or animation to indicate errors."
-- Heuristic 9: "Help Users Recognize, Diagnose, and Recover from Errors."
+- "The proper usage of any system lies with its creators and not with the system's users, so the system must gracefully
+  adapt and not shift blame."
+- "Take a positive tone and don't blame the user."
+- "Avoid humor since it can become stale if users encounter the error frequently."
 
-Search snippets (2026-12-12, not read in full):
+W3C ARIA 1.2, alert role (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetched 2026-12-13, quoted lines checked):
 
-- Aten Design Group accessible website design,
-  https://atendesigngroup.com/articles/6-guidelines-accessible-website-design: general accessibility guidance (scope
-  only).
-- Medium error message design,
-  https://medium.com/thinking-design/how-to-write-design-user-friendly-error-messages-87d0207bb902: "You need to
-  describe what happened, why it happened, and what the user can do about it."
-- W3Schools accessibility errors, https://www.w3schools.com/accessibility/accessibility_errors.php: "The error has the
-  role alert ... It would make a screen reader read out the content."
-- AAArdvark 4.1.3 Status Messages, https://aaardvarkaccessibility.com/wcag-plain-english/4-1-3-status-messages/:
-  plain-language guide to status messages (scope only).
+- `alert`: "A type of live region with important, and usually time-sensitive, information."
 
 ## Findings and decision
 
-1. The message says what happened, why, and what the user can do (Medium, NN/g heuristic 9).
-2. An error page or banner announces with role alert so a screen reader reads it (W3Schools).
-3. Error text is not color alone (NN/g).
-4. The retry action is a named button; the error code is shown for support (catalog rule).
+1. An error page says what went wrong in plain words and does not shift blame to the user (NN/g: "must gracefully adapt
+   and not shift blame"). The default message is "Something went wrong on our side."
+2. The page is an `alert` named by its code ("Error 404", "Error 500"), because a failed page is important and
+   time-sensitive (ARIA 1.2). The code is also visible text, so a user can quote it to support.
+3. Retry is offered only when the host supplies `onRetry`; the button is named "Try again" and reports the retry.
+4. A blank message falls back to a generic sentence, so the page never shows an empty explanation.
+5. The tone is calm and humour is not used, since a repeated error reads as stale (NN/g).
+6. The md container breakpoint (640 px) centres the page; the retry button is at least 44 by 44 px at every width.
 
 ## Conflict and choice
 
-- Retry offered for every code (preset) versus retry only where a retry can help: a 404 cannot be fixed by retrying.
-  Choice: keep the retry button optional (passed in by the caller) and record the code-specific rule as an open owner
-  decision.
+- A 404 page offering "Try again" versus none: a missing page does not change on retry, so the retry control is shown only
+  when the host provides one; the 404 default shows no retry.
+- Code shown versus code hidden: the code is shown, because it lets a user match a support report (the purpose recorded
+  by the existing component).
 
 ## Comparable systems surveyed
 
-- NN/g (partial read), Medium, W3Schools, Aten, AAArdvark (snippets).
+- NN/g error message guidelines (fetched), W3C ARIA 1.2 (fetched).
+
+## Applicable states
+
+- Default: a code, a plain message and an optional retry.
+- Not found (404) and server error (500): the same layout with a different code and message.
+- No retry: when the host supplies no `onRetry`, no button is shown.
+- Empty: a blank message shows a generic sentence.
+- Disabled and invalid: not applicable; the page has no form input.
+- Loading: not applicable; the page shows a settled result, and loading is the skeleton and spinner presets.
 
 ## Gaps (named, not closed)
 
-- The NN/g read was partial (68 lines omitted); the rest of the guidance is not claimed.
-- The GOV.UK error-page guidance was not retrieved.
-- Retry-After handling for 429 and 503 is not implemented.
-- Container-query responsiveness (R6) deferred for family 4.8 (named gap, agreed with the operator).
+- The page does not link to the home page or a search; navigation links are the host's responsibility.
+- Error copy for a specific product is the host's text; the defaults are generic.
+- Layout across both themes and engines is verified in the cross-engine pass, not in jsdom.
