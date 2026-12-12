@@ -50,3 +50,35 @@ async def test_approve_resumes_the_gated_step(tmp_path: Path) -> None:
     assert response.status_code == 200
     assert resumed == [("r-appr", "publish")]
     await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_reject_also_resumes_the_step_so_the_run_fails(tmp_path: Path) -> None:
+    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'reject.db'}")
+    await create_schema(engine)
+    store = SqlRunStore(engine)
+    wf = Workflow("gated")
+
+    @wf.step("publish", requires_approval=True)
+    async def publish() -> None:
+        return None
+
+    await store.create_run("r-rej", "gated")
+    await request_approval(store, "r-rej", "publish")
+    resumed: list[tuple[str, str]] = []
+
+    async def resume(run_id: str, step: str) -> None:
+        resumed.append((run_id, step))
+
+    app = FastAPI()
+    app.include_router(build_runs_router(store, _NoopFanout(), {wf.name: wf}, resume=resume))
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://t"
+    ) as client:
+        response = await client.post(
+            "/runs/r-rej/approve",
+            json={"step": "publish", "approved": False, "actor": "owner"},
+        )
+    assert response.status_code == 200
+    assert resumed == [("r-rej", "publish")]
+    await engine.dispose()

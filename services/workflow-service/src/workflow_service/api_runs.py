@@ -124,7 +124,8 @@ def build_runs_router(
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         await fanout.publish(event)
-        if body.approved and resume is not None:
+        if resume is not None:
+            # Approved: the step runs. Rejected: the dispatcher records the run failure.
             await resume(run_id, body.step)
         return await _view(run_id)
 
