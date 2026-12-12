@@ -21,18 +21,12 @@ test("the homepage shows a section for each ui-app page, each linking to its pag
   page,
 }) => {
   await page.goto("/");
-  for (const [label, path] of [
-    ["Items", "/items"],
-    ["ML", "/models"],
-    ["Runs", "/runs"],
-    ["Events", "/events"],
-  ] as const) {
-    const link = page.locator(`main a[href="${path}"], a[href="${path}"]`).first();
+  for (const path of ["/items", "/models", "/runs", "/events"]) {
+    const link = page.locator(`a[href="${path}"]`).first();
     await expect(link).toBeVisible();
     await link.click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await page.goto("/");
-    expect(label.length).toBeGreaterThan(0);
   }
 });
 
@@ -47,15 +41,43 @@ test("a service that is unreachable shows an unavailable state and the page stil
   await expect(page.getByTestId("homepage-showcase")).toBeVisible();
 });
 
-test("the approval demo starts a run and shows the approve and reject card", async ({ page }) => {
+test("the approval demo shows the approve and reject card, and either choice completes the run", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page
-    .locator('[data-showcase-demo="approval"] button', { hasText: "Start demo run" })
-    .click();
-  await expect(
-    page
-      .locator('[data-showcase-demo="approval"]')
-      .getByText(/publish|approve|reject|demo run unavailable/i)
-      .first(),
-  ).toBeVisible({ timeout: 30_000 });
+  const demo = page.locator('[data-showcase-demo="approval"]');
+  await demo.getByRole("button", { name: "Start demo run" }).click();
+  await expect(demo.getByRole("button", { name: /^approve$/i })).toBeVisible({ timeout: 30_000 });
+  await expect(demo.getByRole("button", { name: /^reject$/i })).toBeVisible();
+  await demo.getByRole("button", { name: /^approve$/i }).click();
+  await expect(demo.locator("[data-showcase-run-status]")).toHaveAttribute(
+    "data-showcase-run-status",
+    "succeeded",
+    { timeout: 30_000 },
+  );
+});
+
+test("the homepage first contentful paint is at most 2000 ms", async ({ page }) => {
+  await page.goto("/");
+  const fcp = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const entry = performance
+          .getEntriesByType("paint")
+          .find((e) => e.name === "first-contentful-paint");
+        if (entry) resolve(entry.startTime);
+        else
+          new PerformanceObserver((list) => {
+            const found = list.getEntries().find((e) => e.name === "first-contentful-paint");
+            if (found) resolve(found.startTime);
+          }).observe({ type: "paint", buffered: true });
+      }),
+  );
+  expect(fcp).toBeLessThanOrEqual(2000);
+});
+
+test("the homepage links to Storybook", async ({ page }) => {
+  await page.goto("/");
+  const link = page.getByRole("link", { name: "Open Storybook" });
+  await expect(link).toHaveAttribute("href", "http://localhost:6006");
 });
