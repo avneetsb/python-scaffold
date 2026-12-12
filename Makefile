@@ -50,13 +50,18 @@ gen-api:
 gen-api-check:
 	bash scripts/gen_api_check.sh
 
+# Record a decision: append the next ADR section and index row (scaffold-ogp.6.4.6).
+adr:
+	@[ -n "$(TITLE)" ] || (echo 'usage: make adr TITLE="..."' >&2; exit 2)
+	python3 scripts/new_adr.py "$(TITLE)"
+
 # Docs gate on its own, for changed-path selection (scaffold-ogp.6.4.4).
 docs-check:
 	python3 scripts/verify_docs.py
 
 # Print or run the smallest gate set for changed paths: CHANGED="a b" make changed-gates [RUN=1].
 changed-gates:
-	python3 scripts/changed_gates.py $(if $(RUN),--run,--print) $(CHANGED)
+	@if [ -n "$(RUN)" ]; then mode=--run; else mode=--print; fi; python3 scripts/changed_gates.py $$mode $(CHANGED)
 
 typecheck:
 	uv run mypy libs/*/src services/*/src
