@@ -9,10 +9,15 @@ back, and list runs. Latency is reported through the same reporter as the exampl
 
 from __future__ import annotations
 
+import sys
 import uuid
+from pathlib import Path
 from typing import Any
 
 from locust import HttpUser, between, task
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from load_report import _write_report  # noqa: F401  (registers listeners)
 
 WORKFLOW = "research-and-summarize"
 
