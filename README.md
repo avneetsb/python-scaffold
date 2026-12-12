@@ -146,6 +146,7 @@ This repo is configured for agentic development out of the box across
 - [Copilot instructions](.github/copilot-instructions.md): GitHub Copilot entry point.
 - [Research and reuse skill](skills/research-and-reuse/SKILL.md): search existing helpers and docs before writing new code.
 - [Intake skill](skills/intake/SKILL.md): turn a one-line idea into an accepted spec in `docs/specs/`.
+- [Scaffold new work skill](skills/scaffold-new-work/SKILL.md): create services, workflows and UI clients through the generators.
 - [Plan-from-spec skill](skills/plan-from-spec/SKILL.md): decompose an accepted spec into beads whose DoD derives from its scenarios.
 - [Agent security threat model](docs/architecture/AGENT_SECURITY.md): threats, controls and residual risks for the agent runtime.
 - [llms.txt](llms.txt): machine-readable index; its links are script-checked by
