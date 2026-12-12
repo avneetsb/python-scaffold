@@ -55,6 +55,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://scaffold:change-me@postgres:5432/scaffold
       SERVICE_SCHEMA: workflow_service
       LOG_LEVEL: INFO
+      LLM_MODE: fake
     networks:
       - scaffold
     restart: unless-stopped
