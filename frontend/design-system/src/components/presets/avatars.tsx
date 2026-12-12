@@ -1,3 +1,17 @@
+import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "avatars";
+const CONTAINER_CSS = [
+  "[data-avatars-root] > img, [data-avatars-root] > [role=img] { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: var(--ds-radius-full); object-fit: cover; background: var(--ds-color-brand-100); color: var(--ds-color-brand-800); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); }",
+  "[data-avatars-root] [data-avatars-name] { display: none; }",
+  containerRule(
+    CONTAINER_NAME,
+    "md",
+    "[data-avatars-root] { display: flex; align-items: center; gap: var(--ds-space-2); } [data-avatars-root] > img, [data-avatars-root] > [role=img] { width: 2.5rem; height: 2.5rem; font-size: var(--ds-text-sm); } [data-avatars-root] [data-avatars-name] { display: inline; color: var(--ds-text); font-size: var(--ds-text-sm); }",
+  ),
+].join("\n");
+
 /** Initials for a name: the first letter of the first and last words, uppercase; a blank name gives "?". */
 export function initialsOf(name: string): string {
   const words = name
@@ -15,16 +29,25 @@ export interface AvatarsProps {
   src?: string;
 }
 
-/** Avatars: a person's picture, or their initials when no picture is available (ADR-0014). */
+/** Avatars: a person's picture, or their initials when no picture is available or the picture fails to load (ADR-0014). */
 export function Avatars({ name = "Ada Lovelace", src }: AvatarsProps) {
-  if (src) return <img src={src} alt={name} className="ds-h-8 ds-w-8 ds-rounded-full" />;
+  const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
+  const displayName = name.trim() === "" ? "Unknown person" : name.trim();
+  const showPicture = src !== undefined && src !== "" && src !== failedSrc;
+
   return (
-    <span
-      role="img"
-      aria-label={name}
-      className="ds-inline-flex ds-items-center ds-justify-center ds-h-8 ds-w-8 ds-rounded-full"
-    >
-      {initialsOf(name)}
-    </span>
+    <div data-avatars-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      {showPicture ? (
+        <img src={src} alt={displayName} onError={() => setFailedSrc(src)} />
+      ) : (
+        <span role="img" aria-label={displayName}>
+          {initialsOf(name)}
+        </span>
+      )}
+      <span data-avatars-name aria-hidden="true">
+        {displayName}
+      </span>
+    </div>
   );
 }
