@@ -65,8 +65,9 @@ test("rejecting the demo run completes it without publishing", async ({ page }) 
   await demo.getByRole("button", { name: /^reject$/i }).click();
   const status = demo.locator("[data-showcase-run-status]");
   await expect(status).toBeVisible({ timeout: 30_000 });
-  // A rejected publish step never reaches a succeeded status.
-  await expect(status).not.toHaveAttribute("data-showcase-run-status", "succeeded");
+  // A rejected publish step fails the run (api_runs.derive_status: run.failed -> "failed"); it is
+  // terminal and never reaches "succeeded".
+  await expect(status).toHaveAttribute("data-showcase-run-status", "failed");
 });
 
 test("the homepage first contentful paint is at most 2000 ms", async ({ page }) => {

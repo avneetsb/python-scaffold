@@ -74,6 +74,12 @@ def test_approval_demo_completes_after_approval() -> None:
 
 @acceptance
 @spec_homepage_showcase
+def test_approval_demo_reject_completes_without_publishing() -> None:
+    _run_e2e("rejecting the demo run completes it without publishing")
+
+
+@acceptance
+@spec_homepage_showcase
 def test_new_component_not_on_homepage_fails_coverage() -> None:
     """The coverage test compares the design-system export list with the committed manifest; a
     component exported but missing from the manifest fails it and is named."""
