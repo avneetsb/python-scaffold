@@ -115,7 +115,15 @@ async def run() -> None:
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(sig, stop.set)
+    try:
+        await serve(nc, store, stop)
+    finally:
+        await nc.close()
+        await engine.dispose()
 
+
+async def serve(nc: Any, store: RunStore, stop: asyncio.Event) -> None:
+    """Consume step requests until ``stop`` is set, then stop the consumer cleanly."""
     core_bus = NatsCoreBus()
     core_bus.attach(nc)
     fanout = RunFanout(store, core_bus)
@@ -128,8 +136,6 @@ async def run() -> None:
         await stop.wait()
     finally:
         await consumer.stop()
-        await nc.close()
-        await engine.dispose()
         logger.info("worker stopped")
 
 
