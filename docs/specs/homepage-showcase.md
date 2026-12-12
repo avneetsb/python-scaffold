@@ -49,11 +49,11 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## NFR budgets
 
-- Homepage first contentful paint at most 2 seconds on the local stack. Measured with a browser
+- Homepage first contentful paint at most 2 seconds on the local stack, measured on the initial shell load. Catalog sections are lazy-loaded below the fold and do not count toward first paint. Measured with a browser
   timing check against `http://localhost/` in the smoke test.
-- Component coverage 100 percent of exported design-system components. Measured by the coverage test
+- Component coverage 100 percent of exported design-system components: every hand-written primitive, surface, and kernel export, and every catalog component file (211 files, 767 exports, counted 2026-12-12). Measured by the coverage test
   in the acceptance scenarios.
-- Homepage HTML and assets add no more than 150 KB gzipped over the current homepage. Measured by the
+- The initial bundle (entry chunk) adds no more than 150 KB gzipped over the current homepage. Each catalog category chunk is lazy-loaded and no more than 150 KB gzipped. Measured by the
   production build size report for the ui-app.
 
 ## Risks
@@ -67,7 +67,7 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## Open questions with defaults
 
-- **Question:** Which components are shown? **Default:** every component exported from
+- **Question:** Which components are shown? **Decision (owner, 2026-12-12, option B):** render every catalog export, with catalog sections lazy-loaded so the initial-load budgets hold. **Previous default:** every component exported from
   `frontend/design-system`, plus the ui-app's own components.
 - **Question:** Which features are shown? **Default:** the five ui-app pages (Home, Items, Models,
   Runs, Events), each as a demo card linking to its real page.
