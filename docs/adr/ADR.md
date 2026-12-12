@@ -395,9 +395,10 @@ joining cannot answer. Until then, no tracing component is added.
 
 **Consequences:** P4 implements this as three small beads (contextvar +
 middleware + client propagation; NATS header round-trip; log field standard
-+ docs). Dashboards/alerts (o_*) key off the same labels. Cost of the
-bespoke choice is low because the run store already exists by design; if
-OTel is adopted later, correlation ids map 1:1 onto trace ids.
+
+- docs). Dashboards/alerts (o_*) key off the same labels. Cost of the
+  bespoke choice is low because the run store already exists by design; if
+  OTel is adopted later, correlation ids map 1:1 onto trace ids.
 
 ## ADR-0011 — Web deployment: single-host Compose prod profile + Traefik TLS + API-key auth
 
