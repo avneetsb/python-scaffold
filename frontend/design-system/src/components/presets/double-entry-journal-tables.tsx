@@ -1,3 +1,16 @@
+import type { ReactNode } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "journal";
+const CONTAINER_CSS = [
+  "[data-double-entry-journal-tables-root] td { padding: 8px; text-align: start; }",
+  containerRule(
+    CONTAINER_NAME,
+    "md",
+    "[data-double-entry-journal-tables-root] td { padding: 12px; }",
+  ),
+].join("\n");
+
 export interface JournalEntry {
   id: string;
   debitCents: number;
@@ -14,6 +27,8 @@ export function entryBalance(entry: JournalEntry): { balanced: boolean; differen
 export interface DoubleEntryJournalTablesProps {
   entries?: readonly JournalEntry[];
   label?: string;
+  loading?: boolean;
+  error?: string;
 }
 
 /** DoubleEntryJournalTables: each journal entry shows its debit and credit, and an unbalanced entry is flagged (ADR-0014). */
@@ -23,23 +38,44 @@ export function DoubleEntryJournalTables({
     { id: "J-2", debitCents: 1200, creditCents: 1000 },
   ],
   label = "Journal",
+  loading = false,
+  error,
 }: DoubleEntryJournalTablesProps) {
-  if (entries.length === 0) return <p aria-label={label}>No journal entries for this period.</p>;
+  let content: ReactNode;
+  if (error) content = <p role="alert">{error}</p>;
+  else if (loading) content = <p role="status">Loading journal entries…</p>;
+  else if (entries.length === 0)
+    content = <p aria-label={label}>No journal entries for this period.</p>;
+  else
+    content = (
+      <table aria-label={label}>
+        <tbody>
+          {entries.map((e) => {
+            const b = entryBalance(e);
+            return (
+              <tr key={e.id} data-balanced={b.balanced}>
+                <td>{e.id}</td>
+                <td>{e.debitCents}</td>
+                <td>{e.creditCents}</td>
+                <td>{b.balanced ? "Balanced" : `Off by ${Math.abs(b.difference)}`}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    );
+
   return (
-    <table aria-label={label}>
-      <tbody>
-        {entries.map((e) => {
-          const b = entryBalance(e);
-          return (
-            <tr key={e.id} data-balanced={b.balanced}>
-              <td>{e.id}</td>
-              <td>{e.debitCents}</td>
-              <td>{e.creditCents}</td>
-              <td>{b.balanced ? "Balanced" : `Off by ${Math.abs(b.difference)}`}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div
+      data-double-entry-journal-tables-root
+      style={{
+        containerType: "inline-size",
+        containerName: CONTAINER_NAME,
+        color: "var(--ds-text)",
+      }}
+    >
+      <style>{CONTAINER_CSS}</style>
+      {content}
+    </div>
   );
 }

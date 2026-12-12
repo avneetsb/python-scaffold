@@ -1,3 +1,16 @@
+import type { ReactNode } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "virtualized";
+const CONTAINER_CSS = [
+  "[data-virtualized-tables-root] [role=row] { font-size: var(--ds-text-sm); padding-inline: 8px; }",
+  containerRule(
+    CONTAINER_NAME,
+    "md",
+    "[data-virtualized-tables-root] [role=row] { padding-inline: 12px; }",
+  ),
+].join("\n");
+
 /** The first and last row indexes to draw for a viewport: the visible rows plus an overscan on each side, clamped to the table. */
 export function visibleWindow(
   scrollTop: number,
@@ -26,6 +39,8 @@ export interface VirtualizedTablesProps {
   viewportHeight?: number;
   rowHeight?: number;
   label?: string;
+  loading?: boolean;
+  error?: string;
 }
 
 /** VirtualizedTables: a long table that draws only the rows on screen, so thousands of rows stay responsive; with no records it says so (ADR-0014). */
@@ -35,29 +50,50 @@ export function VirtualizedTables({
   viewportHeight = 200,
   rowHeight = 20,
   label = "Records",
+  loading = false,
+  error,
 }: VirtualizedTablesProps) {
-  if (rows <= 0) return <p aria-label={label}>No records.</p>;
-  const { start, end } = visibleWindow(scrollTop, viewportHeight, rowHeight, rows);
+  let content: ReactNode;
+  if (error) content = <p role="alert">{error}</p>;
+  else if (loading) content = <p role="status">Loading records…</p>;
+  else if (rows <= 0) content = <p aria-label={label}>No records.</p>;
+  else {
+    const { start, end } = visibleWindow(scrollTop, viewportHeight, rowHeight, rows);
+    content = (
+      <div
+        role="table"
+        aria-label={label}
+        aria-rowcount={rows}
+        data-window={`${start}-${end}`}
+        style={{ height: viewportHeight, overflowY: "auto" }}
+      >
+        <div style={{ height: rows * rowHeight, position: "relative" }}>
+          {Array.from({ length: end - start }, (_, k) => start + k).map((i) => (
+            <div
+              key={i}
+              role="row"
+              aria-rowindex={i + 1}
+              style={{ position: "absolute", top: i * rowHeight, height: rowHeight }}
+            >
+              Row {i + 1}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
-      role="table"
-      aria-label={label}
-      aria-rowcount={rows}
-      data-window={`${start}-${end}`}
-      style={{ height: viewportHeight, overflowY: "auto" }}
+      data-virtualized-tables-root
+      style={{
+        containerType: "inline-size",
+        containerName: CONTAINER_NAME,
+        color: "var(--ds-text)",
+      }}
     >
-      <div style={{ height: rows * rowHeight, position: "relative" }}>
-        {Array.from({ length: end - start }, (_, k) => start + k).map((i) => (
-          <div
-            key={i}
-            role="row"
-            aria-rowindex={i + 1}
-            style={{ position: "absolute", top: i * rowHeight, height: rowHeight }}
-          >
-            Row {i + 1}
-          </div>
-        ))}
-      </div>
+      <style>{CONTAINER_CSS}</style>
+      {content}
     </div>
   );
 }

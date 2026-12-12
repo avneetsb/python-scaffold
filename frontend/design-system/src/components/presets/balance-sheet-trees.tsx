@@ -1,3 +1,16 @@
+import type { ReactNode } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "balance";
+const CONTAINER_CSS = [
+  "[data-balance-sheet-trees-root] li { padding-block: 4px; }",
+  containerRule(
+    CONTAINER_NAME,
+    "md",
+    "[data-balance-sheet-trees-root] li { padding-block: 8px; } [data-balance-sheet-trees-root] ul ul { margin-inline-start: 16px; }",
+  ),
+].join("\n");
+
 export interface AccountNode {
   name: string;
   amountCents?: number;
@@ -11,11 +24,13 @@ export function nodeTotal(node: AccountNode): number {
 }
 
 export interface BalanceSheetTreesProps {
-  root?: AccountNode;
+  root?: AccountNode | null;
   label?: string;
+  loading?: boolean;
+  error?: string;
 }
 
-/** BalanceSheetTrees: accounts nested under their groups, each group showing the total of everything beneath it (ADR-0014). */
+/** BalanceSheetTrees: accounts nested under their groups, each group showing the total of everything beneath it; a missing statement says so (ADR-0014). */
 export function BalanceSheetTrees({
   root = {
     name: "Assets",
@@ -25,24 +40,47 @@ export function BalanceSheetTrees({
     ],
   },
   label = "Balance sheet",
+  loading = false,
+  error,
 }: BalanceSheetTreesProps) {
+  let content: ReactNode;
+  if (error) content = <p role="alert">{error}</p>;
+  else if (loading) content = <p role="status">Loading balance sheet…</p>;
+  else if (!root) content = <p>No accounts to show.</p>;
+  else
+    content = (
+      <section aria-label={label}>
+        <ul>
+          <AccountRow node={root} />
+        </ul>
+      </section>
+    );
+
   return (
-    <ul role="tree" aria-label={label}>
-      <TreeRow node={root} />
-    </ul>
+    <div
+      data-balance-sheet-trees-root
+      style={{
+        containerType: "inline-size",
+        containerName: CONTAINER_NAME,
+        color: "var(--ds-text)",
+      }}
+    >
+      <style>{CONTAINER_CSS}</style>
+      {content}
+    </div>
   );
 }
 
-function TreeRow({ node }: { node: AccountNode }) {
+function AccountRow({ node }: { node: AccountNode }) {
   return (
-    <li role="treeitem">
+    <li>
       <span>
         {node.name}: {nodeTotal(node)}
       </span>
       {node.children && node.children.length > 0 ? (
-        <ul role="group">
+        <ul>
           {node.children.map((c) => (
-            <TreeRow key={c.name} node={c} />
+            <AccountRow key={c.name} node={c} />
           ))}
         </ul>
       ) : null}
