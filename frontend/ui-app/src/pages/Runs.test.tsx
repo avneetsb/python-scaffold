@@ -25,6 +25,7 @@ function fakeApi(overrides: Partial<RunsApi> = {}): RunsApi {
   return {
     startRun: vi.fn().mockResolvedValue({ run_id: "r-1", workflow: "release", status: "running" }),
     decide: vi.fn().mockResolvedValue(undefined),
+    listRuns: vi.fn().mockResolvedValue([]),
     streamUrl: (id: string) => `/stream/${id}`,
     ...overrides,
   };
@@ -66,5 +67,17 @@ describe("RunsPage", () => {
     fireEvent.change(screen.getByLabelText(/run id/i), { target: { value: "r-2" } });
     fireEvent.click(screen.getByRole("button", { name: /start run/i }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/422 Unprocessable/);
+  });
+
+  it("lists prior runs as history", async () => {
+    const api = fakeApi({
+      listRuns: vi.fn().mockResolvedValue([
+        { run_id: "old-1", workflow: "release", status: "succeeded" },
+        { run_id: "old-2", workflow: "summarize", status: "failed" },
+      ]),
+    });
+    render(<RunsPage api={api} />);
+    expect(await screen.findByTestId("history-old-1")).toHaveTextContent(/succeeded/);
+    expect(screen.getByTestId("history-old-2")).toHaveTextContent(/failed/);
   });
 });

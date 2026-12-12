@@ -4,7 +4,7 @@
  * The page takes its API as a prop so the network route is decided at the app root, not here.
  * It composes the stream hook and the timeline; loading, empty and error states are explicit.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { type RunStreamState, useRunStream } from "../api/useRunStream";
 import { RunTimeline } from "../components/RunTimeline";
@@ -15,7 +15,14 @@ export interface StartedRun {
   status: string;
 }
 
+export interface RunSummary {
+  run_id: string;
+  workflow: string;
+  status: string;
+}
+
 export interface RunsApi {
+  listRuns: () => Promise<RunSummary[]>;
   startRun: (runId: string, workflow: string) => Promise<StartedRun>;
   decide: (runId: string, step: string, approved: boolean) => Promise<void>;
   streamUrl: (runId: string) => string;
@@ -27,6 +34,22 @@ export function RunsPage({ api }: { api: RunsApi }) {
   const [started, setStarted] = useState<StartedRun | null>(null);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [history, setHistory] = useState<RunSummary[]>([]);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+
+  async function refresh() {
+    try {
+      setHistory(await api.listRuns());
+      setHistoryError(null);
+    } catch (err) {
+      setHistoryError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  useEffect(() => {
+    void refresh();
+  }, []);
+
   const stream: RunStreamState = useRunStream(started?.run_id ?? null, api.streamUrl);
 
   async function start() {
@@ -34,6 +57,7 @@ export function RunsPage({ api }: { api: RunsApi }) {
     setError(null);
     try {
       setStarted(await api.startRun(runId, workflow));
+      void refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -78,6 +102,25 @@ export function RunsPage({ api }: { api: RunsApi }) {
       ) : (
         <p className="text-gray-600">No run yet. Start one above.</p>
       )}
+      <section aria-label="Run history">
+        <h2 className="text-lg font-semibold">History</h2>
+        {historyError ? (
+          <p role="alert" className="text-red-700">
+            {historyError}
+          </p>
+        ) : null}
+        {history.length === 0 ? (
+          <p className="text-gray-600">No prior runs.</p>
+        ) : (
+          <ul>
+            {history.map((run) => (
+              <li key={run.run_id} data-testid={`history-${run.run_id}`}>
+                <code>{run.run_id}</code> {run.workflow} — {run.status}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </section>
   );
 }

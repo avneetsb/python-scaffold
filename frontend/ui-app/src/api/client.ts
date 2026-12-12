@@ -100,5 +100,7 @@ export const workflowApi = {
       method: "POST",
       body: JSON.stringify({ actor, approved, step }),
     }),
+  listRuns: () =>
+    request<{ run_id: string; workflow: string; status: string }[]>("/workflows/runs"),
   streamUrl: (runId: string) => `/workflows/runs/${encodeURIComponent(runId)}/events`,
 };
