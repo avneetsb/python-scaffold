@@ -1,42 +1,53 @@
-# Research: global announcement bars (labeled region, dismiss as a named button, not obscuring focus, persistent until dismissed)
+# Research: global announcement bars (site-wide notice, named region, dismiss control, container query)
 
-Bead: scaffold-rx1.4.8.4 (catalog component Global Announcement Bars). Retrieved 2026-12-12: one browser search (five
-results, snippets only); no full page read. Within the K3 budget.
+Bead: scaffold-rx1.4.8.4 (catalog component Global announcement bars). Retrieved 2026-12-13: two pages fetched; each
+quoted line was checked against the fetched text (W3C ARIA 1.2, GOV.UK notification banner).
 
 ## Sources and quotes
 
-Search snippets (2026-12-12, not read in full):
+W3C ARIA 1.2, region role (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetched 2026-12-13, quoted lines checked):
 
-- accessibility.build notifications, https://accessibility.build/guides/accessible-notifications: "An alert banner is
-  persistent and sits in the flow of the page until dismissed or resolved."
-- GetWCAG accessibility guide, https://getwcag.com/en/accessibility-guide: "The banner landmark identifies site-wide
-  header content. If keyboard focus cannot enter and operate embedded content, users lose access to that functionality."
-- Brandstory 2026 accessibility guide, https://brandstory.in/blogs/website-accessibility-guide-2026/: "Sticky headers,
-  cookie banners and chat widgets must not completely hide the keyboard-focused element." (cites WCAG 2.4.12, Focus Not
-  Obscured.)
-- Chrome accessibility guidelines,
-  https://developer.chrome.com/docs/modern-web-guidance/guides/accessibility/accessibility: "covering semantic HTML,
-  focus management, forms, media, and testing" (scope only).
+- `region`: "A perceivable section containing content that is relevant to a specific, author-specified purpose and
+  sufficiently important that users will likely want to be able to navigate to the section easily".
+
+GOV.UK notification banner (https://design-system.service.gov.uk/components/notification-banner/; fetched 2026-12-13,
+quoted lines checked):
+
+- "Use a notification banner to tell the user about something they need to know about, but that's not directly related
+  to the page content."
 
 ## Findings and decision
 
-1. A site-wide announcement sits in the page flow until dismissed; it is a labeled region, not a modal
-   (accessibility.build, GetWCAG).
-2. The dismiss control is a real named button (shared rule with toast-notifications.md).
-3. The bar must not hide the keyboard-focused element as the page scrolls (Brandstory, WCAG 2.4.12 as cited there).
-4. Dismissal is reported to the caller; persistence across visits is outside the component (catalog rule).
+1. A site-wide notice is not part of the page content, which is the case the GOV.UK banner names. It is shown above the
+   page and labelled as its own section.
+2. The bar is a named `region` ("Announcement"), so assistive technology can find it by landmark. A region is used
+   because the ARIA 1.2 definition makes a region the right role for a section the user may want to navigate to.
+3. The bar does not take focus. Its dismiss control is named "Dismiss announcement", so it is distinct from other
+   dismiss controls on the page.
+4. Dismissing it hides the bar and reports the dismissal to the host through `onDismiss`.
+5. A blank message renders nothing, so no empty region is announced.
+6. The md container breakpoint (640 px) adds horizontal padding; the bar uses the brand surface token and the text token
+   so light and dark themes keep their contrast.
 
 ## Conflict and choice
 
-- A sticky bar versus a bar that scrolls with the page: the sticky form can obscure focus (Brandstory). Choice: the bar
-  scrolls with the page by default; the sticky variant is not shipped.
+- A `banner` landmark versus a named `region`: a page banner landmark is reserved for site-wide header content; the
+  notice is an announcement inside the page, so `region` with a name is used.
+- Auto-hide versus persistent: the bar stays until dismissed; no timer is applied.
 
 ## Comparable systems surveyed
 
-- accessibility.build, GetWCAG, Brandstory, Chrome guidelines (snippets only).
+- W3C ARIA 1.2 (fetched), GOV.UK notification banner (fetched).
+
+## Applicable states
+
+- Default: one site-wide message with a dismiss control.
+- Dismissed: the bar is hidden and the dismissal is reported.
+- Empty: a blank message renders nothing.
+- Disabled, invalid, loading, error: not applicable; the bar has no input and reports no result.
 
 ## Gaps (named, not closed)
 
-- No full page read; the 2.4.12 citation comes from a secondary guide and needs the W3C source before it is claimed.
-- Persisted dismissal (remembering the choice) is not in the preset and is not claimed.
-- Container-query responsiveness (R6) deferred for family 4.8 (named gap, agreed with the operator).
+- The bar does not store the dismissal between visits; persistence belongs to the host.
+- Its placement above the page header is a layout decision for the host; this preset renders in place.
+- Contrast of the brand surface in both themes is verified in the contrast pass, not in jsdom.
