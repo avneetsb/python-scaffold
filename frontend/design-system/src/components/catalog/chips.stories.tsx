@@ -13,7 +13,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { items: ["Open", "Assigned to me", "High priority"] },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { items: [] },
+};
+
+export const Disabled: Story = {
+  args: { items: ["Open", "Urgent"], disabled: true },
+};
+
+export const Light: Story = {
+  args: { items: ["Open", "Assigned to me", "High priority"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { items: ["Open", "Assigned to me", "High priority"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
