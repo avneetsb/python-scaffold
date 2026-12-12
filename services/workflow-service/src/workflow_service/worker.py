@@ -67,7 +67,12 @@ def build_consumer(
 
 
 def registry() -> dict[str, Workflow]:
-    """Workflows this worker can run. Reference workflows are registered here."""
+    """Workflows this worker can run. LLM_MODE=fake registers the reference workflow with
+    deterministic dependencies (scaffold-qp3); any other mode registers none yet."""
+    if os.environ.get("LLM_MODE") == "fake":
+        from workflow_service.fake_mode import fake_registry
+
+        return fake_registry(sink=[])
     return {}
 
 
