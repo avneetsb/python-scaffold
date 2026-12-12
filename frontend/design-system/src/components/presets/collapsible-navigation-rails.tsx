@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { containerRule } from "../kernels/responsive";
+
+const CONTAINER_NAME = "rail";
+const CONTAINER_CSS = containerRule(
+  CONTAINER_NAME,
+  "md",
+  "[data-rail-root] button { min-height: 44px; min-width: 44px; }",
+);
 
 export interface CollapsibleNavigationRailsProps {
   items?: ReadonlyArray<{ id: string; label: string; icon: string }>;
@@ -27,23 +35,26 @@ export function CollapsibleNavigationRails({
   }
 
   return (
-    <nav aria-label="Rail" data-collapsed={collapsed}>
-      <button type="button" aria-expanded={!collapsed} onClick={toggle}>
-        {collapsed ? "Expand" : "Collapse"}
-      </button>
-      {items.length === 0 ? <p>No destinations.</p> : null}
-      <ul>
-        {items.map((item) => (
-          <li key={item.id}>
-            <span aria-hidden="true">{item.icon}</span>
-            {collapsed ? (
-              <span className="ds-sr-only">{item.label}</span>
-            ) : (
-              <span>{item.label}</span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div data-rail-root style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}>
+      <style>{CONTAINER_CSS}</style>
+      <nav aria-label="Rail" data-collapsed={collapsed}>
+        <button type="button" aria-expanded={!collapsed} onClick={toggle}>
+          {collapsed ? "Expand" : "Collapse"}
+        </button>
+        {items.length === 0 ? <p>No destinations.</p> : null}
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>
+              <span aria-hidden="true">{item.icon}</span>
+              {collapsed ? (
+                <span className="ds-sr-only">{item.label}</span>
+              ) : (
+                <span>{item.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   );
 }

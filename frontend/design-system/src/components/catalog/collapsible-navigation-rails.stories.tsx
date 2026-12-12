@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { CollapsibleNavigationRails } from "./collapsible-navigation-rails";
+import { CollapsibleNavigationRails } from "../presets/collapsible-navigation-rails";
 
 const meta = {
   title: "Catalog/Data/Collapsible navigation rails",
@@ -12,8 +12,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const Collapsed: Story = {
+  args: { defaultCollapsed: true },
 };
 
-export const Empty: Story = {};
+export const Expanded: Story = {
+  args: { defaultCollapsed: false },
+};
+
+export const Light: Story = {
+  args: { defaultCollapsed: true },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { defaultCollapsed: true },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
