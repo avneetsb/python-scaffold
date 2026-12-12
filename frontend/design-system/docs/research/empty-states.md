@@ -1,52 +1,57 @@
-# Research: empty states (system status, a learning cue, a direct next step, no silent blank)
+# Research: empty states (system status, a learning cue, a direct next step, no silent blank, container query)
 
-Bead: scaffold-rx1.4.8.6 (catalog component Empty States). Retrieved 2026-12-12: one full page read (NN/g Designing
-Empty States in Complex Applications) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.8.6 (catalog component Empty States). Retrieved 2026-12-13: NN/g "Designing Empty States in Complex
+Applications" fetched; each quoted line was checked against the fetched text.
 
 ## Sources and quotes
 
-NN/g Designing Empty States in Complex Applications (read in full, 2026-12-12,
-https://www.nngroup.com/articles/empty-state-interface-design/):
+NN/g Designing Empty States in Complex Applications (https://www.nngroup.com/articles/empty-state-interface-design/;
+fetched 2026-12-13, quoted lines checked):
 
-- "The default of an empty space is to simply remain empty ... it ultimately creates confusion and decreases user
-  confidence."
-- "Empty states that are intentionally designed ... can be used to: Communicate system status to the user; Help users
-  discover unused features; Provide direct pathways for getting started with key tasks."
-- "A brief system message within the content area at completion of the process ... would be a simple yet effective way
-  to increase the visibility of system status."
+- "The default of an empty space is to simply remain empty: Display no content to the user until the space has been
+  configured or personalized."
+- "it ultimately creates confusion and decreases user confidence"
+- "Empty states provide opportunities for designers to communicate system status, increase learnability of the system,
+  and deliver direct pathways for key tasks."
+- "Provide direct pathways for getting started with key tasks"
+- "A brief system message within the content area at completion of the process"
 - "Inaccurate system-status messages for empty states are particularly harmful."
-- "Provide direct pathways (i.e., links) to getting started with key tasks related to populating the empty state."
-- "If there is no relevant data to display after a process has completed, use the empty space to provide a system-status
-  message in the empty space that briefly states that no content is available."
-
-Search snippets (2026-12-12, not read in full):
-
-- UX4G empty state, https://ux4g.gov.in/components/empty-state: "An Empty state screen is used to prompt the user to
-  take action or provide input when there is no existing data or content to display."
-- UX Planet empty state, https://uxplanet.org/empty-state-design-a-practical-guide-94ad0adbda45: empty states appear on
-  first use, after clearing data, when no results are found, or when content is gated.
-- ux.center empty state, https://ux.center/en/patterns/empty-state/: "A good empty state says why it is empty and what
-  goes ..."
 
 ## Findings and decision
 
-1. An empty state says why it is empty and gives a status message, not a silent blank (NN/g, ux.center).
-2. A next step is offered as a direct control or link (NN/g, UX4G).
-3. A status message is set only after the process completes, never a premature "no records" (NN/g).
-4. The status is announced to assistive technology as a polite status region, or the empty section is named by its title
-   (catalog rule).
+1. An empty state says why the list is empty and gives a system message, not a silent blank (NN/g: the default of an empty
+   space "is to simply remain empty", which "creates confusion").
+2. The next step is a direct control named by its action ("Create a project"), which NN/g frames as a direct pathway for
+   the key task.
+3. The section is named by its visible heading (`aria-labelledby`), so assistive technology hears the reason for the
+   empty list, not a generic "Empty" label. The earlier `aria-label="Empty"` is replaced.
+4. The explanation is a body paragraph (`description`), which closes the gap recorded in the earlier version of this
+   record: the preset now states why the list is empty.
+5. An empty action label offers no button, so an empty state with no next step does not show a dead control.
+6. Inaccurate status is harmful (NN/g), so the default copy states only what the preset knows: nothing is here yet.
+7. The md container breakpoint (640 px) centres the content and adds padding; the 44 by 44 px button minimum applies at
+   every width.
 
 ## Conflict and choice
 
-- Generic label ("Empty") versus a title that says what is empty (NN/g: explain why): the title is used as the section
-  name. Choice: the section is named by its visible heading.
+- Generic label ("Empty") versus a title that says what is empty: the title is used as the section name (NN/g explains
+  why the list is empty). Choice: the section is named by its heading.
+- Action always shown versus none when there is no next step: choice is no button for an empty action label, so no dead
+  control is shown.
 
 ## Comparable systems surveyed
 
-- NN/g (read in full), UX4G, UX Planet, ux.center (snippets).
+- NN/g (fetched and quoted). Earlier records also cited UX4G, UX Planet and ux.center from snippets; those URLs were not
+  re-checked in this pass and are not cited here.
+
+## Applicable states
+
+- Default: a title, a reason, and an action.
+- Without action: the title and reason only.
+- Disabled, invalid, loading, error: not applicable; an empty state has no input and no pending or failed result.
 
 ## Gaps (named, not closed)
 
-- The preset has no body text explaining why the list is empty; this is an open change.
-- Only two systems plus NN/g are used; further design-system sources are not retrieved.
-- Container-query responsiveness (R6) deferred for family 4.8 (named gap, agreed with the operator).
+- Only one design-system source (NN/g) is quoted; a second source on empty-state copy is not retrieved in this pass.
+- The copy in the default story is a placeholder for the host's real domain text.
+- Layout and contrast across both themes are verified in the cross-engine and contrast passes, not in jsdom.
