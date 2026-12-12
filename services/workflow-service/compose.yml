@@ -13,6 +13,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379/0
       NATS_URL: nats://nats:4222
+      DATABASE_URL: postgresql+asyncpg://scaffold:change-me@postgres:5432/scaffold
       SERVICE_SCHEMA: workflow_service
       LOG_LEVEL: INFO
     labels:
