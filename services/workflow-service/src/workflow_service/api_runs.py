@@ -8,7 +8,7 @@ the log after ``Last-Event-ID`` and ends at the run's terminal event.
 
 from __future__ import annotations
 
-from collections.abc import AsyncGenerator, Mapping
+from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
@@ -65,6 +65,7 @@ def build_runs_router(
     store: SqlRunStore,
     fanout: RunFanout,
     workflows: Mapping[str, Workflow],
+    start: Callable[[str, str], Awaitable[None]] | None = None,
 ) -> APIRouter:
     router = APIRouter(prefix="/runs", tags=["runs"])
 
@@ -93,6 +94,8 @@ def build_runs_router(
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         for event in await store.events(body.run_id):
             await fanout.publish(event)
+        if start is not None:
+            await start(body.run_id, body.workflow)
         return await _view(body.run_id)
 
     @router.get("", response_model=list[RunView])
