@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { SteppedProgressBars } from "./stepped-progress-bars";
+import { SteppedProgressBars } from "../presets/stepped-progress-bars";
 
 const meta = {
   title: "Catalog/Data/Stepped progress bars",
@@ -12,8 +12,38 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+const STEPS = ["Account", "Address", "Payment", "Review"];
+
+export const Partway: Story = {
+  args: { steps: STEPS, done: 2, label: "Checkout progress" },
 };
 
-export const Empty: Story = {};
+export const Start: Story = {
+  args: { steps: STEPS, done: 0, label: "Checkout progress" },
+};
+
+export const NoSteps: Story = {
+  args: { steps: [], done: 0, label: "Checkout progress" },
+};
+
+export const Light: Story = {
+  args: { steps: STEPS, done: 2, label: "Checkout progress" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { steps: STEPS, done: 2, label: "Checkout progress" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
