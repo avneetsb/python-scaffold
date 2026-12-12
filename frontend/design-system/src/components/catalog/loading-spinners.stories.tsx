@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { LoadingSpinners } from "./loading-spinners";
+import { LoadingSpinners } from "../presets/loading-spinners";
 
 const meta = {
   title: "Catalog/Data/Loading spinners",
@@ -12,8 +12,36 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const Busy: Story = {
+  args: { busy: true, label: "Loading" },
 };
 
-export const Empty: Story = {};
+export const Saving: Story = {
+  args: { busy: true, label: "Saving" },
+};
+
+export const Idle: Story = {
+  args: { busy: false, label: "Loading" },
+};
+
+export const Light: Story = {
+  args: { busy: true, label: "Loading" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { busy: true, label: "Loading" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
