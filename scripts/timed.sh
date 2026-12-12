@@ -12,19 +12,21 @@ fi
 budget="$1"
 shift
 case "$budget" in
-  ''|*[!0-9]*) echo "timed: budget must be whole seconds, got '$budget'" >&2; exit 2 ;;
+'' | *[!0-9]*)
+  echo "timed: budget must be whole seconds, got '$budget'" >&2; exit 2
+  ;;
 esac
 
 start=$(date +%s)
 "$@"
 rc=$?
-elapsed=$(( $(date +%s) - start ))
+elapsed=$(($(date +%s) - start))
 echo "timed: ${elapsed}s (budget ${budget}s): $*"
 if [ "$rc" -ne 0 ]; then
   exit "$rc"
 fi
 if [ "$elapsed" -gt "$budget" ]; then
-  echo "timed: over budget by $(( elapsed - budget ))s" >&2
+  echo "timed: over budget by $((elapsed - budget))s" >&2
   exit 1
 fi
 exit 0

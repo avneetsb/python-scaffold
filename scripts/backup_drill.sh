@@ -25,8 +25,8 @@ cleanup() {
 trap cleanup EXIT
 
 echo "drill: dumping public schema from $CONTAINER/$PG_DB -> $DUMP"
-docker exec "$CONTAINER" pg_dump -U "$PG_USER" -d "$PG_DB" -n public -Fc --no-owner > "$DUMP"
-echo "drill: dump bytes $(wc -c < "$DUMP" | tr -d ' ')"
+docker exec "$CONTAINER" pg_dump -U "$PG_USER" -d "$PG_DB" -n public -Fc --no-owner >"$DUMP"
+echo "drill: dump bytes $(wc -c <"$DUMP" | tr -d ' ')"
 
 docker exec "$CONTAINER" psql -U "$PG_USER" -d postgres -qc "CREATE DATABASE \"$DRILL_DB\""
 docker exec "$CONTAINER" psql -U "$PG_USER" -d "$DRILL_DB" -qc "CREATE EXTENSION IF NOT EXISTS timescaledb"
@@ -34,9 +34,9 @@ echo "drill: restoring into throwaway database $DRILL_DB"
 # The public schema already exists in a fresh database and holds the TimescaleDB objects, so its
 # CREATE/COMMENT/ACL entries are skipped; every table, sequence, index and data entry is restored.
 TOC="$OUT_DIR/restore.toc"
-docker exec -i "$CONTAINER" pg_restore -l < "$DUMP" | grep -vE ' SCHEMA - public |COMMENT - SCHEMA public| ACL - SCHEMA public' > "$TOC"
+docker exec -i "$CONTAINER" pg_restore -l <"$DUMP" | grep -vE ' SCHEMA - public |COMMENT - SCHEMA public| ACL - SCHEMA public' >"$TOC"
 docker cp "$TOC" "$CONTAINER:/tmp/restore.toc"
-docker exec -i "$CONTAINER" pg_restore -U "$PG_USER" -d "$DRILL_DB" --no-owner --exit-on-error -L /tmp/restore.toc < "$DUMP"
+docker exec -i "$CONTAINER" pg_restore -U "$PG_USER" -d "$DRILL_DB" --no-owner --exit-on-error -L /tmp/restore.toc <"$DUMP"
 docker exec "$CONTAINER" rm -f /tmp/restore.toc
 
 status=0
@@ -55,7 +55,7 @@ while IFS= read -r table; do
     echo "drill: FAIL $table source=$src_count restored=$dst_count" >&2
     status=1
   fi
-done <<< "$tables"
+done <<<"$tables"
 
 if [ "$status" -ne 0 ]; then
   echo "drill: FAILED (row counts differ)" >&2

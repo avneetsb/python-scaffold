@@ -17,9 +17,11 @@ DRY_RUN=0
 ROLLBACK=0
 for arg in "$@"; do
   case "$arg" in
-    --dry-run) DRY_RUN=1 ;;
-    --rollback) ROLLBACK=1 ;;
-    *) echo "deploy: unknown argument $arg" >&2; exit 2 ;;
+  --dry-run) DRY_RUN=1 ;;
+  --rollback) ROLLBACK=1 ;;
+  *)
+    echo "deploy: unknown argument $arg" >&2; exit 2
+    ;;
   esac
 done
 
@@ -28,7 +30,7 @@ done
 previous_release() {
   if [ ! -f "$DEPLOY_LOG" ]; then return 1; fi
   # Needs two entries: with one, the only entry is the current release, not a rollback target.
-  if [ "$(wc -l < "$DEPLOY_LOG" | tr -d ' ')" -lt 2 ]; then return 1; fi
+  if [ "$(wc -l <"$DEPLOY_LOG" | tr -d ' ')" -lt 2 ]; then return 1; fi
   tail -n 2 "$DEPLOY_LOG" | head -n 1 | awk '{print $1}'
 }
 
@@ -85,4 +87,4 @@ ssh -o BatchMode=yes "$HOST" "cd ${REMOTE_DIR} && docker compose ${COMPOSE_FILES
 ssh -o BatchMode=yes "$HOST" "cd ${REMOTE_DIR} && docker compose ${COMPOSE_FILES[*]} up -d --wait"
 ssh -o BatchMode=yes "$HOST" "cd ${REMOTE_DIR} && docker compose ${COMPOSE_FILES[*]} ps"
 mkdir -p "$(dirname "$DEPLOY_LOG")"
-echo "$(git rev-parse --short HEAD) $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$DEPLOY_LOG"
+echo "$(git rev-parse --short HEAD) $(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$DEPLOY_LOG"
