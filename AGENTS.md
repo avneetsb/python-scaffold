@@ -84,7 +84,7 @@ implemented with behaviour tests, and the nine tranche-7 components are labelled
 on the homepage until the owner decides their third-party dependencies.
 
 - Hand-written implementations: `frontend/design-system/src/components/presets/` (plus `kernels/` and
-  `primitives.tsx`). Each implemented component has a behaviour test that changes an input and asserts the output.
+  `primitives.tsx`). The 12 primitives and kernels named in `primitives-kernels-behaviour.test.tsx` have input-to-output tests; the other presets have input-dependence tests in `presets/*.test.tsx`.
 - Regenerate the catalog re-exports with `pnpm generate` in `frontend/design-system`
   (`scripts/generate-components.mjs`). It re-exports the presets and does not overwrite them.
 - Check the homepage manifest with `python3 scripts/gen_showcase_manifest.py --check`; the generator's last line

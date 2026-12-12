@@ -19,6 +19,14 @@ from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
 from sqlalchemy.orm import Mapped, mapped_column
 
 
+def _load_json(text: str, what: str, run_id: str) -> Any:
+    """Parse stored JSON. Corrupt stored data is an internal fault: fail loudly, naming the run."""
+    try:
+        return json.loads(text)
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError(f"corrupt stored {what} for run {run_id}") from exc
+
+
 class RunRow(Base):
     __tablename__ = "runs"
 
@@ -86,7 +94,7 @@ class SqlRunStore:
             row = await session.get(RunRow, run_id)
             if row is None or row.input_json is None:
                 return None
-            return dict(json.loads(row.input_json))
+            return dict(_load_json(row.input_json, "input", run_id))
 
     async def append_event(self, run_id: str, type_name: str, payload: dict[str, Any]) -> RunEvent:
         async with self._sessions() as session:
@@ -100,7 +108,7 @@ class SqlRunStore:
             rows = await session.scalars(
                 select(EventRow).where(EventRow.run_id == run_id).order_by(EventRow.seq)
             )
-            return tuple(parse_event(json.loads(row.body)) for row in rows)
+            return tuple(parse_event(_load_json(row.body, "event body", run_id)) for row in rows)
 
     async def list_runs(self) -> list[tuple[str, str]]:
         async with self._sessions() as session:

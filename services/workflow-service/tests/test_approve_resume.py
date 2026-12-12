@@ -8,6 +8,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 from scaffold_agent.approval import request_approval
+from scaffold_agent.fanout import RunFanout
 from scaffold_agent.workflow import Workflow
 from sqlalchemy.ext.asyncio import create_async_engine
 
@@ -15,9 +16,17 @@ from workflow_service.api_runs import build_runs_router
 from workflow_service.store_sql import SqlRunStore, create_schema
 
 
-class _NoopFanout:
-    async def publish(self, event: object) -> None:
+class _NoopSubscription:
+    async def unsubscribe(self) -> None:
         return None
+
+
+class _NoopBus:
+    async def publish(self, subject: str, payload: bytes) -> None:
+        return None
+
+    async def subscribe(self, subject: str, callback: object) -> _NoopSubscription:
+        return _NoopSubscription()
 
 
 @pytest.mark.asyncio
@@ -39,7 +48,9 @@ async def test_approve_resumes_the_gated_step(tmp_path: Path) -> None:
         resumed.append((run_id, step))
 
     app = FastAPI()
-    app.include_router(build_runs_router(store, _NoopFanout(), {wf.name: wf}, resume=resume))
+    app.include_router(
+        build_runs_router(store, RunFanout(store, _NoopBus()), {wf.name: wf}, resume=resume)
+    )
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app), base_url="http://t"
     ) as client:
@@ -71,7 +82,9 @@ async def test_reject_also_resumes_the_step_so_the_run_fails(tmp_path: Path) -> 
         resumed.append((run_id, step))
 
     app = FastAPI()
-    app.include_router(build_runs_router(store, _NoopFanout(), {wf.name: wf}, resume=resume))
+    app.include_router(
+        build_runs_router(store, RunFanout(store, _NoopBus()), {wf.name: wf}, resume=resume)
+    )
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app), base_url="http://t"
     ) as client:

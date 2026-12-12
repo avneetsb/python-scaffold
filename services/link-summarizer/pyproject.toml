@@ -12,6 +12,9 @@ dependencies = [
     "scaffold-service",
 ]
 
+[project.optional-dependencies]
+test = ["scaffold-agent"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

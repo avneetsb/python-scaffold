@@ -97,8 +97,14 @@ CSV import is paste-based. The file-upload path is removed with the uploaders (D
 
 Created by `plan/2026-12-12_design-system-finance-beads-spec.py --create`. The script writes `plan/2026-12-12_design-system-finance-ids.json` with the key→id map. Each component bead's title names the catalog component and its kebab slug. Dependencies: each family depends on the kernels it uses; finance modules depend on finance foundations and the chart engine; P5 verification beads depend on the P3 and P4 family epics (their component beads sit under those epics).
 
-## 10. Open owner decisions
+## 10. Owner decisions (resolved 2026-12-12)
 
-- **D1-open:** accept Playwright (dev only) for cross-engine tests.
-- **D7-open:** confirm removal of the two extra components (`markdown-editors`, `drag-and-drop-dropzones`) beyond the seven named in the brief. ADR-0015 already flags both as third-party-dependent; this plan follows ADR-0015.
-- **Supersession:** confirm that `scaffold-85f.7` is superseded by ADR-0016 (this plan does not close it).
+- **D1 (answered: option a):** accept `@playwright/test` as a dev-only cross-engine test tool. Runtime dependencies stay empty. Bead `scaffold-rx1.1.2`.
+- **D7 (answered: remove all nine):** remove the nine ADR-0015 third-party-dependent components, including `markdown-editors` and `drag-and-drop-dropzones` beyond the brief's seven. Bead `scaffold-rx1.1.3`; `rm-tranche7` may now run.
+- **Supersession (pending):** ADR-0016 must record D1 and D7 and state that it supersedes the scope of `scaffold-85f.7`. Bead `g-adr` tracks this. `scaffold-85f.7` is not closed by this plan.
+
+## 11. Created tree (2026-12-12)
+
+- Root epic: `scaffold-rx1`. Key→id map: `plan/2026-12-12_design-system-finance-ids.json` (344 entries).
+- Created by the beads spec; every bead's description carries the ten bead-lint fields; `python3 scripts/bead_lint.py --open` reports 0 problems.
+- Nothing is closed. Goal focus is off in this session; no pi goal has been created.

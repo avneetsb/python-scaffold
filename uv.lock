@@ -2152,14 +2152,21 @@ dependencies = [
     { name = "uvicorn", extra = ["standard"] },
 ]
 
+[package.optional-dependencies]
+test = [
+    { name = "scaffold-agent" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.14" },
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "scaffold-agent", marker = "extra == 'test'", editable = "libs/scaffold-agent" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
     { name = "scaffold-service", editable = "libs/scaffold-service" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
+provides-extras = ["test"]
 
 [[package]]
 name = "locust"
@@ -4655,6 +4662,7 @@ source = { editable = "services/workflow-service" }
 dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
+    { name = "prometheus-client" },
     { name = "scaffold-agent" },
     { name = "scaffold-core" },
     { name = "scaffold-db" },
@@ -4667,6 +4675,7 @@ dependencies = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.14" },
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "prometheus-client", specifier = ">=0.26.0" },
     { name = "scaffold-agent", editable = "libs/scaffold-agent" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
     { name = "scaffold-db", editable = "libs/scaffold-db" },

@@ -1,0 +1,653 @@
+{
+  "epic": "scaffold-rx1",
+  "goal_ref": null,
+  "dump": "plan/2026-12-12_design-system-finance-goal-dump.json",
+  "rollup_depth": 2,
+  "task_count": 35,
+  "tasks": [
+    {
+      "id": "scaffold-rx1.7",
+      "title": "[scaffold-rx1.7 ×2] P6 acceptance trace",
+      "verification_contract": "`bd list --parent scaffold-rx1.7 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 2,
+      "covers": ["scaffold-rx1.7", "scaffold-rx1.7.1"]
+    },
+    {
+      "id": "scaffold-rx1.6",
+      "title": "[scaffold-rx1.6 ×7] P5 cross-cutting verification",
+      "verification_contract": "`bd list --parent scaffold-rx1.6 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 7,
+      "covers": [
+        "scaffold-rx1.6",
+        "scaffold-rx1.6.5",
+        "scaffold-rx1.6.6",
+        "scaffold-rx1.6.4",
+        "scaffold-rx1.6.3",
+        "scaffold-rx1.6.2",
+        "scaffold-rx1.6.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5",
+      "title": "[scaffold-rx1.5 ×1] P4 financial product modules",
+      "verification_contract": "`bd list --parent scaffold-rx1.5 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 1,
+      "covers": ["scaffold-rx1.5"]
+    },
+    {
+      "id": "scaffold-rx1.5.8",
+      "title": "[scaffold-rx1.5.8 ×7] Finance family: Point-in-time comparison and metric visualization",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.8 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 7,
+      "covers": [
+        "scaffold-rx1.5.8",
+        "scaffold-rx1.5.8.6",
+        "scaffold-rx1.5.8.5",
+        "scaffold-rx1.5.8.4",
+        "scaffold-rx1.5.8.3",
+        "scaffold-rx1.5.8.2",
+        "scaffold-rx1.5.8.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.7",
+      "title": "[scaffold-rx1.5.7 ×6] Finance family: Historical and backtesting analysis",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.7 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 6,
+      "covers": [
+        "scaffold-rx1.5.7",
+        "scaffold-rx1.5.7.5",
+        "scaffold-rx1.5.7.4",
+        "scaffold-rx1.5.7.3",
+        "scaffold-rx1.5.7.2",
+        "scaffold-rx1.5.7.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.6",
+      "title": "[scaffold-rx1.5.6 ×9] Finance family: Live charting system",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.6 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 9,
+      "covers": [
+        "scaffold-rx1.5.6",
+        "scaffold-rx1.5.6.8",
+        "scaffold-rx1.5.6.7",
+        "scaffold-rx1.5.6.6",
+        "scaffold-rx1.5.6.5",
+        "scaffold-rx1.5.6.4",
+        "scaffold-rx1.5.6.3",
+        "scaffold-rx1.5.6.2",
+        "scaffold-rx1.5.6.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.5",
+      "title": "[scaffold-rx1.5.5 ×5] Finance family: Trading ledger",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.5 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 5,
+      "covers": [
+        "scaffold-rx1.5.5",
+        "scaffold-rx1.5.5.4",
+        "scaffold-rx1.5.5.3",
+        "scaffold-rx1.5.5.2",
+        "scaffold-rx1.5.5.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.4",
+      "title": "[scaffold-rx1.5.4 ×7] Finance family: Tradebook management",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.4 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 7,
+      "covers": [
+        "scaffold-rx1.5.4",
+        "scaffold-rx1.5.4.6",
+        "scaffold-rx1.5.4.5",
+        "scaffold-rx1.5.4.4",
+        "scaffold-rx1.5.4.3",
+        "scaffold-rx1.5.4.2",
+        "scaffold-rx1.5.4.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.3",
+      "title": "[scaffold-rx1.5.3 ×8] Finance family: Trade analytics",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.3 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 8,
+      "covers": [
+        "scaffold-rx1.5.3",
+        "scaffold-rx1.5.3.7",
+        "scaffold-rx1.5.3.6",
+        "scaffold-rx1.5.3.5",
+        "scaffold-rx1.5.3.4",
+        "scaffold-rx1.5.3.3",
+        "scaffold-rx1.5.3.2",
+        "scaffold-rx1.5.3.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.2",
+      "title": "[scaffold-rx1.5.2 ×10] Finance family: Live trading system",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.2 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 10,
+      "covers": [
+        "scaffold-rx1.5.2",
+        "scaffold-rx1.5.2.9",
+        "scaffold-rx1.5.2.8",
+        "scaffold-rx1.5.2.7",
+        "scaffold-rx1.5.2.6",
+        "scaffold-rx1.5.2.5",
+        "scaffold-rx1.5.2.4",
+        "scaffold-rx1.5.2.3",
+        "scaffold-rx1.5.2.2",
+        "scaffold-rx1.5.2.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.5.1",
+      "title": "[scaffold-rx1.5.1 ×5] Finance family: Trading journal",
+      "verification_contract": "`bd list --parent scaffold-rx1.5.1 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 5,
+      "covers": [
+        "scaffold-rx1.5.1",
+        "scaffold-rx1.5.1.4",
+        "scaffold-rx1.5.1.3",
+        "scaffold-rx1.5.1.2",
+        "scaffold-rx1.5.1.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4",
+      "title": "[scaffold-rx1.4 ×1] P3 refine retained catalog components",
+      "verification_contract": "`bd list --parent scaffold-rx1.4 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 1,
+      "covers": ["scaffold-rx1.4"]
+    },
+    {
+      "id": "scaffold-rx1.4.20",
+      "title": "[scaffold-rx1.4.20 ×3] Family: composed catalog modules (chart panels, control groups)",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.20 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 3,
+      "covers": ["scaffold-rx1.4.20", "scaffold-rx1.4.20.2", "scaffold-rx1.4.20.1"]
+    },
+    {
+      "id": "scaffold-rx1.4.19",
+      "title": "[scaffold-rx1.4.19 ×8] Family: Financial tickers, feeds, audit and receipts",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.19 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 8,
+      "covers": [
+        "scaffold-rx1.4.19",
+        "scaffold-rx1.4.19.7",
+        "scaffold-rx1.4.19.6",
+        "scaffold-rx1.4.19.5",
+        "scaffold-rx1.4.19.4",
+        "scaffold-rx1.4.19.3",
+        "scaffold-rx1.4.19.2",
+        "scaffold-rx1.4.19.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.18",
+      "title": "[scaffold-rx1.4.18 ×9] Family: Layout primitives and section containers",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.18 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 9,
+      "covers": [
+        "scaffold-rx1.4.18",
+        "scaffold-rx1.4.18.8",
+        "scaffold-rx1.4.18.7",
+        "scaffold-rx1.4.18.6",
+        "scaffold-rx1.4.18.5",
+        "scaffold-rx1.4.18.4",
+        "scaffold-rx1.4.18.3",
+        "scaffold-rx1.4.18.2",
+        "scaffold-rx1.4.18.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.17",
+      "title": "[scaffold-rx1.4.17 ×6] Family: Disclosure: accordions, carousels, panels, dividers spacing",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.17 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 6,
+      "covers": [
+        "scaffold-rx1.4.17",
+        "scaffold-rx1.4.17.5",
+        "scaffold-rx1.4.17.4",
+        "scaffold-rx1.4.17.3",
+        "scaffold-rx1.4.17.2",
+        "scaffold-rx1.4.17.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.16",
+      "title": "[scaffold-rx1.4.16 ×5] Family: Timelines, Gantt, calendars and kanban",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.16 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 5,
+      "covers": [
+        "scaffold-rx1.4.16",
+        "scaffold-rx1.4.16.4",
+        "scaffold-rx1.4.16.3",
+        "scaffold-rx1.4.16.2",
+        "scaffold-rx1.4.16.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.15",
+      "title": "[scaffold-rx1.4.15 ×17] Family: Hierarchy and relationship visuals",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.15 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 17,
+      "covers": [
+        "scaffold-rx1.4.15",
+        "scaffold-rx1.4.15.16",
+        "scaffold-rx1.4.15.15",
+        "scaffold-rx1.4.15.14",
+        "scaffold-rx1.4.15.13",
+        "scaffold-rx1.4.15.12",
+        "scaffold-rx1.4.15.11",
+        "scaffold-rx1.4.15.10",
+        "scaffold-rx1.4.15.9",
+        "scaffold-rx1.4.15.8",
+        "scaffold-rx1.4.15.7",
+        "scaffold-rx1.4.15.6",
+        "scaffold-rx1.4.15.5",
+        "scaffold-rx1.4.15.4",
+        "scaffold-rx1.4.15.3",
+        "scaffold-rx1.4.15.2",
+        "scaffold-rx1.4.15.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.14",
+      "title": "[scaffold-rx1.4.14 ×20] Family: Charts and order books",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.14 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 20,
+      "covers": [
+        "scaffold-rx1.4.14",
+        "scaffold-rx1.4.14.19",
+        "scaffold-rx1.4.14.18",
+        "scaffold-rx1.4.14.17",
+        "scaffold-rx1.4.14.16",
+        "scaffold-rx1.4.14.15",
+        "scaffold-rx1.4.14.14",
+        "scaffold-rx1.4.14.13",
+        "scaffold-rx1.4.14.12",
+        "scaffold-rx1.4.14.11",
+        "scaffold-rx1.4.14.10",
+        "scaffold-rx1.4.14.9",
+        "scaffold-rx1.4.14.8",
+        "scaffold-rx1.4.14.7",
+        "scaffold-rx1.4.14.6",
+        "scaffold-rx1.4.14.5",
+        "scaffold-rx1.4.14.4",
+        "scaffold-rx1.4.14.3",
+        "scaffold-rx1.4.14.2",
+        "scaffold-rx1.4.14.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.13",
+      "title": "[scaffold-rx1.4.13 ×14] Family: Tables, grids, pivots and ledger statements",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.13 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 14,
+      "covers": [
+        "scaffold-rx1.4.13",
+        "scaffold-rx1.4.13.13",
+        "scaffold-rx1.4.13.12",
+        "scaffold-rx1.4.13.11",
+        "scaffold-rx1.4.13.10",
+        "scaffold-rx1.4.13.9",
+        "scaffold-rx1.4.13.8",
+        "scaffold-rx1.4.13.7",
+        "scaffold-rx1.4.13.6",
+        "scaffold-rx1.4.13.5",
+        "scaffold-rx1.4.13.4",
+        "scaffold-rx1.4.13.3",
+        "scaffold-rx1.4.13.2",
+        "scaffold-rx1.4.13.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.12",
+      "title": "[scaffold-rx1.4.12 ×18] Family: Lists, grids, layout, split panes and toolbars",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.12 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 18,
+      "covers": [
+        "scaffold-rx1.4.12",
+        "scaffold-rx1.4.12.17",
+        "scaffold-rx1.4.12.16",
+        "scaffold-rx1.4.12.15",
+        "scaffold-rx1.4.12.14",
+        "scaffold-rx1.4.12.13",
+        "scaffold-rx1.4.12.12",
+        "scaffold-rx1.4.12.11",
+        "scaffold-rx1.4.12.10",
+        "scaffold-rx1.4.12.9",
+        "scaffold-rx1.4.12.8",
+        "scaffold-rx1.4.12.7",
+        "scaffold-rx1.4.12.6",
+        "scaffold-rx1.4.12.5",
+        "scaffold-rx1.4.12.4",
+        "scaffold-rx1.4.12.3",
+        "scaffold-rx1.4.12.2",
+        "scaffold-rx1.4.12.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.11",
+      "title": "[scaffold-rx1.4.11 ×12] Family: Cards, metric tiles, key-value and text blocks",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.11 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 12,
+      "covers": [
+        "scaffold-rx1.4.11",
+        "scaffold-rx1.4.11.11",
+        "scaffold-rx1.4.11.10",
+        "scaffold-rx1.4.11.9",
+        "scaffold-rx1.4.11.8",
+        "scaffold-rx1.4.11.7",
+        "scaffold-rx1.4.11.6",
+        "scaffold-rx1.4.11.5",
+        "scaffold-rx1.4.11.4",
+        "scaffold-rx1.4.11.3",
+        "scaffold-rx1.4.11.2",
+        "scaffold-rx1.4.11.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.10",
+      "title": "[scaffold-rx1.4.10 ×9] Family: Badges, tags, chips, avatars",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.10 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 9,
+      "covers": [
+        "scaffold-rx1.4.10",
+        "scaffold-rx1.4.10.8",
+        "scaffold-rx1.4.10.7",
+        "scaffold-rx1.4.10.6",
+        "scaffold-rx1.4.10.5",
+        "scaffold-rx1.4.10.4",
+        "scaffold-rx1.4.10.3",
+        "scaffold-rx1.4.10.2",
+        "scaffold-rx1.4.10.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.9",
+      "title": "[scaffold-rx1.4.9 ×11] Family: Overlays: modals, dialogs, popovers, tooltips, sheets, lightboxes",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.9 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 11,
+      "covers": [
+        "scaffold-rx1.4.9",
+        "scaffold-rx1.4.9.10",
+        "scaffold-rx1.4.9.9",
+        "scaffold-rx1.4.9.8",
+        "scaffold-rx1.4.9.7",
+        "scaffold-rx1.4.9.6",
+        "scaffold-rx1.4.9.5",
+        "scaffold-rx1.4.9.4",
+        "scaffold-rx1.4.9.3",
+        "scaffold-rx1.4.9.2",
+        "scaffold-rx1.4.9.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.8",
+      "title": "[scaffold-rx1.4.8 ×14] Family: Feedback: toasts, alerts, progress, skeletons, empty and error states",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.8 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 14,
+      "covers": [
+        "scaffold-rx1.4.8",
+        "scaffold-rx1.4.8.13",
+        "scaffold-rx1.4.8.12",
+        "scaffold-rx1.4.8.11",
+        "scaffold-rx1.4.8.10",
+        "scaffold-rx1.4.8.9",
+        "scaffold-rx1.4.8.8",
+        "scaffold-rx1.4.8.7",
+        "scaffold-rx1.4.8.6",
+        "scaffold-rx1.4.8.5",
+        "scaffold-rx1.4.8.4",
+        "scaffold-rx1.4.8.3",
+        "scaffold-rx1.4.8.2",
+        "scaffold-rx1.4.8.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.7",
+      "title": "[scaffold-rx1.4.7 ×26] Family: Navigation, menus, tabs and pagination",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.7 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 26,
+      "covers": [
+        "scaffold-rx1.4.7",
+        "scaffold-rx1.4.7.25",
+        "scaffold-rx1.4.7.24",
+        "scaffold-rx1.4.7.23",
+        "scaffold-rx1.4.7.22",
+        "scaffold-rx1.4.7.21",
+        "scaffold-rx1.4.7.20",
+        "scaffold-rx1.4.7.19",
+        "scaffold-rx1.4.7.18",
+        "scaffold-rx1.4.7.17",
+        "scaffold-rx1.4.7.16",
+        "scaffold-rx1.4.7.15",
+        "scaffold-rx1.4.7.14",
+        "scaffold-rx1.4.7.13",
+        "scaffold-rx1.4.7.12",
+        "scaffold-rx1.4.7.11",
+        "scaffold-rx1.4.7.10",
+        "scaffold-rx1.4.7.9",
+        "scaffold-rx1.4.7.8",
+        "scaffold-rx1.4.7.7",
+        "scaffold-rx1.4.7.6",
+        "scaffold-rx1.4.7.5",
+        "scaffold-rx1.4.7.4",
+        "scaffold-rx1.4.7.3",
+        "scaffold-rx1.4.7.2",
+        "scaffold-rx1.4.7.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.6",
+      "title": "[scaffold-rx1.4.6 ×12] Family: Dropdowns, tags, transfer lists, sliders and steppers",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.6 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 12,
+      "covers": [
+        "scaffold-rx1.4.6",
+        "scaffold-rx1.4.6.11",
+        "scaffold-rx1.4.6.10",
+        "scaffold-rx1.4.6.9",
+        "scaffold-rx1.4.6.8",
+        "scaffold-rx1.4.6.7",
+        "scaffold-rx1.4.6.6",
+        "scaffold-rx1.4.6.5",
+        "scaffold-rx1.4.6.4",
+        "scaffold-rx1.4.6.3",
+        "scaffold-rx1.4.6.2",
+        "scaffold-rx1.4.6.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.5",
+      "title": "[scaffold-rx1.4.5 ×9] Family: Date, time, color and rating",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.5 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 9,
+      "covers": [
+        "scaffold-rx1.4.5",
+        "scaffold-rx1.4.5.8",
+        "scaffold-rx1.4.5.7",
+        "scaffold-rx1.4.5.6",
+        "scaffold-rx1.4.5.5",
+        "scaffold-rx1.4.5.4",
+        "scaffold-rx1.4.5.3",
+        "scaffold-rx1.4.5.2",
+        "scaffold-rx1.4.5.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.4",
+      "title": "[scaffold-rx1.4.4 ×7] Family: Selection controls (checkbox, radio, switch)",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.4 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 7,
+      "covers": [
+        "scaffold-rx1.4.4",
+        "scaffold-rx1.4.4.6",
+        "scaffold-rx1.4.4.5",
+        "scaffold-rx1.4.4.4",
+        "scaffold-rx1.4.4.3",
+        "scaffold-rx1.4.4.2",
+        "scaffold-rx1.4.4.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.3",
+      "title": "[scaffold-rx1.4.3 ×10] Family: Typed inputs (email, URL, phone, currency, percent, PIN, masks)",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.3 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 10,
+      "covers": [
+        "scaffold-rx1.4.3",
+        "scaffold-rx1.4.3.9",
+        "scaffold-rx1.4.3.8",
+        "scaffold-rx1.4.3.7",
+        "scaffold-rx1.4.3.6",
+        "scaffold-rx1.4.3.5",
+        "scaffold-rx1.4.3.4",
+        "scaffold-rx1.4.3.3",
+        "scaffold-rx1.4.3.2",
+        "scaffold-rx1.4.3.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.2",
+      "title": "[scaffold-rx1.4.2 ×4] Family: Text inputs and search",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.2 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 4,
+      "covers": [
+        "scaffold-rx1.4.2",
+        "scaffold-rx1.4.2.3",
+        "scaffold-rx1.4.2.2",
+        "scaffold-rx1.4.2.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.4.1",
+      "title": "[scaffold-rx1.4.1 ×8] Family: Buttons and actions",
+      "verification_contract": "`bd list --parent scaffold-rx1.4.1 --status open,in_progress,blocked --json` returns [].",
+      "kind": "family",
+      "k": 8,
+      "covers": [
+        "scaffold-rx1.4.1",
+        "scaffold-rx1.4.1.7",
+        "scaffold-rx1.4.1.6",
+        "scaffold-rx1.4.1.5",
+        "scaffold-rx1.4.1.4",
+        "scaffold-rx1.4.1.3",
+        "scaffold-rx1.4.1.2",
+        "scaffold-rx1.4.1.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.3",
+      "title": "[scaffold-rx1.3 ×2] P2 remove tranche-7 third-party components",
+      "verification_contract": "`bd list --parent scaffold-rx1.3 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 2,
+      "covers": ["scaffold-rx1.3", "scaffold-rx1.3.1"]
+    },
+    {
+      "id": "scaffold-rx1.2",
+      "title": "[scaffold-rx1.2 ×27] P1 foundation kernels and finance foundations",
+      "verification_contract": "`bd list --parent scaffold-rx1.2 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 27,
+      "covers": [
+        "scaffold-rx1.2",
+        "scaffold-rx1.2.26",
+        "scaffold-rx1.2.25",
+        "scaffold-rx1.2.24",
+        "scaffold-rx1.2.23",
+        "scaffold-rx1.2.22",
+        "scaffold-rx1.2.21",
+        "scaffold-rx1.2.20",
+        "scaffold-rx1.2.19",
+        "scaffold-rx1.2.18",
+        "scaffold-rx1.2.17",
+        "scaffold-rx1.2.16",
+        "scaffold-rx1.2.15",
+        "scaffold-rx1.2.14",
+        "scaffold-rx1.2.13",
+        "scaffold-rx1.2.12",
+        "scaffold-rx1.2.11",
+        "scaffold-rx1.2.10",
+        "scaffold-rx1.2.9",
+        "scaffold-rx1.2.8",
+        "scaffold-rx1.2.7",
+        "scaffold-rx1.2.6",
+        "scaffold-rx1.2.5",
+        "scaffold-rx1.2.4",
+        "scaffold-rx1.2.3",
+        "scaffold-rx1.2.2",
+        "scaffold-rx1.2.1"
+      ]
+    },
+    {
+      "id": "scaffold-rx1.1",
+      "title": "[scaffold-rx1.1 ×24] P0 governance, decisions and research",
+      "verification_contract": "`bd list --parent scaffold-rx1.1 --status open,in_progress,blocked --json` returns [].",
+      "kind": "phase",
+      "k": 24,
+      "covers": [
+        "scaffold-rx1.1",
+        "scaffold-rx1.1.23",
+        "scaffold-rx1.1.22",
+        "scaffold-rx1.1.21",
+        "scaffold-rx1.1.20",
+        "scaffold-rx1.1.19",
+        "scaffold-rx1.1.18",
+        "scaffold-rx1.1.17",
+        "scaffold-rx1.1.16",
+        "scaffold-rx1.1.15",
+        "scaffold-rx1.1.14",
+        "scaffold-rx1.1.13",
+        "scaffold-rx1.1.12",
+        "scaffold-rx1.1.11",
+        "scaffold-rx1.1.10",
+        "scaffold-rx1.1.9",
+        "scaffold-rx1.1.8",
+        "scaffold-rx1.1.7",
+        "scaffold-rx1.1.6",
+        "scaffold-rx1.1.5",
+        "scaffold-rx1.1.4",
+        "scaffold-rx1.1.3",
+        "scaffold-rx1.1.2",
+        "scaffold-rx1.1.1"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 from scaffold_agent.dispatch import StepDispatcher, encode_step_request
-from scaffold_agent.executor import PermanentStepError
+from scaffold_agent.errors import PermanentStepError
 from scaffold_agent.store import InMemoryRunStore
 from scaffold_agent.workflow import Workflow
 
