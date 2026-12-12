@@ -6,5 +6,5 @@ matplotlib | reviewed | free-text license agreement; PSF-based terms (classifier
 mlflow | reviewed | Apache-2.0 with a Databricks copyright line in the license field.
 mlflow-skinny | reviewed | same upstream as mlflow (Apache-2.0).
 mlflow-tracing | reviewed | same upstream as mlflow (Apache-2.0).
-skops | pending-owner | transitive via mlflow; PyPI records no license. Owner decides: accept or replace.
-huey | pending-owner | transitive via mlflow; PyPI records no license. Owner decides: accept or replace.
+skops | reviewed | owner decision 4A (accept). LICENSE text read in the installed 0.16.0 dist-info: MIT License, Copyright 2021 Hugging Face Inc.; transitive via mlflow.
+huey | reviewed | owner decision 4A (accept). LICENSE text read in the installed 3.5.4 dist-info: MIT License, Copyright 2017 Charles Leifer; transitive via mlflow.
