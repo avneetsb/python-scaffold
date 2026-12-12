@@ -404,4 +404,5 @@ services:
         - action: rebuild
           path: ./frontend/design-system/src
 include:
+  - services/link-summarizer/compose.yml
   - services/workflow-service/compose.yml

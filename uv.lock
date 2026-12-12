@@ -16,6 +16,7 @@ resolution-markers = [
 [manifest]
 members = [
     "example-service",
+    "link-summarizer",
     "ml-service",
     "python-scaffold",
     "scaffold-agent",
@@ -2140,6 +2141,27 @@ wheels = [
 ]
 
 [[package]]
+name = "link-summarizer"
+version = "0.1.0"
+source = { editable = "services/link-summarizer" }
+dependencies = [
+    { name = "alembic" },
+    { name = "fastapi" },
+    { name = "scaffold-core" },
+    { name = "scaffold-service" },
+    { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "alembic", specifier = ">=1.14" },
+    { name = "fastapi", specifier = ">=0.115" },
+    { name = "scaffold-core", editable = "libs/scaffold-core" },
+    { name = "scaffold-service", editable = "libs/scaffold-service" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
+]
+
+[[package]]
 name = "locust"
 version = "2.48.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3566,6 +3588,7 @@ dev = [
     { name = "example-service" },
     { name = "hypothesis" },
     { name = "import-linter" },
+    { name = "link-summarizer" },
     { name = "ml-service" },
     { name = "mypy" },
     { name = "pip-licenses" },
@@ -3595,6 +3618,7 @@ dev = [
     { name = "example-service", editable = "services/example-service" },
     { name = "hypothesis", specifier = ">=6.173.2" },
     { name = "import-linter", specifier = ">=2.17" },
+    { name = "link-summarizer", editable = "services/link-summarizer" },
     { name = "ml-service", editable = "services/ml-service" },
     { name = "mypy", specifier = ">=1.13" },
     { name = "pip-licenses", specifier = ">=6.0.1" },
