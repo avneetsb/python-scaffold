@@ -55,6 +55,7 @@ Each record names its sources, decision, and named gaps. Finance records are lis
 - [tag-inputs](tag-inputs.md)
 - [dual-list-transfer-boxes](dual-list-transfer-boxes.md)
 - [range-sliders](range-sliders.md)
+- [dual-thumb-range-sliders](dual-thumb-range-sliders.md)
 - [time-session](time-session.md)
 - [virtual](virtual.md)
 
