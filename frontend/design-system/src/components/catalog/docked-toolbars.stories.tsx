@@ -13,7 +13,39 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { tools: ["Bold", "Italic", "Link"], label: "Formatting", edge: "top" },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { tools: [] },
+};
+
+export const BottomEdge: Story = {
+  args: { edge: "bottom" },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true },
+};
+
+export const Light: Story = {
+  args: { tools: ["Bold", "Italic", "Link"], label: "Formatting", edge: "top" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { tools: ["Bold", "Italic", "Link"], label: "Formatting", edge: "top" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -13,7 +13,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { initial: 160, min: 150, max: 600, label: "Sidebar" },
 };
 
-export const Empty: Story = {};
+export const Disabled: Story = {
+  args: { disabled: true },
+};
+
+export const Light: Story = {
+  args: { initial: 160, min: 150, max: 600, label: "Sidebar" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { initial: 160, min: 150, max: 600, label: "Sidebar" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

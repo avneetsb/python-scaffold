@@ -13,7 +13,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { direction: "row", align: "center" },
 };
 
-export const Empty: Story = {};
+export const Column: Story = {
+  args: { direction: "column", align: "start" },
+};
+
+export const Unsupported: Story = {
+  args: { direction: "diagonal", align: "middle" },
+};
+
+export const Light: Story = {
+  args: { direction: "row", align: "center" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { direction: "row", align: "center" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

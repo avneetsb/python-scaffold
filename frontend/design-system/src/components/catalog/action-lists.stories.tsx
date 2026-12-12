@@ -13,7 +13,53 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: {
+    actions: [
+      { id: "rename", label: "Rename" },
+      { id: "move", label: "Move", disabled: true },
+    ],
+    label: "Item actions",
+  },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { actions: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Light: Story = {
+  args: {
+    actions: [
+      { id: "rename", label: "Rename" },
+      { id: "move", label: "Move", disabled: true },
+    ],
+    label: "Item actions",
+  },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: {
+    actions: [
+      { id: "rename", label: "Rename" },
+      { id: "move", label: "Move", disabled: true },
+    ],
+    label: "Item actions",
+  },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
