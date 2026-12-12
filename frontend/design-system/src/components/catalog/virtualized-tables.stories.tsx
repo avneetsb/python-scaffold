@@ -12,8 +12,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+export const Default: Story = {};
+
+export const Empty: Story = {
+  args: { rows: 0 },
 };
 
-export const Empty: Story = {};
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Light: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
