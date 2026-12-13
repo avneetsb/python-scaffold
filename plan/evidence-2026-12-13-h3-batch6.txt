@@ -1,0 +1,11 @@
+H3 quote-fidelity, batch 6 (15 records with unmatched quotes), 2026-12-13
+UI copy, no source needed: "No orders in the book.", "No data to chart.", "No open positions.", "No price levels.",
+"No profile to show.", "No plan selected", "No stages yet.", "No pages.", "Ready to import 2 trades.",
+"Paste CSV text to preview trades.", and the component state text in pagination.md and progress-trackers.md
+(role="status" is the component's own ARIA specification).
+Source claims checked against same-session fetch text:
+- percentage-inputs.md: "display a fraction as a percentage" is on nordhealth.design/components/number-field
+  ("Use style: "percent" to display a fraction as a percentage"). SUPPORTED.
+- point-in-time-picker.md: "as it could be known on that date" is on arche.fi/learn/point-in-time-data (verified in batch 1). SUPPORTED.
+- popovers.md, pricing-cards.md: caniuse rows and "Space: Activates the button." (APG button pattern). SUPPORTED.
+Result: no unsupported source claims in batch 6.
