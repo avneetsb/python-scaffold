@@ -918,5 +918,37 @@
   {
     "id": "scaffold-xjx.5.245",
     "name": "Ledger balance summary"
+  },
+  {
+    "id": "scaffold-xjx.5.246",
+    "name": "Live candlestick chart"
+  },
+  {
+    "id": "scaffold-xjx.5.247",
+    "name": "Live OHLC bar chart"
+  },
+  {
+    "id": "scaffold-xjx.5.248",
+    "name": "Chart toolbar (timeframes, chart type)"
+  },
+  {
+    "id": "scaffold-xjx.5.249",
+    "name": "Crosshair OHLC readout"
+  },
+  {
+    "id": "scaffold-xjx.5.250",
+    "name": "Indicator overlays (SMA, EMA, Bollinger, VWAP)"
+  },
+  {
+    "id": "scaffold-xjx.5.251",
+    "name": "Volume pane"
+  },
+  {
+    "id": "scaffold-xjx.5.252",
+    "name": "RSI pane"
+  },
+  {
+    "id": "scaffold-xjx.5.253",
+    "name": "MACD pane"
   }
 ]
