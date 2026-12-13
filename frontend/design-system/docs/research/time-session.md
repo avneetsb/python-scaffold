@@ -48,3 +48,14 @@ Parsing parts (this pass; learned, not used):
 
 - Daylight-saving transition days are not tested separately in time.test.ts; the winter and summer fixtures cover the offset difference only.
 - Exchange holidays are not modeled; the session calendar in the instrument module has no holiday list.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

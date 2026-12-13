@@ -84,3 +84,14 @@ that the kernel already provides, so a second dialog implementation is not writt
 - Swipe-to-open gestures are not implemented; the trigger is the only opener.
 - A persistent (non-modal) side rail is a different component (collapsible navigation rails) and is not covered here.
 - Contrast of each token pair in dark theme is not measured in this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 11 of 11 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 5 (plan/evidence-2026-12-13-h3-batch5*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

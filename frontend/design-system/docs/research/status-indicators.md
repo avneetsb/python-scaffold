@@ -88,3 +88,14 @@ text, to convey meaning."
 
 - The announcement timing of a status change is verified in the cross-engine pass (P5), not here.
 - A visible spinner for "Running" is not built; the dot and the word carry the state.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

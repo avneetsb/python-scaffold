@@ -52,3 +52,14 @@ Hint and accessibility (learned, not used):
 - Whether a URL resolves is out of scope; no network check is made.
 - The `pattern` path is not used, so the mobile keyboard behavior is verified only from the Wufoo source, not on a
   device.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

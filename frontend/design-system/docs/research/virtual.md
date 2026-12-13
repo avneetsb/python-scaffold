@@ -64,3 +64,14 @@ rendered in the DOM".
 - Variable-height measurement accuracy and scroll jumps are performance claims; they are tested by k-virtual and the
   perf gate, not by this record.
 - Browser behavior of overflow-anchor outside Chrome is not captured here (rs-browser).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

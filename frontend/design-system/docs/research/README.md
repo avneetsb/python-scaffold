@@ -285,3 +285,14 @@ Each record names its sources, decision, and named gaps. Finance records are lis
 - [spread-chart](spread-chart.md)
 - [strategy-vs-benchmark-equity](strategy-vs-benchmark-equity.md)
 - [walk-forward-results-table](walk-forward-results-table.md)
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: no cited URLs.
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: index record; no sourced claims.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

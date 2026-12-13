@@ -77,3 +77,14 @@ between sections, not into them.
 - The active section is set by the caller; scroll-spy (tracking the section in view) is not implemented here.
 - Headings deeper than three levels are indented but not collapsed.
 - Contrast of each token pair in dark theme is not measured in this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

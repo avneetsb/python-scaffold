@@ -76,3 +76,14 @@ this record.
 - The kernel splits a single data list into bids and asks by index parity. That is a kernel behaviour, not a data
   contract: a kernel change is needed to take named bid and ask series (reported, not made).
 - No per-level labels: each level's value is in its tooltip only.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 3 (plan/evidence-2026-12-13-h3-batch3*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

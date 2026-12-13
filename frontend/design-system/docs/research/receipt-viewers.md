@@ -68,3 +68,14 @@ hue is used, so both themes need no override. Light and dark stories cover both.
 
 - A receipt with many lines is not virtualized; the virtualized list kernel is the path if that matters.
 - Tax and discounts are not part of this viewer; invoice-previews covers tax.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

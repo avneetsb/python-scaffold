@@ -66,3 +66,14 @@ The reason is that a rule with no label carries no information, and a screen rea
 
 - No cross-engine test.
 - The 1px and 2px widths are design-system values, not measured against a reference.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

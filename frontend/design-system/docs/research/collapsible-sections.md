@@ -86,3 +86,14 @@ report state changes through a callback.
   duplication; that change is outside this family and is reported, not made.
 - Screen reader behaviour was not tested with a real assistive technology in this session.
 - No explicit focus style was added; the browser default applies.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

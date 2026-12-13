@@ -71,3 +71,14 @@ Comparable design systems (learned, not used):
 - Safari and Firefox support for `light-dark()` and for `color-scheme` was not checked in this bead. That belongs to
   rs-browser (scaffold-rx1.1), which owns browser feature rows.
 - No contrast ratios were computed for specific token pairs. That is the k-theme kernel test, not this research step.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 14 of 14 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

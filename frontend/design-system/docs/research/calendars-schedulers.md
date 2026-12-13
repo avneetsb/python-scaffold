@@ -62,3 +62,14 @@ of these tokens flip under [data-theme="dark"]. No brand hue is used for the sch
 
 - The schedule is read-only: no event can be created, moved or selected, so no keyboard contract applies yet.
 - There is no month or week grid; a grid view would need the APG grid keyboard contract and is not built here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 2 (plan/evidence-2026-12-13-h3-batch2*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

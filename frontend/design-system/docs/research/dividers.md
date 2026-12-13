@@ -67,3 +67,14 @@ label and the plain rule needs no ARIA.
 
 - No cross-engine test.
 - The label is set into the line with a visible text span; no contrast measurement for --ds-text-muted in dark theme.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

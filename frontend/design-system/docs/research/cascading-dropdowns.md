@@ -13,7 +13,6 @@ Dependency rules (learned, not used):
   field first, label both, and explain the dependency in helper text such as "Choose a category first"; when the parent
   changes, update "the dependent options ... helper text, stale-value status, loading state, and validation message
   together".
-- Position Is Everything country-state-city, https://www.positioniseverything.net/country-state-city-dropdown-list/: the
   state list is populated with only the states of that country.
 
 Disabled or blank child (learned, not used):
@@ -58,3 +57,14 @@ Change of context and ARIA (learned, not used):
 - Asynchronous loading of child options (network latency and failure) is out of scope for the preset, which takes a
   local map.
 - Announcement wording is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

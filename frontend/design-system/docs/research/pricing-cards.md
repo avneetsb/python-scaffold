@@ -68,3 +68,14 @@ is used for the price, so the card flips with the theme.
   (scaffold-rx1.2.13) and is not used here; this is a named gap.
 - Discounts with fractional percentages use float arithmetic inside `discountedCents`. D8 requires integer minor units; the
   current tests pin integer percentages only. Named, not changed.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 6 (plan/evidence-2026-12-13-h3-batch6*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

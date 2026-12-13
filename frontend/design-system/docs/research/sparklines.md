@@ -68,3 +68,14 @@ this record.
 
 - No value labels or axis ticks by design; the description carries the scale.
 - Very short series (one value) draw a single point, and the description says so only through its values.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 2 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -48,3 +48,14 @@ Accessible authentication (learned, not used):
 - Slot rendering across engines (selection highlight and caret in the slots) is verified in the cross-engine pass
   (scaffold-rx1.2.16), not here.
 - SMS delivery and resend timing are out of scope for the component.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

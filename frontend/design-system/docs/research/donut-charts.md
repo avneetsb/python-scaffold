@@ -71,3 +71,14 @@ this record.
 
 - Slices under 20 degrees are unlabelled in the drawing (kernel rule); the names are in tooltips.
 - The centre total is rounded to a whole number by the kernel, so fractional totals are shown rounded.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 10 of 10 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 2 found in a cited page.
+- Review: manually reviewed in batch 3 (plan/evidence-2026-12-13-h3-batch3*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

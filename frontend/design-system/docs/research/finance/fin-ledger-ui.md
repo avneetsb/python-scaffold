@@ -56,3 +56,14 @@ Trial balance (this pass; learned, not used):
 
 - No source here covers keyboard operation of the entry grid; that belongs to the a11y research (APG grid pattern).
 - Account numbering conventions are not sourced; the chart of accounts takes its numbering from the ledger model.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 1 (plan/evidence-2026-12-13-h3-batch1-finance.txt).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

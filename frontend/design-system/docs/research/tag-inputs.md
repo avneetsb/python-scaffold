@@ -53,3 +53,14 @@ remove button".
 - The announcement wording and the arrow-key model are verified in the cross-engine pass (scaffold-rx1.2.16), not here.
 - The browser search was used after the Exa provider reached its rate limit; the four results are the source for
   accessible-components and we.inc, which were not read in full.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

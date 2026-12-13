@@ -64,3 +64,14 @@ Labels use --ds-text-muted and values --ds-text with weight semibold. Light and 
 - Annualized return and Sharpe ratio, which FinLab lists, are not shown. They need a period-length and a return-series
   convention that is not in the schema; they are a later decision, not a silent omission.
 - The summary checks structure (validateRun), not the statistical validity of the run (scaffold-rx1.2.26 gap).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

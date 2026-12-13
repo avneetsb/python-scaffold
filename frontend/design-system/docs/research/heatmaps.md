@@ -73,3 +73,14 @@ this record.
 - The kernel heatmap uses fixed rgb interpolation, not design tokens, and does not reverse for dark theme (kernel
   change needed, reported).
 - Cell values are in tooltips only; there is no table alternative in this preset.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 4 (plan/evidence-2026-12-13-h3-batch4*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

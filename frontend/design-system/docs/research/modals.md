@@ -93,3 +93,14 @@ No code is copied from any surveyed system; each is read for behaviour only.
 - Container queries are measured on the root element. The dialog is fixed to the viewport, so a narrow page sizes the
   dialog from the root, not from the dialog's own box.
 - Contrast of each token pair in dark theme is not measured in this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 5 (plan/evidence-2026-12-13-h3-batch5*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

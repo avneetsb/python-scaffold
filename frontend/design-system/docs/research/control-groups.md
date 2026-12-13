@@ -67,3 +67,14 @@ the component in `data-theme`. Contrast per token pair in dark theme is not meas
 - Keyboard behaviour (Space on the switch and checkbox, arrow keys on the slider) comes from the kernels and is tested
   in their own tests; the module test asserts the switch state change on activation only.
 - Cross-engine rendering of the container query is verified in the browser matrix pass, not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

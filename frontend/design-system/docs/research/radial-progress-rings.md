@@ -58,3 +58,14 @@ change between themes. Contrast per token pair in dark theme is not measured in 
 - The ring is drawn as text and a data attribute in this preset; the arc itself is not drawn in the current preset, so
   the visual ring is a named gap.
 - Value 0 is shown as 0% rather than an empty state, because zero progress is a real reading.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -71,3 +71,14 @@ focus move as the fix for inconsistent screen-reader behaviour.
 - The component does not add a landmark to the target; the page provides `main`.
 - The focus move assumes the target exists in the page; a missing target is not reported.
 - Contrast of each token pair in dark theme is not measured in this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

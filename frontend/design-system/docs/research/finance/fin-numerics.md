@@ -56,3 +56,14 @@ Minor-unit amounts (Stripe, comparable payments API, this pass):
   bead, not this record.
 - Rounding rules for fees and interest (round half to even versus half up) are a product decision, not a research
   finding. They are an open item for f-money.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 2 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

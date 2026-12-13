@@ -75,3 +75,14 @@ hue is used, so both themes need no override. Light and dark stories cover both,
 
 - Discounts, multiple currencies and a per-line tax rate are not in this preview; the tax rate is one rate for all lines.
 - The table is not virtualized; a long invoice needs the virtualized table kernel.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 5 (plan/evidence-2026-12-13-h3-batch5*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

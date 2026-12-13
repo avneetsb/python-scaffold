@@ -73,3 +73,14 @@ top: the button leaves the page as the reader arrives, so focus would be lost; t
   the main content is the fix for that case and is a separate component.
 - The component does not place itself; the caller positions it in a fixed corner.
 - Contrast of each token pair in dark theme is not measured in this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

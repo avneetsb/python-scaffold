@@ -51,3 +51,14 @@ Contrast at rest (this pass; learned, not used):
 
 - The hover wash opacity is not sourced; the preset takes it from the token set.
 - Icon-only ghost buttons follow icon-buttons.md for their accessible name.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 4 (plan/evidence-2026-12-13-h3-batch4*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

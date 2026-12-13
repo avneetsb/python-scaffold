@@ -85,3 +85,14 @@ inherited --ds-text. All flip under [data-theme="dark"]. Light and dark stories 
 - Grouping by day and sticky day headers are not built; a long trade history needs the virtualized list kernel.
 - The stamp is UTC only; showing the exchange's local time needs the time and session kernel.
 - The filter has one kind at a time; combining kinds or filtering by emotion tag is not built.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 5 (plan/evidence-2026-12-13-h3-batch5*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

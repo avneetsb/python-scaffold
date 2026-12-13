@@ -56,3 +56,14 @@ GOV.UK task list (https://design-system.service.gov.uk/components/task-list/; fe
 - The steps do not link to earlier steps; back navigation is the host's responsibility.
 - Step names are rendered as text; a host that needs step links builds them outside this preset.
 - The stacked and row layouts are verified in the cross-engine pass, not in jsdom.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 2 of 2 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

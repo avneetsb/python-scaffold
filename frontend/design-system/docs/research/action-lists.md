@@ -63,3 +63,14 @@ Primer ActionMenu (read in part, 2026-12-12, https://primer.style/product/compon
 - Carbon and Fluent 2 action-list guidance was not read for this component; Atlassian was fetched without a quote.
 - The single-pointer rule for actions is met by buttons; no drag is involved here (see draggable-sortable-lists).
 - Keyboard focus order in Safari and Firefox is verified in the cross-engine pass (scaffold-rx1.2.16).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

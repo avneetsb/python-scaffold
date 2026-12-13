@@ -71,3 +71,14 @@ so the card flips with `[data-theme="dark"]` only.
 - The Material 3 card guidance was not retrieved in full; the decision does not depend on it.
 - Contrast of the body text on the card surface is checked in the token pass (scaffold-rx1.2.1), not here.
 - The footer's action density and wrapping at 360 px are checked in the responsive pass (P5), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 3 (plan/evidence-2026-12-13-h3-batch3*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

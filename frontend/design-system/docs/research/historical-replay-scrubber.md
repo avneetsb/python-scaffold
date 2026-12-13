@@ -59,3 +59,14 @@ is visible in both themes. Light and dark stories set data-theme.
   This component is built on the point-in-time rule and the APG slider, and its visual layout is not benchmarked against
   any replay product. That gap stays open.
 - Playback (automatic stepping over time) is not built; the scrubber moves only on user input.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

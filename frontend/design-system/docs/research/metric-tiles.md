@@ -63,3 +63,14 @@ Text `--ds-text`; value weight `--ds-weight-semibold`. The change text inherits 
 - The change wording differs from KPI cards (see the named inconsistency). Aligning them needs an update to
   `tranche6-profiles.test.tsx`.
 - The shared `kpiChange` helper lives in `kpi-cards.tsx`; the D2 kernel move is not made here (see Definition lists).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 2 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

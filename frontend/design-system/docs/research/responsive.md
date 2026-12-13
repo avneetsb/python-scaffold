@@ -61,3 +61,14 @@ Grid (Carbon):
 - Safari and Firefox rows for size container queries are not in the retrieved caniuse excerpt. rs-browser
   (scaffold-rx1.1) owns browser rows and the fallback table.
 - Container-query breakpoints per component are chosen in each component's research record, not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

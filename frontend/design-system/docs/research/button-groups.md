@@ -54,3 +54,14 @@ Radio semantics (this pass; learned, not used):
 - The conflict between APG (arrow movement inside the group) and Material Design 3 (arrows stay on one button) is named
   here; the preset follows APG.
 - The five-item limit is Android guidance, not an accessibility rule.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

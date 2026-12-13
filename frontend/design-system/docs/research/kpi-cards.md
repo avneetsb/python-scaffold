@@ -59,3 +59,14 @@ Text `--ds-text`; figure weight `--ds-weight-semibold`; the change text inherits
 - The figure is not locale-formatted (no thousands separator). The number-formatting kernel (scaffold-rx1.2.13) is the
   place for it; not used here.
 - The KPI wording and the metric-tile sign form differ (see the metric tiles record).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 2 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

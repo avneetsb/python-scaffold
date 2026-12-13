@@ -64,3 +64,14 @@ Rising glyphs use --ds-color-success-600 and falling glyphs --ds-color-danger-60
   wired to the bars prop.
 - No pan or zoom and no data-table alternative. The description and the per-bar titles are the text alternative.
 - Per-bar titles carry exact prices but the preset does not sort or filter them.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

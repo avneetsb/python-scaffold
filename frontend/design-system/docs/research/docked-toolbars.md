@@ -67,3 +67,14 @@ W3C ARIA APG toolbar (read in full, 2026-12-12, https://www.w3.org/WAI/ARIA/apg/
 - The overflow menu that Fluent and Microsoft recommend is not implemented; a long docked toolbar scrolls instead.
 - Sticky docking under a scrolling page is not part of this component (see sticky-headers.md).
 - Cross-engine scrolling behaviour is verified in the cross-engine pass (scaffold-rx1.2.16).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

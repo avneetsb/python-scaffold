@@ -55,3 +55,14 @@ Default and opt-out (learned, not used):
 
 - Arrow-key behavior in each engine is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
 - The radio preset does not ship a clear-selection control; that is a separate decision for the caller.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

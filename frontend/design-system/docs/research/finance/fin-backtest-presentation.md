@@ -62,3 +62,14 @@ Walk-forward (this pass; learned, not used):
   presentation is specified.
 - The diverging colour palette for the heatmap is not checked for colour-vision deficiency here; that belongs to the
   a11y research.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

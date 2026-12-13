@@ -55,3 +55,14 @@ fetched 2026-12-13, quoted lines checked):
 - Only one design-system source (NN/g) is quoted; a second source on empty-state copy is not retrieved in this pass.
 - The copy in the default story is a placeholder for the host's real domain text.
 - Layout and contrast across both themes are verified in the cross-engine and contrast passes, not in jsdom.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 1 of 1 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

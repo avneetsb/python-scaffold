@@ -74,3 +74,14 @@ per-theme override is needed. Light and dark stories cover both themes.
 - Saved views (fin-tradebook decision 2) are not implemented; the filter is held in the component only.
 - Date range and account facets are not in the sample model.
 - The filter returns its result through onChange; the parent renders the list. The bar does not render trades.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -80,3 +80,14 @@ DsSurface tokens. All flip under [data-theme="dark"]. Light, dark and disabled s
 - A table with sortable columns (APG table pattern, with aria-sort) is not built; the list is the chosen shape for now.
 - The log is not virtualized; a long history needs the virtualized list kernel.
 - The filter matches the person only, not the action or date range.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

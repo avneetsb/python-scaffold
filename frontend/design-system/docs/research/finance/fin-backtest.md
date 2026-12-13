@@ -60,3 +60,14 @@ percentage of the trade price." with separate slippage and commission components
   bead with their own check.
 - Statutory fee rates are jurisdiction-specific and are not sourced; they come from the fee schedule input, not from
   this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

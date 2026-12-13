@@ -60,3 +60,14 @@ https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concep
 - Three image-gallery design systems are not surveyed; this record is partial.
 - Lazy loading and decode timing in Chrome, Safari and Firefox are verified in the cross-engine pass (scaffold-rx1.2.16).
 - A lightbox or zoom is not part of this component.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

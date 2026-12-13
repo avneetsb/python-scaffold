@@ -80,3 +80,14 @@ uses --ds-surface and --ds-text. Column and empty text use --ds-text-muted. All 
 - The board does not persist moves; the parent receives onMove and must save them.
 - The APG keyboard model for a multi-column board is not implemented beyond native button order; no arrow-key navigation
   between columns exists.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 5 (plan/evidence-2026-12-13-h3-batch5*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

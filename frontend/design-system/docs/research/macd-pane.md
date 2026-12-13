@@ -53,3 +53,14 @@ the success and danger tokens. Light and dark stories set data-theme.
 - MACD values are in minor units, so a short-period EMA of a small price can display as 0.00. No display precision is
   offered beyond the minor unit.
 - The histogram is not colored by its change from the prior bar, only by its sign.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

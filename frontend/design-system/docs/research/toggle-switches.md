@@ -60,3 +60,14 @@ Touch and state (learned, not used):
 - The `switch` attribute is not supported in every engine; the fallback is verified in the cross-engine pass
   (scaffold-rx1.2.16), not here.
 - The handle-size animation and touch target are verified in the token and cross-engine passes, not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

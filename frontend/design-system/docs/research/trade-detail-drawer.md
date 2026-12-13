@@ -71,3 +71,14 @@ both themes.
 - The drawer shows one trade. Editing a trade from the drawer is not part of this component.
 - The drawer does not follow a blotter selection; the parent sets the trade.
 - Focus return on pointer click in Safari is a kernel gap (reported, not fixed here).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

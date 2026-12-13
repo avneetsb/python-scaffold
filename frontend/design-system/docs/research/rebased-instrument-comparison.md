@@ -67,3 +67,14 @@ the ChartFrame. The light and dark stories set data-theme.
 - Rebasing is to a chosen bar only. A rolling base, or a base at the first common bar, is not offered.
 - Four series styles are built. A fifth series reuses the first style, so the comparison is best kept to four.
 - The rebase arithmetic is local to the preset (rebase, endValue), not in src/finance/. The fixtures are in the test.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

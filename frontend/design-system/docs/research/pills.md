@@ -86,3 +86,14 @@ text, to convey meaning."
 
 - Arrow-key movement between pills is not implemented; native Tab order is used.
 - The 44px target is verified by a CSS rule, not measured in a browser; the cross-engine pass measures it.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

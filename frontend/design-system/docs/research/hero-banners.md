@@ -82,3 +82,14 @@ behaviour need no custom code.
 - No cross-engine test (Chrome, Safari, Firefox); the container query fallback is described, not exercised.
 - No contrast measurement for the action in dark theme.
 - The disabled action gives no visible reason; that copy belongs to the consumer.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 2 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

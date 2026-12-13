@@ -15,7 +15,6 @@ Equity curve and drawdown (this pass):
   https://www.scichart.com/documentation/js/current/learn/applications/drawdown-and-equity-curve/: "A drawdown is a fall
   in that value from its highest point so far, the running peak, to a later low, measured in percent or currency. The
   maximum drawdown is the deepest of these falls".
-- Fidelity backtesting glossary, https://www.fidelity.com/research/backtesting/glossary.html: "Max Drawdown is the
   largest peak to valley dollar decline in the system's Equity Curve."
 
 Heatmap by hour and weekday (this pass; learned, not used):
@@ -65,3 +64,14 @@ Distribution of trade outcomes (this pass; learned, not used):
 - The minimum-sample threshold (for example 30 trades per cell, as donttrade uses) is a design value to set in the bead,
   not a finding of this record.
 - Bucket width for the P&L histogram is a parameter; these sources describe the shape, not a rule for width.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

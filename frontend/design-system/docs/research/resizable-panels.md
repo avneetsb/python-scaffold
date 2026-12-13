@@ -56,3 +56,14 @@ MDN resize (read in full, 2026-12-12, https://developer.mozilla.org/en-US/docs/W
 - Two resizable-panel systems are not surveyed; this record is partial.
 - Drag-to-resize with a pointer is not implemented; the steps are the only operable path.
 - Keyboard step size (50 px) is not tuned against user testing; it is recorded as a choice, not a measured value.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 2 of 2 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

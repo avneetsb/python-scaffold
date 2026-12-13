@@ -56,3 +56,14 @@ Tokens (learned, not used):
 
 - The server-search latency and failure states are out of scope for the preset; the preset takes a local list.
 - Screen-reader announcements of result counts are verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

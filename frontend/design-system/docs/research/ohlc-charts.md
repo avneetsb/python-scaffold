@@ -72,3 +72,14 @@ this record.
 - The kernel draws the OHLC type with the candlestick renderer (body and wick, no open and close ticks). Tick marks
   for open and close, as Wikipedia describes, need a kernel change (reported).
 - Up and down bars are distinguished by colour alone in the drawing (WCAG 1.4.1); the tooltip carries the values.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 5 (plan/evidence-2026-12-13-h3-batch5*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

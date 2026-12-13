@@ -53,3 +53,14 @@ two dropdowns plus a button trade off a second click against year changes.
 - Platform month-picker appearance varies; verified in the cross-engine pass (scaffold-rx1.2.16), not here.
 - Support of `type="month"` is not Baseline in all widely used browsers (MDN); the fallback text entry is verified
   later.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

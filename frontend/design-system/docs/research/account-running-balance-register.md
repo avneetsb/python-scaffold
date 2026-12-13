@@ -72,3 +72,14 @@ Headers and the "Not posted" note use --ds-text-muted; the footer rule uses --ds
 - Dates are shown as the caller supplies them; the register does not parse or sort them.
 - Lines are not paged or virtualized; a long statement needs the virtualized table kernel.
 - Settlement timing (settled and unsettled balances) belongs to the ledger model, not this register (fin-ledger).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

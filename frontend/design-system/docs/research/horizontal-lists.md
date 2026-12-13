@@ -72,3 +72,14 @@ W3C ARIA APG tabs pattern (read in full, 2026-12-12, https://www.w3.org/WAI/ARIA
 - Scroll snap support in Safari and Firefox was not checked against a caniuse table for `scroll-snap-type` in this
   session; it is verified in the cross-engine pass (scaffold-rx1.2.16).
 - No overflow menu is provided for very long rows; the row scrolls instead.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

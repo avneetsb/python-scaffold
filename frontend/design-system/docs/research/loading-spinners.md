@@ -58,3 +58,14 @@ fetched 2026-12-13, quoted lines checked):
   preset does not provide a pause or stop control. A host that keeps a spinner running that long beside other moving
   content must decide whether it needs one; this is not decided here.
 - Ring motion across engines and under real reduced-motion settings is verified in the cross-engine pass, not in jsdom.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -66,3 +66,14 @@ so the fill color is not the only signal. The light and dark stories cover both 
   modeled here.
 - The 80% warning threshold is a design value, not a regulatory one; the owner sets it per limit in a later bead.
 - The gauge does not animate. A change in status is not announced; a live gauge needs the streaming kernel and a throttle.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

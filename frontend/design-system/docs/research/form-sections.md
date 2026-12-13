@@ -72,3 +72,14 @@ count is the only state a form section can report honestly without owning its in
 - No cross-engine test.
 - The section does not know its fields' validity; the count reflects values passed in, not a validation run.
 - The data-complete marker is for tests and styling; it is not announced to assistive technology.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 4 (plan/evidence-2026-12-13-h3-batch4*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

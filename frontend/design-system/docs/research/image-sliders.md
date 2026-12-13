@@ -93,3 +93,14 @@ component is a one-picture slider; Fluent's image gallery layout is recorded as 
 - The default pictures are placeholder paths; the catalog stories pass generated pictures instead.
 - Screen reader behaviour was not tested with a real assistive technology in this session.
 - The focus ring relies on the browser default; no global focus style was added for these buttons.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

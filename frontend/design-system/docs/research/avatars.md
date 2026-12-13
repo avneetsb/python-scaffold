@@ -88,3 +88,14 @@ contrast ratio of at least 3:1 against adjacent color(s):"
 
 - The loading skeleton is not built (see Conflict).
 - Cross-engine image error behaviour is verified in the cross-engine pass (P5), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

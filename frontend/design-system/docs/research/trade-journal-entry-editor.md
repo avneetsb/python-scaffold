@@ -88,3 +88,14 @@ uses --ds-color-brand-600 with --ds-color-neutral-0 text, and errors use --ds-co
 - The emotion tag list is a starting set from the guides, not validated for any user group.
 - Undo for destructive changes (TakeJournal) and the tabbed layout with counts (SetupBook) are not built.
 - Lot size and tick size are passed as numbers; the form does not load an instrument catalogue or a trading calendar.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 2 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

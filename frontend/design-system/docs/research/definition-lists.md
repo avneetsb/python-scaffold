@@ -59,3 +59,14 @@ Term weight `--ds-weight-semibold`; text `--ds-text`. The definition inherits th
 
 - The shared `displayValue` helper lives in `key-value-lists.tsx`. A preset importing another preset breaks the D2 layering
   rule; the fix is a kernel-level helper, which is a kernel change and is not made here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 3 (plan/evidence-2026-12-13-h3-batch3*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

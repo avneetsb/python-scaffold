@@ -63,3 +63,14 @@ nothing needs a per-theme override. The light and dark stories cover both themes
 - Buying power and the margin requirement rule are not modeled; the bar shows the figures it is given.
 - Equity excludes open-order reservations; that rule belongs to the account model, not this preset.
 - Figures are not announced when they change; a live summary needs the streaming kernel and a throttle.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

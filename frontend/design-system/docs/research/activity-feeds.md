@@ -69,3 +69,14 @@ Row dividers use --ds-border; text uses --ds-text; the surface uses --ds-surface
 - No live updates. A feed that streams new events would need a throttled announcement and, if it loads more on scroll,
   the APG feed pattern with posinset and setsize.
 - The limit is not paged; a long history needs the virtualized list kernel.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 2 (plan/evidence-2026-12-13-h3-batch2*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

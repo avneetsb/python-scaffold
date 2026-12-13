@@ -57,3 +57,14 @@ change between themes. Contrast per token pair in dark theme is not measured in 
 - Density estimation (kernel density over the values) is not implemented; it would need its own data contract and
   bandwidth choice.
 - The drawing reflects one summary, so two distributions with the same median and range look the same.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

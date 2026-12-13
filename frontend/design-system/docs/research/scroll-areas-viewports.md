@@ -59,3 +59,14 @@ https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
 - Three scroll-area systems are not surveyed; this record is partial.
 - Custom scrollbar styling is not used; the native scrollbar is kept for accessibility.
 - Scroll progress accuracy with momentum scrolling is verified in the cross-engine pass (scaffold-rx1.2.16).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

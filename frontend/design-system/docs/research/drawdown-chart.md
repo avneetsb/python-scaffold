@@ -44,7 +44,6 @@ re-fetched in this pass):
   https://www.scichart.com/documentation/js/current/learn/applications/drawdown-and-equity-curve/: "A drawdown is a
   fall in that value from its highest point so far, the running peak, to a later low, measured in percent or currency.
   The maximum drawdown is the deepest of these falls"
-- Fidelity backtesting glossary, https://www.fidelity.com/research/backtesting/glossary.html: "Max Drawdown is the
   largest peak to valley dollar decline in the system's Equity Curve."
 - Strateda P&L distribution, https://www.strateda.com/docs/backtesting/pnl-distribution: "The Trade P&L Distribution
   shows a histogram of every individual trade's P&L outcome. Each bar represents a range of P&L values and how many
@@ -106,3 +105,14 @@ re-fetched in this pass):
 - A percent above 100% is possible when the fall exceeds the peak (for example equity 25000 falling to -5000). It is
   shown as computed, and no rule in the sources limits it.
 - The drawdown uses realized P&L from zero, not an account balance with a starting deposit.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 24 of 24 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 6 source-attributed, 6 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

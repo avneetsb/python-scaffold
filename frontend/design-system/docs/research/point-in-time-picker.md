@@ -60,3 +60,14 @@ Surface, border and text use the --ds-surface, --ds-border and --ds-text tokens;
 - The as-of date is chosen from known-at times only; a free date entry is not built.
 - The filing date of the row is not shown separately; the readout gives the knowledge date.
 - Dates are shown in UTC so the text does not depend on the locale or time zone.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 6 (plan/evidence-2026-12-13-h3-batch6*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

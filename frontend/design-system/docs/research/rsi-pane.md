@@ -56,3 +56,14 @@ The RSI line uses --ds-color-brand-600; grid and labels use the ChartFrame token
 
 - Only Wilder's smoothing is built. Cutler's RSI, a variant that uses simple averages, is not offered.
 - The 50 gridline is drawn as a plain gridline, not as a labeled midline.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 2 of 2 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

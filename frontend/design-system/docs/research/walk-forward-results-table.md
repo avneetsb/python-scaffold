@@ -60,3 +60,14 @@ Rules use --ds-border and text uses --ds-text. Light and dark stories set data-t
   table's data and belongs to the chart engine's series body.
 - The fold table does not compute the folds: it displays the ranges and results it is given, and the walk-forward
   optimisation that produces them is outside this component.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

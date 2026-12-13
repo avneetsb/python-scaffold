@@ -59,3 +59,14 @@ Import and export (this pass; learned, not used):
 - Whether the header checkbox selects only visible rows or all matching rows across pages is a product decision with two
   sourced options; this record recommends visible rows.
 - Broker-specific column layouts are not defined here; the mapper design belongs to the ft-import bead.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

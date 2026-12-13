@@ -50,3 +50,14 @@ for claims).
 - Touch-based assistive technology behavior is flagged by APG as untested; it needs a device test (scaffold-rx1.2.16),
   not claimed here.
 - The browser search was used for the context; only the APG page was read in full.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

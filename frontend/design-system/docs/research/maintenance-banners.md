@@ -47,3 +47,14 @@ W3C ARIA 1.2, alert role (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetch
 - The banner does not show the start and end times; the host shows them in its own locale and time zone.
 - The banner does not refresh itself as time passes; the host supplies `now`.
 - Its appearance in both themes is verified in the contrast pass, not in jsdom.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 2 of 2 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

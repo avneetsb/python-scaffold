@@ -46,3 +46,14 @@ WebKit to catch what this table misses.
 - DoD asks for three comparable design systems. This record is a feature matrix, so the comparable sources are the
   browser-support databases (caniuse, Browser Feature Watch, Web features explorer, MDN, Baseline grid). That is a
   deliberate deviation from the DoD text, stated here rather than hidden.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 12 of 12 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

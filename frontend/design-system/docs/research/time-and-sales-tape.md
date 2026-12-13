@@ -70,3 +70,14 @@ is needed and nothing needs a per-theme override. The light and dark stories cov
   is not built, and the list is not capped to a number of prints.
 - Time zone conversion uses Intl with the zone name supplied by the caller; the instrument's own session zone is not read.
 - Trade side (buyer or seller initiated) is not in the model and is not shown.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 5 of 5 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

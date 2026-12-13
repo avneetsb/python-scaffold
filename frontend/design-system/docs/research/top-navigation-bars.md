@@ -54,3 +54,14 @@ the link to the current page).
   browser support, verified later in the cross-engine pass (scaffold-rx1.2.16).
 - Container-query responsiveness (R6) for the bar is deferred for this family, as agreed with the operator for
   scaffold-rx1.4.7 (named gap, tracked for a shared decision).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

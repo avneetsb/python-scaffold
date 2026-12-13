@@ -60,3 +60,14 @@ Comparable chart systems (first pass, learned not used):
   numbers that count; this record does not cite them as proof.
 - Canvas text and focus: keyboard and screen-reader access go through the SVG/DOM alternative (the data table and
   summary from describeSeries), which rs-a11y-testing covers.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -59,3 +59,14 @@ stories set data-theme.
 - No axis or gridline is drawn. The figures are read from the text, so the sparkline is a shape only.
 - The sparkline is scaled to each metric's own range, so two sparklines cannot be compared by height.
 - Metric definitions (what a win rate or drawdown is) are the metrics beads' concern (fin-pnl), not restated here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

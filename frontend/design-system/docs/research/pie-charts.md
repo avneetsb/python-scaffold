@@ -73,3 +73,14 @@ this record.
 - Slices under 20 degrees carry no in-slice label (kernel rule). Their names are in tooltips and the description names
   only the largest slice.
 - The kernel does not draw a legend; a legend is needed for colour-coded slices (WCAG 1.4.1).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 4 source-attributed, 3 found in a cited page.
+- Review: manually reviewed in batch 6 (plan/evidence-2026-12-13-h3-batch6*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

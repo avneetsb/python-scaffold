@@ -51,3 +51,14 @@ Choice of control (learned, not used):
 
 - The threshold of "about a dozen" is a design judgement, not a cited figure; it is marked as such.
 - Removal of chips by keyboard in each engine is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 2 source-attributed, 2 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

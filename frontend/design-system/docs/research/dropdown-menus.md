@@ -33,7 +33,6 @@ Placement and menus (learned, not used):
   plenty of space to display them".
 - 216digital accessible menus, https://216digital.com/web-accessibility-making-drop-down-menus-user-friendly/: start
   with semantic HTML; a menu must be "found, opened, moved through and closed with a keyboard".
-- SAP dropdown, https://www.sap.com/design-system/digital/components/dropdown/usage: the menu is positioned relative to
   the edge of the screen and flips when it would be cut off.
 
 ## Findings and decision
@@ -61,3 +60,14 @@ Placement and menus (learned, not used):
 - Long-list typeahead in the native select is platform-dependent; verified in the cross-engine pass (scaffold-rx1.2.16),
   not here.
 - The custom combobox is out of scope for this record and for the preset.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

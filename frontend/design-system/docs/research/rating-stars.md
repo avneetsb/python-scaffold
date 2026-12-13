@@ -48,3 +48,14 @@ Labels and read-only (learned, not used):
 
 - Half-star support is a precision choice; the preset ships whole stars unless the caller sets a step.
 - Hover preview on touch is absent by design; the cross-engine check is scaffold-rx1.2.16.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

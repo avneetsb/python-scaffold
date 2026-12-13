@@ -90,3 +90,14 @@ No code is copied from any surveyed system; each is read for behaviour only.
 - No Material 3 guidance is quoted, because its pages render only a JavaScript notice here; the side-sheet choice rests on
   the APG and Carbon sources above.
 - Contrast of each token pair in dark theme is not measured in this record.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

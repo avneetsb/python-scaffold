@@ -63,3 +63,14 @@ W3C WCAG 2.2, Understanding reflow (read in full, 2026-12-12, https://www.w3.org
   addition and needs its own research record.
 - Three comparable reorder controls are not surveyed; this record is partial.
 - Screen reader announcement wording is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

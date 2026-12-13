@@ -83,3 +83,14 @@ light and dark stories.
 - No scrolling or auto-moving ticker. If one is added, it needs a pause control and reduced-motion handling.
 - No live updates: the streaming kernel's flash and coalescing are not wired to this preset.
 - The quote grid is two decimals; instruments with other tick sizes need the instrument model.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 10 of 10 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 4 (plan/evidence-2026-12-13-h3-batch4*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

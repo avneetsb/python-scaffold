@@ -84,3 +84,14 @@ uses no semantic color, so nothing needs a per-theme override. Light and dark st
 - VirtualGrid moves its active cell index on arrow keys but does not move DOM focus. Keyboard users reach the checkboxes
   with Tab; the grid's own cell movement is a kernel gap, also reported.
 - No sorting, column resizing or saved views. Saved views (fin-tradebook) belong to the filter bar, not this preset.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -68,3 +68,14 @@ mode; the contrast of the initials on the dark surface is a named gap (see below
 - The initials use fixed brand hues. Their contrast on the dark surface is not measured here; it belongs to the token pass
   (scaffold-rx1.2.1).
 - The shared `initialsOf` helper lives in `avatars.tsx`; the D2 kernel move is not made here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 2 found in a cited page.
+- Review: manually reviewed in batch 6 (plan/evidence-2026-12-13-h3-batch6*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

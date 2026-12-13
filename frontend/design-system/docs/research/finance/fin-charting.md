@@ -63,3 +63,14 @@ Accessibility of charts (this pass; learned, not used):
   is proved by the k-perf benchmark, not by these sources.
 - Library choice is not made here. R3 forbids a third-party runtime dependency, so the chart is built in-house; these
   sources are behaviour references only.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 9 of 9 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

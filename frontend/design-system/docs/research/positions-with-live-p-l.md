@@ -67,3 +67,14 @@ nothing needs a per-theme override. The light and dark stories cover both themes
 - Realized P&L, fees on sale, and the cost basis method (FIFO or average) are not shown here; finance/pnl computes them, and
   this preset takes the open basis as input.
 - Short positions are out of scope, as in finance/pnl.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 6 (plan/evidence-2026-12-13-h3-batch6*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

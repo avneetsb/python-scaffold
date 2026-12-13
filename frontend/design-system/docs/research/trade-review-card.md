@@ -83,3 +83,14 @@ textarea uses --ds-surface and --ds-border-strong. All flip under [data-theme="d
   average net P&L per trade and is a gap for the metrics bead.
 - The five review questions are a starting set from one guide; they are not validated for any user group.
 - The "one rule change" that should follow the largest mistake is a hint only; the card does not store it.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -71,3 +71,14 @@ token. No semantic hue is used for the change, so both themes need no override. 
 
 - The preset is static. Flash-on-change and coalesced updates belong to the streaming kernel and are not wired here.
 - Prices are supplied in major units as numbers; exact tick and minor-unit handling needs the instrument model.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 8 of 8 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 4 source-attributed, 1 found in a cited page.
+- Review: manually reviewed in batch 7 (plan/evidence-2026-12-13-h3-batch7*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

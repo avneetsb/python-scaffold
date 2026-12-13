@@ -54,3 +54,14 @@ Search snippets (2026-12-12, not read in full):
 - Anchoring the menu at the pointer or the focused element is a positioning detail, verified in the cross-engine pass
   (scaffold-rx1.2.16).
 - Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

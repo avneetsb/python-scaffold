@@ -79,3 +79,14 @@ The trigger and the download link use --ds-color-brand-600 with --ds-color-neutr
 - The export holds one file format (CSV). Other formats and column choice are not offered.
 - Focus returns to the trigger on every close (APG), which differs from the Primer option that can skip it; the choice is stated.
 - The data URL is not revoked because none is created with createObjectURL; a large export keeps its text in the link.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 3 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 8 (plan/evidence-2026-12-13-h3-batch8*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

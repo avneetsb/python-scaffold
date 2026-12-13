@@ -66,3 +66,14 @@ Excursions (trade analysis sources, this pass):
   these sources. f-metrics must state both as parameters with a default and a test.
 - Expectancy, profit factor and max drawdown definitions were not retrieved in this bead. They are a gap for f-metrics
   to close with its own source before its tests are written.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 7 of 7 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -79,3 +79,14 @@ The text area uses --ds-surface and --ds-border-strong and a monospace font (--d
 - CSV formula injection (a cell starting with =) is not neutralized on import or export. This is a named risk; the export
   writes the cell as the trade's own text.
 - A parsed trade is not checked against the account; duplicate ids are not detected.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 4 of 4 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 4 source-attributed, 0 found in a cited page.
+- Review: manually reviewed in batch 6 (plan/evidence-2026-12-13-h3-batch6*.txt); unmatched quotes classified there as UI copy or corrected.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

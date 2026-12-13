@@ -53,3 +53,14 @@ W3C ARIA 1.2, alert role (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetch
 - The page does not link to the home page or a search; navigation links are the host's responsibility.
 - Error copy for a specific product is the host's text; the defaults are generic.
 - Layout across both themes and engines is verified in the cross-engine pass, not in jsdom.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 2 of 2 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

@@ -53,3 +53,14 @@ Threshold and effort (learned, not used):
 
 - Virtualized long lists are out of scope; the preset takes a short local list.
 - Screen-reader announcement of filtered counts is verified in the cross-engine pass (scaffold-rx1.2.16), not here.
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 1 source-attributed, 1 found in a cited page.
+- Review: all source-attributed quotes found in cited pages (automated).
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->

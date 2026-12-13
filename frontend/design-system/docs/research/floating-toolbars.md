@@ -68,3 +68,14 @@ https://learn.microsoft.com/en-us/windows/apps/design/controls/command-bar):
 - Overflow for a floating toolbar with many tools is not implemented: the tools wrap instead.
 - Focus restoration when the floating toolbar closes is the caller's responsibility.
 - Cross-engine focus behaviour is verified in the cross-engine pass (scaffold-rx1.2.16).
+
+<!-- h3-audit:start -->
+
+## Audit note (H3, 2026-12-13)
+
+- Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
+- Quotes: 0 source-attributed, 0 found in a cited page.
+- Review: no source-attributed quotes.
+- Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
+
+<!-- h3-audit:end -->
