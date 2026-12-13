@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { GanttCharts, ganttSummary } from "./gantt-charts";
@@ -60,5 +60,27 @@ describe("GanttCharts", () => {
   it("shows an explicit empty state when there is no data", () => {
     const { container } = render(<GanttCharts tasks={[]} />);
     expect(container.textContent).toContain("No data to chart.");
+  });
+});
+
+describe("GanttCharts frame and states (research gantt-charts.md)", () => {
+  it("names its region and states loading and error in place of the chart", () => {
+    const { rerender } = render(<GanttCharts tasks={plan} title="Plan" />);
+    expect(screen.getByRole("region", { name: "Plan" })).toBeTruthy();
+    rerender(<GanttCharts tasks={plan} loading />);
+    expect(screen.getByRole("status").textContent).toBe("Loading gantt charts…");
+    expect(screen.queryByRole("img")).toBeNull();
+    rerender(<GanttCharts tasks={plan} error="Schedule unavailable" />);
+    expect(screen.getByRole("alert").textContent).toBe("Schedule unavailable");
+  });
+
+  it("is an inline-size container and emits its md container rule", () => {
+    const { container } = render(<GanttCharts tasks={plan} />);
+    const root = container.querySelector("[data-chart-frame]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+    expect(root.style.containerName).toBe("gantt-charts");
+    expect(container.querySelector("style")?.textContent).toContain(
+      "@container gantt-charts (min-width: 640px)",
+    );
   });
 });

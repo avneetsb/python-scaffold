@@ -22,4 +22,36 @@ export const Default: Story = {
   },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { tasks: [] },
+};
+
+export const Loading: Story = {
+  args: { ...Default.args, loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { ...Default.args, error: "Schedule unavailable" },
+};
+
+export const Light: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
