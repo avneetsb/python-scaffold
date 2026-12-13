@@ -35,3 +35,25 @@ export const MultiSeries: Story = {
     title: "Throughput trends",
   },
 };
+
+export const Light: Story = {
+  args: { type: "bar", data: [3, 7, 5], title: "Weekly signups" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { type: "bar", data: [3, 7, 5], title: "Weekly signups" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

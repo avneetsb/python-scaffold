@@ -24,3 +24,25 @@ export const CustomLabels: Story = {
     sliderLabel: "Frequency",
   },
 };
+
+export const Light: Story = {
+  args: { title: "Workspace settings" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { title: "Workspace settings" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
