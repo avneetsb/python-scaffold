@@ -16,8 +16,8 @@
   },
   "scaffold_cache": {
     "missing": 4,
-    "percent": 89.19,
-    "statements": 37
+    "percent": 93.75,
+    "statements": 64
   },
   "scaffold_config": {
     "missing": 2,
