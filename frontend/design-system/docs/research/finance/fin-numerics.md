@@ -9,7 +9,7 @@ Formatting (MDN, this pass):
 
 - Intl.NumberFormat constructor,
   https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat: the
-  `currency` option "is an ISO 4217 currency code ... It is required if `style` is `"currency"` so there is no default."
+  `currency` option is an ISO 4217 currency code and is required when style is currency, so there is no default (paraphrase)
 - Intl.NumberFormat, https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat:
   the example `new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(123456.789)` gives
   "123.456,79 €"; the page notes "The Japanese yen doesn't use a minor unit".

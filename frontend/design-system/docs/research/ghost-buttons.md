@@ -18,7 +18,7 @@ Emphasis and use (this pass; learned, not used):
 Label (this pass; learned, not used):
 
 - Material Design 3 buttons, https://m3.material.io/components/buttons/guidelines: the label "should be very brief,
-  ideally 1–3 words" and "Don't truncate or wrap label text. It should always be fully visible on a single line."
+  ideally 1–3 words" and labels should not be truncated or wrapped and should stay fully visible on one line (paraphrase)
 
 Contrast at rest (this pass; learned, not used):
 

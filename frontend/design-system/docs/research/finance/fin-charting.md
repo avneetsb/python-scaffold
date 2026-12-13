@@ -8,7 +8,7 @@ queries), within the K3 budget of 8.
 Live bar updates (this pass; learned, not used):
 
 - Lightweight Charts realtime example, https://tradingview.github.io/lightweight-charts/examples/data/realtime-updates:
-  the example updates the last candle from each tick and "simulate[s] real-time data", extending the forming bar's high
+  the example updates the last candle from each tick and simulates real-time data (paraphrase), extending the forming bar's high
   and low with each value.
 - TradingView Advanced Charts datafeed,
   https://www.tradingview.com/charting-library-docs/latest/connecting_data/datafeed-api/datafeed-subscriptions/: "A

@@ -9,7 +9,7 @@ Usage and size (this pass; learned, not used):
 
 - Material Design 3 FAB guidelines, https://m3.material.io/components/floating-action-button/guidelines: "Use a FAB for
   the most important action on a screen; it appears in front of all other content." Three sizes exist; the medium FAB is
-  the most recommended and the small FAB "is no longer recommended".
+  the most recommended and the small FAB is no longer recommended (paraphrase).
 
 Accessibility (this pass; learned, not used):
 
@@ -24,7 +24,7 @@ Accessibility (this pass; learned, not used):
 Speed dial (this pass; learned, not used):
 
 - Material Design 3 FAB menu, https://m3.material.io/components/fab-menu/guidelines: a FAB menu "should always appear in
-  the same place as the FAB that opened it" and "should always open from a FAB".
+  the same place as the FAB that opened it" and should always open from a FAB (paraphrase).
 - Material UI speed dial, https://mui.com/material-ui/react-speed-dial/: a speed dial presents related actions with
   tooltips that can show persistently for touch users.
 - vocab.design speed dial, https://vocab.design/speed-dial: a speed dial "fans out into three to six smaller related

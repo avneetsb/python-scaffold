@@ -11,7 +11,7 @@ Toggle semantics (learned, not used):
   critical the label on a toggle does not change when its state change[s]".
   uncontrolled, the viewer's own like is added or removed as the button toggles.
 - Lampung like, https://lampung.kartadinata.app/docs/en/components/like: optimistic update: the count rolls up before
-  the server answers; "If the server refuses, it rolls back ... and says why".
+  the server answers; if the server refuses, the update rolls back and the reason is shown (paraphrase).
 
 Count format (learned, not used):
 

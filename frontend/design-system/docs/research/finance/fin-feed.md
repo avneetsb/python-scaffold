@@ -33,7 +33,7 @@ Sequence gaps and recovery (market-data vendors, this pass; learned, not used):
   correct, latest state".
 - HKEX OMD-C MMDH developers guide,
   https://www.hkex.com.hk/chi/prod/dataprod_cn/Documents/HKEX%20OMD%20MMDH%20Developers%20Guide%20v2.1.pdf: the sequence
-  number is "consecutive and strictly increasing from 1 per each logon ... to identify missing messages".
+  number is sequence numbers are consecutive and strictly increasing from 1 per logon, so missing messages can be identified (paraphrase).
 - CQG recovery process, https://help.cqg.com/apihelp/Documents/recoveringdataprocess.htm: "queuing of the Incremental
   Market Data feed and Snapshots feed until the client system is synchronized" and "process snapshots and apply the
   applicable incremental feed as the snapshots arrive".
