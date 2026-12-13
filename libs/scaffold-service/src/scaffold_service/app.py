@@ -25,6 +25,7 @@ from scaffold_core import ScaffoldError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from scaffold_service.correlation import CORRELATION_SCOPE_KEY, CorrelationMiddleware
+from scaffold_service.idempotency import IdempotencyConflictError, IdempotencyInProgressError
 from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
 from scaffold_service.openapi_problems import install_problem_openapi
 from scaffold_service.problems import problem_response
@@ -127,6 +128,28 @@ def create_service_app(
             status=exc.http_status,
             title=_phrase(exc.http_status),
             detail="a platform error occurred",
+            instance=request.url.path,
+        )
+
+    @app.exception_handler(IdempotencyConflictError)
+    async def idempotency_conflict_handler(
+        request: Request, exc: IdempotencyConflictError
+    ) -> JSONResponse:
+        return problem_response(
+            status=422,
+            title=_phrase(422),
+            detail="Idempotency-Key was reused with a different request body",
+            instance=request.url.path,
+        )
+
+    @app.exception_handler(IdempotencyInProgressError)
+    async def idempotency_in_progress_handler(
+        request: Request, exc: IdempotencyInProgressError
+    ) -> JSONResponse:
+        return problem_response(
+            status=409,
+            title=_phrase(409),
+            detail="a request with this Idempotency-Key is still in progress",
             instance=request.url.path,
         )
 
