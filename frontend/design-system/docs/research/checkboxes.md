@@ -9,7 +9,7 @@ Usage and layout (learned, not used):
 
 - USWDS checkbox, https://designsystem.digital.gov/components/checkbox/: "They're always followed by a label or
   instructions that clearly indicate what checking the box represents."
-  of its label; "Make the whole area clickable (both label and radio button)"; "select all that apply" clarifies how
+  of its label; make the whole area clickable, including the label (paraphrase); "select all that apply" clarifies how
   many can be checked.
 - PatternFly checkbox, https://www.patternfly.org/components/forms/checkbox/design-guidelines/: use checkboxes for "5 or
   fewer options"; above five, use a select list; a single checkbox can enable or disable a setting.
@@ -25,7 +25,7 @@ Group and required state (learned, not used):
 - Turas checkbox group, https://www.turasdesignsystem.nhs.scot/form-components/checkbox-group/: a visible group label; a
   hint such as "Select all that apply"; a label tag so that both checkbox and label select the option.
 - Primer CheckboxGroup, https://www.primer.style/product/components/checkbox-group/accessibility/: the group label
-  states "(required)" in text, "do not rely on the visual indicator alone".
+  states "(required)" in text, the visual indicator alone should not carry the requirement (paraphrase; the cited page was not readable).
 - W3C grouping controls, https://www.w3.org/WAI/tutorials/forms/grouping/: a `fieldset` groups the controls and a
   `legend` labels the group.
 

@@ -32,7 +32,7 @@ percentage of the trade price." with separate slippage and commission components
 
 - Qlumina, https://qlumina.com/library/transaction-costs-and-slippage-in-backtests: explicit costs "should be taken from
   the actual schedule the account would face, not from a rule of thumb."
-  flat per-trade cost is "not very accurate for modelling ... slippage or market impact."
+  flat per-trade cost is is a rough approximation for slippage and market impact (paraphrase)
 
 ## Findings and decision
 

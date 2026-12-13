@@ -22,7 +22,7 @@ Hex field and swatches (learned, not used):
   one color: the browser color input, a hex field that explains its format, and "preset swatches that are radio
   buttons with names"; the contrast against white and black "is written as a ratio and a verdict, not shown as a color".
 - Fluent UI SwatchPicker, https://storybooks.fluentui.dev/react/?path=%2Fdocs%2Fcomponents-swatchpicker--docs: at most
-  eight swatches per row; "a grid layout when there are more than 4 swatches"; a tooltip for each color; non-text
+  eight swatches per row; a grid layout for larger swatch sets (paraphrase; the cited page was not readable); a tooltip for each color; non-text
   contrast of at least 3:1 for an icon on a swatch.
 - Fluent SwatchPicker spec,
   https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-swatch-picker/library/docs/Spec.md:

@@ -25,7 +25,7 @@ Layout and wording (learned, not used):
 - Visa checkbox, https://design.visa.com/components/checkbox/usage/: a group label is required; checkboxes are for
   independent choices, radio buttons for one choice.
 - University of Helsinki checkbox, https://designsystem.helsinki.fi/2de013a32/p/556cc3-checkbox: vertical is the
-  default; horizontal "only for short, simple option sets"; an "invalid group" state shows group-level errors.
+  default; horizontal suited to short, simple option sets (paraphrase; the cited page was not readable); an "invalid group" state shows group-level errors.
 - NN/G checkboxes vs radio buttons, https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/: "Visually present
   groups of choices as groups"; use subheads for long lists.
 - UX Stack Exchange,

@@ -14,7 +14,7 @@ Frame budget (MDN, this pass):
   content repaints should occur at 60 frames per second (60fps), which is once every 16.7ms. The 16.7 milliseconds
   includes scripting, reflow, and repaint."
 - requestAnimationFrame, https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame: the callback
-  "generally match[es] the display refresh rate", which is 60 Hz as the common case.
+  generally match the display refresh rate (paraphrase), which is 60 Hz as the common case.
 
 High-DPI canvas (MDN and web.dev, this pass):
 
