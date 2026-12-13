@@ -92,6 +92,9 @@ def create_service_app(
         try:
             yield
         finally:
+            # Readiness reports 503 while draining so the load balancer stops routing new traffic
+            # before the shutdown hooks close connections.
+            app.state.draining = True
             for hook in on_shutdown:
                 await hook()
 
@@ -166,6 +169,10 @@ def create_service_app(
 
     @app.get("/health/ready")
     async def ready() -> JSONResponse:
+        if getattr(app.state, "draining", False):
+            return JSONResponse(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE, content={"status": "draining"}
+            )
         # Checks run concurrently, each under its own budget, so one hung dependency cannot stall
         # readiness for the others or for the orchestrator's probe.
         names = list(checks)
