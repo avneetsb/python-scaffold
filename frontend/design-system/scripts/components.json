@@ -902,5 +902,21 @@
   {
     "id": "scaffold-xjx.5.241",
     "name": "Trade export menu"
+  },
+  {
+    "id": "scaffold-xjx.5.242",
+    "name": "Chart of accounts tree"
+  },
+  {
+    "id": "scaffold-xjx.5.243",
+    "name": "Double-entry journal form"
+  },
+  {
+    "id": "scaffold-xjx.5.244",
+    "name": "Account running-balance register"
+  },
+  {
+    "id": "scaffold-xjx.5.245",
+    "name": "Ledger balance summary"
   }
 ]
