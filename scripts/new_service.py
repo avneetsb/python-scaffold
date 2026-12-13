@@ -91,6 +91,13 @@ def generate(name: str, *, root: Path = REPO_ROOT, lock: bool = True) -> Path:
     _render_tree(out, name, pkg)
     _register(root, name)
     _include_compose(root, name)
+    if root == REPO_ROOT:
+        # Register the service in the derived import-linter block (scaffold-7xi.10.2).
+        subprocess.run(  # noqa: S603
+            [sys.executable, str(root / "scripts" / "sync_services.py"), "--write"],
+            cwd=root,
+            check=True,
+        )
     if lock:
         uv = shutil.which("uv")
         if uv is None:
