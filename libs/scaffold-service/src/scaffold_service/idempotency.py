@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Awaitable, Callable
-from typing import Any, Protocol
+from typing import Annotated, Any, Protocol
+
+from fastapi import Header, HTTPException
 
 _PREFIX = "idem:"
 _PENDING = "pending"
@@ -39,6 +41,15 @@ class JsonCache(Protocol):
 def body_fingerprint(body: bytes) -> str:
     """Stable fingerprint of a request body, so the stored key cannot hold the body itself."""
     return hashlib.sha256(body).hexdigest()
+
+
+def require_idempotency_key(
+    idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
+) -> str:
+    """FastAPI dependency: the Idempotency-Key header, required (400 when absent)."""
+    if not idempotency_key:
+        raise HTTPException(status_code=400, detail="Idempotency-Key header is required")
+    return idempotency_key
 
 
 async def run_idempotent(
