@@ -34,7 +34,7 @@ describe("invoiceTotals", () => {
 
 describe("formatCents", () => {
   it("formats whole dollars with two decimals", () => {
-    expect(formatCents(101999)).toBe("$1019.99");
+    expect(formatCents(101999)).toBe("$1,019.99");
     expect(formatCents(5)).toBe("$0.05");
     expect(formatCents(-250)).toBe("-$2.50");
   });
@@ -43,7 +43,7 @@ describe("formatCents", () => {
 describe("InvoicePreviews", () => {
   it("shows the computed total", () => {
     render(<InvoicePreviews taxRate={0} />);
-    expect(screen.getByText("Total $1019.99")).toBeInTheDocument();
+    expect(screen.getByText("Total $1,019.99")).toBeInTheDocument();
   });
 });
 

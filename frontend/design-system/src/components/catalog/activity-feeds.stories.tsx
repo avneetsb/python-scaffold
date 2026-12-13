@@ -13,7 +13,46 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: {
+    items: [
+      { at: 100, text: "Ada commented" },
+      { at: 300, text: "Grace merged a change" },
+      { at: 200, text: "Linus reviewed" },
+    ],
+    limit: 2,
+  },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { items: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { error: "Activity unavailable" },
+};
+
+export const Light: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

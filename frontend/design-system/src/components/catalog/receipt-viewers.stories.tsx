@@ -19,7 +19,40 @@ export const Default: Story = {
       { description: "Bagel", amountCents: 325 },
       { description: "Juice", amountCents: 300 },
     ],
+    currency: "USD",
   },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { lines: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { error: "Receipt unavailable" },
+};
+
+export const Light: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

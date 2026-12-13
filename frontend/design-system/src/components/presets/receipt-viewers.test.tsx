@@ -56,3 +56,29 @@ describe("ReceiptViewers", () => {
     expect(container.textContent).toContain("No data to show.");
   });
 });
+
+describe("ReceiptViewers frame (research receipt-viewers.md)", () => {
+  it("names its region and states the loading and error cases", () => {
+    const { rerender } = render(<ReceiptViewers loading title="Receipt" />);
+    expect(screen.getByRole("status").textContent).toBe("Loading receipt…");
+    rerender(<ReceiptViewers error="Receipt unavailable" title="Receipt" />);
+    expect(screen.getByRole("alert").textContent).toBe("Receipt unavailable");
+    rerender(<ReceiptViewers lines={receipt} title="Receipt" />);
+    expect(screen.getByRole("region", { name: "Receipt" })).toBeTruthy();
+  });
+
+  it("formats amounts in the ISO currency it is given", () => {
+    render(<ReceiptViewers lines={[{ description: "Tea", amountCents: 1250 }]} currency="EUR" />);
+    expect(screen.getByText(/Tea €12\.50/)).toBeTruthy();
+  });
+
+  it("is an inline-size container and emits its md container rule", () => {
+    const { container } = render(<ReceiptViewers lines={receipt} />);
+    const root = container.querySelector("[data-receipt-viewers-root]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+    expect(root.style.containerName).toBe("receipt-viewers");
+    expect(container.querySelector("style")?.textContent).toContain(
+      "@container receipt-viewers (min-width: 640px)",
+    );
+  });
+});

@@ -1,3 +1,7 @@
+import type { ReactNode } from "react";
+import { money } from "../../finance/money";
+import { formatMoney } from "../kernels/number-format";
+import { containerRule } from "../kernels/responsive";
 import { DsSurface, type DsSurfaceProps } from "../surface";
 
 /** One receipt line: what was bought and its amount in minor units (e.g. cents). */
@@ -8,8 +12,11 @@ export interface ReceiptLine {
 
 export interface ReceiptViewersProps extends Omit<DsSurfaceProps, "component" | "label"> {
   lines?: readonly ReceiptLine[];
+  /** ISO 4217 code, e.g. "USD". Amounts are minor units of this currency. */
   currency?: string;
   title?: string;
+  loading?: boolean;
+  error?: string;
 }
 
 export interface ReceiptTotals {
@@ -30,47 +37,62 @@ export function receiptTotals(lines: readonly ReceiptLine[]): ReceiptTotals {
   return { count: valid.length, subtotalCents, largest };
 }
 
-function formatCents(cents: number, currency: string): string {
-  const sign = cents < 0 ? "-" : "";
-  const abs = Math.abs(cents);
-  return `${sign}${currency}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, "0")}`;
-}
+const CONTAINER_NAME = "receipt-viewers";
+const CONTAINER_CSS = [
+  "[data-receipt-viewers-root] ul { display: grid; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }",
+  "[data-receipt-viewers-root] li { font-variant-numeric: tabular-nums; }",
+  containerRule(
+    CONTAINER_NAME,
+    "md",
+    "[data-receipt-viewers-root] ul { gap: var(--ds-space-3); } [data-receipt-viewers-root] li { padding-block: var(--ds-space-1); }",
+  ),
+].join("\n");
 
 /** Receipt viewer: the lines with amounts, and a total computed by the same contract the description uses. */
 export function ReceiptViewers({
   lines = [],
-  currency = "$",
+  currency = "USD",
   title,
+  loading = false,
+  error,
   ...surface
 }: ReceiptViewersProps) {
   const totals = receiptTotals(lines);
   const label = title ?? "Receipt viewers";
-  if (totals.count === 0 || !totals.largest) {
-    return (
-      <DsSurface component="receipt-viewers" label={label} {...surface}>
-        <p className="ds-surface__empty">No data to show.</p>
-      </DsSurface>
-    );
-  }
-  return (
-    <DsSurface component="receipt-viewers" label={label} {...surface}>
+  const amount = (cents: number) => formatMoney(money(cents, currency));
+  let content: ReactNode;
+  if (error) content = <p role="alert">{error}</p>;
+  else if (loading) content = <p role="status">{`Loading ${label.toLowerCase()}…`}</p>;
+  else if (totals.count === 0 || !totals.largest)
+    content = <p className="ds-surface__empty">No data to show.</p>;
+  else
+    content = (
       <section
-        aria-label={`Receipt of ${totals.count} items, total ${formatCents(totals.subtotalCents, currency)}`}
+        aria-label={`Receipt of ${totals.count} items, total ${amount(totals.subtotalCents)}`}
       >
         <ul>
           {lines
             .filter((l) => Number.isInteger(l.amountCents) && l.description)
             .map((l, i) => (
               <li key={i}>
-                {l.description} {formatCents(l.amountCents, currency)}
+                {l.description} {amount(l.amountCents)}
               </li>
             ))}
         </ul>
         <p>
-          Total {formatCents(totals.subtotalCents, currency)}; largest item{" "}
-          {totals.largest.description}
+          Total {amount(totals.subtotalCents)}; largest item {totals.largest.description}
         </p>
       </section>
-    </DsSurface>
+    );
+  return (
+    <div
+      data-receipt-viewers-root=""
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
+      <DsSurface component="receipt-viewers" label={label} aria-label={label} {...surface}>
+        {content}
+      </DsSurface>
+    </div>
   );
 }
