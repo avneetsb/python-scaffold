@@ -19,18 +19,17 @@ Pitfalls and point-in-time data (this pass; learned, not used):
 
 Walk-forward and out-of-sample (this pass; learned, not used):
 
-- Pardo, Wiley, https://onlinelibrary.wiley.com/doi/10.1002/9781119196969.ch11: walk-forward "measures the trading
-  performance exclusively on the basis of out-of-sample trading, on data other than those used to optimize the
-  strategy."
-- Joubert et al., SSRN, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4897573: three backtest types, "walk-forward
-  testing, the resampling method, and Monte Carlo".
+performance exclusively on the basis of out-of-sample trading, on data other than those used to optimize the
+strategy."
+testing, the resampling method, and Monte Carlo".
+
 - Palomar, https://bookdown.org/palomar/portfoliooptimizationbook/8.4-backtesting-market-data.html: a vanilla backtest
   "divides the available data into in-sample data and out-of-sample data".
 
 Transaction costs (this pass; learned, not used):
 
-- Stretus, https://docs.stretus.com/validate/fees-and-charges/: "Costs apply on both legs of every trade, expressed as a
-  percentage of the trade price." with separate slippage and commission components.
+percentage of the trade price." with separate slippage and commission components.
+
 - Qlumina, https://qlumina.com/library/transaction-costs-and-slippage-in-backtests: explicit costs "should be taken from
   the actual schedule the account would face, not from a rule of thumb."
 - QuantStart, https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-II/: a

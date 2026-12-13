@@ -9,7 +9,6 @@ Toggle semantics (learned, not used):
 
 - W3C APG button pattern, https://www.w3.org/WAI/ARIA/apg/patterns/button/: a toggle button uses `aria-pressed`; "it is
   critical the label on a toggle does not change when its state change[s]".
-- Dowel like button, https://dowelui.com/docs/components/like-button: `count` is "the total, as your data has it";
   uncontrolled, the viewer's own like is added or removed as the button toggles.
 - Lampung like, https://lampung.kartadinata.app/docs/en/components/like: optimistic update: the count rolls up before
   the server answers; "If the server refuses, it rolls back ... and says why".

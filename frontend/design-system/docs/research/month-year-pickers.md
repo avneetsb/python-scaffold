@@ -24,8 +24,8 @@ Grid and value (learned, not used):
 
 Dropdowns and steppers (learned, not used):
 
-- UX Stack Exchange month and year, https://ux.stackexchange.com/questions/48065/best-practice-for-selecting-month-year:
-  two dropdowns plus a button trade off a second click against year changes.
+two dropdowns plus a button trade off a second click against year changes.
+
 - Luke Wroblewski, https://www.lukew.com/ff/1950/dropdowns-should-be-the-ui-of-last-resort: "Dropdowns Should be the UI
   of Last Resort".
 - APG date picker combobox, https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-datepicker/: an

@@ -30,7 +30,6 @@ Design systems surveyed (learned, not used):
 
 - GOV.UK Design System (link above).
 - PatternFly (link above).
-- Nova Scotia checkboxes (https://designsystem.novascotia.ca/components/checkboxes/), as quoted in checkboxes.md.
 
 The review products above are trading-journal apps and guides, not design systems; the deviation is stated here, as in
 fin-journal.md. No code is copied from any surveyed system.

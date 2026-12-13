@@ -9,7 +9,6 @@ Usage and layout (learned, not used):
 
 - USWDS checkbox, https://designsystem.digital.gov/components/checkbox/: "They're always followed by a label or
   instructions that clearly indicate what checking the box represents."
-- Nova Scotia checkboxes, https://designsystem.novascotia.ca/components/checkboxes/: position the checkbox to the left
   of its label; "Make the whole area clickable (both label and radio button)"; "select all that apply" clarifies how
   many can be checked.
 - PatternFly checkbox, https://www.patternfly.org/components/forms/checkbox/design-guidelines/: use checkboxes for "5 or

@@ -8,7 +8,6 @@ record and were not re-fetched in this leaf.
 ## Sources and quotes
 
 - Skyvia,
-  https://docs.skyvia.com/backup/working-with-backed-up-data/comparing-snapshots-and-viewing-data-differences.html:
   "The Changed view allows you to compare data in different snapshots and see changes between".
 - Y42 data diff, https://www.y42.com/blog/data-diff: a diff "identif[ies] changes at the row and column level—whether
   they're updates, deletions, or additions."

@@ -18,10 +18,9 @@ Dependency rules (learned, not used):
 
 Disabled or blank child (learned, not used):
 
-- UX Stack Exchange selection-dependent inputs, https://ux.stackexchange.com/questions/59985/selection-dependent-inputs:
-  it is "okay to keep the drop down disabled, but ... the user should be conveyed" why.
+it is "okay to keep the drop down disabled, but ... the user should be conveyed" why.
+
 - UX Stack Exchange conditional dropdowns,
-  https://ux.stackexchange.com/questions/142285/how-to-handle-conditional-dropdown-lists: disable the second list until
   the first is chosen, unless a default is right for most users.
 
 Change of context and ARIA (learned, not used):
@@ -29,7 +28,6 @@ Change of context and ARIA (learned, not used):
 - W3C SCR19, https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR19.html: an `onchange` on a select must not
   cause a change of context (WCAG 3.2.2).
 - Stack Overflow nested dropdowns,
-  https://stackoverflow.com/questions/11350634/how-do-i-create-fully-accessible-nested-dropdown-lists-using-wai-aria:
   `aria-controls` on the parent select relates the two.
 - WebAIM list archive, https://webaim.org/discussion/mail_thread?thread=5421: "I don't think you need any ARIA markup
   for this" when native selects are understood by screen reader users.

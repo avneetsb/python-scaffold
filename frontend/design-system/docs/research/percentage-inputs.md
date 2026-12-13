@@ -20,7 +20,6 @@ Stored value and display (learned, not used):
   percentage. The stored value stays a decimal (for example `0.5` shows as 50%)"; the inner control is "a text input
   with `inputmode`", not `type="number"`.
 - Stack Overflow percent display,
-  https://stackoverflow.com/questions/38041647/html5-number-input-display-as-percentage-instead-of-decimal: a 0 to 1
   `type="number"` shows decimals, not percentages, so display needs code.
 
 Text versus number (learned, not used):

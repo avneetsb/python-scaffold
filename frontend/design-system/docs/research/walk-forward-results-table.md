@@ -11,7 +11,6 @@ records and are cited to their URLs there.
   each row shows the train bar range (in-sample optimisation) and the test range (out-of-sample).
 - Strateda WFO analytics, https://www.strateda.com/docs/walk-forward-optimization/wfo-analytics: "The right panel shows
   the WFO Metrics Reference table at all times".
-- Pardo, Wiley, https://onlinelibrary.wiley.com/doi/10.1002/9781119196969.ch11: walk-forward "measures the trading
   performance exclusively on the basis of out-of-sample trading, on data other than those used to optimize the
   strategy."
 - Palomar, https://bookdown.org/palomar/portfoliooptimizationbook/8.4-backtesting-market-data.html: a vanilla backtest

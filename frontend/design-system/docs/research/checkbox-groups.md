@@ -29,7 +29,6 @@ Layout and wording (learned, not used):
 - NN/G checkboxes vs radio buttons, https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/: "Visually present
   groups of choices as groups"; use subheads for long lists.
 - UX Stack Exchange,
-  https://ux.stackexchange.com/questions/131633/is-there-a-good-way-to-communicate-choose-at-least-one: "I would not
   advise mixing control types"; show the user when zero selected is invalid.
 - Open Components checkbox group UX, https://opencomponents.dev/docs/components/checkbox-group/ux: a select-all box
   shows "checked when every option is, unchecked when none is, and mixed"; a screen reader announces "mixed".

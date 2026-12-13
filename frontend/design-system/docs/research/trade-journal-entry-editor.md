@@ -29,7 +29,6 @@ Design systems surveyed (learned, not used; the form patterns come from their ch
 - GOV.UK Design System (link above).
 - USWDS checkbox (https://designsystem.digital.gov/components/checkbox/), as quoted in checkboxes.md: "They're always
   followed by a label or instructions that clearly indicate what checking the box represents."
-- Nova Scotia checkboxes (https://designsystem.novascotia.ca/components/checkboxes/), as quoted in checkboxes.md: "Make
   the whole area clickable (both label and radio button)".
 
 The journal products above are trading-journal apps and guides, not design systems; the deviation is stated here, as in

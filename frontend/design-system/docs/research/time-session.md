@@ -16,8 +16,8 @@ Time zone data (this pass; learned, not used):
 
 Exchange sessions (this pass; learned, not used):
 
-- Stretus trading hours, https://docs.stretus.com/reference/trading-hours/: "a market's session does not move, but its offset from UTC does."
-  Sessions are stated in the venue's local time with an IANA zone.
+Sessions are stated in the venue's local time with an IANA zone.
+
 - OnSubmit market hours, https://www.onsubmit.io/guides/world-stock-market-hours-timezones/: use "an IANA identifier such as America/New_York rather
   than a fixed abbreviation or UTC offset. IANA rules apply the offset appropriate to the selected date."
 - Stock Market Hours, https://stock-market-hours.com/stock-market-hours-by-time-zone: "When two regions change daylight-saving time on different
