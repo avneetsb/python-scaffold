@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass, fields
+from dataclasses import MISSING, dataclass, fields, replace
 from typing import Any, Protocol
 
 
@@ -109,3 +109,33 @@ async def load_settings_with_overlay(
         raise SettingsError(f"secret overlay unavailable: {exc}") from exc
     merged = {**os.environ, **secrets}
     return _resolve(cls, spec, merged)
+
+
+def env_field(field: EnvField) -> dict[str, Any]:
+    """Field metadata for a declarative settings class.
+
+    Usage: ``port: int = dataclasses.field(default=8000, metadata=env_field(env_int("PORT")))``
+    """
+    return {"env": field}
+
+
+def env_settings(cls: type[Any]) -> type[Any]:
+    """Derive the env spec from the dataclass fields so each setting is declared exactly once."""
+    spec: dict[str, EnvField] = {}
+    for item in fields(cls):
+        meta = item.metadata.get("env")
+        if meta is not None:
+            if meta.default is None and item.default is not MISSING:
+                # The dataclass field default is the single declared default; no second copy.
+                meta = replace(meta, default=item.default)
+            spec[item.name] = meta
+    cls.__env_spec__ = spec
+    return cls
+
+
+def load_declared(cls: type[Any]) -> Any:
+    """Build an ``env_settings`` class from the process environment."""
+    spec = getattr(cls, "__env_spec__", None)
+    if spec is None:
+        raise SettingsError(f"{cls.__name__} is not decorated with @env_settings")
+    return _resolve(cls, spec, os.environ)
