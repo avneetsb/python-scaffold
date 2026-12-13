@@ -127,22 +127,51 @@ warn_unreachable = true
 no_implicit_optional = true
 
 [tool.importlinter]
+# BEGIN sync_services (generated; do not edit)
 root_packages = [
-    "scaffold_agent", "scaffold_cache", "scaffold_config", "scaffold_core", "scaffold_db",
-    "scaffold_http", "scaffold_logging", "scaffold_queue", "scaffold_service",
-    "example_service", "ml_service", "workflow_service",
+    "scaffold_agent",
+    "scaffold_cache",
+    "scaffold_config",
+    "scaffold_core",
+    "scaffold_db",
+    "scaffold_http",
+    "scaffold_logging",
+    "scaffold_queue",
+    "scaffold_service",
+    "example_service",
+    "link_summarizer",
+    "ml_service",
+    "workflow_service",
 ]
 
 [[tool.importlinter.contracts]]
 name = "Shared libs never import services"
 type = "forbidden"
 source_modules = [
-    "scaffold_agent", "scaffold_cache", "scaffold_config", "scaffold_core", "scaffold_db",
-    "scaffold_http", "scaffold_logging", "scaffold_queue", "scaffold_service",
+    "scaffold_agent",
+    "scaffold_cache",
+    "scaffold_config",
+    "scaffold_core",
+    "scaffold_db",
+    "scaffold_http",
+    "scaffold_logging",
+    "scaffold_queue",
+    "scaffold_service",
 ]
-forbidden_modules = ["example_service", "ml_service", "workflow_service"]
+forbidden_modules = [
+    "example_service",
+    "link_summarizer",
+    "ml_service",
+    "workflow_service",
+]
 
 [[tool.importlinter.contracts]]
 name = "Services are independent of each other"
 type = "independence"
-modules = ["example_service", "ml_service", "workflow_service"]
+modules = [
+    "example_service",
+    "link_summarizer",
+    "ml_service",
+    "workflow_service",
+]
+# END sync_services
