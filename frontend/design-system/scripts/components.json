@@ -950,5 +950,29 @@
   {
     "id": "scaffold-xjx.5.253",
     "name": "MACD pane"
+  },
+  {
+    "id": "scaffold-xjx.5.254",
+    "name": "Rebased instrument comparison"
+  },
+  {
+    "id": "scaffold-xjx.5.255",
+    "name": "Point-in-time as-of picker"
+  },
+  {
+    "id": "scaffold-xjx.5.256",
+    "name": "Snapshot diff table"
+  },
+  {
+    "id": "scaffold-xjx.5.257",
+    "name": "Metric sparkline grid"
+  },
+  {
+    "id": "scaffold-xjx.5.258",
+    "name": "Correlation matrix"
+  },
+  {
+    "id": "scaffold-xjx.5.259",
+    "name": "Spread chart"
   }
 ]
