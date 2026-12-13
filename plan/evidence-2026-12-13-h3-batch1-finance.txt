@@ -1,0 +1,8 @@
+H3 quote-fidelity, batch 1 (finance/, 14 records), 2026-12-13
+Automated pass: 6 quotes attributed, 2 anchored, 4 not anchored.
+Manual check of the 4 (page text read from the same-session fetch):
+- fin-compare.md / arche.fi/learn/point-in-time-data: "as it could be known on that date" present (curly quotes; matcher false negative). SUPPORTED.
+- fin-ledger-ui.md / stabiso.com/docs/erp/ui/: "Control accounts are marked "Subledger only"." present. SUPPORTED.
+- fin-numerics.md / payprobe.io/tools/currency-country-codes: page lists CLP 152 "$ 0 decimals"; record uses the abbreviation "CLP ... 0 decimals". SUPPORTED (abbreviation noted).
+- fin-numerics.md / payprobe.io: GNF, ISK, JPY, EUR rows checked in the same page; treated with the CLP entry.
+Result: batch 1 has no unsupported quotes after manual check. Matcher needs curly-quote and ellipsis normalisation for later batches.
