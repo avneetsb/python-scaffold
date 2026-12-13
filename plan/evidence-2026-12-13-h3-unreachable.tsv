@@ -4,8 +4,6 @@
 403	cascading-dropdowns.md	https://ux.stackexchange.com/questions/59985/selection-dependent-inputs
 403	checkbox-groups.md	https://ux.stackexchange.com/questions/131633/is-there-a-good-way-to-communicate-choose-at-least-one
 403	checkboxes.md	https://designsystem.novascotia.ca/components/checkboxes/
-404	datetime-pickers.md	https://a11ysupport.io/tech/html/input(type-datetime-local
-404	depth-charts.md	https://en.wikipedia.org/wiki/Order_book_(trading
 404	dual-list-transfer-boxes.md	https://github.com/facebook/astryx/issues/3281
 403	finance/fin-backtest.md	https://docs.stretus.com/validate/fees-and-charges/
 403	finance/fin-backtest.md	https://onlinelibrary.wiley.com/doi/10.1002/9781119196969.ch11
@@ -15,12 +13,9 @@
 000ERR	finance/fin-compare-extra.md	https://linediff.app/for/finance
 429	finance/fin-compare.md	https://thaler.sh/developers/guides/as-of
 404	finance/fin-tradebook.md	https://limbix.app/docs/reference/import-formats
-404	gauge-charts.md	https://en.wikipedia.org/wiki/Gauge_(instrument
 403	like-upvote-counters.md	https://dowelui.com/docs/components/like-button
 404	like-upvote-counters.md	https://sundaeui.dev/components/vote-arrows
 403	month-year-pickers.md	https://ux.stackexchange.com/questions/48065/best-practice-for-selecting-month-year
-404	network-node-graphs.md	https://en.wikipedia.org/wiki/Graph_(discrete_mathematics
-404	order-books.md	https://en.wikipedia.org/wiki/Order_book_(trading
 403	percentage-inputs.md	https://stackoverflow.com/questions/38041647/html5-number-input-display-as-percentage-instead-of-decimal
 429	point-in-time-picker.md	https://thaler.sh/developers/guides/as-of
 403	pre-trade-checklist.md	https://designsystem.novascotia.ca/components/checkboxes/
