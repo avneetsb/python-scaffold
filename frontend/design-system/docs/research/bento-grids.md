@@ -11,12 +11,12 @@ https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concep
 - "Working from left to right, the first item is placed against column line 1, and spans to column line 4, which in our
   case is the far-right line on the grid."
 - "It begins at row line 1 and ends at row line 3, therefore spanning two row tracks."
-- "The item box2 is now overlapping box1, it displays on top as it comes later in the source order."
+- the item box2 overlaps box1 and displays on top because it comes later in the source order (paraphrase)
 
 Microsoft Learn, layout panels (read in full, 2026-12-12,
 https://learn.microsoft.com/en-us/windows/apps/design/layout/layout-panels):
 
-- "The built-in XAML layout panels include RelativePanel, StackPanel, Grid, VariableSizedWrapGrid, and Canvas."
+- the built-in XAML layout panels include RelativePanel, StackPanel, Grid, VariableSizedWrapGrid and Canvas (paraphrase)
 
 ## Findings and decision
 

@@ -15,7 +15,7 @@ W3C APG carousel pattern (read in full, 2026-12-12, https://www.w3.org/WAI/ARIA/
 - "If unique names that identify the slide content are not available, a number and set size can serve as a meaningful
   alternative, e.g., "3 of 10"."
 - "Optionally, an element wrapping the set of slide elements has aria-atomic set to false and aria-live set to:"
-  followed by "polite: if the carousel is NOT automatically rotating."
+  followed by politeness applies when the carousel is not automatically rotating (paraphrase)
 - "Button elements implement the keyboard interaction defined in the button pattern."
 - "Note: Activating the rotation control, next slide, and previous slide do not move focus, so users may easily
   repetitively activate them as many times as desired."

@@ -18,7 +18,7 @@ W3C APG Menu and Menubar pattern (read in full, 2026-12-12, https://www.w3.org/W
   label begins with that printable character."
 - Roles: "The element serving as the menu has a role of either menu or menubar"; items have role menuitem,
   menuitemcheckbox or menuitemradio; "When a menu item is disabled, aria-disabled is set to true."
-- "An element with role menu either has: aria-labeledby ... A label provided by aria-label."
+- a role=menu element needs an accessible name, from aria-labelledby or from aria-label (paraphrase)
 
 Search snippets (2026-12-12, not read in full):
 

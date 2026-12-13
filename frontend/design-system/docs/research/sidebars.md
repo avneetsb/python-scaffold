@@ -10,7 +10,7 @@ https://design.jumbo.com/latest/core-components/navigation/side-navigation/guide
 
 - "Never collapse the navigation automatically without user intent. Only the toggle/menu button changes the collapsed
   state."
-- "The active item (current page) is communicated via a left-edge yellow indicator bar, not only through color alone."
+- the active item is shown by a left-edge yellow indicator bar, not by colour alone (paraphrase)
 - "Disabled items are not focusable and do not respond to pointer events."
 - "Each NavigationItem renders either an `<a>` (when to is provided) or a `<button>` ... The selected item carries
   aria-current="page"."

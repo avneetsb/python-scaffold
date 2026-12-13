@@ -38,7 +38,7 @@ re-fetched in this leaf.
 
 ## States
 
-Fewer than two valid ratios gives the ChartFrame empty state: "A ratio spread needs two bars with a non-zero b."
+Fewer than two valid ratios gives the ChartFrame empty state: the empty state says a ratio spread needs two bars with a non-zero b (design copy)
 Loading
 and error are ChartFrame states.
 

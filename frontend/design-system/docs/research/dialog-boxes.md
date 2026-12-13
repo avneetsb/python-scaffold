@@ -9,7 +9,7 @@ WAI-ARIA APG Dialog (Modal) pattern (https://www.w3.org/WAI/ARIA/apg/patterns/di
 
 - "Generally, focus is initially set on the first focusable element."
 - "Escape: Closes the dialog."
-- "Tab: Moves focus to the next tabbable element inside the dialog."
+- Tab moves focus to the next tabbable element inside the dialog (paraphrase)
 
 WAI-ARIA APG Alert and Message Dialogs pattern (https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/):
 
