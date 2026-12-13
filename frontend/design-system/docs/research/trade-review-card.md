@@ -43,7 +43,8 @@ fin-journal.md. No code is copied from any surveyed system.
 3. The checklist has five items in Pomegra's order. Five items are within the checkbox limit of PatternFly; each item is
    its own labelled checkbox, Space changes it (APG), and the checkboxes sit in a fieldset with a legend (GOV.UK, APG).
    The count line ("Checklist: N of 5 done.") is a status region.
-4. "Largest mistake today" is one labelled textarea with the hint "Name one mistake and the rule that changes it." Pomegra
+4. "Largest mistake today" is one labelled textarea with the design hint asking the user to name one mistake and the rule that changes it
+   (design copy) Pomegra
    asks for the single largest mistake; the rule change follows One Trade Journal's review.
 5. No trades says "No trades to review today." in place of the summary, rather than a zero P&L. The checklist and the
    mistake field stay available.

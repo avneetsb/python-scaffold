@@ -79,7 +79,7 @@ re-fetched in this pass):
 2. The chart is an underwater series: the fall is drawn downward from the zero line, so the depth reads as the size of
    the loss from the best point so far.
 3. The maximum drawdown is the deepest fall, shown in currency and as a percent of the peak it fell from (SciChart and
-   Fidelity: "Max Drawdown is the largest peak to valley dollar decline"). The percent is basis points rounded half
+   Fidelity: Max Drawdown is the largest peak-to-valley dollar decline (paraphrase)). The percent is basis points rounded half
    away from zero, shown with `formatBpsAsPercent`.
 4. When no peak is above zero (only losses so far), the percent is not defined, and the summary says so instead of
    showing a number.

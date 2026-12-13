@@ -19,7 +19,7 @@ Export-domain quotes are carried from docs/research/finance/fin-tradebook.md.
   the download attribute of the <a> element."
 - IETF RFC 4180 (https://datatracker.ietf.org/doc/html/rfc4180): "Fields containing line breaks (CRLF), double quotes, and commas
   should be enclosed in double-quotes."
-- Carried from fin-tradebook.md, Journalit (learned, not used): "Export as CSV when the platform gives you a choice." and "Keep
+- Carried from fin-tradebook.md, Journalit (learned, not used): export as CSV when the platform gives a choice (paraphrase) and "Keep
   original columns".
 
 ## Systems surveyed (learned, not used)

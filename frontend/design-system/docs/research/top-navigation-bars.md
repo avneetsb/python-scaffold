@@ -10,7 +10,7 @@ https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/navba
 
 - "This guide describes site-navigation integration. It is navigation, not an application menu: links stay in the Tab
   order, with no focusgroup, role="menubar", role="menu", role="menuitem", aria-haspopup="menu", or arrow-key handling."
-- "Use one `<nav>` landmark for narrow and wide layouts."
+- use one `<nav>` landmark for narrow and wide layouts (paraphrase)
 - "The collapsed layout is the default, so it is also what you get without script."
 - "The nav remains the navigation landmark while the menu is closed."
 - "Use aria-current="page" to identify the current page. ... Do not indicate the current page with color alone (WCAG

@@ -10,7 +10,7 @@ lines checked):
 
 - "The proper usage of any system lies with its creators and not with the system's users, so the system must gracefully
   adapt and not shift blame."
-- "Take a positive tone and don't blame the user."
+- take a positive tone and do not blame the user (paraphrase)
 - "Avoid humor since it can become stale if users encounter the error frequently."
 
 W3C ARIA 1.2, alert role (https://www.w3.org/TR/wai-aria-1.2/#progressbar; fetched 2026-12-13, quoted lines checked):

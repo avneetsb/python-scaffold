@@ -11,13 +11,13 @@ https://m3.material.io/components/navigation-rail/accessibility):
 
 - "The target area for expanded navigation rails spans the full width of the container, even though the active indicator
   visually hugs the content."
-- "Use a filled icon for the active destination and outlined icons for inactive destinations"; "Active and inactive icon
+- use a filled icon for the active destination and outlined icons for inactive destinations (paraphrase); "Active and inactive icon
   colors need sufficient contrast against the container."
-- "Initial focus lands directly on the first interactive item ... Tab or Arrows then navigate between items."
-- "The accessibility label for a navigation item is typically the same as the adjacent text label."
+- initial focus lands on the first interactive item, and Tab or the arrow keys then move between items (paraphrase)
+- the accessibility label for a navigation item is typically the same as the adjacent text label (paraphrase)
 - "To remain accessible, ensure the full label is always visible on-screen at up to 2x text sizing. Beyond this size,
   text can truncate."
-- Keyboard: "Tab / Arrows: Navigate between interactive elements"; "Space / Enter: Selects an interactive element".
+- Keyboard: Tab or the arrow keys navigate between interactive elements (paraphrase); "Space / Enter: Selects an interactive element".
 
 Search snippets (2026-12-12, not read in full):
 

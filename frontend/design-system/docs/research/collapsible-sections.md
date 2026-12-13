@@ -11,7 +11,7 @@ W3C APG disclosure pattern (read in full, 2026-12-12, https://www.w3.org/WAI/ARI
 - "The element that shows and hides the content has role button."
 - "When the content is visible, the element with role button has aria-expanded set to true."
 - "Enter: activates the disclosure control and toggles the visibility of the disclosure content."
-- "Space: activates the disclosure control and toggles the visibility of the disclosure content."
+- Space activates the disclosure control and toggles the visibility of the disclosure content (paraphrase)
 
 Primer Details (read in part, 2026-12-12, https://primer.style/components/details):
 

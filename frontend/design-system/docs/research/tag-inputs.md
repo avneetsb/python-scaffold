@@ -12,8 +12,8 @@ Web Awesome tag input (read 2026-12-12, https://webawesome.com/docs/components/t
 - "The tags are exposed to assistive technology as a list, and each tag's remove button is labeled. A focused tag
   carries a hidden description explaining that Backspace or Delete removes it. Additions, removals, rejected duplicates,
   and clearing all tags are announced to screen readers."
-- "Always provide a label ... without one, the text box has no accessible name."
-- "Tags are reachable with the arrow keys rather than Tab, so the control takes a single tab stop."
+- a label should always be provided, because without one the text box has no accessible name (paraphrase)
+- tags are reachable with the arrow keys rather than Tab, so the control takes a single tab stop (paraphrase)
 - "Tell people why a tag was rejected. Rejecting a tag produces no message of its own."
 
 Carbon tag (read 2026-12-12, https://www.carbondesignsystem.com/building-blocks/core/components/tag/accessibility):

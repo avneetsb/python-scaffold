@@ -37,7 +37,7 @@ Import-domain quotes are carried from docs/research/finance/fin-tradebook.md.
 3. A blank side is read from the sign of the quantity (Limbix): positive is a buy, negative is a sell, and the quantity is
    stored as a positive count of lots.
 4. Quoted fields follow RFC 4180, including doubled quotes and CRLF or LF line ends.
-5. Import is all or nothing. Every bad row is named with its row number ("Row 3: Date must be YYYY-MM-DD."). Import is
+5. Import is all or nothing. Every bad row is named with its row number ("Row 3: Date must be YYYY-MM-DD." (design copy)). Import is
    enabled only when there are rows and no problems, because the research asks for side and status to be mapped before
    import continues.
 6. The preview lists the trades that parse, so the reader checks the values before import.

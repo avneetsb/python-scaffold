@@ -13,7 +13,7 @@ W3C APG slider (multi-thumb) pattern, read 2026-12-12, https://www.w3.org/WAI/AR
 - "The tab order remains constant regardless of thumb value and visual position within the slider."
 - Each thumb has role slider with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`; dependent `aria-valuemin` and
   `aria-valuemax` are "updated when the value changes".
-- "If a value of aria-valuenow is not user-friendly ... the aria-valuetext property is set to a string"; a visible label
+- if the aria-valuenow value is not user-friendly, the aria-valuetext property is set to a readable string (paraphrase); a visible label
   is referenced by `aria-labeledby`.
 - Touch assistive technology "may not yet generate the necessary output"; test on touch devices before production.
 
