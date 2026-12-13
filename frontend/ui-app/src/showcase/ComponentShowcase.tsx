@@ -74,7 +74,11 @@ export function ComponentCard({ name }: { name: ShowcaseComponent }) {
       </h3>
       <div className="flex flex-wrap items-start gap-4">
         {(Object.keys(STATES) as StateName[]).map((state) => (
-          <div key={state} data-showcase-state={state} className="min-w-0 max-w-full space-y-1">
+          <div
+            key={state}
+            data-showcase-state={state}
+            className="min-w-0 max-w-full overflow-x-auto space-y-1"
+          >
             <p className="text-xs text-[var(--ds-muted)]">{state}</p>
             <StateBoundary name={`${name} (${state})`}>
               {Shown ? <Shown {...base} {...STATES[state]} /> : null}
