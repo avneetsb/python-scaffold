@@ -53,7 +53,7 @@ python-scaffold/
 │   ├── openbao/                 # OpenBao config + init/unseal script
 │   ├── loki/                    # Loki config
 │   ├── grafana/
-│   │   └── provisioning/        # datasources + dashboards (IaC)
+│   │   └── provisioning/        # datasources + dashboards + alerting (IaC)
 │   └── docker/                  # shared base images / build args
 ├── scripts/                     # bootstrap, migration, and maintenance scripts
 ├── tests/                       # repo-level integration tests (cross-service)

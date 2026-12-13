@@ -1,0 +1,21 @@
+# Notification policies (scaffold-7xi.5.7, ADR-0018 option A).
+#
+# One route per alert name in infra/prometheus/rules.yml, so every evaluated
+# rule has a visible delivery path. tests/test_alert_provisioning.py enforces
+# that the routes keep referencing every rule name: adding a rule to rules.yml
+# fails the test until its route lands here. The root receiver is the
+# scaffold-webhook contact point from contact-points.yaml.
+---
+apiVersion: 1
+policies:
+  - orgId: 1
+    receiver: scaffold-webhook
+    group_by:
+      - alertname
+    routes:
+      - matcher: alertname = DeadLetterDepthHigh
+        receiver: scaffold-webhook
+      - matcher: alertname = ServiceP95OverBudget
+        receiver: scaffold-webhook
+      - matcher: alertname = Http5xxRateHigh
+        receiver: scaffold-webhook
