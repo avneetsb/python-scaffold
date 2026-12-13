@@ -10,7 +10,8 @@ Time zone data (this pass; learned, not used):
 - IANA tz database, https://data.iana.org/time-zones/tzdb-2025a/tz-link.html: the database "is updated periodically to reflect
   changes made by political bodies to time zone boundaries and daylight saving rules."
 - Alex Rel, https://alexrel.com/snippets/javascript-dates-and-timezones: "Intl.DateTimeFormat accepts a timeZone option and does the
-  whole job, including the historical rules" and daylight-saving rules are political rather than physical, so any hardcoded offset will eventually expire (paraphrase)
+  whole job, including the historical rules" and daylight-saving rules are political rather than physical, so any hardcoded offset will
+  eventually expire (paraphrase)
 - MDN resolvedOptions, https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/resolvedOptions:
   "The default is the runtime's default time zone."
 
