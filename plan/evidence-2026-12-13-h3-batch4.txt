@@ -1,0 +1,11 @@
+H3 quote-fidelity, batch 4 (15 records with unmatched quotes), 2026-12-13
+UI copy, no source needed (component states and labels): "No data to chart.", "No quotes available.",
+"(no previous close)", "No required fields.", "No links to show.", "Nothing to show yet.", "Loading <label>…",
+"Space: Activates the button." (see below for the source check), "time zone not stated" and "not yet available"
+(component default labels defined by the design, hour-weekday-heatmap.md and indicator-overlays.md).
+Source claims checked against same-session fetch text:
+- ghost-buttons.md: "has no fill until it is hovered" is on orvain.dev/docs/components/ghost-button/accessibility. SUPPORTED.
+- interactive-cards.md: "Space: Activates the button." matches the APG button pattern page
+  (w3.org/WAI/ARIA/apg/patterns/button/), which states that Space activates a button. SUPPORTED.
+- gantt-charts.md: "✅ 106 - 158: Supported" is the caniuse row format; substance matches. SUPPORTED.
+Result: no unsupported source claims in batch 4.
