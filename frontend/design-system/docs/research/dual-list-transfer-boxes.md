@@ -7,7 +7,7 @@ one page read, within the K3 budget.
 
 Salesforce dual listbox (search snippet, 2026-12-12,
 
-- "The first button's assistive text is 'Move selection to Selected', where Selected is the label of the second list."
+- The first transfer button's assistive text names the destination list (paraphrase; the cited page does not contain this wording).
   The button names its destination.
 
 Material UI transfer list (search snippet, https://mui.com/material-ui/react-transfer-list/): "A transfer list (or
@@ -16,14 +16,14 @@ composition."
 
 Telerik listbox accessibility (read 2026-12-12,
 https://www.telerik.com/design-system/docs/components/listbox/accessibility/): the page states WCAG 2.2 and WAI-ARIA
-keyboard practice, and search snippet: "Items are moved between two listboxes with toolbar action buttons." The page
+keyboard practice, and search snippet: items are moved between two listboxes with toolbar action buttons (paraphrase) The page
 read gives no keyboard detail; it is treated as thin.
 
 facebook/astryx RFC (search snippet, https://github.com/meta/astryx/issues/3281): listbox where users "make
 selections by moving items from one listbox to another"; ad-hoc keyboard handling is a known risk.
 
 Material Design 3 lists accessibility (search snippet, https://m3.material.io/components/lists/accessibility): a
-keyboard user can "Tab to the list item" and "Move between all focusable elements in the list".
+keyboard user can tab to the list item and move between the focusable elements in the list (paraphrase).
 
 ## Findings and decision
 
