@@ -8,7 +8,7 @@ within the K3 budget.
 Affix and quantity (learned, not used):
 
 - USWDS input prefix and suffix, https://designsystem.digital.gov/components/input-prefix-suffix/: prefixes and suffixes
-  fit "commonly understood symbols" such as "%"; "Input cannot include units" when the affix carries the unit.
+  fit commonly understood symbols (paraphrase) such as "%"; "Input cannot include units" when the affix carries the unit.
 - Open Water number field, https://design.flouvia.com/guidelines/number-field: "A percentage: a discount, a commission"
   uses a percentage number field; "A slider, if the exact value matters" is the wrong choice.
 - Aceve numeric input, https://aceve.design/numeric-input: "A value that's only made of digits, like a code or a phone
@@ -30,7 +30,7 @@ Text versus number (learned, not used):
 Slider versus exact entry (learned, not used):
 
 - accessibility.build slider, https://accessibility.build/guides/accessible-slider: a slider suits "a percentage" when
-  the range matters; "one that people need to enter exactly" needs "a text input".
+  the range matters; one that people need to enter exactly (paraphrase) needs "a text input".
 - Home Assistant slider, https://contributors.home-assistant.io/design/components/slider/: sliders are not for values
   "that people need to enter exactly".
 - NN/G slider rules, https://www.nngroup.com/articles/gui-slider-controls/: sliders work "when the specific value does

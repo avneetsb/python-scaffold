@@ -19,7 +19,7 @@ Labels and read-only (learned, not used):
 
 - TheUI rating, https://www.theui.dev/docs/rating: an editable rating is "a group of radio buttons"; each star carries
   text "3 of 5"; the group is named by `ariaLabel`; a read-only rating is "a single image with its score in the label,
-  so it is read at once instead of star by star"; "The score is never color alone".
+  so it is read at once instead of star by star"; the score is never conveyed by colour alone (paraphrase).
 - UI SDK rating, https://ui-sdk.dev/docs/react/components/rating: half stars with `step={0.5}`, each half a radio named
   "2.5 stars"; touch has no hover preview.
 - Compound star rating,

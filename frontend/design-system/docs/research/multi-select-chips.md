@@ -8,8 +8,8 @@ within the K3 budget.
 Keyboard and roles (learned, not used):
 
 - Material Design 3 chips accessibility, https://m3.material.io/components/chips/accessibility: "Space or Enter
-  activates, selects, or deselects the focused chip"; "Backspace or Delete removes currently focused" input chips; chips
-  "should use a Button role".
+  activates, selects, or deselects the focused chip"; Backspace or Delete removes the currently focused chip (paraphrase) input chips; chips
+  should use a button role (paraphrase).
 - APA chip pattern, https://www.apa-a11y.com/en/patterns/chip: "Interactive chips must be buttons"; the remove button is
   labeled, "aria-label="Remove ..."; "When multiple chips are grouped together, use role="group" or role="listbox" with
   an aria-label".
@@ -27,7 +27,7 @@ Toggle and remove (learned, not used):
 Choice of control (learned, not used):
 
 - Material Design 3 chips guidelines, https://m3.material.io/components/chips/guidelines: "To filter results, use a
-  filter chip"; chips "can be a good alternative to toggle buttons or checkboxes".
+  filter chip"; chips can be a good alternative to toggle buttons or checkboxes (paraphrase).
 
 ## Findings and decision
 

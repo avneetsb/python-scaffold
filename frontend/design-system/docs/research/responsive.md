@@ -22,7 +22,7 @@ Breakpoints (Material 3, Android):
 
 - Breakpoints, https://m3.material.io/foundations/layout/breakpoints/overview: "Breakpoints are opinionated window sizes
   where a layout changes to match available space, device conventions, and ergonomics (previously window size classes)."
-  and "When moving across breakpoints, decide which elements to reveal, divide, resize, reposition, or swap".
+  and when moving across breakpoints, decide which elements to reveal, divide, resize or reposition (paraphrase).
 - Scaffold panes, https://m3.material.io/foundations/layout/scaffold/panes: the table gives Compact (1 pane), Medium (1
   or 2), Expanded (2), Large (2), Extra-large (2 or 3).
 - Window size classes, https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes: "Window size
