@@ -40,9 +40,9 @@
     "statements": 63
   },
   "scaffold_logging": {
-    "missing": 9,
-    "percent": 87.32,
-    "statements": 71
+    "missing": 0,
+    "percent": 100.0,
+    "statements": 98
   },
   "scaffold_queue": {
     "missing": 15,
