@@ -36,6 +36,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0016 | Design-system uplift: architecture, owner decisions D1 and D7, and supersession of scaffold-85f.7 scope | Proposed           |
 | 0017 | API conventions: problem details, cursor pagination, idempotency keys                                   | Proposed           |
 | 0018 | Alert delivery path                                                                                     | Proposed           |
+| 0019 | Ship no services: harvest reusable code into libs and the generator                                     | Proposed           |
 
 ## ADR-0001 — License: MIT
 
@@ -660,3 +661,28 @@ Grafana, `rules-test` validates the provisioned Grafana rules rather than `rules
 The contact point's secret (webhook URL or email) is owner-supplied and comes from OpenBao or env per ADR-0009; the live
 notification step stays OPEN until that secret exists (human gate H-alert). If the owner chooses (B), `o_deliver` changes
 scope and a superseding ADR is required.
+
+## ADR-0019 — Ship no services: harvest reusable code into libs and the generator
+
+- **Status:** Proposed
+- **Date:** 2026-12-13
+- **Deciders:** owner
+
+**Context:** The owner asked for a scaffold that ships no service: it should make creating services fast and
+best-practice, not provide sample applications. Four sample services hold 1956 Python source lines
+(`example-service` 681, `ml-service` 407, `workflow-service` 800, `link-summarizer` 68). `workflow-service` hosts the
+agent runtime (run store, runs router, NATS bus, worker, metrics, fake mode), and `ml-service` is the only consumer of
+the MLflow container. About 60 files outside `services/` reference the samples. Reusable code must move into `libs/` or
+the generator before any sample is deleted, or the scaffold loses working code.
+
+**Decision:** Three defaults, each recorded for owner review before the harvest starts. (1) Harvest the agent runtime into
+`libs/scaffold-agent` behind an `agent` generator feature; the workflow-service host is removed. (2) Remove `ml-service` and
+the MLflow container, with a re-add trigger: a generator feature when a real ML service is needed. (3) Keep `ui-app` as the
+design-system showcase shell; the Items, Events, Models and Runs pages are deleted. Deletion of any sample is blocked until
+its reusable code is harvested and the template canary (`g_canary`) passes.
+
+**Consequences:** Generated services come only from `make new-service` and its features, so the gates apply from the first
+commit. The harvest beads in P8 move code and its tests; the samples' Prometheus job names and dashboards change with
+them, and the agent metric names stay unchanged so `DeadLetterDepthHigh` keeps working. MLflow leaves the compose file,
+so any future ML work starts from a generator feature, not from a shared container. Owner overrides of the three defaults
+are recorded as a superseding ADR before P8 begins.
