@@ -61,7 +61,7 @@ describe("systemPrefersDark", () => {
 describe("parseHex", () => {
   it("parses six-digit and three-digit hex", () => {
     expect(parseHex(COLOR_BRAND_600)).toEqual([0x4f, 0x46, 0xe5]);
-    expect(parseHex("#fff")).toEqual([255, 255, 255]);
+    expect(parseHex(COLOR_WHITE)).toEqual([255, 255, 255]);
   });
 
   it("rejects anything that is not hex", () => {

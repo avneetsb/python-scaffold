@@ -35,10 +35,12 @@ function median(values) {
 }
 
 /** Time `draw` over `runs` repetitions of an n-point series. Median is the gate value. */
-export function benchChart({ draw, ctx, n = 100000, runs = 5, color = "#000" }) {
+export function benchChart({ draw, ctx, n = 100000, runs = 5, color = "black" }) {
   if (typeof draw !== "function") throw new TypeError("benchChart: draw must be a function");
-  if (!Number.isInteger(n) || n < 1) throw new RangeError("benchChart: n must be a positive integer");
-  if (!Number.isInteger(runs) || runs < 1) throw new RangeError("benchChart: runs must be a positive integer");
+  if (!Number.isInteger(n) || n < 1)
+    throw new RangeError("benchChart: n must be a positive integer");
+  if (!Number.isInteger(runs) || runs < 1)
+    throw new RangeError("benchChart: runs must be a positive integer");
   const { points, xScale, yScale } = makeSeries(n);
   const times = [];
   let pixels = 0;
@@ -52,6 +54,7 @@ export function benchChart({ draw, ctx, n = 100000, runs = 5, color = "#000" }) 
 
 /** Pass when the median run is within the frame budget. */
 export function frameBudgetGate(result, budgetMs = DEFAULT_FRAME_BUDGET_MS) {
-  if (!result || typeof result.medianMs !== "number") throw new TypeError("frameBudgetGate: result.medianMs required");
+  if (!result || typeof result.medianMs !== "number")
+    throw new TypeError("frameBudgetGate: result.medianMs required");
   return { pass: result.medianMs <= budgetMs, medianMs: result.medianMs, budgetMs };
 }

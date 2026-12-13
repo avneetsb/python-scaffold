@@ -1,3 +1,4 @@
+import { COLOR_BLACK } from "../../tokens/colors";
 import { describe, expect, it } from "vitest";
 import { drawSeries, type SeriesContext } from "./chart-canvas";
 import type { LinearScale } from "./chart-geometry";
@@ -40,7 +41,7 @@ describe("drawSeries", () => {
 
   it("draws nothing for an empty series", () => {
     const ctx = recorder();
-    expect(drawSeries(ctx, [], xs, ys, "#000")).toBe(0);
+    expect(drawSeries(ctx, [], xs, ys, COLOR_BLACK)).toBe(0);
     expect(ctx.calls).toEqual([]);
   });
 });

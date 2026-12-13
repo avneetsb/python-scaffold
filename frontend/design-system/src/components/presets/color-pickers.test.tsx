@@ -1,3 +1,4 @@
+import { FIXTURE_HEX_SHORTHAND } from "../../tokens/colors";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { ColorPickers, parseHex } from "./color-pickers";
@@ -11,7 +12,7 @@ import {
 describe("ColorPickers (research color-pickers.md)", () => {
   it("normalises hex to lower-case #rrggbb and expands the shorthand form", () => {
     expect(parseHex(COLOR_PICKER_DEFAULT.toUpperCase())).toBe(COLOR_PICKER_DEFAULT);
-    expect(parseHex("#abc")).toBe(FIXTURE_HEX_EXPANDED);
+    expect(parseHex(FIXTURE_HEX_SHORTHAND)).toBe(FIXTURE_HEX_EXPANDED);
     expect(parseHex(`  ${FIXTURE_HEX_SAMPLE} `)).toBe(FIXTURE_HEX_SAMPLE);
     expect(parseHex("blue")).toBeNull();
     expect(parseHex("#12345")).toBeNull();

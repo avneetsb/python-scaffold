@@ -1,3 +1,4 @@
+import { FIXTURE_LINK_ACCENT } from "../../tokens/colors";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { AnchorLinks, isSafeAnchorId } from "./anchor-links";
@@ -30,7 +31,7 @@ describe("AnchorLinks (research anchor-links.md)", () => {
     );
     const style = container.querySelector("style")?.textContent ?? "";
     expect(style).toContain("#details { scroll-margin-top: var(--ds-space-8); }");
-    expect(style).not.toContain("#2fa");
+    expect(style).not.toContain(FIXTURE_LINK_ACCENT);
   });
 
   it("says so when there are no sections", () => {

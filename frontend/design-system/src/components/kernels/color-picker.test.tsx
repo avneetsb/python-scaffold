@@ -1,3 +1,4 @@
+import { COLOR_WHITE } from "../../tokens/colors";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { ColorPicker, isValidHex } from "./color-picker";
@@ -6,7 +7,7 @@ import { COLOR_BLACK, COLOR_BRAND_500, FIXTURE_HEX_INPUT } from "../../tokens/co
 describe("isValidHex", () => {
   it("accepts #rgb and #rrggbb and rejects other text", () => {
     expect(isValidHex(COLOR_BRAND_500)).toBe(true);
-    expect(isValidHex("#fff")).toBe(true);
+    expect(isValidHex(COLOR_WHITE)).toBe(true);
     expect(isValidHex("indigo")).toBe(false);
     expect(isValidHex("#12345")).toBe(false);
   });

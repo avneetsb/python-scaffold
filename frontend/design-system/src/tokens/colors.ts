@@ -19,3 +19,5 @@ export const FIXTURE_HEX_EXPANDED = "#aabbcc";
 export const FIXTURE_ORANGE = "#ff8800";
 export const FIXTURE_HEX_PICKER_INITIAL = "#112233";
 export const FIXTURE_RED = "#ff0000";
+export const FIXTURE_HEX_SHORTHAND = "#abc";
+export const FIXTURE_LINK_ACCENT = "#2fa";

@@ -1,3 +1,4 @@
+import { FIXTURE_HEX_SHORTHAND } from "../../tokens/colors";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -71,7 +72,7 @@ describe("CollapsibleSections depends on its input", () => {
 
 describe("ColorPickers depends on its input", () => {
   it("normalises valid hex and rejects invalid input", () => {
-    expect(parseHex("#ABC")).toBe(FIXTURE_HEX_EXPANDED);
+    expect(parseHex(FIXTURE_HEX_SHORTHAND.toUpperCase())).toBe(FIXTURE_HEX_EXPANDED);
     expect(parseHex(COLOR_PICKER_DEFAULT.toUpperCase())).toBe(COLOR_PICKER_DEFAULT);
     expect(parseHex("blue")).toBeNull();
   });

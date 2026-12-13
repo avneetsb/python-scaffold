@@ -1,3 +1,4 @@
+import { FIXTURE_HEX_SHORTHAND } from "../../tokens/colors";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -49,7 +50,7 @@ describe("CommandPalettes", () => {
 describe("parseHex", () => {
   it("accepts six-digit and shorthand hex, and rejects anything else", () => {
     expect(parseHex(FIXTURE_HEX_SAMPLE.toUpperCase())).toBe(FIXTURE_HEX_SAMPLE);
-    expect(parseHex("#abc")).toBe(FIXTURE_HEX_EXPANDED);
+    expect(parseHex(FIXTURE_HEX_SHORTHAND)).toBe(FIXTURE_HEX_EXPANDED);
     expect(parseHex("blue")).toBeNull();
     expect(parseHex("#12345")).toBeNull();
   });

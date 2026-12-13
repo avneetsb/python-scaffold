@@ -1,3 +1,4 @@
+import { FIXTURE_HEX_SHORTHAND } from "../../tokens/colors";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { ColorPickers } from "../presets/color-pickers";
@@ -17,7 +18,7 @@ export const Default: Story = {
 };
 
 export const Shorthand: Story = {
-  args: { label: "Brand colour", initial: "#abc" },
+  args: { label: "Brand colour", initial: FIXTURE_HEX_SHORTHAND },
 };
 
 export const Light: Story = {
