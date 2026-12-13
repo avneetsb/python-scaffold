@@ -11,9 +11,8 @@ from __future__ import annotations
 import time
 
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
-from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
-from starlette.requests import Request
 from starlette.responses import Response
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 METRICS_PATH = "/metrics"
 
@@ -30,18 +29,34 @@ REQUEST_LATENCY = Histogram(
 )
 
 
-class MetricsMiddleware(BaseHTTPMiddleware):
-    """Record count + latency for every non-scrape request."""
+class MetricsMiddleware:
+    """Record count + latency for every non-scrape request (pure ASGI, no BaseHTTPMiddleware).
 
-    async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
+    BaseHTTPMiddleware costs about 165 us per request (docs/perf/middleware-bench.md); this
+    wrapper passes the messages through and reads the status from ``http.response.start``.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["path"] == METRICS_PATH:
+            await self.app(scope, receive, send)
+            return
         started = time.perf_counter()
-        response = await call_next(request)
-        if request.url.path == METRICS_PATH:
-            return response
-        route = getattr(request.scope.get("route"), "path", None) or "unmatched"
-        REQUEST_COUNT.labels(request.method, str(route), str(response.status_code)).inc()
-        REQUEST_LATENCY.labels(request.method, str(route)).observe(time.perf_counter() - started)
-        return response
+        status_code = 500
+
+        async def send_with_status(message: Message) -> None:
+            nonlocal status_code
+            if message["type"] == "http.response.start":
+                status_code = message["status"]
+            await send(message)
+
+        await self.app(scope, receive, send_with_status)
+        route = getattr(scope.get("route"), "path", None) or "unmatched"
+        method = scope["method"]
+        REQUEST_COUNT.labels(method, str(route), str(status_code)).inc()
+        REQUEST_LATENCY.labels(method, str(route)).observe(time.perf_counter() - started)
 
 
 def metrics_response() -> Response:

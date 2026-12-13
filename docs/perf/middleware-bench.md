@@ -49,3 +49,22 @@ No bead under `scaffold-7xi.2` tracks this rewrite yet, so one must be filed bef
 - One route and a small JSON body. Streaming responses were not measured; `BaseHTTPMiddleware` has
   known costs there too, which this spike did not quantify.
 - Not run under load. Concurrency effects are untested.
+
+## After conversion (scaffold-7xi.2.18)
+
+`MetricsMiddleware` is now pure ASGI. Same method as above, with the real class on a FastAPI
+route (`MetricsMiddleware` added vs no middleware), three interleaved repetitions:
+
+| Variant | Rep | Median (us) | p95 (us) |
+| ------- | --: | ----------: | -------: |
+| none    |   0 |       116.4 |    163.7 |
+| metrics |   0 |       121.0 |    160.4 |
+| none    |   1 |       115.0 |    136.5 |
+| metrics |   1 |       120.3 |    158.4 |
+| none    |   2 |       114.9 |    133.1 |
+| metrics |   2 |       120.3 |    147.2 |
+
+The converted middleware adds about 5 us median per request, against about 165 us for the
+`BaseHTTPMiddleware` version measured above. The p95 values overlap across repetitions.
+`CorrelationMiddleware` was already pure ASGI. The `@app.middleware("http")` security-headers hook in
+`app.py` is still a `BaseHTTPMiddleware`-style hook and is not converted by this bead.
