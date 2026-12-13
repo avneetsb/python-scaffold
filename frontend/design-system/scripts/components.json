@@ -970,5 +970,29 @@
   {
     "id": "scaffold-xjx.5.258",
     "name": "Historical replay scrubber"
+  },
+  {
+    "id": "scaffold-xjx.5.259",
+    "name": "Rebased instrument comparison"
+  },
+  {
+    "id": "scaffold-xjx.5.260",
+    "name": "Point-in-time as-of picker"
+  },
+  {
+    "id": "scaffold-xjx.5.261",
+    "name": "Snapshot diff table"
+  },
+  {
+    "id": "scaffold-xjx.5.262",
+    "name": "Metric sparkline grid"
+  },
+  {
+    "id": "scaffold-xjx.5.263",
+    "name": "Correlation matrix"
+  },
+  {
+    "id": "scaffold-xjx.5.264",
+    "name": "Spread chart"
   }
 ]
