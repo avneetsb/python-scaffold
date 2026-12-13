@@ -13,7 +13,47 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { title: "Billing address", children: "12 Harbour Street, Port Town", defaultOpen: false },
 };
 
-export const Empty: Story = {};
+export const Open: Story = {
+  args: { title: "Billing address", children: "12 Harbour Street, Port Town", defaultOpen: true },
+};
+
+export const Empty: Story = {
+  args: { title: "Notes", children: null, defaultOpen: true },
+};
+
+export const Loading: Story = {
+  args: { title: "Notes", defaultOpen: true, loading: true },
+};
+
+export const Failed: Story = {
+  args: { title: "Notes", defaultOpen: true, error: "Notes could not be loaded." },
+};
+
+export const Disabled: Story = {
+  args: { title: "Archived records", children: "Read only", disabled: true },
+};
+
+export const Light: Story = {
+  args: { title: "Billing address", children: "12 Harbour Street, Port Town", defaultOpen: true },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { title: "Billing address", children: "12 Harbour Street, Port Town", defaultOpen: true },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
