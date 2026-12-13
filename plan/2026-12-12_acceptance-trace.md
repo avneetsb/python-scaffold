@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Acceptance trace: design-system uplift and financial modules (scaffold-rx1.7.1)
 
 Status: **open**. This trace records each requirement's status against closed beads and quoted gate output. It is not a completion claim. Rows marked Open point to follow-up beads under `scaffold-rx1.7`.

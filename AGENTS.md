@@ -79,9 +79,11 @@ This file is the agent configuration for **pi**, **codex**, and **antigravity**
 
 ### Design-system catalog
 
-The catalog is no longer frozen (ADR-0014; current state in ADR-0015). The manifest counts 283 exported
-component names (4 components, 25 kernels, 2 catalog, 252 presets, from `scripts/gen_showcase_manifest.py`
-`classify()`) with 0 placeholders. The nine ADR-0015 tranche-7 components were removed (scaffold-rx1.3.1).
+The catalog is no longer frozen (ADR-0014; current state in ADR-0015). The
+manifest counts 283 exported component names (4 components, 25 kernels, 2
+catalog, 252 presets, from `scripts/gen_showcase_manifest.py` `classify()`) with
+0 placeholders. The nine ADR-0015 tranche-7 components were removed (scaffold-
+rx1.3.1).
 
 - Hand-written implementations: `frontend/design-system/src/components/presets/` (plus `kernels/` and
   `primitives.tsx`). The 12 primitives and kernels named in `primitives-kernels-behaviour.test.tsx` have input-to-output tests; the other presets have input-dependence tests in `presets/*.test.tsx`.
