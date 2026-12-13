@@ -44,6 +44,18 @@ class RedisCache:
         else:
             await self._client.set(key, payload, px=max(1, int(ttl * 1000)))
 
+    async def set_json_if_absent(self, key: str, value: Any, *, ttl: float) -> bool:
+        """Store ``value`` as JSON with a TTL only when ``key`` is absent (Redis SET NX).
+
+        Returns True when the value was stored, False when the key already existed.
+        """
+        payload = json.dumps(value)
+        if ttl >= 1:
+            stored = await self._client.set(key, payload, nx=True, ex=int(ttl))
+        else:
+            stored = await self._client.set(key, payload, nx=True, px=max(1, int(ttl * 1000)))
+        return bool(stored)
+
     async def delete(self, *keys: str) -> int:
         return await self._client.delete(*keys)
 
