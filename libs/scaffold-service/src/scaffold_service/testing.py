@@ -11,8 +11,31 @@ from __future__ import annotations
 import asyncio
 import time
 from collections.abc import Awaitable, Callable
+from typing import Any
 
-__all__ = ["assert_loop_not_blocked"]
+__all__ = ["FakeCache", "assert_loop_not_blocked"]
+
+
+class FakeCache:
+    """Duck-typed in-memory stand-in for the platform cache (same async surface as RedisCache)."""
+
+    def __init__(self) -> None:
+        self.store: dict[str, Any] = {}
+
+    async def get_json(self, key: str) -> Any:
+        return self.store.get(key)
+
+    async def set_json(self, key: str, value: Any, *, ttl: float | None = None) -> None:
+        self.store[key] = value
+
+    async def delete(self, *keys: str) -> int:
+        return sum(1 for k in keys if self.store.pop(k, None) is not None)
+
+    async def ping(self) -> bool:
+        return True
+
+    async def aclose(self) -> None:
+        self.store.clear()
 
 
 async def assert_loop_not_blocked[T](
