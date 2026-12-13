@@ -35,6 +35,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0014 | Design-system catalog: implement the components; supersedes 0012                                        | Accepted           |
 | 0016 | Design-system uplift: architecture, owner decisions D1 and D7, and supersession of scaffold-85f.7 scope | Proposed           |
 | 0017 | API conventions: problem details, cursor pagination, idempotency keys                                   | Proposed           |
+| 0018 | Alert delivery path                                                                                     | Proposed           |
 
 ## ADR-0001 — License: MIT
 
@@ -634,3 +635,28 @@ the problem schema, replacing FastAPI's `HTTPValidationError` in the OpenAPI out
 superseded by the canary check). The UI must parse problem details (`ui_err`). Options rejected: keeping ad hoc bodies
 (every service diverges); offset pagination (unstable under inserts and costly on large tables); idempotency in the
 database rather than the cache (adds a write to every retry path with no benefit here).
+
+## ADR-0018 — Alert delivery path
+
+- **Status:** Proposed
+- **Date:** 2026-12-13
+- **Deciders:** owner
+
+**Context:** `infra/prometheus/prometheus.yml` declares `rule_files` but no `alerting:` block, so the three rules in
+`infra/prometheus/rules.yml` (`DeadLetterDepthHigh`, `ServiceP95OverBudget`, `Http5xxRateHigh`) are evaluated and notify
+nobody. The scaffold has no alert delivery path, and plan rule 1 forbids a new infrastructure component without an owner
+decision. The stack already runs Grafana (`infra/grafana/provisioning/`), which provisions datasources and dashboards from
+files.
+
+**Decision:** Options compared: (A) Grafana provisioned alerting: contact points and notification policies provisioned from
+files under `infra/grafana/provisioning/alerting`, evaluated by the existing Grafana instance, with no new component.
+(B) Alertmanager as a new compose service: standard for Prometheus, but a new infrastructure component under plan rule 1.
+(C) Status quo: alerts evaluate and notify nobody. Recommended: (A). It keeps the one-component-per-function rule and lets
+the rules tests (`o_rules_test`) validate the provisioned rules. Option (B) is recorded as the owner's choice; this ADR
+does not build it. Which rules move to Grafana is decided when `o_deliver` is implemented.
+
+**Consequences:** Option (A) keeps the stack unchanged in components. Rules have one evaluation home: if they move to
+Grafana, `rules-test` validates the provisioned Grafana rules rather than `rules.yml`, so no rule is evaluated twice.
+The contact point's secret (webhook URL or email) is owner-supplied and comes from OpenBao or env per ADR-0009; the live
+notification step stays OPEN until that secret exists (human gate H-alert). If the owner chooses (B), `o_deliver` changes
+scope and a superseding ADR is required.
