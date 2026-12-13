@@ -238,3 +238,8 @@ export * from "./volume-pane";
 export * from "./rsi-pane";
 export * from "./macd-pane";
 export * from "./chart-toolbar";
+export * from "./backtest-run-summary";
+export * from "./strategy-vs-benchmark-equity";
+export * from "./historical-replay-scrubber";
+export * from "./parameter-sweep-heatmap";
+export * from "./walk-forward-results-table";
