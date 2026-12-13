@@ -1,0 +1,10 @@
+H3 quote-fidelity, batch 5 (15 records with unmatched quotes), 2026-12-13
+UI copy, no source needed: "No line items to invoice.", "No journal entries for this trade.", "No columns on this board.",
+"No details recorded.", "No data to chart.", "No destinations.", "A filter that matches nothing says", "When the filter hides
+everything it says".
+caniuse rows "✅ 106 - 158: Supported" and "✅ 16.0 - 27.1: Supported" (lightboxes, modals, kanban-boards): substance matches
+caniuse.com (space-before-colon format). SUPPORTED.
+multi-select-dropdowns.md: "from a list of 7 to 15 items" and "If more than 15 options ... consider adding a filtering function"
+were not on the cited pages (the Helsinki select page is client-rendered, one character of text). Both replaced by a paraphrase
+with no quotation marks, and the page is named as not readable. FIXED.
+Result: one unverifiable quotation paraphrased; no other unsupported claims in batch 5.

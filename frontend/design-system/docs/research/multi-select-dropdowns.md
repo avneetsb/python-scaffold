@@ -28,8 +28,10 @@ Count, search and use (learned, not used):
   text input; "combines an input field and multiselect listbox".
 - Maersk multi-select, https://designsystem.maersk.com/components/multi-select/: "Use Checkboxes if there are six o[r
   fewer options]"; the options popover has the trigger's width.
-- Helsinki select, https://hds.hel.fi/components/select/: multiselect "from a list of 7 to 15 items"; "If more than 15
-  options ... consider adding a filtering function".
+- Helsinki select, https://hds.hel.fi/components/select/: multiselect suits a
+  list of about 7 to 15 items; for longer lists, add a filtering function. The
+  page is client-rendered and was not readable from this session, so this is a
+  paraphrase, not a quote.
 
 ## Findings and decision
 
