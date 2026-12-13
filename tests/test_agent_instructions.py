@@ -45,3 +45,9 @@ def test_agent_instructions_agents_md_owns_each_shared_block_once() -> None:
     owned = ("### Architecture", "### Conventions", "BEGIN BEADS INTEGRATION", "gitnexus:start")
     for marker in owned:
         assert text.count(marker) == 1, f"AGENTS.md must contain '{marker}' exactly once"
+
+
+def test_agent_instructions_claude_import() -> None:
+    """CLAUDE.md imports AGENTS.md on its own line so Claude Code loads the canonical rules."""
+    lines = _text(ROOT / "CLAUDE.md").splitlines()
+    assert "@AGENTS.md" in lines, "CLAUDE.md must import AGENTS.md with an @AGENTS.md line"
