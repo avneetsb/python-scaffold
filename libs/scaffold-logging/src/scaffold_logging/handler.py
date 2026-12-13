@@ -45,10 +45,39 @@ class LokiHandler(logging.Handler):
         self._owns_client = client is None and send is None
         self._task: asyncio.Task[None] | None = None
         self._running = False
+        # Set by start(). asyncio.Queue is not thread-safe, so emit() from another thread must hop
+        # onto this loop instead of touching the queue directly.
+        self._loop: asyncio.AbstractEventLoop | None = None
         self.dropped = 0
 
     def emit(self, record: logging.LogRecord) -> None:
-        """Enqueue without blocking; drop-and-count when the queue is full."""
+        """Enqueue without blocking; drop-and-count when the queue is full or not running.
+
+        Safe from any thread: on the handler's own loop the record is queued directly; from any
+        other thread it is handed to that loop with call_soon_threadsafe.
+        """
+        loop = self._loop
+        if loop is None:
+            # Before start(): buffer on the queue; start() drains it on its loop.
+            self._enqueue(record)
+            return
+        if loop.is_closed():
+            self.dropped += 1
+            return
+        try:
+            running = asyncio.get_running_loop()
+        except RuntimeError:
+            running = None
+        if running is loop:
+            self._enqueue(record)
+        else:
+            try:
+                loop.call_soon_threadsafe(self._enqueue, record)
+            except RuntimeError:  # loop closed between the check and the call
+                self.dropped += 1
+
+    def _enqueue(self, record: logging.LogRecord) -> None:
+        """Runs on the handler's loop only."""
         try:
             self._queue.put_nowait(record)
         except asyncio.QueueFull:
@@ -94,6 +123,7 @@ class LokiHandler(logging.Handler):
     def start(self) -> None:
         """Start the background shipping task (requires a running event loop)."""
         if self._task is None or self._task.done():
+            self._loop = asyncio.get_running_loop()
             self._running = True
             self._task = asyncio.create_task(self._run())
 
