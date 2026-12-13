@@ -6,7 +6,7 @@ description: Turn a one-line product idea into an accepted spec in docs/specs, a
 # Intake: idea to clarified spec
 
 Use when someone brings a one-line idea that should become work. The output is one file,
-`docs/specs/<slug>.md`, written from the [spec template](../../docs/templates/SPEC_TEMPLATE.md).
+`docs/specs/<slug>.md`, written from the [spec template](../../../docs/templates/SPEC_TEMPLATE.md).
 
 ## Steps
 

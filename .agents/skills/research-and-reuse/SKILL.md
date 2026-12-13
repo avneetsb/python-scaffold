@@ -14,8 +14,8 @@ Use this before creating a helper, module, or dependency. The goal is to reuse w
    `python3 scripts/gen_libs_index.py` if you changed a lib's public surface.
 2. **Code graph.** Search the repository for the concept or symbol before writing a new one. Use
    the code-intelligence tools the repo provides (`make` targets and their scripts are listed in
-   the [Definition of Done catalog](../../docs/guides/DEFINITION_OF_DONE.md)).
-3. **Documentation.** Check `docs/` (start at [docs/README.md](../../docs/README.md)) for the
+   the [Definition of Done catalog](../../../docs/guides/DEFINITION_OF_DONE.md)).
+3. **Documentation.** Check `docs/` (start at [docs/README.md](../../../docs/README.md)) for the
    decision, pattern, or runbook that already covers the work.
 4. **Only then** write new code, and say which of the above you checked and found empty.
 

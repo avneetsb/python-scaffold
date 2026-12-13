@@ -62,7 +62,7 @@ defect.
 
 ## Skills
 
-Skills are short, checked instructions in `skills/<name>/SKILL.md`. `scripts/check_skills.py`
+Skills are short, checked instructions in `.agents/skills/<name>/SKILL.md`. `scripts/check_skills.py`
 fails when a skill names a `make` target or `scripts/` path that does not exist, so a skill
 cannot send an agent to a command that is not there.
 

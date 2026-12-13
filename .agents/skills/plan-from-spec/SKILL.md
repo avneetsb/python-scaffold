@@ -5,7 +5,7 @@ description: Decompose an accepted spec into atomic beads whose Definition of Do
 
 # Plan from spec
 
-Use after a spec in [docs/specs](../../docs/specs/README.md) is accepted. Each acceptance
+Use after a spec in [docs/specs](../../../docs/specs/README.md) is accepted. Each acceptance
 scenario becomes one or more beads, and each bead's Definition of Done is a command that proves it.
 The spec comes first (see the [intake skill](../intake/SKILL.md)); this skill never plans from an
 unaccepted spec.
@@ -19,7 +19,7 @@ unaccepted spec.
 3. **Make beads atomic.** One bead proves one thing. A bead that needs two DoD commands is two beads.
 4. **Link the scenarios.** Each bead's description names the scenario it serves, and each scenario is
    covered by at least one bead. Check this before creating the tree.
-5. **Write the beads** from the [bead template](../../docs/templates/BEAD_TEMPLATE.md). Every
+5. **Write the beads** from the [bead template](../../../docs/templates/BEAD_TEMPLATE.md). Every
    acceptance scenario is run at the end with `make accept SPEC=<slug>`.
 
 ## DoD pattern table

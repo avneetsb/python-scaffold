@@ -1,7 +1,7 @@
 """Validate repo-owned skills: frontmatter, and that the commands they name are real.
 
-Each skill is ``skills/<name>/SKILL.md`` with frontmatter ``name`` (equal to the directory) and
-``description``. Every ``make <target>`` and every ``scripts/<path>`` it mentions must exist in
+Each skill is ``.agents/skills/<name>/SKILL.md`` with frontmatter ``name`` (equal to the directory)
+and ``description``. Every ``make <target>`` and every ``scripts/<path>`` it mentions must exist in
 the repo, so a skill cannot direct an agent to a command that is not there. Run with
 ``python3 scripts/check_skills.py``; exit status is non-zero on any problem.
 """
@@ -68,7 +68,7 @@ def check_all(skills_dir: Path, makefile_text: str, root: Path) -> list[str]:
 
 
 def main() -> int:
-    errors = check_all(ROOT / "skills", (ROOT / "Makefile").read_text(), ROOT)
+    errors = check_all(ROOT / ".agents" / "skills", (ROOT / "Makefile").read_text(), ROOT)
     for error in errors:
         print(f"FAIL {error}", file=sys.stderr)
     if errors:
