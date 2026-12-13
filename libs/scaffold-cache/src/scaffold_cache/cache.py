@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import random
+import weakref
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from redis.asyncio import ConnectionPool, Redis
@@ -15,6 +19,8 @@ class RedisCache:
     def __init__(self, client: Redis, config: PoolConfig) -> None:
         self._client = client
         self.config = config
+        # One lock per key while a load is in flight; weak values keep the map bounded.
+        self._locks: weakref.WeakValueDictionary[str, asyncio.Lock] = weakref.WeakValueDictionary()
 
     @classmethod
     def from_url(cls, url: str, config: PoolConfig, **pool_kwargs: Any) -> RedisCache:
@@ -55,6 +61,36 @@ class RedisCache:
         else:
             stored = await self._client.set(key, payload, nx=True, px=max(1, int(ttl * 1000)))
         return bool(stored)
+
+    async def get_or_load_json(
+        self,
+        key: str,
+        loader: Callable[[], Awaitable[Any]],
+        *,
+        ttl: float,
+        jitter: float = 0.0,
+    ) -> Any:
+        """Return the cached value, loading it once per key under concurrent misses.
+
+        ``jitter`` (seconds) adds a random extra expiry in ``[0, jitter)`` so entries written
+        together do not all expire together.
+        """
+        cached = await self.get_json(key)
+        if cached is not None:
+            return cached
+        lock = self._locks.get(key)
+        if lock is None:
+            lock = asyncio.Lock()
+            self._locks[key] = lock
+        async with lock:
+            # Double-check: another waiter may have loaded the value while this one waited.
+            cached = await self.get_json(key)
+            if cached is not None:
+                return cached
+            value = await loader()
+            effective_ttl = ttl + (random.SystemRandom().uniform(0, jitter) if jitter > 0 else 0.0)
+            await self.set_json(key, value, ttl=effective_ttl)
+            return value
 
     async def delete(self, *keys: str) -> int:
         return await self._client.delete(*keys)
