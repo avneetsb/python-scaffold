@@ -34,6 +34,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0013 | Live eval assertions: fact containment; exact match for cassettes                                       | Accepted           |
 | 0014 | Design-system catalog: implement the components; supersedes 0012                                        | Accepted           |
 | 0016 | Design-system uplift: architecture, owner decisions D1 and D7, and supersession of scaffold-85f.7 scope | Proposed           |
+| 0017 | API conventions: problem details, cursor pagination, idempotency keys                                   | Proposed           |
 
 ## ADR-0001 — License: MIT
 
@@ -605,3 +606,31 @@ catalog entries are removed, which lowers the manifest count from 231 to 222 and
 Financial modules are added as new catalog components. Each new component needs an entry in
 `scripts/components.json`. Owner acceptance of this record (Proposed to Accepted) is pending; the status
 changes only at owner review, per the ADR process.
+
+## ADR-0017 — API conventions: problem details, cursor pagination, idempotency keys
+
+- **Status:** Proposed
+- **Date:** 2026-12-13
+- **Deciders:** owner
+
+**Context:** Generated services need one API contract. Measured today (2026-12-13): errors are ad hoc
+`{"error","detail"}` bodies and every `ScaffoldError` maps to HTTP 500 (`libs/scaffold-service/src/scaffold_service/app.py`);
+list endpoints are unpaginated, and `GET /workflows/runs` replays events once per run (p95 3488.4 ms,
+`docs/PERFORMANCE.md`); a retried `POST` has no duplicate protection. Without a shared contract, each agent-built service
+invents its own, which is the redundancy the scaffold must prevent. RFC 9457 obsoletes RFC 7807 and defines
+`application/problem+json` (https://www.rfc-editor.org/info/rfc9457/).
+
+**Decision:** (1) Errors are `application/problem+json` (RFC 9457) with `type`, `title`, `status`, `detail`,
+`instance` and a `correlation_id` extension member. Each `ScaffoldError` subclass declares its own HTTP status
+(`ServiceUnavailableError` 503, others 500). (2) Every list endpoint uses opaque keyset cursors: `limit` defaults to 50
+and is bounded to 1..200, and `cursor` is base64url-encoded JSON, schema-validated; a tampered cursor returns a 400
+problem. (3) A `POST` that may be retried accepts an `Idempotency-Key` header. The first response is stored for the same
+key and body within the TTL; the same key with a different body returns a 422 problem. (4) Request validation errors use
+the problem schema, replacing FastAPI's `HTTPValidationError` in the OpenAPI output.
+
+**Consequences:** Positive: one contract for every generated service, enforced by the API-conventions gate over OpenAPI
+(`t_conv_gate`) and by the template (`t_template`). Cost: `scaffold-service` gains problem-details and pagination helpers,
+`scaffold-cache` gains `set_json_if_absent`, and the OpenAPI snapshots and typed clients regenerate (`f_snap` is
+superseded by the canary check). The UI must parse problem details (`ui_err`). Options rejected: keeping ad hoc bodies
+(every service diverges); offset pagination (unstable under inserts and costly on large tables); idempotency in the
+database rather than the cache (adds a write to every retry path with no benefit here).
