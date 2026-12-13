@@ -27,7 +27,7 @@ Native time and granularity (learned, not used):
 Choice of control (learned, not used):
 
 - USWDS time picker, https://designsystem.digital.gov/components/time-picker/: select menus are "the UI of last resort";
-  "Plain text input is more appropriate for ... exact time".
+  plain text input is more appropriate for entering an exact time (paraphrase).
 - Agriculture Design System, https://design-system.agriculture.gov.au/patterns/ask-users-for-dates-and-times: a time
   input is for "an exact and arbitrary time"; a time picker is "a composition of combobox" for "a predefined list of
   consistent time intervals".

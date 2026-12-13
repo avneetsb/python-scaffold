@@ -32,7 +32,7 @@ Pattern and semantics (learned, not used):
 Touch and state (learned, not used):
 
 - Material Design 3 switch accessibility, https://m3.material.io/components/switch/accessibility: the handle grows to
-  "indicate interactivity"; keyboard toggles it; users get feedback by input type.
+  indicate interactivity (paraphrase; the cited page was not readable); keyboard toggles it; users get feedback by input type.
 - md3.io switch accessibility, https://md3.io/components/switch/accessibility/: "Try two switches and one disabled
   switch. The value changes" when toggled.
 
