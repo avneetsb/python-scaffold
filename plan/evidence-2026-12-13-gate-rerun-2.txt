@@ -14,3 +14,5 @@ scaffold-rx1.7: closed 9, not closed 0 []
 scaffold-rx1: closed 360, not closed 0 []
 scaffold-9nf: closed 10, not closed 0 []
 ['scaffold-ogp', 'scaffold-g2h', 'scaffold-ogp.9.3.4', 'scaffold-ogp.11.1', 'scaffold-ogp.9.3', 'scaffold-ogp.9.1', 'scaffold-ogp.11', 'scaffold-6co', 'scaffold-34o', 'scaffold-sn7']
+docs-check (re-run after auditor rejection, 2026-12-13T15:31:05Z, HEAD 5e7ab98):
+RESULT: PASS
