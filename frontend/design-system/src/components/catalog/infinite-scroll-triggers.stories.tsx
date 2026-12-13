@@ -13,7 +13,41 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { scrollTop: 0, viewport: 400, total: 500, threshold: 100, hasMore: true },
 };
 
-export const Empty: Story = {};
+export const NearEnd: Story = {
+  args: { scrollTop: 450, viewport: 400, total: 500, threshold: 100, hasMore: true },
+};
+
+export const Empty: Story = {
+  args: { hasMore: false, total: 0 },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Failed: Story = {
+  args: { error: "Could not load more items." },
+};
+
+export const Light: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

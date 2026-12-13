@@ -1,51 +1,80 @@
-# Research: anchor links (in-page links to focusable targets, current location on the active link, nav landmark)
+# Research: anchor links (in-page links to sections, with the section in view marked and the target kept below a sticky header)
 
-Bead: scaffold-rx1.4.7.23 (catalog component Anchor Links). Retrieved 2026-12-12: one full page read (Deque University
-axe rule, skip-link target should exist and be focusable) and one browser search (five results, snippets only), within
-the K3 budget.
+Bead: scaffold-rx1.4.7.23 (catalog component Anchor links). Retrieved 2026-12-12: each page below was fetched in full with
+curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-Deque University axe rule, skip-link target (read in full, 2026-12-12,
-https://dequeuniversity.com/rules/axe/4.7/skip-link):
+MDN scroll-margin-top (https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top):
 
-- "Ensure that all skip links in the webpage have a focusable target that allows users to skip the navigation."
-- "Unfortunately, WebKit based browsers such as Safari and Chrome have a bug that prevents same-page links from
-  adequately working. Create a workaround for such browsers using Javascript."
-- "Use CSS to hide the link off screen until it receives keyboard focus ... Set display: none or visibility: invisible
-  make the link inaccessible to everyone."
+- "The scroll-margin-top property defines the top margin of the scroll snap area that is used for snapping this box to the snapport ."
 
-Search snippets (2026-12-12, not read in full):
+MDN scroll-padding (https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding):
 
-- Level Access skip links, https://www.levelaccess.com/blog/skip-links-how-to-add-style-and-test-them-for-wcag-2-4-1/:
-  "A skip link lets keyboard users jump past repeated navigation to your main content."
-- W3C Understanding 2.4.1 Bypass Blocks, https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html: a skip link may
-  be unnecessary where navigation is at the bottom of the page.
-- Chrome accessibility guidelines,
-  https://developer.chrome.com/docs/modern-web-guidance/guides/accessibility/accessibility: "Provide skip links prior to
-  repeated content like site headers with navigation or long/infinite lists."
+- "The scroll-padding CSS shorthand property sets scroll padding on all sides of an element at once."
+
+MDN a element (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a):
+
+- "The <a> HTML element (or anchor element), with its href attribute , creates a hyperlink to web pages, files, email addresses"
+
+MDN aria-current attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current):
+
+- "The aria-current attribute accepts a limited list of values including page , step , location , date , time , true , and false ."
+
+WCAG 2.2 Link Purpose (In Context) (https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html):
+
+- "The purpose of each link can be determined from the link text alone or from the link text together with its"
 
 ## Findings and decision
 
-1. An in-page link must point to a target that exists and is focusable (Deque).
-2. Same-page link targets need a script workaround in WebKit-based browsers (Deque); this is a cross-engine check for
-   scaffold-rx1.2.16.
-3. Links are visible or revealed on focus; they are never hidden with display none or visibility hidden (Deque).
-4. Skip links are for repeated content (Level Access, Chrome guidelines).
+1. Each link is an `a` element with `href="#id"`, so the browser moves to the section and the link is a link to assistive
+   technology.
+2. A section heading that sits under a fixed header is hidden by that header after the jump. The component sets
+   `scroll-margin-top` on each target section, so the target lands below the header. The property is the one the MDN
+   reference describes for the snap area offset.
+3. The section in view carries `aria-current="location"`, a value the MDN reference lists. The caller decides which section
+   is active.
+4. Only ids made of letters, digits, hyphens and underscores receive the offset rule, so an id from the caller cannot break
+   out of the style rule.
+5. With no links the component says "No sections on this page.". Each link is a block of at least 44 by 44 CSS pixels.
 
-## Conflict and choice
+## Keyboard contract
 
-- Hash links that rely on the browser to focus the target (simple) versus explicit focus management (Deque workaround):
-  the explicit focus is required for WebKit. Choice: the catalog keeps the hash link and records that a focus workaround
-  is needed; this is an open change.
+- Tab moves through the links in order. Enter follows the link and moves focus to the section (native link behaviour).
+
+## Responsive behaviour
+
+Root is an inline-size container named `anchorlinks`. Below md the links stack as a column; from md they sit in a row with
+wrapping, so a wide container shows the sections across one line.
+
+## Dark-theme token mapping
+
+Links use `--ds-text-muted`; the active link uses `--ds-text` with a brand-600 underline and a semibold weight. Brand and
+semantic hues stay constant across themes. Contrast per token pair in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). `scroll-margin-top` is a progressive
+enhancement: where it is not applied the target sits at the top of the viewport, as before. Chrome, Safari and Firefox were
+not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- Deque axe skip-link rule (read in full), Level Access, W3C Understanding 2.4.1, Chrome accessibility guidelines
-  (snippets).
+- NN/g table of contents (https://www.nngroup.com/articles/table-of-contents/): learned, not used.
+- Primer side navigation (https://primer.style/product/components/side-nav/): learned, not used.
+- GOV.UK Design System links (https://design-system.service.gov.uk/styles/links/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+A `nav` list of anchors with `scroll-margin-top` on the targets, instead of a scroll handler. The offset is declarative
+and needs no JavaScript, so the jump stays correct when the page is not scripted.
 
 ## Gaps (named, not closed)
 
-- The preset does not verify the target exists or move focus to it; both are open.
-- The aria-current "location" value is a catalog choice, not quoted from a fetched source.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- The offset is the space-8 token (4rem) for every safe section id; a page with a taller header overrides
+  `--ds-space-8` or adds its own scroll-margin rule.
+- Scroll-spy (choosing the active section from scroll position) is the caller's job.
+- Contrast of each token pair in dark theme is not measured in this record.

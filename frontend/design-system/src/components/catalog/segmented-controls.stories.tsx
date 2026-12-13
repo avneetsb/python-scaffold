@@ -13,7 +13,50 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: {
+    options: [
+      { value: "day", label: "Day" },
+      { value: "week", label: "Week" },
+      { value: "month", label: "Month" },
+    ],
+    defaultValue: "week",
+  },
 };
 
-export const Empty: Story = {};
+export const Disabled: Story = {
+  args: {
+    options: [
+      { value: "day", label: "Day" },
+      { value: "week", label: "Week" },
+    ],
+    disabled: true,
+  },
+};
+
+export const Empty: Story = {
+  args: { options: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Light: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -1,53 +1,76 @@
-# Research: infinite scroll triggers (announced loading and loaded states, reachable footer, explicit alternative, no side effects in render)
+# Research: infinite scroll triggers (a sentinel that asks for the next page as the reader nears the end)
 
-Bead: scaffold-rx1.4.7.17 (catalog component Infinite Scroll Triggers). Retrieved 2026-12-12: the accessibility.build
-pagination guide (section on infinite scroll and Load More), read in full earlier this session (2026-12-12,
-https://accessibility.build/guides/accessible-pagination). No new fetch was needed.
+Bead: scaffold-rx1.4.7.17 (catalog component Infinite scroll triggers). Retrieved 2026-12-12: each page below was fetched
+in full with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-accessibility.build, Accessible Pagination (read in full, 2026-12-12,
-https://accessibility.build/guides/accessible-pagination):
+NN/g infinite scrolling (https://www.nngroup.com/articles/infinite-scrolling-tips/):
 
-- "Infinite scroll ... carries the most accessibility risk of the three patterns. A screen reader user is not told that
-  new items appeared unless you announce it through a live region. A keyboard user can be unable to reach the footer at
-  all."
-- "If you adopt it anyway, announce the loading and loaded states politely, make sure a keyboard user can Tab past the
-  feed to whatever follows it, and provide an explicit alternative, whether that is a Load More button, a 'view all'
-  link, or classic pagination."
-- "The pattern that appends articles as you scroll has its own ARIA support in role="feed", but for most lists a Load
-  More button is simpler and kinder."
-- Load More: "announce the result through a live region ... move focus to the first new item ... The first new item
-  needs tabindex="-1" so it can receive programmatic focus."
-- "While the fetch is in flight, disable the button and change its text to 'Loading…' so it cannot be pressed twice and
-  so the state is announced."
-- "A polite live region ... must be present before the update, not created at the moment of the change, or the first
-  announcement is missed."
+- "Infinite scrolling minimizes interaction costs and increases user engagement, but it isn’t a good fit for every website."
+- "Infinite scrolling (without a Load More button) can make it impossible to access the footer of a website ."
+- "On some pages that use infinite scrolling without a Load More button, there can be an illusion of completeness"
+
+GOV.UK Design System pagination (https://design-system.service.gov.uk/components/pagination/):
+
+- "Avoid using the 'infinite scroll' technique to automatically load content when the user approaches the bottom of the page."
+
+WCAG 2.2 Status Messages (https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html):
+
+- "In content implemented using markup languages, status messages can be programmatically determined through role or properties"
+
+MDN aria-live attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live):
+
+- "The global aria-live attribute indicates that an element will be updated"
 
 ## Findings and decision
 
-1. A live region (polite) announces loading and loaded states, present before any update (accessibility.build).
-2. The footer and anything after the feed must stay reachable by keyboard (accessibility.build).
-3. An explicit alternative (Load More, view all, or classic pagination) is provided with infinite scroll
-   (accessibility.build).
-4. Loading is announced and the trigger cannot be pressed twice; focus moves to the first new item when Load More is
-   used (accessibility.build).
-5. The trigger decides whether more content loads; it does not run side effects during render (catalog rule, consistent
-   with the record above).
+1. The GOV.UK guidance is to avoid loading content automatically at the bottom of the page, because keyboard users cannot
+   reach the footer while it keeps loading. The NN/g article says the same about the footer.
+2. The component therefore loads the next page only when the reader is within a threshold of the end, and it reports the
+   request once; it does not keep loading past the end, and a caller can stop it with `hasMore`.
+3. The sentinel is a `role="status"` live region with `aria-live="polite"`. Loading, the end of the list and errors are
+   announced without moving focus, as WCAG status messages require.
+4. The reader keeps a way to the footer: the trigger never traps scroll, and the caller places the footer after the list.
+5. Empty (no items and nothing more) says "Nothing to show yet."; errors are announced with `role="alert"`.
 
-## Conflict and choice
+## Keyboard contract
 
-- Automatic loading on scroll (infinite scroll) versus a user-initiated Load More: the guide prefers Load More for most
-  lists. Choice: the trigger component stays a sentinel that reports when to load, and a Load More button is the
-  recommended path in the catalog.
+No keys are captured. Keyboard users reach the list by Tab and the footer after the list; loading is announced, not
+focused.
+
+## Responsive behaviour
+
+Root is an inline-size container named `infinitescroll`. The status line has a 44px minimum block size at every width; from md
+its text uses the md text size and is centred. The threshold is a logical pixel distance and does not depend on the container width.
+
+## Dark-theme token mapping
+
+The status text uses `--ds-text-muted` and the error text uses the danger-600 hue, which is constant across themes. The
+surface is inherited. Contrast per token pair in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). IntersectionObserver is the usual way to
+detect the sentinel; caniuse lists "✅ 58 - 64 : Supported" for Chrome. This component uses the scroll position passed in
+as props, so it does not depend on IntersectionObserver. Chrome, Safari and Firefox were not run in a browser here.
 
 ## Comparable systems surveyed
 
-- accessibility.build (read in full); no other sources were searched for this child.
+- GOV.UK Design System pagination (https://design-system.service.gov.uk/components/pagination/): learned, not used.
+- Carbon Design System pagination (https://carbondesignsystem.com/components/pagination/usage/): learned, not used.
+- Primer pagination (https://primer.style/product/components/pagination/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+Position comes from props, not from a DOM observer. The decision logic is a pure function that is tested without a
+browser, and the caller decides how scroll position is measured. This keeps the component free of runtime dependencies.
 
 ## Gaps (named, not closed)
 
-- The `onLoad` call happens during render in the current preset; the fix (move the call into an effect or event) is a
-  preset change, not made here.
-- role="feed" is not used by the catalog; the guide notes it as an option only.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- The component does not measure scroll itself; a caller passes scroll position, viewport and total height.
+- A "stop" control that switches to a Load More button after N pages is not implemented; see the load more record.
+- Contrast of each token pair in dark theme is not measured in this record.

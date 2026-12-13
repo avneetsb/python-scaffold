@@ -1,48 +1,80 @@
-# Research: inline text links (link purpose from text and context, new-tab warning, safe external attributes)
+# Research: inline text links (a link inside a sentence, with external links marked as opening in a new tab)
 
-Bead: scaffold-rx1.4.7.22 (catalog component Inline Text Links). Retrieved 2026-12-12: one full page read (W3C WCAG 2.2
-Understanding 2.4.4 Link Purpose) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.22 (catalog component Inline text links). Retrieved 2026-12-12: each page below was fetched in full
+with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-W3C WCAG 2.2 Understanding 2.4.4 Link Purpose (In Context) (read in full, 2026-12-12,
-https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html):
+MDN a element (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a):
 
-- "The purpose of each link can be determined from the link text alone or from the link text together with its
-  programmatically determined link context."
-- "Whenever possible, provide link text that identifies the purpose of the link without needing additional context."
-- "This context will be most usable if it precedes the link."
-- "It is useful for users that links with the same destination have a consistent text."
-- "Conversely, it helps for links with different purposes and destinations to have link text that is different."
+- "The <a> HTML element (or anchor element), with its href attribute , creates a hyperlink to web pages, files, email addresses"
 
-Search snippets (2026-12-12, not read in full):
+Carbon Design System link (https://carbondesignsystem.com/components/link/usage/):
 
-- Calling All Minds 2.4.4, https://callingallminds.com/resources/wcag/2.4.4-link-purpose-in-context: "Links that open in
-  a new tab should warn users, either through the link text or an icon with accessible text."
-- Brickfield on opening links in a new window,
-  https://brickfield.ie/2026/03/13/opening-links-in-a-new-window-accessibility-guidance/: the GDS guidance "If a link
-  opens in a new tab, include the words 'opens in new tab' as part of the link text."
-- Deque links checklist, https://dequeuniversity.com/checklists/web/links: "A link that opens in a new window or tab
-  SHOULD indicate that it opens in a new window or tab."
+- "Links are used as navigational elements and can be used on their own or inline with text."
+
+GOV.UK Design System links (https://design-system.service.gov.uk/styles/links/):
+
+- "Links are blue and underlined by default."
+
+WCAG 2.2 Link Purpose (In Context) (https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html):
+
+- "The purpose of each link can be determined from the link text alone or from the link text together with its"
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "Inline: The success criterion does not apply to inline targets in sentences or blocks of text."
 
 ## Findings and decision
 
-1. Link text states the destination; context precedes the link (W3C 2.4.4).
-2. A link that opens a new tab says so, in the text or an accessible icon label (Calling All Minds, Brickfield, Deque).
-3. External links carry `rel="noopener noreferrer"` (catalog rule, consistent with the preset).
-4. Identical destinations share identical link text (W3C 2.4.4).
+1. The link is a native `a` element with its `href`, so it is a link to the browser and to assistive technology.
+2. The link text must say where the link goes, so the component takes the text as children and does not add text of its own
+   except the external note below.
+3. An external link opens in a new tab with `rel="noopener noreferrer"`, so the new page cannot reach back to this one.
+4. The external note "(opens in a new tab)" is a visually hidden suffix, so screen-reader users hear the change of context
+   that a sighted reader sees.
+5. Links are blue and underlined by default (GOV.UK). The underline is kept, so the link is not identified by colour alone.
+6. Inline links are in running text. WCAG's enhanced target size does not apply to inline targets in sentences, so the
+   link keeps its line box and is not padded to 44 by 44 pixels. This is a stated exception, not an omission.
 
-## Conflict and choice
+## Keyboard contract
 
-- A silent `target="_blank"` (the preset's current behavior when `external` is set) versus a visible "opens in new tab"
-  cue: the guidance requires the cue. Choice: add the cue text (or accessible label) to external links; the current
-  preset does not, and this is an open change.
+Tab reaches the link in document order. Enter follows it (native link behaviour). No other keys are captured.
+
+## Responsive behaviour
+
+Root is an inline-block container named `inlinelink`. A `div` would break the sentence, and container queries do not apply
+to a bare inline element, so the root is the smallest box that can be a container. From md the underline offset and
+thickness grow, so the underline is not crowded by descenders at larger sizes.
+
+## Dark-theme token mapping
+
+The link uses `--ds-color-info-600`, a semantic hue that stays constant across themes, with a 2px underline in the same
+hue. Visited and hover states use the info ramp. The surrounding text uses `--ds-text`. Contrast per token pair in dark
+theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the link keeps its
+base underline offset. `rel="noopener noreferrer"` and `target="_blank"` are standard in all three engines. Chrome, Safari
+and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- W3C Understanding 2.4.4 (read in full), Calling All Minds, Brickfield, Deque (snippets).
+- Carbon Design System link (https://carbondesignsystem.com/components/link/usage/): learned, not used.
+- GOV.UK Design System links (https://design-system.service.gov.uk/styles/links/): learned, not used.
+- GOV.UK Design System components index (https://design-system.service.gov.uk/components/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+A hidden "(opens in a new tab)" note over a visible icon, because an icon alone is not announced and the GOV.UK guidance
+keeps the link text plain. The note is text, so it is available in every engine.
 
 ## Gaps (named, not closed)
 
-- The preset does not add the new-tab cue; the change is recorded, not made.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- The external note is fixed English text; localisation is a caller concern.
+- Link purpose is judged by the caller's text; the component does not check it.
+- Contrast of each token pair in dark theme is not measured in this record.

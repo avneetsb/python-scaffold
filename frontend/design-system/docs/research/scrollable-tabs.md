@@ -1,60 +1,73 @@
-# Research: scrollable tabs (single row, scroll by default, scroll the selected tab into view, edge affordance, selection rules)
+# Research: scrollable tabs (a tab row that scrolls sideways when the tabs do not fit)
 
-Bead: scaffold-rx1.4.7.13 (catalog component Scrollable Tabs). Retrieved 2026-12-12: one full page read (Chrome Modern
-Web Guidance, Tabbed interfaces), one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.13 (catalog component Scrollable tabs). Retrieved 2026-12-12: each page below was fetched in full
+with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-Chrome for Developers, Tabbed interfaces (read in full, 2026-12-12,
-https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/tabs):
+Carbon Design System tabs (https://carbondesignsystem.com/components/tabs/usage/):
 
-- "Keep tabs on a single row. DO NOT wrap them onto multiple rows: wrapped rows make the tab order and the selected tab
-  hard to follow."
-- "When the tabs are wider than the available space, either scroll the tablist or move the tabs that don't fit into a
-  popup menu."
-- "Scrolling keeps every tab in the tablist and in the keyboard order, and works with touch swiping. ... Use it by
-  default, and always on touch-first interfaces."
-- "Make the tablist a horizontal scroll container: display: flex, overflow-x: auto, and flex: none on the tabs so they
-  never shrink."
-- "On every selection change, scroll the selected tab into view with scrollIntoView({ block: 'nearest', inline:
-  'nearest', container: 'nearest' })."
-- "Hide the scrollbar and fade out each edge of the tablist that has more tabs beyond it."
-- "Default to selection follows focus. ... Use selection by activation instead when showing a panel has a cost the user
-  should opt into."
-- "Do not indicate the selected tab with color alone (WCAG 1.4.1). Add a shape, such as an underline."
-- "Do not add aria-controls to the tabs: no screen reader uses it."
+- "Line and tab labels do not need truncation since these types of tabs allow for horizontal scrolling."
 
-Search snippets (2026-12-12, not read in full):
+WAI-ARIA APG tabs pattern (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/):
 
-- Material Design 3 tabs accessibility, https://m3.material.io/components/tabs/accessibility: "When a set of tabs cannot
-  fit on screen, scrollable tabs are used. To navigate between scrollable tabs, users swipe the set left or right."
-- Chrome GitHub guide,
-  https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/guides/ui-components/tabs/guide.md: "An overflow
-  menu shows the names of all hidden tabs at once."
-- Accessibility Insights, https://accessibilityinsights.io/info-examples/web/scrollable-region-focusable/: "scrollable
-  content is keyboard accessible only if the scrollable element is focusable or contains a focusable element."
+- "Left Arrow : moves focus to the previous tab."
+- "Right Arrow : Moves focus to the next tab."
+- "If the tab list is horizontal, it does not listen for Down Arrow or Up Arrow so those keys can provide their normal browser scrolling functions"
+
+MDN scroll-snap-type (https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type): the reference page for the
+scroll snapping that the tab row uses; its text was fetched and read for the property only.
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when:"
 
 ## Findings and decision
 
-1. Tabs stay on one row; overflow is handled by scrolling by default (Chrome, M3).
-2. The tablist is a horizontal scroll container; tabs do not shrink (Chrome).
-3. The selected tab is scrolled into view on every selection change, within the tablist only (Chrome).
-4. An edge affordance (fade) shows that more tabs exist beyond an edge (Chrome).
-5. Scrollable content is reachable by keyboard through the tabs themselves (Accessibility Insights).
-6. Selection follows focus by default (Chrome).
+1. Scrolling is a presentation of the horizontal tabs, not a second widget. The selection logic, keys and ARIA are those
+   of `HorizontalTabs`, which is tested; this component only changes how the tab row overflows.
+2. When the tabs do not fit, the row scrolls sideways. Tabs do not wrap or truncate. Carbon's guidance is that tab labels
+   "do not need truncation since these types of tabs allow for horizontal scrolling".
+3. When a tab is selected it is scrolled into view (`scrollIntoView` with nearest alignment), so the reader sees the
+   selected tab after a keyboard move.
+4. Left and Right keys move the selection; Up and Down are not captured, so the page keeps its vertical scroll.
+5. Each tab is at least 44 by 44 CSS pixels.
 
-## Conflict and choice
+## Responsive behaviour
 
-- Scrolling (Chrome default, M3) versus an overflow menu (Chrome, Chrome GitHub guide): scrolling keeps every tab in the
-  keyboard order, so it is the choice; an overflow menu is a later option for pointer-heavy tab sets.
+Root is an inline-size container named `stabs`. Below md the tab row scrolls sideways with snap points at each tab. From
+md the row wraps onto a second line when the tabs fit the wider container, so a horizontal scroll is needed only when the
+container is narrow.
+
+## Dark-theme token mapping
+
+Tabs use the same tokens as horizontal tabs (`--ds-text`, `--ds-text-muted`, brand-600 focus ring). The scroll region has
+no background of its own. Brand and semantic hues stay constant across themes. Contrast per token pair in dark theme is
+not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the narrow layout
+(scrolling row) applies, which is the safe default. `scroll-snap-type` is a progressive enhancement: where it is not
+applied the row still scrolls. Chrome, Safari and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- Chrome Modern Web Guidance (read in full), Material Design 3 (snippet), Chrome GitHub guide (snippet), Accessibility
-  Insights (snippet).
+- Carbon Design System tabs (https://carbondesignsystem.com/components/tabs/usage/): learned, not used.
+- Radix Primitives tabs (https://www.radix-ui.com/primitives/docs/components/tabs): learned, not used.
+- GOV.UK Design System tabs (https://design-system.service.gov.uk/components/tabs/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+Wrap the horizontal tabs rather than rebuild them. A second tab implementation would duplicate the keyboard contract
+that is already tested. Carbon's overflow guidance supports the sideways scroll over truncation.
 
 ## Gaps (named, not closed)
 
-- The fade and scroll-timeline techniques are CSS-only enhancements; cross-engine checks belong to scaffold-rx1.2.16.
-- The overflow menu is not shipped.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- Scroll buttons (the arrow controls Carbon shows at the ends of an overflowing row) are not implemented; the scroll is
+  native and touch and trackpad users scroll the row directly.
+- Fade edges that show more tabs are off the visible row are not drawn.
+- Contrast of each token pair in dark theme is not measured in this record.
