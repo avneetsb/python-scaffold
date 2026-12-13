@@ -1,10 +1,10 @@
-import { createChartPreset, type ChartPresetProps } from "./chart-preset";
+import { createFramedChartPreset, type FramedChartProps } from "./chart-factory";
 import { histogram } from "./prepare";
 
-export type HistogramsProps = ChartPresetProps;
+export type HistogramsProps = FramedChartProps;
 
 /** Histogram preset: raw values are binned by the data contract before drawing. */
-export const Histograms = createChartPreset({
+export const Histograms = createFramedChartPreset({
   type: "histogram",
   component: "histograms",
   label: "Histograms",

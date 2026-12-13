@@ -1,4 +1,5 @@
-import { DsSurface, type DsSurfaceProps } from "../surface";
+import { ChartFrame, type ChartStateProps } from "../chart-frame";
+import { type DsSurfaceProps } from "../surface";
 
 /** A flow of `value` units from one named stage to another. */
 export interface SankeyFlow {
@@ -7,7 +8,8 @@ export interface SankeyFlow {
   value: number;
 }
 
-export interface SankeyDiagramsProps extends Omit<DsSurfaceProps, "component" | "label"> {
+export interface SankeyDiagramsProps
+  extends Omit<DsSurfaceProps, "component" | "label">, ChartStateProps {
   flows?: readonly SankeyFlow[];
   title?: string;
 }
@@ -38,14 +40,25 @@ export function sankeySummary(flows: readonly SankeyFlow[]): SankeySummary {
  * Sankey diagram: stages in two columns (sources left, targets right), one band per flow whose thickness
  * is proportional to its value. The accessible description comes from the same summary.
  */
-export function SankeyDiagrams({ flows = [], title, ...surface }: SankeyDiagramsProps) {
+export function SankeyDiagrams({
+  flows = [],
+  title,
+  loading,
+  error,
+  ...surface
+}: SankeyDiagramsProps) {
   const summary = sankeySummary(flows);
   const label = title ?? "Sankey diagrams";
   if (summary.flowCount === 0 || !summary.largest) {
     return (
-      <DsSurface component="sankey-diagrams" label={label} {...surface}>
-        <p className="ds-surface__empty">No data to chart.</p>
-      </DsSurface>
+      <ChartFrame
+        component="sankey-diagrams"
+        label={label}
+        empty
+        loading={loading}
+        error={error}
+        {...surface}
+      />
     );
   }
   const valid = flows.filter(
@@ -60,7 +73,14 @@ export function SankeyDiagrams({ flows = [], title, ...surface }: SankeyDiagrams
     ((names.indexOf(name) + 0.5) / Math.max(names.length, 1)) * (height - 2 * pad) + pad;
   const description = `Sankey diagram of ${summary.flowCount} flows across ${summary.nodeCount} stages; total ${summary.total}; largest flow is ${summary.largest.from} to ${summary.largest.to} at ${summary.largest.value}.`;
   return (
-    <DsSurface component="sankey-diagrams" label={label} {...surface}>
+    <ChartFrame
+      component="sankey-diagrams"
+      label={label}
+      empty={false}
+      loading={loading}
+      error={error}
+      {...surface}
+    >
       <svg
         role="img"
         aria-label={description}
@@ -83,6 +103,6 @@ export function SankeyDiagrams({ flows = [], title, ...surface }: SankeyDiagrams
           </line>
         ))}
       </svg>
-    </DsSurface>
+    </ChartFrame>
   );
 }

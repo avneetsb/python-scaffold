@@ -1,10 +1,10 @@
-import { createChartPreset, type ChartPresetProps } from "./chart-preset";
+import { createFramedChartPreset, type FramedChartProps } from "./chart-factory";
 import { waterfall } from "./prepare-charts";
 
-export type WaterfallChartsProps = ChartPresetProps;
+export type WaterfallChartsProps = FramedChartProps;
 
 /** Waterfall preset: signed steps; the description gives the net change and the largest step. */
-export const WaterfallCharts = createChartPreset({
+export const WaterfallCharts = createFramedChartPreset({
   type: "waterfall",
   component: "waterfall-charts",
   label: "Waterfall charts",

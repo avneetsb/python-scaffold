@@ -1,4 +1,5 @@
-import { DsSurface, type DsSurfaceProps } from "../surface";
+import { ChartFrame, type ChartStateProps } from "../chart-frame";
+import { type DsSurfaceProps } from "../surface";
 
 /** One row: a value on each named axis, in axis order. */
 export interface ParallelRow {
@@ -6,7 +7,8 @@ export interface ParallelRow {
   values: readonly number[];
 }
 
-export interface ParallelCoordinatesProps extends Omit<DsSurfaceProps, "component" | "label"> {
+export interface ParallelCoordinatesProps
+  extends Omit<DsSurfaceProps, "component" | "label">, ChartStateProps {
   axes?: readonly string[];
   rows?: readonly ParallelRow[];
   title?: string;
@@ -49,15 +51,22 @@ export function ParallelCoordinates({
   axes = [],
   rows = [],
   title,
+  loading,
+  error,
   ...surface
 }: ParallelCoordinatesProps) {
   const summary = parallelSummary(axes, rows);
   const label = title ?? "Parallel coordinates";
   if (summary.rowCount === 0 || !summary.highestMeanAxis) {
     return (
-      <DsSurface component="parallel-coordinates" label={label} {...surface}>
-        <p className="ds-surface__empty">No data to chart.</p>
-      </DsSurface>
+      <ChartFrame
+        component="parallel-coordinates"
+        label={label}
+        empty
+        loading={loading}
+        error={error}
+        {...surface}
+      />
     );
   }
   const valid = rows.filter(
@@ -76,7 +85,14 @@ export function ParallelCoordinates({
   const scales = axes.map((_, i) => scaleFor(i));
   const description = `Parallel coordinates of ${summary.rowCount} rows across ${summary.axisCount} axes; highest mean is ${summary.highestMeanAxis.axis} at ${summary.highestMeanAxis.mean.toFixed(2)}.`;
   return (
-    <DsSurface component="parallel-coordinates" label={label} {...surface}>
+    <ChartFrame
+      component="parallel-coordinates"
+      label={label}
+      empty={false}
+      loading={loading}
+      error={error}
+      {...surface}
+    >
       <svg
         role="img"
         aria-label={description}
@@ -97,6 +113,6 @@ export function ParallelCoordinates({
           </polyline>
         ))}
       </svg>
-    </DsSurface>
+    </ChartFrame>
   );
 }

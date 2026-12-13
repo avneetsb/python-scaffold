@@ -1,10 +1,10 @@
-import { createChartPreset, type ChartPresetProps } from "./chart-preset";
+import { createFramedChartPreset, type FramedChartProps } from "./chart-factory";
 import { boxPlot } from "./prepare-charts";
 
-export type BoxPlotsProps = ChartPresetProps;
+export type BoxPlotsProps = FramedChartProps;
 
 /** Box plot preset: the values are summarised as min, quartiles, median and max before drawing. */
-export const BoxPlots = createChartPreset({
+export const BoxPlots = createFramedChartPreset({
   type: "boxPlot",
   component: "box-plots",
   label: "Box plots",

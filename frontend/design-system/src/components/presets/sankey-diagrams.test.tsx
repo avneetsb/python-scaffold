@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { SankeyDiagrams, sankeySummary } from "./sankey-diagrams";
@@ -62,5 +62,33 @@ describe("SankeyDiagrams", () => {
   it("shows an explicit empty state when there is no data", () => {
     const { container } = render(<SankeyDiagrams flows={[]} />);
     expect(container.textContent).toContain("No data to chart.");
+  });
+});
+
+describe("SankeyDiagrams container and states (research sankey-diagrams.md)", () => {
+  it("names its region and emits its md container rule", () => {
+    const { container } = render(
+      <SankeyDiagrams flows={[{ from: "Coal", to: "Power", value: 30 }]} />,
+    );
+    expect(screen.getByRole("region", { name: "Sankey diagrams" })).toBeTruthy();
+    expect(container.querySelector("style")?.textContent).toContain(
+      "@container sankey-diagrams (min-width: 640px)",
+    );
+    const root = container.querySelector("[data-chart-frame]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
+
+  it("announces loading and errors in their own live regions", () => {
+    const { rerender } = render(
+      <SankeyDiagrams flows={[{ from: "Coal", to: "Power", value: 30 }]} loading />,
+    );
+    expect(screen.getByRole("status").textContent).toBe("Loading sankey diagrams…");
+    rerender(
+      <SankeyDiagrams
+        flows={[{ from: "Coal", to: "Power", value: 30 }]}
+        error="Data unavailable"
+      />,
+    );
+    expect(screen.getByRole("alert").textContent).toBe("Data unavailable");
   });
 });

@@ -1,4 +1,5 @@
-import { DsSurface, type DsSurfaceProps } from "../surface";
+import { ChartFrame, type ChartStateProps } from "../chart-frame";
+import { type DsSurfaceProps } from "../surface";
 
 /** A directed link between two named nodes. */
 export interface NetworkEdge {
@@ -6,7 +7,8 @@ export interface NetworkEdge {
   to: string;
 }
 
-export interface NetworkNodeGraphsProps extends Omit<DsSurfaceProps, "component" | "label"> {
+export interface NetworkNodeGraphsProps
+  extends Omit<DsSurfaceProps, "component" | "label">, ChartStateProps {
   edges?: readonly NetworkEdge[];
   title?: string;
 }
@@ -56,14 +58,25 @@ export function networkSummary(edges: readonly NetworkEdge[]): NetworkSummary {
  * Network graph: nodes on a circle, one line per unique link. The accessible description comes from the
  * same summary the drawing uses.
  */
-export function NetworkNodeGraphs({ edges = [], title, ...surface }: NetworkNodeGraphsProps) {
+export function NetworkNodeGraphs({
+  edges = [],
+  title,
+  loading,
+  error,
+  ...surface
+}: NetworkNodeGraphsProps) {
   const summary = networkSummary(edges);
   const label = title ?? "Network node graphs";
   if (summary.nodeCount === 0 || !summary.mostConnected) {
     return (
-      <DsSurface component="network-node-graphs" label={label} {...surface}>
-        <p className="ds-surface__empty">No data to chart.</p>
-      </DsSurface>
+      <ChartFrame
+        component="network-node-graphs"
+        label={label}
+        empty
+        loading={loading}
+        error={error}
+        {...surface}
+      />
     );
   }
   const width = 320;
@@ -79,7 +92,14 @@ export function NetworkNodeGraphs({ edges = [], title, ...surface }: NetworkNode
   );
   const description = `Network of ${summary.nodeCount} nodes and ${summary.edgeCount} links; most connected is ${summary.mostConnected.node} with ${summary.mostConnected.degree} links.`;
   return (
-    <DsSurface component="network-node-graphs" label={label} {...surface}>
+    <ChartFrame
+      component="network-node-graphs"
+      label={label}
+      empty={false}
+      loading={loading}
+      error={error}
+      {...surface}
+    >
       <svg
         role="img"
         aria-label={description}
@@ -118,6 +138,6 @@ export function NetworkNodeGraphs({ edges = [], title, ...surface }: NetworkNode
           );
         })}
       </svg>
-    </DsSurface>
+    </ChartFrame>
   );
 }
