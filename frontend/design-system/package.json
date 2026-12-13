@@ -29,7 +29,8 @@
     "storybook:serve": "storybook dev -p 6006 --no-open",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:tokens": "node scripts/check-token-drift.mjs"
   },
   "peerDependencies": {
     "react": "^18.3.0",
