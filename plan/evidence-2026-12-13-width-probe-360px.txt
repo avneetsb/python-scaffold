@@ -1,0 +1,3 @@
+chromium {"scrollWidth":360,"clientWidth":360,"widest":{"w":974.953125,"tag":"TABLE","cls":""}}
+webkit {"scrollWidth":360,"clientWidth":360,"widest":{"w":973.953125,"tag":"TABLE","cls":""}}
+firefox {"scrollWidth":360,"clientWidth":360,"widest":{"w":974.9000091552734,"tag":"TABLE","cls":""}}
