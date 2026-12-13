@@ -51,7 +51,8 @@ constant across themes. Contrast per token pair in dark theme is not measured he
 
 Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
 "✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). `scroll-behavior` is listed on MDN as
-"well established" and "available across modern browsers" (paraphrase; the cited page does not state the date); the component calls `window.scrollTo` with an explicit
+"well established" and "available across modern browsers" (paraphrase; the cited page does not state the date); the component calls
+`window.scrollTo` with an explicit
 behaviour, which every engine supports. Chrome, Safari and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
