@@ -88,7 +88,7 @@ rx1.3.1).
 - Hand-written implementations: `frontend/design-system/src/components/presets/` (plus `kernels/` and
   `primitives.tsx`). The 12 primitives and kernels named in `primitives-kernels-behaviour.test.tsx` have input-to-output tests; the other presets have input-dependence tests in `presets/*.test.tsx`.
 - Regenerate the catalog re-exports with `pnpm generate` in `frontend/design-system`
-  (`scripts/generate-components.mjs`). It re-exports the presets and does not overwrite them.
+  (`frontend/design-system/scripts/generate-components.mjs`). It re-exports the presets and does not overwrite them.
 - Check the homepage manifest with `python3 scripts/gen_showcase_manifest.py --check`; the generator's last line
   reports the in-scope placeholder count, which must be 0. Tranche 7 is excluded by an explicit list in that script.
 - To add a component: implement it under `presets/`, add a behaviour test, then regenerate the manifest with

@@ -51,6 +51,7 @@ add "tsc-ui-app" "pnpm --filter @scaffold/ui-app typecheck"
 add "vitest-design-system" "pnpm --filter @scaffold/design-system test"
 add "vitest-ui-app" "pnpm --filter @scaffold/ui-app test"
 add "docs-verifier" "python3 scripts/verify_docs.py"
+add "doc-refs" "python3 -m scripts.check_doc_refs"
 add "coverage-audit" "python3 scripts/audit_component_coverage.py"
 # Extended authorities: every declared linter/gate in the repo must be covered
 # by this battery (goal mxj7wzp8 item F). Tools installed via Homebrew locally

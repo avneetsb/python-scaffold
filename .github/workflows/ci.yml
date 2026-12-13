@@ -48,6 +48,8 @@ jobs:
         run: uv run pytest
       - name: Coverage ratchet
         run: uv run python scripts/check_coverage.py
+      - name: Doc command references
+        run: uv run python -m scripts.check_doc_refs
       - name: Dependency audit (pip-audit)
         # Workspace members (libs/*, ml-service) are not published to PyPI and
         # print "Dependency not found" lines by design; the exit code governs
