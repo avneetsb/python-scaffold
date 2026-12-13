@@ -1,3 +1,4 @@
+import { COLOR_PICKER_DEFAULT, COLOR_BLACK } from "../../tokens/colors";
 import { useState } from "react";
 import { containerRule } from "../kernels/responsive";
 
@@ -24,11 +25,11 @@ export interface ColorPickersProps {
 
 /** ColorPickers: a colour entered as hex; only a valid colour is applied and reported, an invalid entry is flagged (ADR-0014). */
 export function ColorPickers({
-  initial = "#2563eb",
+  initial = COLOR_PICKER_DEFAULT,
   onChange,
   label = "Brand colour",
 }: ColorPickersProps) {
-  const [value, setValue] = useState(parseHex(initial) ?? "#000000");
+  const [value, setValue] = useState(parseHex(initial) ?? COLOR_BLACK);
   const [draft, setDraft] = useState(initial);
   const invalid = parseHex(draft) === null;
 
@@ -49,7 +50,7 @@ export function ColorPickers({
         <input value={draft} aria-invalid={invalid} onChange={(e) => commit(e.target.value)} />
       </label>
       <span aria-hidden="true" style={{ background: value }} data-color={value} />
-      {invalid ? <p role="alert">Enter a colour like #1a2b3c.</p> : null}
+      {invalid ? <p role="alert">Enter a six-digit hex colour with a leading hash.</p> : null}
     </div>
   );
 }

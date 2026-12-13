@@ -16,7 +16,7 @@ describe("ColorPickers (research color-pickers.md)", () => {
     const field = screen.getByLabelText(/Brand colour/) as HTMLInputElement;
     fireEvent.change(field, { target: { value: "#zzz" } });
     expect(field.getAttribute("aria-invalid")).toBe("true");
-    expect(screen.getByRole("alert").textContent).toContain("#1a2b3c");
+    expect(screen.getByRole("alert").textContent).toContain("six-digit hex colour");
   });
 
   it("reports and applies only a valid colour", () => {

@@ -1,3 +1,4 @@
+import { COLOR_WHITE } from "../../tokens/colors";
 import { useState } from "react";
 import { parseHex } from "./theme";
 import { ColorSwatch, contrastStatus, type ContrastStatus } from "./color";
@@ -28,7 +29,12 @@ export interface ColorPickerProps {
 }
 
 /** Hex colour input with swatch and contrast status against an optional background. */
-export function ColorPicker({ label, value, background = "#ffffff", onChange }: ColorPickerProps) {
+export function ColorPicker({
+  label,
+  value,
+  background = COLOR_WHITE,
+  onChange,
+}: ColorPickerProps) {
   const [text, setText] = useState(value);
   const valid = isValidHex(text);
   const status: ContrastStatus | null = valid ? contrastStatus(text.trim(), background) : null;
@@ -50,7 +56,7 @@ export function ColorPicker({ label, value, background = "#ffffff", onChange }: 
       {valid ? (
         <ColorSwatch hex={text.trim()} label={label} />
       ) : (
-        <span role="alert">Enter a hex colour such as #6366f1.</span>
+        <span role="alert">Enter a six-digit hex colour with a leading hash.</span>
       )}
       {status !== null ? <span data-contrast={status}>{status}</span> : null}
     </div>

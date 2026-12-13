@@ -29,7 +29,7 @@ describe("ColorPicker", () => {
     const input = screen.getByRole("textbox");
     fireEvent.change(input, { target: { value: "not-a-colour" } });
     expect(input.getAttribute("aria-invalid")).toBe("true");
-    expect(screen.getByRole("alert").textContent).toContain("Enter a hex colour");
+    expect(screen.getByRole("alert").textContent).toContain("six-digit hex colour");
     expect(onChange).not.toHaveBeenCalled();
   });
 });
