@@ -15,11 +15,40 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     points: [
-      { label: "Alpha", x: 2, y: 4, size: 12 },
-      { label: "Beta", x: 5, y: 9, size: 30 },
-      { label: "Gamma", x: 8, y: 3, size: 18 },
+      { label: "Alpha", x: 1, y: 2, size: 4 },
+      { label: "Beta", x: 3, y: 5, size: 9 },
     ],
   },
 };
 
 export const Empty: Story = {};
+
+export const Loading: Story = {
+  args: { ...Default.args, loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { ...Default.args, error: "Data unavailable" },
+};
+
+export const Light: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -1,10 +1,10 @@
-import { createMultiSeriesPreset, type MultiSeriesPresetProps } from "./multi-series";
+import { createFramedSeriesPreset, type FramedSeriesProps } from "./chart-factory";
 import { stacked } from "./prepare";
 
-export type StackedBarChartsProps = MultiSeriesPresetProps;
+export type StackedBarChartsProps = FramedSeriesProps;
 
 /** Stacked bar preset: bars stacked per point; the description names the largest combined point. */
-export const StackedBarCharts = createMultiSeriesPreset({
+export const StackedBarCharts = createFramedSeriesPreset({
   type: "stackedBar",
   component: "stacked-bar-charts",
   label: "Stacked bar charts",

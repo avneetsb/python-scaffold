@@ -1,4 +1,5 @@
-import { DsSurface, type DsSurfaceProps } from "../surface";
+import { ChartFrame, type ChartStateProps } from "../chart-frame";
+import type { DsSurfaceProps } from "../surface";
 
 /** One bubble: a position (x, y), a size that sets the radius, and a label. */
 export interface BubblePoint {
@@ -8,7 +9,8 @@ export interface BubblePoint {
   size: number;
 }
 
-export interface BubbleChartsProps extends Omit<DsSurfaceProps, "component" | "label"> {
+export interface BubbleChartsProps
+  extends Omit<DsSurfaceProps, "component" | "label">, ChartStateProps {
   points?: readonly BubblePoint[];
   title?: string;
 }
@@ -42,9 +44,14 @@ export function bubbleSummary(points: readonly BubblePoint[]): BubbleSummary {
  * Bubble chart: each bubble's radius is proportional to the square root of its size, so area tracks
  * size. The accessible description is computed from the same summary the drawing uses.
  */
-export function BubbleCharts({ points = [], title, ...surface }: BubbleChartsProps) {
+export function BubbleCharts({
+  points = [],
+  title,
+  loading,
+  error,
+  ...surface
+}: BubbleChartsProps) {
   const summary = bubbleSummary(points);
-  const label = title ?? "Bubble charts";
   const width = 320;
   const height = 200;
   const pad = 20;
@@ -61,33 +68,36 @@ export function BubbleCharts({ points = [], title, ...surface }: BubbleChartsPro
     ? `Bubble chart of ${summary.count} bubbles; largest is ${summary.largest.label} (size ${summary.largest.size}); centre at (${summary.centre?.x.toFixed(2)}, ${summary.centre?.y.toFixed(2)}).`
     : "Bubble chart with no data.";
   return (
-    <DsSurface component="bubble-charts" label={label} {...surface}>
-      {summary.count === 0 ? (
-        <p className="ds-surface__empty">No data to chart.</p>
-      ) : (
-        <svg
-          role="img"
-          aria-label={description}
-          width={width}
-          height={height}
-          viewBox={`0 0 ${width} ${height}`}
-        >
-          {points
-            .filter((p) => p.size > 0 && Number.isFinite(p.size))
-            .map((p, i) => (
-              <circle
-                key={i}
-                cx={sx(p.x)}
-                cy={sy(p.y)}
-                r={4 + 22 * Math.sqrt(p.size / maxSize)}
-                fill="currentColor"
-                opacity={0.45}
-              >
-                <title>{`${p.label}: size ${p.size}`}</title>
-              </circle>
-            ))}
-        </svg>
-      )}
-    </DsSurface>
+    <ChartFrame
+      component="bubble-charts"
+      label={title ?? "Bubble charts"}
+      empty={summary.count === 0}
+      loading={loading}
+      error={error}
+      {...surface}
+    >
+      <svg
+        role="img"
+        aria-label={description}
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+      >
+        {points
+          .filter((p) => p.size > 0 && Number.isFinite(p.size))
+          .map((p, i) => (
+            <circle
+              key={i}
+              cx={sx(p.x)}
+              cy={sy(p.y)}
+              r={4 + 22 * Math.sqrt(p.size / maxSize)}
+              fill="currentColor"
+              opacity={0.45}
+            >
+              <title>{`${p.label}: size ${p.size}`}</title>
+            </circle>
+          ))}
+      </svg>
+    </ChartFrame>
   );
 }

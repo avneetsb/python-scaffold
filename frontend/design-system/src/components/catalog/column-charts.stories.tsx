@@ -17,3 +17,33 @@ export const Default: Story = {
 };
 
 export const Empty: Story = {};
+
+export const Loading: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"], loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"], error: "Data unavailable" },
+};
+
+export const Light: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
