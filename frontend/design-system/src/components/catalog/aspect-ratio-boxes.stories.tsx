@@ -13,7 +13,43 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { ratioWidth: 16, ratioHeight: 9, children: "16:9 video frame" },
 };
 
-export const Empty: Story = {};
+export const Invalid: Story = {
+  args: { ratioWidth: 0, ratioHeight: 9, children: "Falls back to 1:1" },
+};
+
+export const Empty: Story = {
+  args: { children: null },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { error: "The video could not be loaded." },
+};
+
+export const Light: Story = {
+  args: { ratioWidth: 16, ratioHeight: 9, children: "16:9 video frame" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { ratioWidth: 16, ratioHeight: 9, children: "16:9 video frame" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
