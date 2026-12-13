@@ -13,7 +13,47 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { headline: "Trade smarter with a live journal", callToAction: "Open journal" },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { headline: "" },
+};
+
+export const Disabled: Story = {
+  args: {
+    headline: "Trade smarter with a live journal",
+    callToAction: "Open journal",
+    disabled: true,
+  },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { error: "The banner could not be loaded." },
+};
+
+export const Light: Story = {
+  args: { headline: "Trade smarter with a live journal", callToAction: "Open journal" },
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: { headline: "Trade smarter with a live journal", callToAction: "Open journal" },
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
