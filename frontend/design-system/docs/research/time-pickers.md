@@ -7,8 +7,10 @@ the K3 budget.
 
 Input and format (learned, not used):
 
-- Material Design 3 time pickers, https://m3.material.io/components/time-pickers/guidelines: an "input time picker" uses
-  keyboard entry; a 12-hour clock has an AM/PM selector.
+- Material Design 3 time pickers,
+  https://m3.material.io/components/time-pickers/guidelines: an input time
+  picker uses (paraphrase; the page was not readable from this session) keyboard
+  entry; a 12-hour clock has an AM/PM selector.
 - Dell time picker, https://www.delldesignsystem.com/components/time-picker: the input "includes an input mask to
   correctly format the time" with helper text.
 - BC Government time field, https://www2.gov.bc.ca/gov/content/digital/design-system/components/time-field:
