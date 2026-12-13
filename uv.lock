@@ -4004,6 +4004,7 @@ dependencies = [
     { name = "prometheus-client" },
     { name = "scaffold-cache" },
     { name = "scaffold-core" },
+    { name = "scaffold-db" },
     { name = "scaffold-logging" },
 ]
 
@@ -4014,6 +4015,7 @@ requires-dist = [
     { name = "prometheus-client", specifier = ">=0.26.0" },
     { name = "scaffold-cache", editable = "libs/scaffold-cache" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
+    { name = "scaffold-db", editable = "libs/scaffold-db" },
     { name = "scaffold-logging", editable = "libs/scaffold-logging" },
 ]
 

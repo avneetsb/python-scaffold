@@ -7,6 +7,7 @@ dependencies = [
     "scaffold-core",
     "scaffold-logging",
     "scaffold-cache",
+    "scaffold-db",
     "fastapi>=0.115",
     "prometheus-client>=0.26.0",
     "httpx>=0.27",
