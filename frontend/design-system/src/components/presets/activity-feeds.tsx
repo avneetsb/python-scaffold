@@ -1,3 +1,7 @@
+import type { ReactNode } from "react";
+import { containerRule } from "../kernels/responsive";
+import { DsSurface } from "../surface";
+
 export interface FeedItem {
   at: number;
   text: string;
@@ -11,13 +15,29 @@ export function newestFirst(items: readonly FeedItem[]): FeedItem[] {
     .map((x) => x.item);
 }
 
+const CONTAINER_NAME = "activity-feeds";
+const CONTAINER_CSS = [
+  "[data-activity-feeds-root] ul { display: grid; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }",
+  "[data-activity-feeds-root] li { padding-block: var(--ds-space-1); border-bottom: 1px solid var(--ds-border); }",
+  containerRule(
+    CONTAINER_NAME,
+    "md",
+    "[data-activity-feeds-root] ul { gap: var(--ds-space-3); } [data-activity-feeds-root] li { padding-block: var(--ds-space-2); }",
+  ),
+].join("\n");
+
 export interface ActivityFeedsProps {
   items?: readonly FeedItem[];
   limit?: number;
   label?: string;
+  loading?: boolean;
+  error?: string;
 }
 
-/** ActivityFeeds: recent events, newest first, showing at most `limit` entries; an empty feed says so (ADR-0014). */
+/**
+ * ActivityFeeds: recent events, newest first, showing at most `limit` entries and saying how many are hidden; an
+ * empty feed says so (ADR-0014).
+ */
 export function ActivityFeeds({
   items = [
     { at: 100, text: "Ada commented" },
@@ -26,14 +46,39 @@ export function ActivityFeeds({
   ],
   limit = 2,
   label = "Recent activity",
+  loading = false,
+  error,
 }: ActivityFeedsProps) {
-  const shown = newestFirst(items).slice(0, Math.max(0, limit));
-  if (shown.length === 0) return <p aria-label={label}>No recent activity.</p>;
+  const ordered = newestFirst(items);
+  const shown = ordered.slice(0, Math.max(0, limit));
+  let content: ReactNode;
+  if (error) content = <p role="alert">{error}</p>;
+  else if (loading) content = <p role="status">{`Loading ${label.toLowerCase()}…`}</p>;
+  else if (ordered.length === 0) content = <p className="ds-surface__empty">No recent activity.</p>;
+  else
+    content = (
+      <>
+        <ul>
+          {shown.map((item) => (
+            <li key={`${item.at}-${item.text}`}>{item.text}</li>
+          ))}
+        </ul>
+        {shown.length < ordered.length ? (
+          <p>
+            Showing {shown.length} of {ordered.length} events.
+          </p>
+        ) : null}
+      </>
+    );
   return (
-    <ul aria-label={label}>
-      {shown.map((item) => (
-        <li key={`${item.at}-${item.text}`}>{item.text}</li>
-      ))}
-    </ul>
+    <div
+      data-activity-feeds-root=""
+      style={{ containerType: "inline-size", containerName: CONTAINER_NAME }}
+    >
+      <style>{CONTAINER_CSS}</style>
+      <DsSurface component="activity-feeds" label={label} aria-label={label}>
+        {content}
+      </DsSurface>
+    </div>
   );
 }

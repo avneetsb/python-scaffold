@@ -13,7 +13,45 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: {
+    opening: 10000,
+    transactions: [
+      { id: "Rent", amountCents: -2500 },
+      { id: "Salary", amountCents: 4000 },
+    ],
+  },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { transactions: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { error: "Ledger unavailable" },
+};
+
+export const Light: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: Default.args,
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

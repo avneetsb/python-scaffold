@@ -4,7 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import { HeroBanners } from "./hero-banners";
 import { RichTooltips } from "./rich-tooltips";
 import { ShimmerPlaceholders, shimmerBlocks } from "./shimmer-placeholders";
-import { StockQuoteBanners, quoteChange } from "./stock-quote-banners";
+import { quoteChange } from "../../finance/quote";
+import { StockQuoteBanners } from "./stock-quote-banners";
 
 describe("RichTooltips", () => {
   it("opens with its title and body and closes on Escape", () => {
