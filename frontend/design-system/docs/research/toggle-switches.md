@@ -21,7 +21,7 @@ Pattern and semantics (learned, not used):
 - W3C APG switch pattern, https://www.w3.org/WAI/ARIA/apg/patterns/switch/: "a switch is an input widget that allows
   users to choose one of two values: on or off"; unlike checkboxes it has no mixed state.
 - MDN ARIA switch role, https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role: the
-  `switch` role "represents the states 'on' and 'off'" and is functionally a checkbox otherwise.
+  `switch` role represents one of two values, on or off (W3C APG switch pattern, paraphrase) and is functionally a checkbox otherwise.
 - Cieden toggle UI, https://cieden.com/book/atoms/toggle-switch/the-art-of-toggle-ui: "Prefer a native checkbox styled
   as a switch where appropriate. For a custom control, use `role="switch"`"; the state is communicated with
   `aria-checked`.

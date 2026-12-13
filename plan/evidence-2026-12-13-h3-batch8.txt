@@ -1,0 +1,10 @@
+H3 quote-fidelity, batch 8 (last 16 non-finance records with unmatched quotes), 2026-12-13
+UI copy, no source needed: "No data to chart.", "No headings on this page.", "No events recorded.", "No trades match these
+filters.", "No trades to filter.", "Prepared 2 trades for export as CSV.", "No trades to export.", "No trades to review today.",
+"No transactions in this period.", "View details for T-1001", "A trade with no tags reads", ", with `autocapitalize=` (attribute
+name from the spec text, not a quote problem).
+Source claims checked against same-session fetch text:
+- time-pickers.md: "the UI of last resort" is on designsystem.digital.gov/components/time-picker/ (USWDS). SUPPORTED.
+- toggle-switches.md: "represents the states 'on' and 'off'" is on no cited page. The W3C APG switch pattern says the widget
+  "allows users to choose one of two values: on or off". Record changed to a paraphrase naming that page (no quotation marks). FIXED.
+Result: one unsupported quotation paraphrased; no other unsupported claims in batch 8.
