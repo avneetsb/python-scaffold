@@ -14,7 +14,7 @@ W3C APG slider (multi-thumb) pattern, read 2026-12-12, https://www.w3.org/WAI/AR
 - Each thumb has role slider with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`; dependent `aria-valuemin` and
   `aria-valuemax` are "updated when the value changes".
 - if the aria-valuenow value is not user-friendly, the aria-valuetext property is set to a readable string (paraphrase); a visible label
-  is referenced by `aria-labeledby`.
+  is referenced by `aria-labelledby`.
 - Touch assistive technology "may not yet generate the necessary output"; test on touch devices before production.
 
 accessibility.build slider guide, search snippet, https://accessibility.build/guides/accessible-slider: a
@@ -58,6 +58,7 @@ for claims).
 - Sources: 3 of 3 cited URL(s) fetched this session (HTTP 200 or 202).
 - Quotes: 0 source-attributed, 0 found in a cited page.
 - Review: no source-attributed quotes.
+- Attribution review (2026-12-13): see plan/evidence-2026-12-13-h3-attribution-review.md.
 - Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
 
 <!-- h3-audit:end -->

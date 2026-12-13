@@ -91,6 +91,7 @@ No code is copied from any surveyed system; each is read for behaviour only.
 - Sources: 6 of 6 cited URL(s) fetched this session (HTTP 200 or 202).
 - Quotes: 1 source-attributed, 0 found in a cited page.
 - Review: manually reviewed in batch 3 (plan/evidence-2026-12-13-h3-batch3*.txt); unmatched quotes classified there as UI copy or corrected.
+- Attribution review (2026-12-13): see plan/evidence-2026-12-13-h3-attribution-review.md.
 - Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
 
 <!-- h3-audit:end -->

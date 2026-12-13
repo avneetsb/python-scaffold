@@ -113,6 +113,7 @@ re-fetched in this pass):
 - Sources: 24 of 24 cited URL(s) fetched this session (HTTP 200 or 202).
 - Quotes: 6 source-attributed, 6 found in a cited page.
 - Review: all source-attributed quotes found in cited pages (automated).
+- Attribution review (2026-12-13): see plan/evidence-2026-12-13-h3-attribution-review.md.
 - Evidence: plan/evidence-2026-12-13-h3-url-status.tsv; plan/evidence-2026-12-13-h3-unreachable.tsv.
 
 <!-- h3-audit:end -->
