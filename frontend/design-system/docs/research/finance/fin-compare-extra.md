@@ -34,7 +34,6 @@ Snapshot diff (this pass; learned, not used):
   Changed view allows you to compare data in different snapshots and see changes between".
 - Y42 data diff, https://www.y42.com/blog/data-diff: a diff "identif[ies] changes at the row and column level—whether
   they're updates, deletions, or additions."
-- LineDiff finance, https://linediff.app/for/finance: "Detect figure changes, formula shifts, and disclosure updates
   that manual review misses."
 
 ## Findings and decision

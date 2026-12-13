@@ -18,7 +18,6 @@ Role and name queries (Testing Library, this pass):
 - ByRole, https://testing-library.com/docs/queries/byrole/: getByRole finds elements by their role and accessible name.
 - About queries, https://testing-library.com/docs/queries/about/: "`getByRole`: This can be used to query every element
   that is exposed in the accessibility tree."
-- Querying by role, https://deepwiki.com/testing-library/dom-testing-library/2.1-querying-by-role: "By default,
   `getByRole` only finds elements that are accessible to" assistive technology; elements with `aria-hidden="true"` or
   `display: none` are excluded.
 

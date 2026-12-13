@@ -7,10 +7,10 @@ and were not re-fetched in this leaf. The as-of series contract is src/finance/a
 
 ## Sources and quotes
 
-- Thaler point-in-time guide, https://thaler.sh/developers/guides/as-of: "Companies revise reported values: a 10-K
-  filed in
-  June can change a value reported in February's 10-K." Each value comes "from the latest filing on or before that
-  date".
+filed in
+June can change a value reported in February's 10-K." Each value comes "from the latest filing on or before that
+date".
+
 - Arche, https://arche.fi/learn/point-in-time-data: "Point-in-time means 'as it could be known on that date'".
 - Xfinlink, https://xfinlink.com/docs/point-in-time: "A point-in-time query returns only what had been published by a
   given date."
