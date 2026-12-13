@@ -125,6 +125,7 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 - [Python scaffold plan](plan/2026-12-11_python-scaffold.md) and its [beads ledger](plan/2026-12-11_python-scaffold-beads-ledger.md).
 - [Agentic scaffold plan](plan/2026-12-12_agentic-scaffold.md) and its [beads ledger](plan/2026-12-12_agentic-scaffold-beads-ledger.md).
 - [Design-system uplift plan](plan/2026-12-12_design-system-finance-uplift.md) (draft: research, in-house kernels, and financial modules).
+- [Run 74 status](plan/status-2026-12-12-run74.md) and [run 78 verification](plan/verify-2026-12-12-run78.md): design-system status and verification snapshots.
 - [Goal diagnostics](plan/2026-12-11_goal-mxj7wzp8-diagnostics.md), [hardening](plan/2026-12-11_goal-mxj7wzp8-hardening.md), and [final report](plan/2026-12-11_goal-mxj7wzp8-final-report.md).
 - [Final report](FINAL_REPORT.md).
 
