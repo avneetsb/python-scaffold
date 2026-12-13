@@ -17,19 +17,6 @@ test("the homepage returns 200 and shows a section for every design-system compo
   }
 });
 
-test("the homepage shows a section for each ui-app page, each linking to its page", async ({
-  page,
-}) => {
-  await page.goto("/");
-  for (const path of ["/items", "/models", "/runs", "/events"]) {
-    const link = page.locator(`a[href="${path}"]`).first();
-    await expect(link).toBeVisible();
-    await link.click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await page.goto("/");
-  }
-});
-
 test("a service that is unreachable shows an unavailable state and the page still loads", async ({
   page,
 }) => {

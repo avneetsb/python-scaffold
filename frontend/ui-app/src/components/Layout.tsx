@@ -3,12 +3,7 @@ import { NavLink } from "react-router-dom";
 
 import { Text } from "@scaffold/design-system";
 
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/items", label: "Items" },
-  { to: "/events", label: "Events" },
-  { to: "/models", label: "ML" },
-];
+const links = [{ to: "/", label: "Home" }];
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
