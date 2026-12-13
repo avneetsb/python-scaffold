@@ -25,9 +25,9 @@
     "statements": 39
   },
   "scaffold_core": {
-    "missing": 22,
-    "percent": 67.65,
-    "statements": 68
+    "missing": 0,
+    "percent": 100.0,
+    "statements": 71
   },
   "scaffold_db": {
     "missing": 1,
