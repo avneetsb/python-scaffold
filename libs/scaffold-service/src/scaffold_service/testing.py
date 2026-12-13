@@ -13,7 +13,22 @@ import time
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-__all__ = ["FakeCache", "assert_loop_not_blocked"]
+__all__ = ["FakeCache", "FakeProducer", "assert_loop_not_blocked"]
+
+
+class FakeProducer:
+    """Duck-typed event producer: records each publish and returns an increasing sequence."""
+
+    def __init__(self) -> None:
+        self.published: list[tuple[str, dict[str, Any]]] = []
+        self.streams_ensured = 0
+
+    async def ensure_stream(self, subjects: list[str] | None = None) -> None:
+        self.streams_ensured += 1
+
+    async def publish(self, subject: str, payload: dict[str, Any]) -> int:
+        self.published.append((subject, payload))
+        return len(self.published)
 
 
 class FakeCache:
