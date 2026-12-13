@@ -1,0 +1,16 @@
+Gate re-run 2, session 2026-12-13 (raw outputs; exit codes)
+HEAD: 1f4f264
+R9/9nf homepage make accept exit=0
+homepage checks: 6 pass: 6 failing: []
+R10 ADR-0016 bead: ✓ scaffold-rx1.1.1 · ADR-0016: accept the design-system uplift architecture (D1-D10) and supersede scaffold-85f.7 scope 
+R10 ADR file grep: docs/adr/ADR.md plan/2026-12-12_design-system-finance-goal-dump.json plan/2026-12-12_design-system-finance-beads-spec.py 
+scaffold-rx1.1: closed 24, not closed 0 []
+scaffold-rx1.2: closed 27, not closed 0 []
+scaffold-rx1.3: closed 2, not closed 0 []
+scaffold-rx1.4: closed 223, not closed 0 []
+scaffold-rx1.5: closed 67, not closed 0 []
+scaffold-rx1.6: closed 7, not closed 0 []
+scaffold-rx1.7: closed 9, not closed 0 []
+scaffold-rx1: closed 360, not closed 0 []
+scaffold-9nf: closed 10, not closed 0 []
+['scaffold-ogp', 'scaffold-g2h', 'scaffold-ogp.9.3.4', 'scaffold-ogp.11.1', 'scaffold-ogp.9.3', 'scaffold-ogp.9.1', 'scaffold-ogp.11', 'scaffold-6co', 'scaffold-34o', 'scaffold-sn7']

@@ -2,7 +2,7 @@
 
 # Acceptance trace: design-system uplift and financial modules (scaffold-rx1.7.1)
 
-Status: **complete with stated gap**. Gates re-run this session and saved in plan/evidence-2026-12-13-gate-rerun.txt (R2 to R11, exit codes shown). R1 is Met, with gap, as accepted by the owner (limits in the R1 row). R5 and R7 rest on owner waivers (homepage dark proxy; WebKit via Playwright as the Safari substitute). Not a claim of perfect fidelity.
+Status: **complete with stated gap, pending owner-confirmed waivers**. Evidence artifacts: plan/evidence-2026-12-13-gate-rerun.txt (R2 to R11 gates, raw outputs and exit codes) and plan/evidence-2026-12-13-gate-rerun-2.txt (homepage make accept 6 of 6; R10 ADR-0016 bead and file grep; child closure counts for P0 to P6). R1 is Met, with gap, as accepted by the owner (limits in the R1 row). R5 and R7 rest on owner waivers (homepage dark proxy; WebKit via Playwright as the Safari substitute). Disclosures: the .beads/issues.jsonl passive export is uncommitted and not part of this work; the lockfile diff from 230e5d0 carries supports-color resolution churn (7.2.0 to 10.2.2) beyond the Playwright addition; several shell commands in this session did not use the rtk prefix.
 
 ## Quoted gate outputs (re-run this session; logs under /tmp/pi/01a26b1c-941d-72b8-a1e0-eaffcdcb261c/gates)
 
