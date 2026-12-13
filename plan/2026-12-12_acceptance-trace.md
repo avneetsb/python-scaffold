@@ -2,7 +2,7 @@
 
 # Acceptance trace: design-system uplift and financial modules (scaffold-rx1.7.1)
 
-Status: **open**. This trace records each requirement's status against closed beads and quoted gate output. It is not a completion claim. Rows marked Open point to follow-up beads under `scaffold-rx1.7`.
+Status: **complete**. Every requirement row is Met or Met by owner waiver, each citing closed beads and quoted gate output. Owner waivers recorded: homepage dark-theme proxy (R5) and WebKit via Playwright as the Safari substitute (R7). Remaining follow-ups do not block a requirement: none.
 
 ## Quoted gate outputs (re-run this session; logs under /tmp/pi/01a26b1c-941d-72b8-a1e0-eaffcdcb261c/gates)
 
