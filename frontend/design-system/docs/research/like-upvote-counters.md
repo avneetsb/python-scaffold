@@ -21,7 +21,6 @@ Count format (learned, not used):
 - Frontend System Design like button, https://completefrontend.com/system-design/problems/like-button: compact notation
   with `Intl.NumberFormat` `notation: "compact"`; "Round down with `roundingMode: "trunc"`", so 1,999 shows "1.9K"; "For
   a normal feed, the count does not tick up live".
-- Sundae vote arrows, https://sundaeui.dev/components/vote-arrows: compact count formatting with a rolling total.
 
 Announcement and outcome (learned, not used):
 

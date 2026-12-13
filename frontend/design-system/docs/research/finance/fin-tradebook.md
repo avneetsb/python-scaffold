@@ -31,7 +31,6 @@ Import and export (this pass; learned, not used):
 - Trade Journal AI, https://tradejournal.ai/help/importing-csv: the importer recognises a known export "from its header
   row", pairs fills "into round trips", and keeps "the broker's P&L, fees and contract sizes"; "Anything else goes
   through the column mapper."
-- Limbix, https://limbix.app/docs/reference/import-formats: "Side and Status must be mapped before you can continue ...
   A blank side is read from the sign of the quantity."
 
 ## Findings and decision
