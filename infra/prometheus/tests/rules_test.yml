@@ -1,0 +1,68 @@
+---
+# Unit tests for infra/prometheus/rules.yml (scaffold-7xi.5.1).
+# Run with `make rules-test`. Each alert is exercised with a fixed input series: one case that
+# must fire after its `for:` window and one healthy case that must stay silent.
+rule_files:
+  - ../rules.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: DeadLetterDepthHigh fires after 10m of a non-zero dead-letter depth
+    interval: 1m
+    input_series:
+      - series: 'agent_dlq_depth{job="workflow-service"}'
+        values: "0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: DeadLetterDepthHigh
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: DeadLetterDepthHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: workflow-service
+            exp_annotations:
+              summary: "Dead-letter subject has messages waiting"
+              description: "agent_dlq_depth is 2 for 10m. Runs may be stuck in failed steps."
+
+  - name: DeadLetterDepthHigh stays silent when the queue is empty
+    interval: 1m
+    input_series:
+      - series: 'agent_dlq_depth{job="workflow-service"}'
+        values: "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: DeadLetterDepthHigh
+        exp_alerts: []
+
+  - name: Http5xxRateHigh fires when more than 5% of requests return 5xx
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="example-service", status="200"}'
+        values: "0+100x20"
+      - series: 'http_requests_total{job="example-service", status="500"}'
+        values: "0+10x20"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: Http5xxRateHigh
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: example-service
+            exp_annotations:
+              summary: "More than 5% of requests returning 5xx"
+              description: "example-service 5xx ratio is 9.091%."
+
+  - name: Http5xxRateHigh stays silent under the 5% threshold
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="example-service", status="200"}'
+        values: "0+100x20"
+      - series: 'http_requests_total{job="example-service", status="500"}'
+        values: "0+1x20"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: Http5xxRateHigh
+        exp_alerts: []

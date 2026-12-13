@@ -106,6 +106,11 @@ clean:
 	rm -rf frontend/*/dist frontend/*/node_modules
 
 
+# Alert rules (scaffold-7xi.5.1): syntax check, then unit tests with fixed series.
+rules-test:
+	promtool check rules infra/prometheus/rules.yml
+	promtool test rules infra/prometheus/tests/rules_test.yml
+
 verify:
 	@bash scripts/verify_all.sh
 
