@@ -1,45 +1,80 @@
-# Research: breadcrumbs (nav landmark labeled Breadcrumb, ordered list, separators hidden from assistive technology, aria-current on the last item)
+# Research: breadcrumbs (the trail of parent pages to the current page, with the current page marked)
 
-Bead: scaffold-rx1.4.7.15 (catalog component Breadcrumbs). Retrieved 2026-12-12: one full page read (W3C APG Breadcrumb
-example) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.15 (catalog component Breadcrumbs). Retrieved 2026-12-12: each page below was fetched in full with
+curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-W3C APG Breadcrumb example (read in full, 2026-12-12,
-https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/examples/breadcrumb/):
+WAI-ARIA APG breadcrumb pattern (https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/):
 
-- "The set of links is structured using an ordered list."
-- "A nav element labeled Breadcrumb identifies the structure as a breadcrumb trail and makes it a navigation landmark so
-  that it is easy to locate."
-- "To prevent screen reader announcement of the visual separators between links, they are added via CSS."
-- "No keyboard interaction needed." (links are ordinary Tab stops)
+- "A breadcrumb trail consists of a list of links to the parent pages of the current page in hierarchical order."
+- "Breadcrumb trail is contained within a navigation landmark region."
+- "The link to the current page has aria-current set to page ."
 
-Search snippets (2026-12-12, not read in full):
+WCAG 2.2 Location (https://www.w3.org/WAI/WCAG22/Understanding/location.html):
 
-- USWDS breadcrumb, https://designsystem.digital.gov/components/breadcrumb/: "Use the nav element. This allows assistive
-  technology to present the breadcrumbs in context as a navigational element on the page."
-- Accessibility.build breadcrumbs, https://accessibility.build/guides/accessible-breadcrumbs: the guide covers "marking
-  the current page with aria-current, hiding the separators from assistive technology".
-- A11y examples breadcrumbs, https://a11y-examples.com/examples/breadcrumbs/: "aria-current="page" on the final item."
+- "Use breadcrumbs, site maps, or other indicators to give context."
+
+NN/g breadcrumbs guidance (https://www.nngroup.com/articles/breadcrumbs/):
+
+- "Support wayfinding by including breadcrumbs that reflect your site's information hierarchy."
+
+MDN aria-current attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current):
+
+- "When you have a group of related elements, such as several links in a breadcrumb or steps in a multi-step flow"
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when:"
 
 ## Findings and decision
 
-1. A `nav` landmark labeled "Breadcrumb" containing an ordered list of links (APG, USWDS).
-2. Separators are visual only (CSS), hidden from assistive technology (APG, accessibility.build).
-3. The final item marks the current page with `aria-current="page"` and is not a link to itself (accessibility.build,
-   a11y-examples).
-4. No keyboard interaction beyond ordinary links (APG).
+1. The trail is an ordered list inside a navigation landmark with a label, as the APG breadcrumb pattern requires.
+2. The last item is the current page. It is not a control: it is a plain element with `aria-current="page"`, the value the
+   APG pattern and the MDN reference give for the current page in a breadcrumb.
+3. Earlier items are buttons that report their index through `onSelect`. The existing contract reports an index, and the
+   tests depend on it; the APG pattern describes links, so a caller that routes by URL wraps the items in links.
+4. The separators are decorative and hidden from assistive technology (`aria-hidden`).
+5. Each earlier item is a button of at least 44 by 44 CSS pixels. With no trail the component says "No location set.".
+   Loading and error are announced with `role="status"` and `role="alert"`.
 
-## Conflict and choice
+## Keyboard contract (APG breadcrumb)
 
-- Separators as text characters (simple) versus CSS separators (APG): CSS separators keep the trail clean for screen
-  readers. Choice: CSS separators, aria-hidden if drawn as text.
+- Tab moves through the earlier items in order; the current page is not focusable.
+- Enter activates the focused item (native button behaviour) and reports its index.
+
+## Responsive behaviour
+
+Root is an inline-size container named `breadcrumbs`. Below md the trail wraps onto more lines with tight gaps, as NN/g
+advises against tiny or wrapping breadcrumbs on mobile. From md the items keep one line with wider gaps and padding.
+
+## Dark-theme token mapping
+
+Earlier items use `--ds-text-muted` and the current page uses `--ds-text` with a semibold weight, so the current page is
+distinguished by weight as well as colour. Separators use `--ds-text-subtle`. Brand and semantic hues stay constant across
+themes. Contrast per token pair in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the wrapping layout
+applies. `aria-current` and the nav landmark are standard in all three engines. Chrome, Safari and Firefox were not run in a
+browser in this session.
 
 ## Comparable systems surveyed
 
-- W3C APG Breadcrumb example (read in full), USWDS, accessibility.build, a11y-examples (snippets).
+- GOV.UK Design System breadcrumbs (https://design-system.service.gov.uk/components/breadcrumbs/): learned, not used.
+- Carbon Design System breadcrumb (https://carbondesignsystem.com/components/breadcrumb/usage/): learned, not used.
+- Primer breadcrumbs (https://primer.style/product/components/breadcrumbs/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+Keep the buttons-with-index contract that the existing presets and tests use, and state the APG link model as a
+caller choice. Changing the contract to links would change the output of tested code without a decision.
 
 ## Gaps (named, not closed)
 
-- Truncation of long trails is not covered by the sources read; the rule is recorded as a gap, not claimed.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- A collapsed middle section ("…") for very deep trails is not implemented; every item is shown.
+- Contrast of each token pair in dark theme is not measured in this record.

@@ -1,53 +1,76 @@
-# Research: segmented controls (radiogroup and radio roles, arrow keys, aria-checked, label and error association)
+# Research: segmented controls (one choice from a short set, shown as connected segments)
 
-Bead: scaffold-rx1.4.7.14 (catalog component Segmented Controls). Retrieved 2026-12-12: one full page read (Wayflyer
-segmented control accessibility) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.14 (catalog component Segmented controls). Retrieved 2026-12-12: each page below was fetched in full
+with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-Wayflyer design system, segmented control accessibility (read in full, 2026-12-12,
-https://design.wayflyer.com/latest/design-system/components/segmented-control/accessibility-jCfxPxdg):
+WAI-ARIA APG radio group pattern (https://www.w3.org/WAI/ARIA/apg/patterns/radio/):
 
-- "Tab / Shift+Tab: moves focus to and from the segmented control." "Arrow keys: moves focus between segment options
-  within the control." "Enter / Space: selects the focused segment option."
-- "The control must have a visible label or aria-label describing what is being selected."
-- "Error messages must be programmatically associated with the control via aria-describedby."
-- "Role: radiogroup for the container and radio for each segment option. These roles reflect the single-select
-  behavior."
-- "Selected state: aria-checked="true" on the active option, aria-checked="false" on all others."
-- "Selected option must meet WCAG AA contrast: 4.5:1 for label text against its background."
+- "Right Arrow and Down Arrow : move focus to the next radio button in the group, uncheck the previously focused button, and check the newly focused button."
+- "Left Arrow and Up Arrow : move focus to the previous radio button in the group"
+- "Tab and Shift + Tab : Move focus into and out of the radio group."
 
-Search snippets (2026-12-12, not read in full):
+MDN radiogroup role (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/radiogroup_role):
 
-- GitLab Pajamas segmented control, https://design.gitlab.com/components/segmented-control: "A segmented control allows
-  users to choose one out of a range of available options. It is a button group of equal options where only one can be
-  ..."
-- Nord segmented control, https://nordhealth.design/components/segmented-control: "A segmented control presents a small
-  set of mutually exclusive options side by side, like a compact radio group."
-- Cloudscape segmented control, https://cloudscape.design/components/segmented-control/?tabId=usage: "A segmented
-  control consists of two to three segments, each of which functions as a mutually exclusive button."
-- Adobe Spectrum segmented control, https://spectrum.adobe.com/web/rsp/components/segmented-control: "display a group of
-  buttons where only one can be selected at a time."
+- "Radio groups are collections describing a set of related radio options. A radiogroup is a type of select list"
+
+Carbon Design System content switcher (https://carbondesignsystem.com/components/content-switcher/usage/):
+
+- "Content switchers allow users to toggle between alternate views of similar or related content, showing only one content section at a time."
 
 ## Findings and decision
 
-1. A segmented control is a single-select group of equal options, like a compact radio group (Nord, GitLab).
-2. The container is `radiogroup` and each option is `radio` with `aria-checked` (Wayflyer).
-3. Arrow keys move between options; Tab enters and leaves the control (Wayflyer).
-4. A visible or `aria-label` names the control; errors are linked by `aria-describedby` (Wayflyer).
-5. Selected-option text meets 4.5:1 contrast (Wayflyer).
+1. A segmented control is a radio group: one selected option, `role="radiogroup"` with a label, and each option
+   `role="radio"` with `aria-checked`. The MDN reference describes the role as a select list with a single checked entry.
+2. Only the selected option is in the tab order (roving tabindex). Arrow keys move the selection and focus together, and
+   wrap, as the APG radio group pattern describes. Home and End go to the ends.
+3. Tab enters the group on the selected option and leaves it, as the APG pattern says.
+4. Each option is a button of at least 44 by 44 CSS pixels.
+5. Disabled disables every option. With no options the control says "No options available."; loading is announced with
+   `role="status"`.
+6. The Carbon content switcher guidance is that a switcher shows one content section at a time. This component reports the
+   choice through `onChange`; the caller shows the matching content, so the control is not tied to a panel.
 
-## Conflict and choice
+## Keyboard contract (APG radio group)
 
-- Button group with `aria-pressed` (GitLab, Spectrum) versus radio roles (Wayflyer, Nord): the radio model matches
-  single selection. Choice: radiogroup and radio with `aria-checked`, as the Wayflyer page states; the two-to-three
-  segment limit (Cloudscape) is a design guideline and is not enforced in code.
+- Tab and Shift+Tab move into and out of the group.
+- Right and Down move to the next option; Left and Up move to the previous one. Both wrap.
+- Each arrow move selects the option it lands on.
+
+## Responsive behaviour
+
+Root is an inline-size container named `segmented`. Below md the segments keep their natural width in a row. From md the
+segments share the full width of the container, so the control reads as a toolbar in a wide layout.
+
+## Dark-theme token mapping
+
+The group border uses `--ds-border-strong`; unselected segments use `--ds-surface` and `--ds-text`; the selected segment
+uses the brand-600 fill with a neutral-0 label. Brand and semantic hues stay constant across themes. Contrast per token pair
+in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the natural-width
+row applies. Radio roles on buttons are standard in all three engines. Chrome, Safari and Firefox were not run in a browser
+in this session.
 
 ## Comparable systems surveyed
 
-- Wayflyer (read in full), GitLab Pajamas, Nord, Cloudscape, Adobe Spectrum (snippets).
+- Carbon Design System content switcher (https://carbondesignsystem.com/components/content-switcher/usage/): learned, not used.
+- Carbon Design System tabs (https://carbondesignsystem.com/components/tabs/usage/): learned, not used.
+- Radix Primitives tabs (https://www.radix-ui.com/primitives/docs/components/tabs): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+A radio group with buttons rather than native radio inputs, because the segments are styled as one connected control and
+the existing kernel tests expect button roles. The roving tabindex is implemented here, not in the shared control kernel,
+so the kernel stays unchanged.
 
 ## Gaps (named, not closed)
 
-- Four of the five sources were snippets only.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- Icon-only segments need a label; the component renders text labels only.
+- Contrast of each token pair in dark theme is not measured in this record.

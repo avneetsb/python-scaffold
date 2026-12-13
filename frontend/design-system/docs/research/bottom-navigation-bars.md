@@ -1,59 +1,75 @@
-# Research: bottom navigation bars (three to five destinations, icon plus label, navigation not actions, preserved state)
+# Research: bottom navigation bars (three to five top-level destinations fixed to the foot of a small screen)
 
-Bead: scaffold-rx1.4.7.9 (catalog component Bottom Navigation Bars). Retrieved 2026-12-12: one full page read (ExodeUI
-bottom-navigation and tab-bar guide, which quotes Material 3 and Apple HIG), one browser search (five results), and the
-Material 2 page (navigation text only, no guidance). Within the K3 budget.
+Bead: scaffold-rx1.4.7.9 (catalog component Bottom navigation bars). Retrieved 2026-12-12: each page below was fetched in
+full with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-ExodeUI bottom navigation and tab bar guidelines (read in full, 2026-12-12,
-https://www.exodeui.com/learn/bottom-navigation-tab-bars):
+NN/g basic patterns for mobile navigation (https://www.nngroup.com/articles/mobile-navigation-patterns/):
 
-- Material Design 3: "navigation bars provide access to three to five destinations, each with an icon and label, and one
-  destination is always active."
-- Apple HIG (as quoted): "use a tab bar for navigation, not to provide actions, to keep it visible as people move
-  between sections ... and to avoid overflow tabs."
-- "Icon-only tabs save space but force people to guess. Labels make navigation clearer."
-- "Apple notes that tab bars let people switch sections while preserving the current navigation state within each
-  section."
-- "Keep it fast, under about 250 milliseconds ... and simplify it when reduced motion is on."
-- "If you need more than five, reconsider your structure before adding a 'More' tab."
+- "Mobile navigation must be discoverable, accessible, and take little screen space."
 
-Search snippets (2026-12-12, not read in full):
+MDN nav element (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav):
 
-- Material Design 2 bottom navigation, https://m2.material.io/components/bottom-navigation: "display three to five
-  destinations at the bottom of a screen. Each destination is represented by an icon and an optional text label."
-- Material Design 3 navigation bar guidelines, https://m3.material.io/components/navigation-bar/guidelines: "Navigation
-  bars provide access to three to five destinations."
-- shadcn bottom navigation, https://www.shadcn.io/ui/bottom-navigation: "keeps three to five sections at the bottom of
-  the screen, with badges and room for the home indicator."
-- Chrome site navigation, https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/navbar: "links stay
-  in the Tab order, with no focusgroup, role="menubar" ... or arrow-key handling" (site navigation is not an application
-  menu).
+- "The <nav> HTML element represents a section of a page whose purpose is to provide navigation links"
+
+MDN aria-current attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current):
+
+- "When you have a group of related elements, such as several links in a breadcrumb or steps in a multi-step flow"
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when:"
+
+WCAG 2.2 Focus Visible (https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html):
+
+- "Ensure each item receiving focus has a visible indicator."
 
 ## Findings and decision
 
-1. Three to five top-level destinations; more than five is restructured, not a "More" tab (ExodeUI, M2, M3).
-2. Every destination has an icon and a text label (ExodeUI).
-3. The current destination is always active (M3). In catalog terms: `aria-current="page"` on the active destination,
-   with a visible non-color cue (Chrome site navigation, consistent with top-navigation-bars.md).
-4. Navigation only, not actions (ExodeUI, Apple HIG as quoted).
-5. Each tab keeps its state when revisited (ExodeUI, Apple HIG as quoted).
-6. Motion on the active indicator is short and disabled under reduced motion (ExodeUI).
+1. The bar is a `<nav>` landmark with a label, so it is found by landmark navigation like any other navigation.
+2. The destinations are native buttons in document order. Tab moves between them; the APG keyboard model for a horizontal
+   toolbar is not used, because a bottom bar is a set of links to pages, not a set of commands on one surface.
+3. The active destination carries `aria-current="page"`, the value the MDN attribute reference gives for a current item in
+   a group of related elements. `aria-pressed` is kept beside it because the existing tranche-4 navigation tests read that
+   attribute; removing it would change a tested output contract without a decision.
+4. Each destination is at least 44 by 44 CSS pixels, so the bar meets the enhanced target size on touch screens.
+5. With no destinations the bar renders "No destinations." in place of the landmark. Loading and error states are
+   announced with `role="status"` and `role="alert"`.
 
-## Conflict and choice
+## Responsive behaviour
 
-- `aria-pressed` toggle-style tabs versus `aria-current` link-style destinations: the research favors `aria-current`
-  for navigation (Chrome). Choice: `aria-current` on the active destination. The preset's existing `aria-pressed` is
-  recorded as a gap, not changed here.
+Root is an inline-size container named `bottomnav`. Below md the destinations are spread across the width (space around).
+From md they group at the centre with a 16px gap, so the same component reads as a tab strip on a wide container.
+
+## Dark-theme token mapping
+
+The bar uses `--ds-surface` for its background and `--ds-text` for labels. The active destination uses the brand-600 hue
+and a 2px focus ring in the same hue; brand and semantic hues stay constant across themes. Contrast per token pair in dark
+theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the base layout
+applies, which spreads the destinations across the width and hides nothing. Native buttons and nav are standard in all
+three engines. Chrome, Safari and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- ExodeUI (read in full, quoting M3 and Apple HIG), Material Design 2 (snippet), Material Design 3 (snippet), shadcn
-  (snippet), Chrome site navigation (snippet).
+- Carbon Design System tabs (https://carbondesignsystem.com/components/tabs/usage/): learned, not used.
+- Carbon Design System content switcher (https://carbondesignsystem.com/components/content-switcher/usage/): learned, not used.
+- Radix Primitives navigation menu (https://www.radix-ui.com/primitives/docs/components/navigation-menu): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+Native buttons inside a labelled `<nav>`, not a tablist. Bottom bars route between pages, and a tablist would hide page
+content behind a panel the way tabs do. Selection state is `aria-current`, not `aria-selected`.
 
 ## Gaps (named, not closed)
 
-- The Apple HIG page itself was not fetched; its rules are used only as quoted by ExodeUI.
-- The Material 2 page gave no usable guidance text.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- The bar is not fixed or sticky to the viewport here; the caller places it. Sticky positioning is a layout choice of the page.
+- Badges on destinations (counts) are not implemented.
+- Contrast of each token pair in dark theme is not measured in this record.

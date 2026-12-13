@@ -1,43 +1,73 @@
-# Research: skip-to-content links (first focusable link, visible on focus, focusable main target, never display none)
+# Research: skip to content links (a link, first in the tab order, that moves keyboard users past repeated navigation)
 
-Bead: scaffold-rx1.4.7.24 (catalog component Skip-to-content Links). Retrieved 2026-12-12: the Deque University axe
-skip-link rule, read in full earlier this session (2026-12-12, https://dequeuniversity.com/rules/axe/4.7/skip-link). No
-new fetch was needed. The Level Access, W3C 2.4.1 and Chrome guideline snippets are shared with anchor-links.md.
+Bead: scaffold-rx1.4.7.24 (catalog component Skip-to-content links). Retrieved 2026-12-12: each page below was fetched in
+full with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-Deque University axe rule (read in full, 2026-12-12, https://dequeuniversity.com/rules/axe/4.7/skip-link):
+GOV.UK Design System skip link (https://design-system.service.gov.uk/components/skip-link/):
 
-- "Ensure that all skip links in the webpage have a focusable target that allows users to skip the navigation."
-- "Place the skip navigation link at the top of the page right after the opening body tag."
-- "Use CSS to hide the link off screen until it receives keyboard focus to make it visible to all users."
-- "Set display: none or visibility: invisible make the link inaccessible to everyone."
-- "Make the 'skip navigation' link permanently visible" is also a best practice.
-- "Unfortunately, WebKit based browsers such as Safari and Chrome have a bug that prevents same-page links from
-  adequately working. Create a workaround for such browsers using Javascript."
-- "The page must have a link at the top before the navigation that allows users to skip lengthy navigation and proceed
-  to a page's main content."
+- "Use the skip link component to help keyboard-only users skip to the main content on a page."
+- "Added JavaScript that moves focus to the skip link’s target to improve the consistency of screen reader behaviour."
+
+WCAG 2.2 Bypass Blocks (https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html):
+
+- "A mechanism is available to bypass blocks of content that are repeated on multiple web pages ."
+
+WAI-ARIA APG landmark regions (https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/):
+
+- "Screen readers exploit landmark roles to provide keyboard navigation to important sections of a page."
+
+WCAG 2.2 Focus Visible (https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html):
+
+- "Ensure each item receiving focus has a visible indicator."
 
 ## Findings and decision
 
-1. The skip link is the first link on the page, before the navigation (Deque).
-2. It is visible on focus (off-screen until focused) or permanently visible; never display none or visibility hidden
-   (Deque).
-3. Its target is focusable; a WebKit workaround moves focus to the target (Deque).
-4. Additional skip links are optional for other repeated content (Deque).
+1. The skip link is the first focusable element. It is hidden until it receives focus, then shows at the top of the page, so
+   sighted keyboard users see it when they need it.
+2. It links to the main content by `href="#id"`. When it is activated the component also moves focus to the target, the
+   behaviour GOV.UK added so that screen readers start reading at the target.
+3. A target that cannot take focus gets `tabindex="-1"` when the jump focuses it, so focus can land on it. The attribute is
+   left in place; no other attribute of the target is changed.
+4. When focused the link is at least 44 by 44 CSS pixels and has a visible focus ring, as WCAG focus visible asks.
+5. An empty target id renders nothing, because a link with no destination would be a dead control.
 
-## Conflict and choice
+## Keyboard contract
 
-- Off-screen until focused (preset) versus permanently visible: both are accepted by Deque. Choice: keep off-screen
-  until focused; the target focus workaround is an open change.
+- Tab from the top of the page reaches the link first. Enter activates it and focus moves to the main content.
+
+## Responsive behaviour
+
+Root is an inline-size container named `skiplink`. The link is hidden until focused at every width. From md the focused link
+has 24px inline padding instead of 16px; where it sits on the page is the caller's layout.
+
+## Dark-theme token mapping
+
+The focused link uses `--ds-surface` for its background, `--ds-text` for its label and a brand-600 focus ring. Brand and
+semantic hues stay constant across themes. Contrast per token pair in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the focused link keeps
+its base placement. Chrome, Safari and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- Deque axe skip-link rule (read in full); Level Access, W3C 2.4.1, Chrome guidelines (snippets, shared with
-  anchor-links.md).
+- GOV.UK Design System skip link (https://design-system.service.gov.uk/components/skip-link/): learned, not used.
+- GOV.UK Design System back link (https://design-system.service.gov.uk/components/back-link/): learned, not used.
+- Carbon Design System link (https://carbondesignsystem.com/components/link/usage/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+A visible-on-focus link with focus moved to the target, over a skip link that only jumps. GOV.UK's change record names the
+focus move as the fix for inconsistent screen-reader behaviour.
 
 ## Gaps (named, not closed)
 
-- The preset does not check that the target exists or move focus to it (open; shared with anchor-links.md).
-- The WebKit workaround is a cross-engine check (scaffold-rx1.2.16).
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- The component does not add a landmark to the target; the page provides `main`.
+- The focus move assumes the target exists in the page; a missing target is not reported.
+- Contrast of each token pair in dark theme is not measured in this record.

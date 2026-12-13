@@ -1,53 +1,75 @@
-# Research: stepper wizards (step count stated up front, progress in title and heading, ordered step list with aria-current, visible progress cue)
+# Research: stepper wizards (a multi-step form that moves forward and back through named steps)
 
-Bead: scaffold-rx1.4.7.20 (catalog component Stepper Wizards). Retrieved 2026-12-12: one full page read (W3C WAI
-Multi-page Forms tutorial) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.20 (catalog component Stepper wizards). Retrieved 2026-12-12: each page below was fetched in full
+with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-W3C WAI, Multi-page Forms (read in full, 2026-12-12, https://www.w3.org/WAI/tutorials/forms/multi-page/):
+NN/g wizards (https://www.nngroup.com/articles/wizards/):
 
-- "If possible, the first step of a form should explain how many steps will follow. Each step should inform the user
-  about the progress they are making."
-- "Changing the title of the page to include the progress gives immediate feedback."
-- "Using the main heading to inform users is a good way to provide the same information for people scanning the page
-  visually."
-- "If a form has a known number of steps to be completed, a step-by-step indicator can help users orient themselves. In
-  the example below, we use an ordered list with a list item for every step. Visually hidden text is used to indicate
-  the current and completed steps."
-- "If possible, provide a link to steps already completed, so the user can review them. In this case, any data already
-  entered in the current step should be saved."
-- "Make it easy to recognize and to skip optional stages."
+- "A common application-design pattern for inputting information, wizards work well for processes that are performed only occasionally."
 
-Search snippets (2026-12-12, not read in full):
+Carbon Design System progress indicator (https://carbondesignsystem.com/components/progress-indicator/usage/):
 
-- a11y examples multi-step forms, https://a11y-examples.com/examples/multi-step-forms/: "aria-current="step" is
-  specifically designed for step indicators in wizards."
-- horizonx stepper component, https://horizonx.so/blog/stepper-component: "Mark the current step with
-  aria-current="step" and validate each step before the user moves on."
-- GitHub GDS issue 902, https://github.com/sovereignsquad/general-design-system/issues/902: a display-only step
-  indicator with aria-current; a reported gap where a stepper always renders clickable step buttons.
+- "When the user is working through a linear process that can be organized into three or more steps."
+- "When user inputs should be validated before progressing to the next step."
+
+MDN aria-current attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current):
+
+- "When you have a group of related elements, such as several links in a breadcrumb or steps in a multi-step flow"
+
+WCAG 2.2 Status Messages (https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html):
+
+- "In content implemented using markup languages, status messages can be programmatically determined through role or properties"
 
 ## Findings and decision
 
-1. The first step states the number of steps; each step states the progress (W3C).
-2. Progress is also in the page title and main heading (W3C).
-3. The step indicator is an ordered list, one item per step; current and completed states are visually hidden text (W3C)
-   and `aria-current="step"` on the current step (a11y examples, horizonx).
-4. Completed steps may be linked for review, and entered data is kept (W3C).
+1. A wizard suits a linear process of three or more steps, as Carbon's guidance says, and an occasional task, as NN/g says.
+2. The step list is an ordered list. The current step carries `aria-current="step"` and each completed step is marked done
+   in text as well as by its position.
+3. Back and Next move one step and are disabled at the ends, so the boundary is clear to every reader.
+4. When the step is invalid, Next is disabled and the reason is announced with `role="alert"`; Carbon's guidance is that
+   input is validated before the next step, so the wizard does not advance on invalid input.
+5. Every control is at least 44 by 44 CSS pixels. Loading is announced with `role="status"`. With no steps the wizard says
+   "No steps to show.".
 
-## Conflict and choice
+## Keyboard contract
 
-- A display-only indicator versus clickable steps (GDS issue): clickable completed steps are a review path the W3C page
-  recommends; the current step is never a link. Choice: completed steps link back when the caller allows it; the current
-  and future steps are not links.
+- Tab moves through Back and Next in order.
+- Enter activates the focused button (native button behaviour). Disabled buttons are skipped by Tab.
+
+## Responsive behaviour
+
+Root is an inline-size container named `stepper`. Below md the steps stack vertically above the Back and Next controls. From
+md the steps sit in a row and the Back and Next controls sit at the row end.
+
+## Dark-theme token mapping
+
+Completed steps use `--ds-color-success-600` on their marker; the current step uses `--ds-color-brand-600`; the invalid
+message uses `--ds-color-danger-600`. Each state has a word, so hue is not the only signal. Brand and semantic hues stay
+constant across themes. Contrast per token pair in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the stacked layout
+applies. Chrome, Safari and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- W3C WAI Multi-page Forms (read in full), a11y examples, horizonx, GitHub GDS issue (snippets).
+- Carbon Design System progress indicator (https://carbondesignsystem.com/components/progress-indicator/usage/): learned, not used.
+- Radix Primitives progress (https://www.radix-ui.com/primitives/docs/components/progress): learned, not used.
+- NN/g wizards (https://www.nngroup.com/articles/wizards/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+Back and Next controls with an invalid gate, not free navigation to any step. Free jumps would skip validation, which the
+Carbon guidance rules out. The step list is a display, not a set of links.
 
 ## Gaps (named, not closed)
 
-- The title and heading progress text is a page-level concern, not a preset concern; the preset does not set the page
-  title.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- Free navigation to a completed step by clicking it is not implemented.
+- Saving a draft between steps is not part of this component.
+- Contrast of each token pair in dark theme is not measured in this record.

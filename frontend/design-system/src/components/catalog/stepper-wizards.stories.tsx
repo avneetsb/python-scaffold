@@ -13,7 +13,37 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { steps: ["Details", "Review", "Confirm"], defaultStep: 1 },
 };
 
-export const Empty: Story = {};
+export const Invalid: Story = {
+  args: { steps: ["Details", "Review", "Confirm"], defaultStep: 1, invalid: true },
+};
+
+export const Empty: Story = {
+  args: { steps: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Light: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

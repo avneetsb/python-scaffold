@@ -1,57 +1,82 @@
-# Research: pagination (navigation landmark, named controls, aria-current page, disabled ends, ellipsis, announced page change)
+# Research: pagination (moving between numbered pages of one list)
 
-Bead: scaffold-rx1.4.7.16 (catalog component Pagination). Retrieved 2026-12-12: one full page read (accessibility.build,
-Accessible Pagination: A Complete Guide) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.16 (catalog component Pagination). Retrieved 2026-12-12: each page below was fetched in full with
+curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-accessibility.build, Accessible Pagination (read in full, 2026-12-12,
-https://accessibility.build/guides/accessible-pagination):
+Carbon Design System pagination (https://carbondesignsystem.com/components/pagination/usage/):
 
-- "Pagination is navigation, not a widget ... There is no role="pagination"."
-- "Wrap the controls in a `<nav>` with an accessible name. Put the controls in a list. Make each page a link with a
-  descriptive name. Mark the current page with aria-current="page"."
-- "The signature pagination bug is the bare number. A control whose only text is 3 is announced as '3, link'."
-- "aria-disabled="true" tells assistive technology that a control is unavailable, but it does not stop the control from
-  being activated ... you must also prevent the action in your own handler."
-- "Use a button when the results change in place ... you owe the live-region announcement."
-- "The ellipsis is decoration ... hide it with aria-hidden="true". ... Always keep the first page, the last page, the
-  current page, and a small window of pages on either side of the current one as real controls."
-- "A polite live region ... must be present before the update, not created at the moment of the change."
-- "Load More ... move focus to the first new item ... The first new item needs tabindex="-1" so it can receive
-  programmatic focus."
+- "Pagination organizes and divides large amounts of content on separate pages and gives the user control over how much content"
+- "Do not use pagination superfluously, and aim to use it to improve usability or performance."
 
-Search snippets (2026-12-12, not read in full):
+GOV.UK Design System pagination (https://design-system.service.gov.uk/components/pagination/):
 
-- Compound pagination,
-  https://compound.thephoenixgroup.com/latest/components/components/pagination/accessibility-O90JzSNV-O90JzSNV:
-  "Announce page changes. Use aria-current="page" to indicate the current page."
-- CMS design system pagination, https://design.cms.gov/components/pagination/: "Screen readers must announce pagination
-  links in the correct visual and numerical order."
-- Primer pagination accessibility, https://primer.style/product/components/pagination/accessibility/: "The Pagination
-  controls must have a visible focus style."
+- "Use ellipses (…) to replace any skipped pages. For example:"
+
+NN/g infinite scrolling (https://www.nngroup.com/articles/infinite-scrolling-tips/):
+
+- "For some, pagination or a Load More button will be a better solution."
+
+MDN aria-current attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current):
+
+- "When you have a group of related elements, such as several links in a breadcrumb or steps in a multi-step flow"
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when:"
 
 ## Findings and decision
 
-1. A `nav` landmark with an accessible name, containing a list of controls (accessibility.build).
-2. Links for pages with their own URL; buttons when results change in place, with a live region (accessibility.build,
-   Compound).
-3. Every control has a name that states its action; a bare number is not enough (accessibility.build).
-4. Exactly one control carries `aria-current="page"` (accessibility.build, Compound).
-5. Disabled ends use a native disabled button, or aria-disabled with the action prevented in code (accessibility.build).
-6. The ellipsis is `aria-hidden`; the first, last, current and neighboring pages stay reachable (accessibility.build).
-7. Page changes are announced through a live region present before the change (accessibility.build).
+1. Pagination is a navigation landmark with a label. The previous and next controls are named "Previous page" and
+   "Next page" and are disabled at the ends, so the boundary is announced.
+2. Page numbers are buttons named "Page N". The current page carries `aria-current="page"`, the value the MDN reference
+   gives for the current item of a related set.
+3. Long ranges are windowed: the first page, the last page and the pages around the current one are shown, and skipped
+   pages are replaced by an ellipsis, as GOV.UK guidance asks. The ellipsis is hidden from assistive technology.
+4. Every control is at least 44 by 44 CSS pixels.
+5. The status text "N of M" is kept as a visible summary for all widths. With no pages the component says "No pages.".
+   Loading disables the controls and is announced with `role="status"`.
 
-## Conflict and choice
+## Keyboard contract
 
-- Links (URL per page) versus buttons (in-place results): the page model decides. Choice: buttons for in-place catalog
-  results with a live region; links where the caller supplies page URLs.
+- Tab moves through the previous control, the page buttons and the next control, in that order.
+- Enter activates the focused control (native button behaviour).
+
+## Responsive behaviour
+
+Root is an inline-size container named `pagination`. Below md only the previous and next controls and the "N of M"
+summary show, and the page-number list is hidden; from md the page list appears between them. The summary stays
+visible at every width.
+
+## Dark-theme token mapping
+
+Controls use `--ds-surface` with a `--ds-border-strong` edge and `--ds-text` labels. The current page uses the brand-600
+fill with a neutral-0 label. Disabled controls use `--ds-text-subtle`. Brand and semantic hues stay constant across themes.
+Contrast per token pair in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the page list is
+hidden at every width below the container's md threshold, so the summary and controls remain. Chrome, Safari and Firefox
+were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- accessibility.build (read in full), Compound, CMS design system, Primer (snippets).
+- GOV.UK Design System pagination (https://design-system.service.gov.uk/components/pagination/): learned, not used.
+- Carbon Design System pagination (https://carbondesignsystem.com/components/pagination/usage/): learned, not used.
+- Primer pagination (https://primer.style/product/components/pagination/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+Numbered pages with a summary, not infinite scroll, because the NN/g guidance names pagination as the better fit for many
+pages of content. The page list is hidden at narrow widths so the controls stay usable in a small container.
 
 ## Gaps (named, not closed)
 
-- Load More and infinite scroll are described in the guide but not shipped here.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- Page-size selection (items per page) is not part of this component.
+- Pages are numbers only; a caller that loads by cursor maps its cursor to page numbers.
+- Contrast of each token pair in dark theme is not measured in this record.

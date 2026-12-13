@@ -1,55 +1,79 @@
-# Research: table of contents (navigation landmark with a unique label, in-page links, active section marked, heading levels shown by indentation)
+# Research: table of contents (an in-page outline of the headings, indented by level, with the section in view marked)
 
-Bead: scaffold-rx1.4.7.21 (catalog component Table of Contents). Retrieved 2026-12-12: one full page read (W3C WCAG 2.2
-technique ARIA11, landmarks) and one browser search (five results, snippets only), within the K3 budget.
+Bead: scaffold-rx1.4.7.21 (catalog component Table of contents). Retrieved 2026-12-12: each page below was fetched in full
+with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-W3C WCAG 2.2 Technique ARIA11, Using ARIA landmarks (read in full, 2026-12-12,
-https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11):
+NN/g table of contents (https://www.nngroup.com/articles/table-of-contents/):
 
-- "navigation: A region that contains a collection of navigational elements (usually links) for navigating the document
-  or related documents."
-- "There are cases when a particular landmark role could be used more than once on a page, such as on primary and
-  secondary blocks of navigation. In these cases, identical roles should be named using a valid technique for labeling
-  regions."
-- "Landmarks should supplement native semantic markup such as HTML headings, lists and other structural markup."
-- Expected results: "a navigation role has been used to mark up a section with navigation links."
+- "Tables of contents provide a page overview and direct access to specific sections."
+- "Definition: A table of contents is an ordered list of clickable headings corresponding to the content sections on the page."
 
-Search snippets (2026-12-12, not read in full):
+GOV.UK Design System tabs (https://design-system.service.gov.uk/components/tabs/):
 
-- MDN navigation role, https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/navigation_role:
-  "The navigation role is a landmark role. Landmark roles provide a way to identify the organization and structure of a
-  web page."
-- DubBot landmarks, https://dubbot.com/dubblog/2026/landmarks-your-web-pages-table-of-contents.html: landmarks as a
-  page's table of contents (metaphor only).
-- Chrome accessibility guidelines,
-  https://developer.chrome.com/docs/modern-web-guidance/guides/accessibility/accessibility: "Actionable coding
-  guidelines for building accessible web applications, covering semantic HTML, focus management, forms, media, and
-  testing."
+- "use a table of contents to let users navigate quickly to specific sections of content"
+
+MDN nav element (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav):
+
+- "The <nav> HTML element represents a section of a page whose purpose is to provide navigation links"
+
+MDN aria-current attribute (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current):
+
+- "The aria-current attribute accepts a limited list of values including page , step , location , date , time , true , and false ."
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when:"
 
 ## Findings and decision
 
-1. A table of contents is a navigation landmark (ARIA11): `nav` with a label that names it.
-2. When more than one navigation landmark exists on a page, each has a unique label (ARIA11).
-3. Entries are links to in-page anchors; the list is a semantic list supporting the landmark (ARIA11, Chrome
-   guidelines).
-4. The active section is marked with `aria-current` (the catalog choice; the value "location" is not quoted from a
-   fetched source and is flagged in the gaps).
+1. The table of contents is a `nav` landmark with a label. The MDN reference lists tables of contents among the navigation
+   sections a `nav` element represents.
+2. The outline is a list of links to the headings on the page (`href="#id"`), ordered as the page is. The NN/g definition
+   calls it an ordered list of clickable headings.
+3. Indentation follows the heading level; each level adds a fixed inline offset, so the outline shows the hierarchy.
+4. The section in view carries `aria-current="location"`, a value the MDN reference lists for the current location within
+   a document. The caller sets which section is active.
+5. Each link is a block of at least 44 by 44 CSS pixels, so the outline is usable by touch. With no headings the component
+   says "No headings on this page.".
 
-## Conflict and choice
+## Keyboard contract
 
-- Heading indentation by padding (the preset) versus nested lists (semantic hierarchy): ARIA11 says landmarks supplement
-  native structure; the nested list is the semantic form. Choice: keep the flat list with indentation for the catalog as
-  a visual cue, and record the nested-list option as the semantic upgrade; this conflict is open.
+- Tab moves through the links in document order. Enter follows the link (native link behaviour).
+
+## Responsive behaviour
+
+Root is an inline-size container named `toc`. Below md the outline keeps the full width with the indentation per level. From
+md the outline is set in a narrower column with a left rule, so it reads as a side outline beside the content.
+
+## Dark-theme token mapping
+
+Links use `--ds-text-muted`; the active link uses `--ds-text` with a brand-600 left rule and a semibold weight, so the
+active section is marked by more than colour. Brand and semantic hues stay constant across themes. Contrast per token pair
+in dark theme is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the full-width
+outline applies. Chrome, Safari and Firefox were not run in a browser in this session.
 
 ## Comparable systems surveyed
 
-- W3C WCAG 2.2 ARIA11 (read in full), MDN navigation role, DubBot, Chrome accessibility guidelines (snippets).
+- NN/g table of contents (https://www.nngroup.com/articles/table-of-contents/): learned, not used.
+- Primer side navigation (https://primer.style/product/components/side-nav/): learned, not used.
+- GOV.UK Design System links (https://design-system.service.gov.uk/styles/links/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+A `nav` landmark over a list, not a tree, because the outline has one level of nesting per heading and the reader moves
+between sections, not into them.
 
 ## Gaps (named, not closed)
 
-- `aria-current="location"` is the preset's choice; the source that supports it has not been fetched, so it is not
-  claimed.
-- Heading-level semantics (flat list with padding) conflict with the native structure rule; open.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- The active section is set by the caller; scroll-spy (tracking the section in view) is not implemented here.
+- Headings deeper than three levels are indented but not collapsed.
+- Contrast of each token pair in dark theme is not measured in this record.

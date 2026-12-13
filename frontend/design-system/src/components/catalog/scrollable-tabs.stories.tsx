@@ -12,8 +12,39 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const MANY_TABS = Array.from({ length: 12 }, (_, i) => ({
+  id: `report-${i + 1}`,
+  label: `Report ${i + 1}`,
+}));
+
 export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+  args: { tabs: MANY_TABS, defaultValue: "report-7" },
 };
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  args: { tabs: [] },
+};
+
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Light: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};

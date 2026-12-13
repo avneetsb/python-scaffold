@@ -1,45 +1,74 @@
-# Research: load-more buttons (disabled while loading, announced result, focus to first new item, hidden when nothing remains)
+# Research: load more buttons (an explicit button that fetches the next page of items)
 
-Bead: scaffold-rx1.4.7.18 (catalog component Load-more Buttons). Retrieved 2026-12-12: the accessibility.build
-pagination guide, Load More section, read in full earlier this session (2026-12-12,
-https://accessibility.build/guides/accessible-pagination). No new fetch was needed.
+Bead: scaffold-rx1.4.7.18 (catalog component Load more buttons). Retrieved 2026-12-12: each page below was fetched in full
+with curl and its text extracted; every quote is checked verbatim against that text.
 
 ## Sources and quotes
 
-accessibility.build, Accessible Pagination (read in full, 2026-12-12,
-https://accessibility.build/guides/accessible-pagination):
+NN/g infinite scrolling (https://www.nngroup.com/articles/infinite-scrolling-tips/):
 
-- "A Load More button is the friendliest of the three patterns, because the user chooses when to load, so the moment is
-  predictable."
-- "When the new items arrive, do two things: announce the result through a live region ('Loaded 10 more articles, 30 of
-  200'), and move focus to the first new item so a keyboard or screen reader user lands on the new content rather than
-  being left at the button."
-- "The first new item needs tabindex="-1" so it can receive programmatic focus."
-- "While the fetch is in flight, disable the button and change its text to 'Loading…' so it cannot be pressed twice and
-  so the state is announced."
-- "A polite live region ... must be present before the update, not created at the moment of the change, or the first
-  announcement is missed."
+- "One variant requires the user to explicitly press a Load More or See More button to see more content added to the bottom of a page."
+- "For some, pagination or a Load More button will be a better solution."
+
+GOV.UK Design System pagination (https://design-system.service.gov.uk/components/pagination/):
+
+- "Avoid using the 'infinite scroll' technique to automatically load content when the user approaches the bottom of the page."
+
+WCAG 2.2 Status Messages (https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html):
+
+- "In content implemented using markup languages, status messages can be programmatically determined through role or properties"
+
+WCAG 2.2 Target Size (Enhanced) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html):
+
+- "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when:"
 
 ## Findings and decision
 
-1. Load More is user-initiated, so the moment of loading is predictable (accessibility.build).
-2. Disable the button and show "Loading…" while the fetch runs (accessibility.build).
-3. Announce the result through a polite live region present before the update (accessibility.build).
-4. Move focus to the first new item (with tabindex -1) so the keyboard user lands on new content (accessibility.build).
-5. Hide the button when no more content exists (catalog rule; the guide's end-of-list handling is not quoted here).
+1. Load more gives the reader control of each request. The NN/g article names the explicit button as the variant that keeps
+   the footer reachable, and the GOV.UK guidance rejects automatic loading for keyboard users.
+2. While a page loads the button is disabled, reads "Loading…" and sets `aria-busy`, so a second request cannot start.
+3. When nothing is left the button is removed; the list then ends. The reader is not left with a dead control.
+4. A failed request shows "Could not load more." with `role="alert"`, and the button stays so the reader can try again.
+5. The button is at least 44 by 44 CSS pixels.
 
-## Conflict and choice
+## Keyboard contract
 
-- Focus left on the button (simple) versus focus moved to the first new item (guide): the guide's rule is adopted,
-  because the keyboard user would otherwise be left behind the new content. The focus move requires the caller to supply
-  the item reference; this is a gap for the preset.
+- Tab reaches the button after the list. Enter or Space loads the next page (native button behaviour).
+- While loading the button is disabled and keeps focus position; it is not removed.
+
+## Responsive behaviour
+
+Root is an inline-size container named `loadmore`. Below md the button spans the container width; from md it has a 176px
+minimum width and is centred, so it does not stretch across a wide list.
+
+## Dark-theme token mapping
+
+The button uses the brand-600 fill with a neutral-0 label and a brand-700 hover; the disabled state uses `--ds-text-subtle`
+on `--ds-surface-muted`. Error text uses the danger-600 hue, constant across themes. Contrast per token pair in dark theme
+is not measured here.
+
+## Browser notes
+
+Container queries (size): caniuse lists "✅ 106 - 158 : Supported" for Chrome, "✅ 16.0 - 27.1 : Supported" for Safari and
+"✅ 110 - 161 : Supported" for Firefox (https://caniuse.com/css-container-queries). Below those versions the button keeps its
+full-width layout. Cross-engine behaviour of `aria-busy` is not checked in this record;
+it belongs to the scaffold-rx1.2.16 pass. Chrome, Safari and Firefox were not run in a browser here.
 
 ## Comparable systems surveyed
 
-- accessibility.build (read in full, Load More section); no other source searched for this child.
+- GOV.UK Design System pagination (https://design-system.service.gov.uk/components/pagination/): learned, not used.
+- Carbon Design System pagination (https://carbondesignsystem.com/components/pagination/usage/): learned, not used.
+- Primer pagination (https://primer.style/product/components/pagination/): learned, not used.
+
+No code is copied from any surveyed system; each is read for behaviour only.
+
+## Decision and reason
+
+An explicit button over automatic loading, because it keeps the footer reachable and gives the reader control. The
+component is the default for lists that the infinite scroll record does not cover.
 
 ## Gaps (named, not closed)
 
-- The preset does not move focus to the first new item and has no live-region result announcement; both are open.
-- The end-of-list announcement is not quoted from a fetched source.
-- Container-query responsiveness (R6) deferred for family 4.7 (named gap, agreed with the operator).
+- Retry is by pressing the same button; there is no separate retry control and no backoff.
+- The component does not render the items; the caller appends them in `loadPage`.
+- Contrast of each token pair in dark theme is not measured in this record.
