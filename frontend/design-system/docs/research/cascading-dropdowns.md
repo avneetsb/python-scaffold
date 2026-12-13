@@ -14,7 +14,7 @@ Dependency rules (learned, not used):
   changes, update "the dependent options ... helper text, stale-value status, loading state, and validation message
   together".
 - Position Is Everything country-state-city, https://www.positioniseverything.net/country-state-city-dropdown-list/: the
-  state list is populated "with only the states ... that belong to that country".
+  state list is populated with only the states of that country.
 
 Disabled or blank child (learned, not used):
 

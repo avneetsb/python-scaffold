@@ -1,0 +1,12 @@
+H3 quote-fidelity, batch 3 (15 records with unmatched quotes), 2026-12-13
+Checked against same-session fetch text of each record's cited pages.
+- cards.md: "Carbon does not have a card pattern" is verbatim on carbondesignsystem.com/components/tile/usage/. SUPPORTED.
+- checkboxes.md: quote "ideally ... rather than an asterisk alone" is not on the NHS page. The page says
+  "do not rely on the visual indicator alone". Quote replaced with the exact source wording. FIXED.
+- combo-boxes.md: "more than 15 options" is not on the Helsinki page (only 38 characters fetched). The 02ui combobox page
+  says "usually under 15 options". Citation and quote replaced with 02ui and its exact wording. FIXED.
+- carousels.md: "This website requires JavaScript." is on no cited page. Replaced by a paraphrase (no quote marks). FIXED.
+- cascading-dropdowns.md: "with only the states ... that belong to that country" is on no cited page. Replaced by a paraphrase. FIXED.
+- UI copy (component states such as "No data to chart.", "No losing trades", "No terms defined."): no source needed.
+- caniuse "✅ 106 - 158: Supported" rows: caniuse.com shows "✅ 106 - 158 : Supported". Substance matches. SUPPORTED.
+- finance/fin-compare.md Arche quote: verified in batch 1. SUPPORTED.

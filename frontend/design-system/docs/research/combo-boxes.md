@@ -23,7 +23,7 @@ Pattern (learned, not used):
 
 Threshold and effort (learned, not used):
 
-- Helsinki combobox, https://designsystem.helsinki.fi/2de013a32/p/20adc4: use a combobox for "more than 15 options";
+- 02ui combobox, https://02ui.com/components/combobox/: the page says a select suits a list "usually under 15 options";
   "fewer than 7 options" use radio buttons or checkboxes.
 - Visa combobox, https://design.visa.com/components/combobox/usage/: a combobox "combines an input field and
   single-select listbox to ensure users can find and select an option quickly".

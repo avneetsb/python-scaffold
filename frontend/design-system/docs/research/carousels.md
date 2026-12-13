@@ -46,7 +46,7 @@ WCAG 2.2 target size, enhanced (read, 2026-12-12, https://www.w3.org/WAI/WCAG22/
 "Make custom targets at least 44 by 44 pixels."
 
 Material Design 3 carousel (fetched 2026-12-12, https://m3.material.io/components/carousel/overview): the page returned
-"This website requires JavaScript." and no guidance text. It is named as not read, not quoted.
+a JavaScript-required notice and no guidance text. It is named as not read, not quoted.
 
 ## Findings and decision
 

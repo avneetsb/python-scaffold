@@ -25,7 +25,7 @@ Group and required state (learned, not used):
 - Turas checkbox group, https://www.turasdesignsystem.nhs.scot/form-components/checkbox-group/: a visible group label; a
   hint such as "Select all that apply"; a label tag so that both checkbox and label select the option.
 - Primer CheckboxGroup, https://www.primer.style/product/components/checkbox-group/accessibility/: the group label
-  states "(required)" in text, "ideally ... rather than an asterisk alone".
+  states "(required)" in text, "do not rely on the visual indicator alone".
 - W3C grouping controls, https://www.w3.org/WAI/tutorials/forms/grouping/: a `fieldset` groups the controls and a
   `legend` labels the group.
 
