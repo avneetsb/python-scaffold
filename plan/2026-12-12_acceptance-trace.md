@@ -2,7 +2,7 @@
 
 # Acceptance trace: design-system uplift and financial modules (scaffold-rx1.7.1)
 
-Status: **open**. Gates re-run in session 2026-12-13 and quoted in the closing notes: hex literal gate 0; runtime dependencies empty; manifest 283 components, 0 placeholders; vitest src/components 360 files, 2214 tests; tsc exit 0; playwright viewport-overflow and engine-matrix 12 passed; bench median 0.654 ms vs 16.7 ms; homepage acceptance 6 of 6. Rows R2 to R11 rest on previously closed beads and were not all re-run. R5 and R7 rest on owner waivers. The trace is not a completion claim until the rows are re-verified.
+Status: **open**. Re-run in session 2026-12-13 (outputs in the session log): R3 deps=[] ; R4 check:tokens 'checked 2 pair(s), problems 0' ; R5 dark probe rgb(248, 250, 252) to rgb(30, 41, 59), no page errors ; R6 viewport-overflow and engine-matrix 12 passed ; R7 chart-canvas engine smoke 6 passed (chromium, firefox, webkit) ; R8 manifest 283 components, 0 placeholders ; R9 vitest src/finance 159 passed ; R10 ADR-0016 bead scaffold-rx1.1.1 closed ; R11 closed children rx1.5 66, rx1.6 6 ; R2 vitest src/components 360 files, 2214 tests passed ; hex literal gate 0 ; homepage acceptance 6 of 6 (earlier run). Rows not re-run this session: R1 quote-fidelity method remains a substring check (Met, with gap). R5 and R7 rest on owner waivers. Not a completion claim.
 
 ## Quoted gate outputs (re-run this session; logs under /tmp/pi/01a26b1c-941d-72b8-a1e0-eaffcdcb261c/gates)
 
