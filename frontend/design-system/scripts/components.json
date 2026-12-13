@@ -878,5 +878,21 @@
   {
     "id": "scaffold-xjx.5.235",
     "name": "Time and sales tape"
+  },
+  {
+    "id": "scaffold-xjx.5.236",
+    "name": "Chart of accounts tree"
+  },
+  {
+    "id": "scaffold-xjx.5.237",
+    "name": "Double-entry journal form"
+  },
+  {
+    "id": "scaffold-xjx.5.238",
+    "name": "Account running-balance register"
+  },
+  {
+    "id": "scaffold-xjx.5.239",
+    "name": "Ledger balance summary"
   }
 ]
