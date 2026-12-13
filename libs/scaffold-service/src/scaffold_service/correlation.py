@@ -21,6 +21,9 @@ Message = MutableMapping[str, Any]
 Receive = Callable[[], Awaitable[Message]]
 Send = Callable[[Message], Awaitable[None]]
 _HEADER = b"x-correlation-id"
+# Scope key holding the request's id, for handlers that run after the context has unwound
+# (Starlette's catch-all error handler runs outside this middleware).
+CORRELATION_SCOPE_KEY = "scaffold.correlation_id"
 
 
 class CorrelationMiddleware:
@@ -32,6 +35,7 @@ class CorrelationMiddleware:
             await self.app(scope, receive, send)
             return
         cid = _incoming(scope) or new_correlation_id()
+        scope[CORRELATION_SCOPE_KEY] = cid
 
         async def send_with_id(message: Message) -> None:
             if message["type"] == "http.response.start":

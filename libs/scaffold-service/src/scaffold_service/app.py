@@ -11,17 +11,31 @@ import logging
 import os
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 from contextlib import asynccontextmanager
+from http import HTTPStatus
 from typing import Any
 
 from fastapi import APIRouter, Depends, FastAPI, Request, status
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from scaffold_core import ScaffoldError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from scaffold_service.correlation import CorrelationMiddleware
+from scaffold_service.correlation import CORRELATION_SCOPE_KEY, CorrelationMiddleware
 from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
+from scaffold_service.problems import problem_response
 
 logger = logging.getLogger("scaffold_service.app")
+
+
+def _phrase(status_code: int) -> str:
+    """Reason phrase for an HTTP status code, or a generic label for unknown codes."""
+    try:
+        return HTTPStatus(status_code).phrase
+    except ValueError:
+        return "Error"
+
 
 Hook = Callable[[], Awaitable[None]]
 Check = Callable[[], Awaitable[object]]
@@ -76,17 +90,44 @@ def create_service_app(
     @app.exception_handler(ScaffoldError)
     async def scaffold_error_handler(request: Request, exc: ScaffoldError) -> JSONResponse:
         logger.exception("scaffold error on %s %s", request.method, request.url.path)
-        return JSONResponse(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "internal_error", "detail": "a platform error occurred"},
+        return problem_response(
+            status=exc.http_status,
+            title=_phrase(exc.http_status),
+            detail="a platform error occurred",
+            instance=request.url.path,
+        )
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+        return problem_response(
+            status=exc.status_code,
+            title=_phrase(exc.status_code),
+            detail=str(exc.detail),
+            instance=request.url.path,
+            headers=dict(exc.headers) if exc.headers else None,
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error_handler(
+        request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        return problem_response(
+            status=422,
+            title=_phrase(422),
+            detail="request validation failed",
+            instance=request.url.path,
+            extensions={"errors": jsonable_encoder(exc.errors())},
         )
 
     @app.exception_handler(Exception)
     async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("unhandled error on %s %s", request.method, request.url.path)
-        return JSONResponse(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "internal_error", "detail": "unexpected server error"},
+        return problem_response(
+            status=500,
+            title=_phrase(500),
+            detail="unexpected server error",
+            instance=request.url.path,
+            correlation_id=request.scope.get(CORRELATION_SCOPE_KEY),
         )
 
     @app.get("/health/live")

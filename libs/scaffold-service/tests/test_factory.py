@@ -68,4 +68,7 @@ def test_factory_unhandled_error_is_json_500() -> None:
     with TestClient(app, raise_server_exceptions=False) as client:
         resp = client.get("/boom")
     assert resp.status_code == 500
-    assert resp.json() == {"error": "internal_error", "detail": "unexpected server error"}
+    assert resp.headers["content-type"].startswith("application/problem+json")
+    assert resp.json()["status"] == 500
+    assert resp.json()["detail"] == "unexpected server error"
+    assert "secret internals" not in resp.text

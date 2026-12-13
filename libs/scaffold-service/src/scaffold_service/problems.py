@@ -42,6 +42,7 @@ def problem_body(
     type_: str = DEFAULT_PROBLEM_TYPE,
     instance: str | None = None,
     extensions: dict[str, Any] | None = None,
+    correlation_id: str | None = None,
 ) -> dict[str, Any]:
     """Build the problem members, leaving out the optional ones that are unset."""
     body: dict[str, Any] = {"type": type_, "title": title, "status": status}
@@ -49,9 +50,9 @@ def problem_body(
         body["detail"] = detail
     if instance is not None:
         body["instance"] = instance
-    correlation_id = current_correlation_id()
-    if correlation_id is not None:
-        body["correlation_id"] = correlation_id
+    bound_id = correlation_id if correlation_id is not None else current_correlation_id()
+    if bound_id is not None:
+        body["correlation_id"] = bound_id
     body.update(extensions or {})
     return body
 
@@ -65,6 +66,7 @@ def problem_response(
     instance: str | None = None,
     headers: dict[str, str] | None = None,
     extensions: dict[str, Any] | None = None,
+    correlation_id: str | None = None,
 ) -> JSONResponse:
     """A JSON response with the problem-details media type and body."""
     return JSONResponse(
@@ -76,6 +78,7 @@ def problem_response(
             type_=type_,
             instance=instance,
             extensions=extensions,
+            correlation_id=correlation_id,
         ),
         media_type=PROBLEM_MEDIA_TYPE,
         headers=headers,
