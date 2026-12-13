@@ -26,6 +26,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from scaffold_service.correlation import CORRELATION_SCOPE_KEY, CorrelationMiddleware
 from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
+from scaffold_service.openapi_problems import install_problem_openapi
 from scaffold_service.problems import problem_response
 from scaffold_service.settings import env_float, load_settings
 
@@ -183,4 +184,5 @@ def create_service_app(
         app.include_router(router, dependencies=dependencies)
     # Registered after the domain routers: the bare scrape path is served here.
     app.add_api_route(METRICS_PATH, metrics_response, include_in_schema=False)
+    install_problem_openapi(app)
     return app
