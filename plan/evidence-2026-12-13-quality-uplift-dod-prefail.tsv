@@ -1,0 +1,118 @@
+key	exit	result	seconds	dod
+d_samples	1	FAILS_TODAY	0.0	grep -q 'Ship no services: harvest reusable code into libs and the generator' docs/adr/ADR.md && python3 scripts/verify_docs.py
+d_api	1	FAILS_TODAY	0.0	grep -q 'API conventions: problem details, cursor pagination, idempotency keys' docs/adr/ADR.md && python3 scripts/verify_docs.py
+s_alert	1	FAILS_TODAY	0.0	grep -q 'Alert delivery path' docs/adr/ADR.md && python3 scripts/verify_docs.py
+s_mw	1	FAILS_TODAY	0.0	test -s docs/perf/middleware-bench.md && grep -q '^Verdict:' docs/perf/middleware-bench.md
+s_mem	1	FAILS_TODAY	0.0	test -s docs/perf/memory-baseline.md && grep -q 'Proposed limits' docs/perf/memory-baseline.md && grep -q 'Allocator verdict:' docs/perf/memory-baseline.md
+s_strict	1	FAILS_TODAY	0.0	test -s docs/quality/mypy-strict-baseline.md && grep -q 'scaffold-core' docs/quality/mypy-strict-baseline.md
+f_errstatus	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-core/tests/test_errors_status.py -q
+f_problem	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_problems.py -q
+f_handlers	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_app_errors.py -q
+f_422_schema	4	FAILS_TODAY	0.3	uv run pytest libs/scaffold-service/tests/test_openapi_problem_schema.py -q
+f_ready	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_readiness_timeout.py -q
+f_drain	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_drain.py -q
+f_page	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_pagination.py -q
+f_cache_nx	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-cache/tests/test_set_if_absent.py -q
+f_idem	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_idempotency.py -q
+f_settings	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_env_settings.py -q
+f_resources	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_resources.py -q
+f_worker	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-queue/tests/test_worker.py -q
+f_testkit	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_testkit.py -q
+ui_err	1	FAILS_TODAY	0.0	grep -q 'problem+json' frontend/ui-app/src/api/client.ts && pnpm --filter @scaffold/ui-app test
+h_agent_store	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_store_sql.py -q
+h_agent_router	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_http_runs.py -q
+h_agent_bus	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_nats_bus.py -q
+h_agent_worker	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_worker.py -q
+h_agent_metrics	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_agent_metrics.py -q
+h_fake_mode	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_fake_mode.py -q
+r_py	1	FAILS_TODAY	0.0	! ls services/*/pyproject.toml 2>/dev/null && uv lock --check && uv run lint-imports && uv run pytest -q
+r_compose	1	FAILS_TODAY	0.0	test -f docker-compose.prod.yml && test -f infra/grafana/provisioning/dashboards/scaffold-metrics.json && ! grep -n -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer|mlflow' docker-compose.yml docker-compose.prod.yml infra/prometheus/prometheus.yml infra/prometheus/rules.yml infra/grafana/provisioning/dashboards/*.json && docker compose config -q
+r_ui	1	FAILS_TODAY	0.0	! ls frontend/ui-app/src/pages/Items.tsx frontend/ui-app/src/pages/Events.tsx frontend/ui-app/src/pages/Models.tsx frontend/ui-app/src/pages/Runs.tsx 2>/dev/null && pnpm --filter @scaffold/ui-app test && pnpm --filter @scaffold/ui-app build
+r_tests	1	FAILS_TODAY	0.0	! git grep -n -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer' -- tests libs && uv run pytest -q
+r_scripts	1	FAILS_TODAY	0.0	! git grep -n -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer' -- scripts Makefile .github && make check
+r_docs	1	FAILS_TODAY	0.0	! git grep -l -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer' -- README.md AGENTS.md ROADMAP.md docs ':!docs/adr' && python3 scripts/verify_docs.py
+r_load	1	FAILS_TODAY	0.0	test -f tests/load/locustfile_canary.py && ! git grep -n -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer' -- tests/load scripts/load-test.sh
+g_features	5	FAILS_TODAY	0.2	uv run pytest tests/test_new_service.py -q -k features
+g_register	2	FAILS_TODAY	0.0	python3 scripts/sync_services.py --check && uv run pytest tests/test_sync_services.py -q
+g_canary	2	FAILS_TODAY	0.0	make template-canary && grep -q template-canary scripts/verify_all.sh
+g_canary_compose	2	FAILS_TODAY	0.0	make template-canary-e2e
+g_dup	1	FAILS_TODAY	0.0	test -f .jscpd.json && grep -q jscpd scripts/verify_all.sh && pnpm exec jscpd --config .jscpd.json
+g_ruff	1	FAILS_TODAY	0.0	grep -q '"C90"' pyproject.toml && uv run ruff check .
+p_list	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_list_runs_paged.py -q
+p_budget	1	FAILS_TODAY	0.0	grep -q canary tests/load/budgets.json && make load-test PROFILE=canary
+p_status_col	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-agent/tests/test_run_status_column.py -q
+p_cache_sf	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-cache/tests/test_single_flight.py -q
+p_asgi_metrics	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_metrics_asgi.py -q
+p_asgi_headers	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_security_headers.py -q
+p_scale	1	FAILS_TODAY	0.0	grep -q 'Clean two-replica run' docs/PERFORMANCE.md && make load-test PROFILE=canary
+l_thread	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-logging/tests/test_thread_safety.py -q
+l_dropmetric	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_log_drop_metric.py -q
+l_errlog	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-service/tests/test_error_log_fields.py -q
+o_rules_test	2	FAILS_TODAY	0.0	make rules-test
+o_pool	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-db/tests/test_pool_metrics.py -q
+o_consumer	4	FAILS_TODAY	0.2	uv run pytest libs/scaffold-queue/tests/test_consumer_pending_metric.py -q
+o_procmem	4	FAILS_TODAY	0.3	RUN_INTEGRATION=1 uv run pytest tests/test_metrics_process.py -q
+o_dash	1	FAILS_TODAY	0.0	grep -q db_pool_checked_out infra/grafana/provisioning/dashboards/service-red.json && uv run pytest tests/test_dashboards.py -q
+o_alerts	1	FAILS_TODAY	0.0	grep -q DbPoolSaturated infra/prometheus/rules.yml && make rules-test
+o_deliver	4	FAILS_TODAY	0.2	uv run pytest tests/test_alert_provisioning.py -q
+o_trace	4	FAILS_TODAY	0.3	uv run pytest libs/scaffold-service/tests/test_tracing.py -q
+o_slo	1	FAILS_TODAY	0.0	grep -q SloBurnRateFast infra/prometheus/rules.yml && make rules-test
+m_limits	4	FAILS_TODAY	0.2	uv run pytest tests/test_compose_memory_limits.py -q
+m_alloc	1	FAILS_TODAY	0.0	grep -q MALLOC_ARENA_MAX infra/docker/python-service.Dockerfile && grep -q '^## After' docs/perf/memory-baseline.md
+m_bounded	1	FAILS_TODAY	0.0	test -s docs/perf/bounded-memory-audit.md && grep -q '^Unbounded:' docs/perf/bounded-memory-audit.md
+m_soak	2	FAILS_TODAY	0.0	make soak
+t_template	1	FAILS_TODAY	0.0	grep -q 'Page\[' templates/service/src/__pkg__/api.py.tmpl && uv run pytest tests/test_new_service.py -q
+t_tmpl_mem	1	FAILS_TODAY	0.0	grep -q 'memory:' templates/service/compose.yml.tmpl && uv run pytest tests/test_new_service.py -q
+t_conv_gate	2	FAILS_TODAY	0.0	python3 scripts/check_api_conventions.py && uv run pytest tests/test_check_api_conventions.py -q
+t_cov_core	1	FAILS_TODAY	0.3	uv run pytest libs/scaffold-core --cov=scaffold_core --cov-fail-under=90 -q
+t_cov_cache	1	FAILS_TODAY	0.5	uv run pytest libs/scaffold-cache --cov=scaffold_cache --cov-fail-under=90 -q
+t_cov_logging	1	FAILS_TODAY	0.5	uv run pytest libs/scaffold-logging --cov=scaffold_logging --cov-fail-under=90 -q
+t_cov_floor	5	FAILS_TODAY	0.2	uv run pytest tests/test_check_coverage.py -q -k floor && python3 scripts/check_coverage.py
+t_strict	1	FAILS_TODAY	0.0	grep -q 'strict = true' pyproject.toml && uv run mypy --strict libs/*/src
+t_fault	2	FAILS_TODAY	0.0	make fault-drill
+t_skill	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'sync_services' .agents/skills/scaffold-new-work/SKILL.md && grep -q jscpd .agents/skills/research-and-reuse/SKILL.md
+x_arch	1	FAILS_TODAY	0.0	grep -q '^17\. ' docs/architecture/ARCHITECTURE.md && grep -q '^19\. ' docs/architecture/ARCHITECTURE.md && python3 scripts/verify_docs.py
+x_arch_mem	1	FAILS_TODAY	0.0	grep -q '^20\. ' docs/architecture/ARCHITECTURE.md && python3 scripts/verify_docs.py
+x_gates	1	FAILS_TODAY	0.0	grep -q 'sync_services' docs/QUALITY_REVIEW.md && grep -q 'jscpd' docs/QUALITY_REVIEW.md && python3 scripts/verify_docs.py
+x_measure	1	FAILS_TODAY	0.0	grep -q 'Measurements (2026-12)' docs/QUALITY_REVIEW.md && python3 scripts/verify_docs.py
+x_battery	1	FAILS_TODAY	0.0	test -f scripts/check_api_conventions.py && grep -q template-canary scripts/verify_all.sh && make verify
+d_docs	1	FAILS_TODAY	0.0	grep -q 'Documentation and agent guidance: router, skills, guides' docs/adr/ADR.md && python3 scripts/verify_docs.py
+s_harness	1	FAILS_TODAY	0.0	test -s docs/guides/AGENT_HARNESSES.md && grep -q -E 'Antigravity.*(Verified|Open gap)' docs/guides/AGENT_HARNESSES.md && grep -q -E 'Copilot.*(Verified|Open gap)' docs/guides/AGENT_HARNESSES.md && grep -q 'https://' docs/guides/AGENT_HARNESSES.md
+a_move	1	FAILS_TODAY	0.0	test -f .agents/skills/intake/SKILL.md && test ! -d skills && python3 scripts/check_skills.py
+a_skill_lint	5	FAILS_TODAY	0.2	uv run pytest tests/test_check_skills.py -q -k sections && python3 scripts/check_skills.py
+g_doc_cmds	2	FAILS_TODAY	0.0	python3 scripts/check_doc_refs.py && uv run pytest tests/test_check_doc_refs.py -q
+a_sync	2	FAILS_TODAY	0.0	python3 scripts/sync_agent_files.py --check && uv run pytest tests/test_sync_agent_files.py -q
+w_feature	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'check_api_conventions' .agents/skills/add-feature/SKILL.md
+w_bugfix	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'failing regression test' .agents/skills/fix-bug/SKILL.md
+w_refactor	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'jscpd' .agents/skills/refactor/SKILL.md
+w_perf	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'make load-test' .agents/skills/fix-performance/SKILL.md
+w_schema	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'downgrade' .agents/skills/change-data-model/SKILL.md
+w_lib	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'template-canary' .agents/skills/change-shared-lib/SKILL.md
+w_agentflow	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'LLM_MODE=fake' .agents/skills/add-agent-workflow/SKILL.md
+w_ui	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'make gen-api' .agents/skills/add-ui-screen/SKILL.md
+w_deps	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'uv lock' .agents/skills/upgrade-dependency/SKILL.md
+w_infra	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'docker compose config' .agents/skills/change-infrastructure/SKILL.md
+w_incident	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'Loki' .agents/skills/diagnose-failure/SKILL.md
+w_docs	2	FAILS_TODAY	0.1	python3 scripts/check_skills.py && grep -q 'check_doc_refs' .agents/skills/change-docs/SKILL.md
+w_release	2	FAILS_TODAY	0.0	python3 scripts/check_skills.py && grep -q 'human gate' .agents/skills/release/SKILL.md
+a_agents	1	FAILS_TODAY	0.0	! grep -n -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer|MLflow' AGENTS.md && uv run pytest tests/test_agent_instructions.py -q -k router
+a_context	5	FAILS_TODAY	0.3	uv run pytest tests/test_agent_context.py -q -k router
+a_claude	1	FAILS_TODAY	0.0	grep -q '^@AGENTS.md' CLAUDE.md && uv run pytest tests/test_agent_instructions.py -q -k claude_import
+a_route_fixture	4	FAILS_TODAY	0.2	uv run pytest tests/test_routing_fixture.py -q
+e_adherence	1	FAILS_TODAY	0.0	test -s docs/quality/adherence-eval.md && grep -q '^Verdict:' docs/quality/adherence-eval.md
+a_llms	1	FAILS_TODAY	0.0	! grep -n -E 'example-service|example_service|ml-service|ml_service|workflow-service|workflow_service|link-summarizer|link_summarizer|example service|MLflow' llms.txt && python3 scripts/verify_docs.py
+dg_tutorial	1	FAILS_TODAY	0.0	test -s docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Before you start' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Generate the service' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Add your data model' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Add the API' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Add background work' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Test it' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Run it' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Observe it' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q '^## Next steps' docs/guides/TUTORIAL_FIRST_SERVICE.md && grep -q 'TUTORIAL_FIRST_SERVICE.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_tutorial_test	4	FAILS_TODAY	0.2	uv run pytest tests/test_tutorial.py -q
+dg_api	1	FAILS_TODAY	0.0	test -s docs/guides/API_DESIGN.md && grep -q '^## Conventions' docs/guides/API_DESIGN.md && grep -q '^## Errors' docs/guides/API_DESIGN.md && grep -q '^## Lists' docs/guides/API_DESIGN.md && grep -q '^## Idempotency' docs/guides/API_DESIGN.md && grep -q '^## Validation' docs/guides/API_DESIGN.md && grep -q '^## Versioning' docs/guides/API_DESIGN.md && grep -q '^## Contracts and clients' docs/guides/API_DESIGN.md && grep -q 'API_DESIGN.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_data	1	FAILS_TODAY	0.0	test -s docs/guides/MIGRATION.md && grep -q '^## Models' docs/guides/MIGRATION.md && grep -q '^## Migrations' docs/guides/MIGRATION.md && grep -q '^## Backfills' docs/guides/MIGRATION.md && grep -q '^## Zero-downtime changes' docs/guides/MIGRATION.md && grep -q '^## Queries' docs/guides/MIGRATION.md && grep -q '^## Testing' docs/guides/MIGRATION.md && grep -q 'MIGRATION.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_errors	1	FAILS_TODAY	0.0	test -s docs/guides/ERROR_HANDLING.md && grep -q '^## Error taxonomy' docs/guides/ERROR_HANDLING.md && grep -q '^## Problem details' docs/guides/ERROR_HANDLING.md && grep -q '^## Retries and timeouts' docs/guides/ERROR_HANDLING.md && grep -q '^## Degradation' docs/guides/ERROR_HANDLING.md && grep -q '^## Logging' docs/guides/ERROR_HANDLING.md && grep -q 'ERROR_HANDLING.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_obs	1	FAILS_TODAY	0.0	test -s docs/guides/OBSERVABILITY.md && grep -q '^## Metrics' docs/guides/OBSERVABILITY.md && grep -q '^## Adding a metric' docs/guides/OBSERVABILITY.md && grep -q '^## Dashboards' docs/guides/OBSERVABILITY.md && grep -q '^## Alerts' docs/guides/OBSERVABILITY.md && grep -q '^## Logs' docs/guides/OBSERVABILITY.md && grep -q '^## Correlation' docs/guides/OBSERVABILITY.md && grep -q 'OBSERVABILITY.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_perf	1	FAILS_TODAY	0.0	test -s docs/guides/PERFORMANCE_TUNING.md && grep -q '^## Pools' docs/guides/PERFORMANCE_TUNING.md && grep -q '^## Async' docs/guides/PERFORMANCE_TUNING.md && grep -q '^## Caching' docs/guides/PERFORMANCE_TUNING.md && grep -q '^## Lists' docs/guides/PERFORMANCE_TUNING.md && grep -q '^## Load tests' docs/guides/PERFORMANCE_TUNING.md && grep -q '^## Memory' docs/guides/PERFORMANCE_TUNING.md && grep -q 'PERFORMANCE_TUNING.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_security	1	FAILS_TODAY	0.0	test -s docs/guides/SECURITY.md && grep -q '^## Authentication' docs/guides/SECURITY.md && grep -q '^## Secrets' docs/guides/SECURITY.md && grep -q '^## Input validation' docs/guides/SECURITY.md && grep -q '^## Outbound calls' docs/guides/SECURITY.md && grep -q '^## Headers' docs/guides/SECURITY.md && grep -q '^## Supply chain' docs/guides/SECURITY.md && grep -q 'SECURITY.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_agent	1	FAILS_TODAY	0.0	test -s docs/guides/AGENT_WORKFLOWS.md && grep -q '^## Workflows' docs/guides/AGENT_WORKFLOWS.md && grep -q '^## Tools' docs/guides/AGENT_WORKFLOWS.md && grep -q '^## Budgets' docs/guides/AGENT_WORKFLOWS.md && grep -q '^## Approvals' docs/guides/AGENT_WORKFLOWS.md && grep -q '^## Runs API' docs/guides/AGENT_WORKFLOWS.md && grep -q '^## Testing and evals' docs/guides/AGENT_WORKFLOWS.md && grep -q 'AGENT_WORKFLOWS.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_frontend	1	FAILS_TODAY	0.0	test -s docs/guides/FRONTEND.md && grep -q '^## App shell' docs/guides/FRONTEND.md && grep -q '^## Components' docs/guides/FRONTEND.md && grep -q '^## Calling services' docs/guides/FRONTEND.md && grep -q '^## Errors' docs/guides/FRONTEND.md && grep -q '^## Accessibility' docs/guides/FRONTEND.md && grep -q '^## Budgets' docs/guides/FRONTEND.md && grep -q 'FRONTEND.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_testing	1	FAILS_TODAY	0.0	test -s docs/guides/TESTING.md && grep -q '^## Test kit' docs/guides/TESTING.md && grep -q '^## Unit tests' docs/guides/TESTING.md && grep -q '^## Integration tests' docs/guides/TESTING.md && grep -q '^## Coverage' docs/guides/TESTING.md && grep -q '^## Template canary' docs/guides/TESTING.md && grep -q '^## Load and resilience' docs/guides/TESTING.md && grep -q 'TESTING.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_config	1	FAILS_TODAY	0.0	test -s docs/guides/CONFIGURATION.md && grep -q '^## Declaring settings' docs/guides/CONFIGURATION.md && grep -q '^## Environment' docs/guides/CONFIGURATION.md && grep -q '^## Secrets' docs/guides/CONFIGURATION.md && grep -q '^## Feature settings' docs/guides/CONFIGURATION.md && grep -q '^## Failures' docs/guides/CONFIGURATION.md && grep -q 'CONFIGURATION.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_trouble	1	FAILS_TODAY	0.0	test -s docs/guides/TROUBLESHOOTING.md && grep -q '^## Registration drift' docs/guides/TROUBLESHOOTING.md && grep -q '^## Template canary' docs/guides/TROUBLESHOOTING.md && grep -q '^## Duplication' docs/guides/TROUBLESHOOTING.md && grep -q '^## Import contracts' docs/guides/TROUBLESHOOTING.md && grep -q '^## Runtime' docs/guides/TROUBLESHOOTING.md && grep -q 'TROUBLESHOOTING.md' scripts/verify_docs.py && python3 scripts/verify_docs.py
+dg_libref	1	FAILS_TODAY	0.0	python3 scripts/gen_libs_index.py --check && test -f docs/libs/scaffold-service.md
+dg_hub	1	FAILS_TODAY	0.0	grep -q '^## Start here' docs/README.md && grep -q '^## Do a task' docs/README.md && grep -q 'WORKFLOWS.md' docs/README.md && python3 scripts/verify_docs.py

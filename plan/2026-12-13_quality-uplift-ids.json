@@ -1,0 +1,1573 @@
+{
+  "ids": {
+    "ROOT": "scaffold-7xi",
+    "P0": "scaffold-7xi.1",
+    "P1": "scaffold-7xi.2",
+    "P2": "scaffold-7xi.3",
+    "P3": "scaffold-7xi.4",
+    "P4": "scaffold-7xi.5",
+    "P5": "scaffold-7xi.6",
+    "P6": "scaffold-7xi.7",
+    "P7": "scaffold-7xi.8",
+    "d_api": "scaffold-7xi.1.1",
+    "s_alert": "scaffold-7xi.1.2",
+    "s_trace": "scaffold-7xi.1.3",
+    "s_mw": "scaffold-7xi.1.4",
+    "s_mem": "scaffold-7xi.1.5",
+    "s_strict": "scaffold-7xi.1.6",
+    "f_errstatus": "scaffold-7xi.2.1",
+    "f_problem": "scaffold-7xi.2.2",
+    "f_handlers": "scaffold-7xi.2.3",
+    "f_ready": "scaffold-7xi.2.4",
+    "f_page": "scaffold-7xi.2.5",
+    "f_cache_nx": "scaffold-7xi.2.6",
+    "f_idem": "scaffold-7xi.2.7",
+    "f_ex_mig": "scaffold-7xi.2.8",
+    "f_ml_mig": "scaffold-7xi.2.9",
+    "f_422_schema": "scaffold-7xi.2.10",
+    "f_snap": "scaffold-7xi.2.11",
+    "f_drain": "scaffold-7xi.2.12",
+    "ui_err": "scaffold-7xi.2.13",
+    "p_list": "scaffold-7xi.3.1",
+    "ui_runs": "scaffold-7xi.3.2",
+    "p_budget": "scaffold-7xi.3.3",
+    "p_status_col": "scaffold-7xi.3.4",
+    "p_metrics_page": "scaffold-7xi.3.5",
+    "p_items_page": "scaffold-7xi.3.6",
+    "p_cache_sf": "scaffold-7xi.3.7",
+    "p_items_sf": "scaffold-7xi.3.8",
+    "p_asgi_metrics": "scaffold-7xi.3.9",
+    "p_asgi_headers": "scaffold-7xi.3.10",
+    "p_scale": "scaffold-7xi.3.11",
+    "l_thread": "scaffold-7xi.4.1",
+    "l_dropmetric": "scaffold-7xi.4.2",
+    "l_errlog": "scaffold-7xi.4.3",
+    "o_rules_test": "scaffold-7xi.5.1",
+    "o_pool": "scaffold-7xi.5.2",
+    "o_consumer": "scaffold-7xi.5.3",
+    "o_procmem": "scaffold-7xi.5.4",
+    "o_dash": "scaffold-7xi.5.5",
+    "m_limits": "scaffold-7xi.6.1",
+    "o_alerts": "scaffold-7xi.5.6",
+    "o_deliver": "scaffold-7xi.5.7",
+    "o_trace": "scaffold-7xi.5.8",
+    "o_slo": "scaffold-7xi.5.9",
+    "m_alloc": "scaffold-7xi.6.2",
+    "m_bounded": "scaffold-7xi.6.3",
+    "m_soak": "scaffold-7xi.6.4",
+    "t_conv_gate": "scaffold-7xi.7.1",
+    "t_template": "scaffold-7xi.7.2",
+    "t_tmpl_mem": "scaffold-7xi.7.3",
+    "t_cov_core": "scaffold-7xi.7.4",
+    "t_cov_cache": "scaffold-7xi.7.5",
+    "t_cov_logging": "scaffold-7xi.7.6",
+    "t_cov_example": "scaffold-7xi.7.7",
+    "t_cov_ml": "scaffold-7xi.7.8",
+    "t_cov_floor": "scaffold-7xi.7.9",
+    "t_strict": "scaffold-7xi.7.10",
+    "t_fault": "scaffold-7xi.7.11",
+    "t_skill": "scaffold-7xi.7.12",
+    "x_arch": "scaffold-7xi.8.1",
+    "x_arch_mem": "scaffold-7xi.8.2",
+    "x_gates": "scaffold-7xi.8.3",
+    "x_measure": "scaffold-7xi.8.4",
+    "x_battery": "scaffold-7xi.8.5",
+    "P8": "scaffold-7xi.9",
+    "P9": "scaffold-7xi.10",
+    "d_samples": "scaffold-7xi.1.7",
+    "f_settings": "scaffold-7xi.2.14",
+    "f_testkit": "scaffold-7xi.2.15",
+    "f_resources": "scaffold-7xi.2.16",
+    "f_worker": "scaffold-7xi.2.17",
+    "h_agent_store": "scaffold-7xi.9.1",
+    "h_agent_router": "scaffold-7xi.9.2",
+    "h_agent_bus": "scaffold-7xi.9.3",
+    "h_agent_worker": "scaffold-7xi.9.4",
+    "h_agent_metrics": "scaffold-7xi.9.5",
+    "h_fake_mode": "scaffold-7xi.9.6",
+    "g_features": "scaffold-7xi.10.1",
+    "g_register": "scaffold-7xi.10.2",
+    "g_canary": "scaffold-7xi.10.3",
+    "r_py": "scaffold-7xi.9.7",
+    "r_compose": "scaffold-7xi.9.8",
+    "g_canary_compose": "scaffold-7xi.10.4",
+    "r_ui": "scaffold-7xi.9.9",
+    "r_tests": "scaffold-7xi.9.10",
+    "r_scripts": "scaffold-7xi.9.11",
+    "r_docs": "scaffold-7xi.9.12",
+    "r_load": "scaffold-7xi.9.13",
+    "g_dup": "scaffold-7xi.10.5",
+    "g_ruff": "scaffold-7xi.10.6",
+    "P10": "scaffold-7xi.11",
+    "s_harness": "scaffold-7xi.11.1",
+    "d_docs": "scaffold-7xi.11.2",
+    "a_move": "scaffold-7xi.11.3",
+    "a_skill_lint": "scaffold-7xi.11.4",
+    "a_sync": "scaffold-7xi.11.5",
+    "g_doc_cmds": "scaffold-7xi.11.6",
+    "a_claude": "scaffold-7xi.11.7",
+    "w_feature": "scaffold-7xi.11.8",
+    "w_bugfix": "scaffold-7xi.11.9",
+    "w_refactor": "scaffold-7xi.11.10",
+    "w_perf": "scaffold-7xi.11.11",
+    "w_schema": "scaffold-7xi.11.12",
+    "dg_libref": "scaffold-7xi.11.13",
+    "w_lib": "scaffold-7xi.11.14",
+    "w_agentflow": "scaffold-7xi.11.15",
+    "w_ui": "scaffold-7xi.11.16",
+    "w_deps": "scaffold-7xi.11.17",
+    "w_infra": "scaffold-7xi.11.18",
+    "dg_obs": "scaffold-7xi.11.19",
+    "w_incident": "scaffold-7xi.11.20",
+    "w_docs": "scaffold-7xi.11.21",
+    "w_release": "scaffold-7xi.11.22",
+    "a_route_fixture": "scaffold-7xi.11.23",
+    "a_agents": "scaffold-7xi.11.24",
+    "a_context": "scaffold-7xi.11.25",
+    "a_llms": "scaffold-7xi.11.26",
+    "dg_tutorial": "scaffold-7xi.11.27",
+    "dg_api": "scaffold-7xi.11.28",
+    "dg_data": "scaffold-7xi.11.29",
+    "dg_errors": "scaffold-7xi.11.30",
+    "dg_perf": "scaffold-7xi.11.31",
+    "dg_security": "scaffold-7xi.11.32",
+    "dg_agent": "scaffold-7xi.11.33",
+    "dg_frontend": "scaffold-7xi.11.34",
+    "dg_testing": "scaffold-7xi.11.35",
+    "dg_config": "scaffold-7xi.11.36",
+    "dg_trouble": "scaffold-7xi.11.37",
+    "dg_hub": "scaffold-7xi.11.38",
+    "dg_tutorial_test": "scaffold-7xi.11.39",
+    "e_adherence": "scaffold-7xi.11.40"
+  },
+  "meta": {
+    "ROOT": {
+      "type": "epic",
+      "pri": 1,
+      "title": "Quality uplift: a service-less scaffold that generates robust, performant, non-repetitive services",
+      "parent": null,
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P0": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P0: Decisions and measurement spikes",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P1": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P1: Shared service foundation and error contract",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P2": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P2: Performance and scalability",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P3": {
+      "type": "epic",
+      "pri": 2,
+      "title": "P3: Logging robustness",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P4": {
+      "type": "epic",
+      "pri": 2,
+      "title": "P4: Observability and monitoring",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P5": {
+      "type": "epic",
+      "pri": 2,
+      "title": "P5: Memory overhead",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P6": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P6: Testability and agentic guardrails",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P7": {
+      "type": "epic",
+      "pri": 2,
+      "title": "P7: Documentation and close-out",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "d_api": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Record the API conventions ADR",
+      "parent": "P0",
+      "deps": [],
+      "edges_added": []
+    },
+    "s_alert": {
+      "type": "spike",
+      "pri": 1,
+      "title": "Decide the alert delivery path within the existing stack",
+      "parent": "P0",
+      "deps": [],
+      "edges_added": []
+    },
+    "s_trace": {
+      "type": "spike",
+      "pri": 2,
+      "title": "Re-evaluate the ADR-0010 tracing graduation trigger",
+      "parent": "P0",
+      "deps": [],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "s_mw": {
+      "type": "spike",
+      "pri": 2,
+      "title": "Benchmark BaseHTTPMiddleware against pure ASGI middleware",
+      "parent": "P0",
+      "deps": [],
+      "edges_added": []
+    },
+    "s_mem": {
+      "type": "spike",
+      "pri": 1,
+      "title": "Measure the per-container memory baseline",
+      "parent": "P0",
+      "deps": ["r_compose"],
+      "edges_added": ["r_compose"]
+    },
+    "s_strict": {
+      "type": "spike",
+      "pri": 3,
+      "title": "Count mypy strict errors per lib",
+      "parent": "P0",
+      "deps": [],
+      "edges_added": []
+    },
+    "f_errstatus": {
+      "type": "task",
+      "pri": 1,
+      "title": "Give each ScaffoldError subclass an HTTP status",
+      "parent": "P1",
+      "deps": ["d_api"],
+      "edges_added": ["d_api"]
+    },
+    "f_problem": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a problem-details response builder to scaffold-service",
+      "parent": "P1",
+      "deps": ["d_api"],
+      "edges_added": ["d_api"]
+    },
+    "f_handlers": {
+      "type": "task",
+      "pri": 1,
+      "title": "Render every create_service_app error as problem details",
+      "parent": "P1",
+      "deps": ["f_errstatus", "f_problem"],
+      "edges_added": ["f_errstatus", "f_problem"]
+    },
+    "f_ready": {
+      "type": "task",
+      "pri": 1,
+      "title": "Run readiness checks concurrently with a per-check timeout",
+      "parent": "P1",
+      "deps": [],
+      "edges_added": []
+    },
+    "f_page": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a cursor pagination helper to scaffold-service",
+      "parent": "P1",
+      "deps": ["d_api", "f_problem"],
+      "edges_added": ["d_api", "f_problem"]
+    },
+    "f_cache_nx": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add set_json_if_absent to scaffold-cache",
+      "parent": "P1",
+      "deps": [],
+      "edges_added": []
+    },
+    "f_idem": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add an Idempotency-Key dependency to scaffold-service",
+      "parent": "P1",
+      "deps": ["d_api", "f_cache_nx", "f_problem"],
+      "edges_added": ["d_api", "f_cache_nx", "f_problem"]
+    },
+    "f_ex_mig": {
+      "type": "task",
+      "pri": 1,
+      "title": "Migrate example-service onto create_service_app",
+      "parent": "P1",
+      "deps": ["f_handlers"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "f_ml_mig": {
+      "type": "task",
+      "pri": 1,
+      "title": "Migrate ml-service onto create_service_app",
+      "parent": "P1",
+      "deps": ["f_handlers"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "f_422_schema": {
+      "type": "task",
+      "pri": 1,
+      "title": "Replace the default 422 response schema with problem details",
+      "parent": "P1",
+      "deps": ["f_handlers"],
+      "edges_added": ["f_handlers"]
+    },
+    "f_snap": {
+      "type": "task",
+      "pri": 1,
+      "title": "Regenerate the OpenAPI contract artifacts",
+      "parent": "P1",
+      "deps": ["f_ex_mig", "f_ml_mig", "f_422_schema"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "f_drain": {
+      "type": "task",
+      "pri": 1,
+      "title": "Report not-ready while a service drains on shutdown",
+      "parent": "P1",
+      "deps": [],
+      "edges_added": []
+    },
+    "ui_err": {
+      "type": "task",
+      "pri": 2,
+      "title": "Surface problem details in ui-app request errors",
+      "parent": "P1",
+      "deps": ["f_handlers", "r_ui"],
+      "edges_added": ["f_handlers", "r_ui"]
+    },
+    "p_list": {
+      "type": "task",
+      "pri": 1,
+      "title": "Serve the runs list as keyset pages with a batched event fetch",
+      "parent": "P2",
+      "deps": ["f_page", "h_agent_router", "h_agent_store"],
+      "edges_added": ["f_page", "h_agent_router", "h_agent_store"]
+    },
+    "ui_runs": {
+      "type": "task",
+      "pri": 1,
+      "title": "Adapt the ui-app runs list to the paged response",
+      "parent": "P2",
+      "deps": ["p_list"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "p_budget": {
+      "type": "task",
+      "pri": 1,
+      "title": "Commit p95 budgets for the canary load profile",
+      "parent": "P2",
+      "deps": ["p_list", "r_load", "g_canary_compose"],
+      "edges_added": ["p_list", "r_load", "g_canary_compose"]
+    },
+    "p_status_col": {
+      "type": "task",
+      "pri": 3,
+      "title": "Add a denormalised status column to the runs table",
+      "parent": "P2",
+      "deps": ["p_budget"],
+      "edges_added": ["p_budget"]
+    },
+    "p_metrics_page": {
+      "type": "task",
+      "pri": 2,
+      "title": "Paginate GET /api/metrics/samples with the cursor helper",
+      "parent": "P2",
+      "deps": ["f_page", "f_ex_mig"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "p_items_page": {
+      "type": "task",
+      "pri": 2,
+      "title": "Paginate GET /api/items with the cursor helper",
+      "parent": "P2",
+      "deps": ["f_page", "f_ex_mig"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "p_cache_sf": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add single-flight get_or_load_json to scaffold-cache",
+      "parent": "P2",
+      "deps": [],
+      "edges_added": []
+    },
+    "p_items_sf": {
+      "type": "task",
+      "pri": 2,
+      "title": "Use get_or_load_json for the example-service items cache",
+      "parent": "P2",
+      "deps": ["p_cache_sf", "f_ex_mig"],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "p_asgi_metrics": {
+      "type": "task",
+      "pri": 2,
+      "title": "Rewrite MetricsMiddleware as pure ASGI middleware",
+      "parent": "P2",
+      "deps": ["s_mw"],
+      "edges_added": ["s_mw"]
+    },
+    "p_asgi_headers": {
+      "type": "task",
+      "pri": 3,
+      "title": "Move the security headers into pure ASGI middleware",
+      "parent": "P2",
+      "deps": ["s_mw"],
+      "edges_added": ["s_mw"]
+    },
+    "p_scale": {
+      "type": "task",
+      "pri": 2,
+      "title": "Re-run the two-replica scale proof on the canary service",
+      "parent": "P2",
+      "deps": ["f_drain", "g_canary_compose", "r_load"],
+      "edges_added": ["f_drain", "g_canary_compose", "r_load"]
+    },
+    "l_thread": {
+      "type": "task",
+      "pri": 1,
+      "title": "Make LokiHandler.emit safe from non-loop threads",
+      "parent": "P3",
+      "deps": [],
+      "edges_added": []
+    },
+    "l_dropmetric": {
+      "type": "task",
+      "pri": 2,
+      "title": "Export dropped log records as a Prometheus counter",
+      "parent": "P3",
+      "deps": [],
+      "edges_added": []
+    },
+    "l_errlog": {
+      "type": "task",
+      "pri": 2,
+      "title": "Log server errors with structured problem fields",
+      "parent": "P3",
+      "deps": ["f_handlers"],
+      "edges_added": ["f_handlers"]
+    },
+    "o_rules_test": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add promtool unit tests for the Prometheus alert rules",
+      "parent": "P4",
+      "deps": ["s_alert"],
+      "edges_added": ["s_alert"]
+    },
+    "o_pool": {
+      "type": "task",
+      "pri": 2,
+      "title": "Export DB pool checkout metrics from scaffold-db",
+      "parent": "P4",
+      "deps": [],
+      "edges_added": []
+    },
+    "o_consumer": {
+      "type": "task",
+      "pri": 2,
+      "title": "Export JetStream consumer backlog from scaffold-queue",
+      "parent": "P4",
+      "deps": [],
+      "edges_added": []
+    },
+    "o_procmem": {
+      "type": "task",
+      "pri": 2,
+      "title": "Probe process memory metrics on the canary service",
+      "parent": "P4",
+      "deps": ["g_canary_compose"],
+      "edges_added": ["g_canary_compose"]
+    },
+    "o_dash": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add saturation panels to the service dashboard",
+      "parent": "P4",
+      "deps": ["o_pool", "o_consumer", "l_dropmetric"],
+      "edges_added": ["o_pool", "o_consumer", "l_dropmetric"]
+    },
+    "m_limits": {
+      "type": "task",
+      "pri": 1,
+      "title": "Set memory limits on every compose service",
+      "parent": "P5",
+      "deps": ["s_mem"],
+      "edges_added": ["s_mem"]
+    },
+    "o_alerts": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add saturation alert rules with unit tests",
+      "parent": "P4",
+      "deps": ["o_rules_test", "o_pool", "o_consumer", "l_dropmetric", "m_limits"],
+      "edges_added": ["o_rules_test", "o_pool", "o_consumer", "l_dropmetric", "m_limits"]
+    },
+    "o_deliver": {
+      "type": "task",
+      "pri": 1,
+      "title": "Implement the alert delivery path chosen in the ADR",
+      "parent": "P4",
+      "deps": ["s_alert"],
+      "edges_added": ["s_alert"]
+    },
+    "o_trace": {
+      "type": "task",
+      "pri": 3,
+      "title": "Instrument generated services with OpenTelemetry tracing",
+      "parent": "P4",
+      "deps": [],
+      "edges_added": [],
+      "state": "deferred"
+    },
+    "o_slo": {
+      "type": "task",
+      "pri": 3,
+      "title": "Add availability SLO burn-rate alerts",
+      "parent": "P4",
+      "deps": ["o_rules_test"],
+      "edges_added": ["o_rules_test"]
+    },
+    "m_alloc": {
+      "type": "task",
+      "pri": 3,
+      "title": "Apply the allocator setting from the memory baseline",
+      "parent": "P5",
+      "deps": ["s_mem"],
+      "edges_added": ["s_mem"]
+    },
+    "m_bounded": {
+      "type": "spike",
+      "pri": 2,
+      "title": "Audit in-process collections for unbounded growth",
+      "parent": "P5",
+      "deps": [],
+      "edges_added": []
+    },
+    "m_soak": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add a soak test that checks RSS growth",
+      "parent": "P5",
+      "deps": ["m_limits", "g_canary_compose", "r_load"],
+      "edges_added": ["m_limits", "g_canary_compose", "r_load"]
+    },
+    "t_conv_gate": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add an API-conventions gate over generated OpenAPI",
+      "parent": "P6",
+      "deps": ["f_422_schema", "g_canary", "p_list"],
+      "edges_added": ["f_422_schema", "p_list", "g_canary"]
+    },
+    "t_template": {
+      "type": "task",
+      "pri": 1,
+      "title": "Extend the service template with the API convention patterns",
+      "parent": "P6",
+      "deps": ["f_page", "f_handlers", "f_idem", "f_settings", "f_testkit"],
+      "edges_added": ["f_page", "f_handlers", "f_idem", "f_settings", "f_testkit"]
+    },
+    "t_tmpl_mem": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add a memory limit default to the compose template",
+      "parent": "P6",
+      "deps": [],
+      "edges_added": []
+    },
+    "t_cov_core": {
+      "type": "task",
+      "pri": 1,
+      "title": "Raise scaffold-core coverage to 90 percent",
+      "parent": "P6",
+      "deps": [],
+      "edges_added": []
+    },
+    "t_cov_cache": {
+      "type": "task",
+      "pri": 2,
+      "title": "Raise scaffold-cache coverage to 90 percent",
+      "parent": "P6",
+      "deps": [],
+      "edges_added": []
+    },
+    "t_cov_logging": {
+      "type": "task",
+      "pri": 2,
+      "title": "Raise scaffold-logging coverage to 90 percent",
+      "parent": "P6",
+      "deps": [],
+      "edges_added": []
+    },
+    "t_cov_example": {
+      "type": "task",
+      "pri": 1,
+      "title": "Raise example-service coverage to 80 percent",
+      "parent": "P6",
+      "deps": [],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "t_cov_ml": {
+      "type": "task",
+      "pri": 1,
+      "title": "Raise ml-service coverage to 80 percent",
+      "parent": "P6",
+      "deps": [],
+      "edges_added": [],
+      "state": "superseded"
+    },
+    "t_cov_floor": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add absolute coverage floors to the coverage gate",
+      "parent": "P6",
+      "deps": ["t_cov_core", "t_cov_cache", "t_cov_logging", "g_canary"],
+      "edges_added": ["t_cov_core", "t_cov_cache", "t_cov_logging", "g_canary"]
+    },
+    "t_strict": {
+      "type": "task",
+      "pri": 2,
+      "title": "Enable mypy strict mode for the libs",
+      "parent": "P6",
+      "deps": ["s_strict"],
+      "edges_added": ["s_strict"]
+    },
+    "t_fault": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a dependency fault drill on the canary",
+      "parent": "P6",
+      "deps": ["f_ready", "g_canary_compose"],
+      "edges_added": ["f_ready", "g_canary_compose"]
+    },
+    "t_skill": {
+      "type": "task",
+      "pri": 2,
+      "title": "Document the reuse-first workflow in the scaffold skills",
+      "parent": "P6",
+      "deps": ["g_features", "t_conv_gate", "g_register", "g_dup", "a_move", "a_skill_lint"],
+      "edges_added": ["t_conv_gate", "g_features", "g_register", "g_dup", "a_move", "a_skill_lint"]
+    },
+    "x_arch": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add the generator-first rules to ARCHITECTURE.md",
+      "parent": "P7",
+      "deps": ["t_conv_gate", "g_register", "r_docs"],
+      "edges_added": ["t_conv_gate", "g_register", "r_docs"]
+    },
+    "x_arch_mem": {
+      "type": "task",
+      "pri": 3,
+      "title": "Add the memory-limit rule to ARCHITECTURE.md",
+      "parent": "P7",
+      "deps": ["m_limits", "x_arch"],
+      "edges_added": ["m_limits", "x_arch"]
+    },
+    "x_gates": {
+      "type": "task",
+      "pri": 2,
+      "title": "List the new gates in QUALITY_REVIEW.md",
+      "parent": "P7",
+      "deps": [
+        "t_conv_gate",
+        "o_rules_test",
+        "t_cov_floor",
+        "g_register",
+        "g_dup",
+        "g_ruff",
+        "g_canary",
+        "a_sync",
+        "g_doc_cmds"
+      ],
+      "edges_added": [
+        "t_conv_gate",
+        "o_rules_test",
+        "t_cov_floor",
+        "g_register",
+        "g_dup",
+        "g_ruff",
+        "g_canary",
+        "a_sync",
+        "g_doc_cmds"
+      ]
+    },
+    "x_measure": {
+      "type": "task",
+      "pri": 3,
+      "title": "Cite the live-stack measurement artifacts in QUALITY_REVIEW.md",
+      "parent": "P7",
+      "deps": ["p_budget", "m_soak", "t_fault", "x_gates"],
+      "edges_added": ["p_budget", "m_soak", "t_fault", "x_gates"]
+    },
+    "x_battery": {
+      "type": "task",
+      "pri": 1,
+      "title": "Run the full verify battery",
+      "parent": "P7",
+      "deps": [
+        "x_arch",
+        "x_gates",
+        "t_strict",
+        "t_cov_floor",
+        "t_skill",
+        "t_tmpl_mem",
+        "ui_err",
+        "g_dup",
+        "g_ruff",
+        "g_register",
+        "r_docs",
+        "r_tests",
+        "r_scripts",
+        "a_agents",
+        "a_context",
+        "a_sync",
+        "a_llms",
+        "a_claude",
+        "a_route_fixture",
+        "g_doc_cmds",
+        "dg_hub",
+        "dg_tutorial_test",
+        "dg_libref"
+      ],
+      "edges_added": [
+        "x_arch",
+        "x_gates",
+        "t_strict",
+        "t_cov_floor",
+        "t_skill",
+        "t_tmpl_mem",
+        "ui_err",
+        "g_dup",
+        "g_ruff",
+        "g_register",
+        "r_docs",
+        "r_tests",
+        "r_scripts",
+        "a_agents",
+        "a_context",
+        "a_sync",
+        "a_llms",
+        "a_claude",
+        "a_route_fixture",
+        "g_doc_cmds",
+        "dg_hub",
+        "dg_tutorial_test",
+        "dg_libref"
+      ]
+    },
+    "P8": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P8: Harvest the sample services into libs, then remove them",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "P9": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P9: Generator features and redundancy guardrails",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "d_samples": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Record the no-shipped-services ADR",
+      "parent": "P0",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "f_settings": {
+      "type": "task",
+      "pri": 1,
+      "title": "Replace the triple-declared settings pattern with one declaration per field",
+      "parent": "P1",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "f_testkit": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a shared pytest kit for generated services",
+      "parent": "P1",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "f_resources": {
+      "type": "task",
+      "pri": 1,
+      "title": "Harvest the service resource container into scaffold-service",
+      "parent": "P1",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "f_worker": {
+      "type": "task",
+      "pri": 2,
+      "title": "Harvest the queue worker entrypoint into scaffold-queue",
+      "parent": "P1",
+      "deps": ["d_samples", "f_resources"],
+      "edges_added": ["d_samples", "f_resources"],
+      "state": "active"
+    },
+    "h_agent_store": {
+      "type": "task",
+      "pri": 1,
+      "title": "Move the SQL run store into scaffold-agent",
+      "parent": "P8",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "h_agent_router": {
+      "type": "task",
+      "pri": 1,
+      "title": "Move the runs API router factory into scaffold-agent",
+      "parent": "P8",
+      "deps": ["d_samples", "h_agent_store"],
+      "edges_added": ["d_samples", "h_agent_store"],
+      "state": "active"
+    },
+    "h_agent_bus": {
+      "type": "task",
+      "pri": 2,
+      "title": "Move the NATS core bus into scaffold-agent",
+      "parent": "P8",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "h_agent_worker": {
+      "type": "task",
+      "pri": 1,
+      "title": "Move the workflow step worker into scaffold-agent",
+      "parent": "P8",
+      "deps": ["d_samples", "h_agent_store", "f_worker"],
+      "edges_added": ["d_samples", "h_agent_store", "f_worker"],
+      "state": "active"
+    },
+    "h_agent_metrics": {
+      "type": "task",
+      "pri": 2,
+      "title": "Move the agent metrics into scaffold-agent",
+      "parent": "P8",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "h_fake_mode": {
+      "type": "task",
+      "pri": 2,
+      "title": "Move the deterministic fake mode into scaffold-agent",
+      "parent": "P8",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "g_features": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add feature flags to the service generator",
+      "parent": "P9",
+      "deps": [
+        "t_template",
+        "f_settings",
+        "f_resources",
+        "f_worker",
+        "f_testkit",
+        "h_agent_store",
+        "h_agent_router",
+        "h_agent_bus",
+        "h_agent_worker",
+        "h_agent_metrics",
+        "h_fake_mode"
+      ],
+      "edges_added": [
+        "t_template",
+        "f_settings",
+        "f_resources",
+        "f_worker",
+        "f_testkit",
+        "h_agent_store",
+        "h_agent_router",
+        "h_agent_bus",
+        "h_agent_worker",
+        "h_agent_metrics",
+        "h_fake_mode"
+      ],
+      "state": "active"
+    },
+    "g_register": {
+      "type": "task",
+      "pri": 1,
+      "title": "Derive every service registration from services/ in one sync script",
+      "parent": "P9",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "g_canary": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a template canary that verifies an all-features generated service",
+      "parent": "P9",
+      "deps": ["g_features", "g_register"],
+      "edges_added": ["g_features", "g_register"],
+      "state": "active"
+    },
+    "r_py": {
+      "type": "task",
+      "pri": 1,
+      "title": "Delete the sample service packages from the uv workspace",
+      "parent": "P8",
+      "deps": [
+        "d_samples",
+        "f_resources",
+        "f_worker",
+        "f_testkit",
+        "h_agent_store",
+        "h_agent_router",
+        "h_agent_bus",
+        "h_agent_worker",
+        "h_agent_metrics",
+        "h_fake_mode",
+        "g_canary"
+      ],
+      "edges_added": [
+        "d_samples",
+        "f_resources",
+        "f_worker",
+        "f_testkit",
+        "h_agent_store",
+        "h_agent_router",
+        "h_agent_bus",
+        "h_agent_worker",
+        "h_agent_metrics",
+        "h_fake_mode",
+        "g_canary"
+      ],
+      "state": "active"
+    },
+    "r_compose": {
+      "type": "task",
+      "pri": 1,
+      "title": "Remove the sample services from compose",
+      "parent": "P8",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "g_canary_compose": {
+      "type": "task",
+      "pri": 2,
+      "title": "Add a compose smoke for the template canary",
+      "parent": "P9",
+      "deps": ["g_canary", "r_compose"],
+      "edges_added": ["g_canary", "r_compose"],
+      "state": "active"
+    },
+    "r_ui": {
+      "type": "task",
+      "pri": 1,
+      "title": "Reduce ui-app to the showcase shell",
+      "parent": "P8",
+      "deps": ["d_samples"],
+      "edges_added": ["d_samples"],
+      "state": "active"
+    },
+    "r_tests": {
+      "type": "task",
+      "pri": 1,
+      "title": "Retarget the repo tests off the sample services",
+      "parent": "P8",
+      "deps": ["r_py", "r_compose", "g_canary"],
+      "edges_added": ["r_py", "r_compose", "g_canary"],
+      "state": "active"
+    },
+    "r_scripts": {
+      "type": "task",
+      "pri": 1,
+      "title": "Retarget the build tooling off the sample services",
+      "parent": "P8",
+      "deps": ["r_py", "r_compose"],
+      "edges_added": ["r_py", "r_compose"],
+      "state": "active"
+    },
+    "r_docs": {
+      "type": "task",
+      "pri": 2,
+      "title": "Rewrite the architecture docs for a service-less scaffold",
+      "parent": "P8",
+      "deps": ["r_py", "r_compose", "r_ui"],
+      "edges_added": ["r_py", "r_compose", "r_ui"],
+      "state": "active"
+    },
+    "r_load": {
+      "type": "task",
+      "pri": 2,
+      "title": "Replace the sample load profiles with a canary profile",
+      "parent": "P8",
+      "deps": ["g_canary", "r_scripts"],
+      "edges_added": ["g_canary", "r_scripts"],
+      "state": "active"
+    },
+    "g_dup": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a cross-package duplication gate with jscpd",
+      "parent": "P9",
+      "deps": ["r_py"],
+      "edges_added": ["r_py"],
+      "state": "active"
+    },
+    "g_ruff": {
+      "type": "task",
+      "pri": 2,
+      "title": "Tighten the ruff rule set",
+      "parent": "P9",
+      "deps": ["r_py"],
+      "edges_added": ["r_py"],
+      "state": "active"
+    },
+    "P10": {
+      "type": "epic",
+      "pri": 1,
+      "title": "P10: Agent-ready documentation and request routing",
+      "parent": "ROOT",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "s_harness": {
+      "type": "spike",
+      "pri": 1,
+      "title": "Verify the discovery paths of each supported harness",
+      "parent": "P10",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "d_docs": {
+      "type": "decision",
+      "pri": 1,
+      "title": "Record the agent-guidance documentation ADR",
+      "parent": "P10",
+      "deps": [],
+      "edges_added": [],
+      "state": "active"
+    },
+    "a_move": {
+      "type": "task",
+      "pri": 1,
+      "title": "Move the repo skills into .agents/skills",
+      "parent": "P10",
+      "deps": ["d_docs"],
+      "edges_added": ["d_docs"],
+      "state": "active"
+    },
+    "a_skill_lint": {
+      "type": "task",
+      "pri": 1,
+      "title": "Enforce a common section structure on repo skills",
+      "parent": "P10",
+      "deps": ["a_move"],
+      "edges_added": ["a_move"],
+      "state": "active"
+    },
+    "a_sync": {
+      "type": "task",
+      "pri": 1,
+      "title": "Derive the agent-facing files from the skills in one sync script",
+      "parent": "P10",
+      "deps": ["a_move", "s_harness"],
+      "edges_added": ["a_move", "s_harness"],
+      "state": "active"
+    },
+    "g_doc_cmds": {
+      "type": "task",
+      "pri": 1,
+      "title": "Extend the command-reference check to every doc",
+      "parent": "P10",
+      "deps": ["a_move"],
+      "edges_added": ["a_move"],
+      "state": "active"
+    },
+    "a_claude": {
+      "type": "task",
+      "pri": 1,
+      "title": "Import AGENTS.md into CLAUDE.md",
+      "parent": "P10",
+      "deps": ["s_harness"],
+      "edges_added": ["s_harness"],
+      "state": "active"
+    },
+    "w_feature": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the add-a-feature skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "t_template", "d_api"],
+      "edges_added": ["a_move", "a_skill_lint", "t_template", "d_api"],
+      "state": "active"
+    },
+    "w_bugfix": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the fix-a-bug skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint"],
+      "edges_added": ["a_move", "a_skill_lint"],
+      "state": "active"
+    },
+    "w_refactor": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the behaviour-preserving refactor skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "g_dup"],
+      "edges_added": ["a_move", "a_skill_lint", "g_dup"],
+      "state": "active"
+    },
+    "w_perf": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the performance-fix skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "r_load"],
+      "edges_added": ["a_move", "a_skill_lint", "r_load"],
+      "state": "active"
+    },
+    "w_schema": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the data-model change skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "g_features"],
+      "edges_added": ["a_move", "a_skill_lint", "g_features"],
+      "state": "active"
+    },
+    "dg_libref": {
+      "type": "task",
+      "pri": 1,
+      "title": "Generate a public-API reference page per lib",
+      "parent": "P10",
+      "deps": ["r_py"],
+      "edges_added": ["r_py"],
+      "state": "active"
+    },
+    "w_lib": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the shared-library change skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "dg_libref", "g_canary"],
+      "edges_added": ["a_move", "a_skill_lint", "dg_libref", "g_canary"],
+      "state": "active"
+    },
+    "w_agentflow": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the agent-workflow skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "h_agent_router", "h_fake_mode", "g_features"],
+      "edges_added": ["a_move", "a_skill_lint", "h_agent_router", "h_fake_mode", "g_features"],
+      "state": "active"
+    },
+    "w_ui": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the UI-screen skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "r_ui", "ui_err"],
+      "edges_added": ["a_move", "a_skill_lint", "r_ui", "ui_err"],
+      "state": "active"
+    },
+    "w_deps": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the dependency-upgrade skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint"],
+      "edges_added": ["a_move", "a_skill_lint"],
+      "state": "active"
+    },
+    "w_infra": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the platform-infrastructure change skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "g_register"],
+      "edges_added": ["a_move", "a_skill_lint", "g_register"],
+      "state": "active"
+    },
+    "dg_obs": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the observability guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "o_pool", "o_consumer", "l_dropmetric", "o_dash", "o_rules_test"],
+      "edges_added": [
+        "g_doc_cmds",
+        "o_pool",
+        "o_consumer",
+        "l_dropmetric",
+        "o_dash",
+        "o_rules_test"
+      ],
+      "state": "active"
+    },
+    "w_incident": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the diagnose-a-failure skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "dg_obs"],
+      "edges_added": ["a_move", "a_skill_lint", "dg_obs"],
+      "state": "active"
+    },
+    "w_docs": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the documentation-change skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint", "g_doc_cmds"],
+      "edges_added": ["a_move", "a_skill_lint", "g_doc_cmds"],
+      "state": "active"
+    },
+    "w_release": {
+      "type": "task",
+      "pri": 3,
+      "title": "Write the release skill",
+      "parent": "P10",
+      "deps": ["a_move", "a_skill_lint"],
+      "edges_added": ["a_move", "a_skill_lint"],
+      "state": "active"
+    },
+    "a_route_fixture": {
+      "type": "task",
+      "pri": 1,
+      "title": "Add a routing fixture of sample requests",
+      "parent": "P10",
+      "deps": [
+        "a_sync",
+        "t_skill",
+        "w_feature",
+        "w_bugfix",
+        "w_refactor",
+        "w_perf",
+        "w_schema",
+        "w_lib",
+        "w_agentflow",
+        "w_ui",
+        "w_deps",
+        "w_infra",
+        "w_incident",
+        "w_docs",
+        "w_release"
+      ],
+      "edges_added": [
+        "a_sync",
+        "t_skill",
+        "w_feature",
+        "w_bugfix",
+        "w_refactor",
+        "w_perf",
+        "w_schema",
+        "w_lib",
+        "w_agentflow",
+        "w_ui",
+        "w_deps",
+        "w_infra",
+        "w_incident",
+        "w_docs",
+        "w_release"
+      ],
+      "state": "active"
+    },
+    "a_agents": {
+      "type": "task",
+      "pri": 1,
+      "title": "Rewrite AGENTS.md as a short request router",
+      "parent": "P10",
+      "deps": [
+        "a_sync",
+        "d_docs",
+        "t_skill",
+        "a_claude",
+        "a_route_fixture",
+        "w_feature",
+        "w_bugfix",
+        "w_refactor",
+        "w_perf",
+        "w_schema",
+        "w_lib",
+        "w_agentflow",
+        "w_ui",
+        "w_deps",
+        "w_infra",
+        "w_incident",
+        "w_docs",
+        "w_release"
+      ],
+      "edges_added": [
+        "a_sync",
+        "d_docs",
+        "t_skill",
+        "a_claude",
+        "a_route_fixture",
+        "w_feature",
+        "w_bugfix",
+        "w_refactor",
+        "w_perf",
+        "w_schema",
+        "w_lib",
+        "w_agentflow",
+        "w_ui",
+        "w_deps",
+        "w_infra",
+        "w_incident",
+        "w_docs",
+        "w_release"
+      ],
+      "state": "active"
+    },
+    "a_context": {
+      "type": "task",
+      "pri": 2,
+      "title": "Print the request router at session start",
+      "parent": "P10",
+      "deps": ["a_agents"],
+      "edges_added": ["a_agents"],
+      "state": "active"
+    },
+    "a_llms": {
+      "type": "task",
+      "pri": 2,
+      "title": "Rewrite llms.txt for the service-less scaffold",
+      "parent": "P10",
+      "deps": ["r_docs", "a_agents"],
+      "edges_added": ["r_docs", "a_agents"],
+      "state": "active"
+    },
+    "dg_tutorial": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the build-your-first-service tutorial",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "g_features", "g_canary", "t_template", "f_idem"],
+      "edges_added": ["g_doc_cmds", "g_features", "g_canary", "t_template", "f_idem"],
+      "state": "active"
+    },
+    "dg_api": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the API design guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "d_api", "t_conv_gate", "f_idem", "f_422_schema"],
+      "edges_added": ["g_doc_cmds", "d_api", "t_conv_gate", "f_idem", "f_422_schema"],
+      "state": "active"
+    },
+    "dg_data": {
+      "type": "task",
+      "pri": 1,
+      "title": "Expand the data-model guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "g_features", "h_agent_store"],
+      "edges_added": ["g_doc_cmds", "g_features", "h_agent_store"],
+      "state": "active"
+    },
+    "dg_errors": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the error-handling guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "f_handlers", "f_errstatus", "l_errlog"],
+      "edges_added": ["g_doc_cmds", "f_handlers", "f_errstatus", "l_errlog"],
+      "state": "active"
+    },
+    "dg_perf": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the performance tuning guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "p_cache_sf", "f_page", "r_load"],
+      "edges_added": ["g_doc_cmds", "p_cache_sf", "f_page", "r_load"],
+      "state": "active"
+    },
+    "dg_security": {
+      "type": "task",
+      "pri": 1,
+      "title": "Write the application security guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "f_idem"],
+      "edges_added": ["g_doc_cmds", "f_idem"],
+      "state": "active"
+    },
+    "dg_agent": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the agent workflow guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "h_agent_router", "h_agent_worker", "h_fake_mode", "g_features"],
+      "edges_added": [
+        "g_doc_cmds",
+        "h_agent_router",
+        "h_agent_worker",
+        "h_fake_mode",
+        "g_features"
+      ],
+      "state": "active"
+    },
+    "dg_frontend": {
+      "type": "task",
+      "pri": 2,
+      "title": "Write the frontend guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "r_ui", "ui_err"],
+      "edges_added": ["g_doc_cmds", "r_ui", "ui_err"],
+      "state": "active"
+    },
+    "dg_testing": {
+      "type": "task",
+      "pri": 1,
+      "title": "Expand the testing guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "f_testkit", "g_canary", "t_cov_floor"],
+      "edges_added": ["g_doc_cmds", "f_testkit", "g_canary", "t_cov_floor"],
+      "state": "active"
+    },
+    "dg_config": {
+      "type": "task",
+      "pri": 2,
+      "title": "Rewrite the configuration guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "f_settings"],
+      "edges_added": ["g_doc_cmds", "f_settings"],
+      "state": "active"
+    },
+    "dg_trouble": {
+      "type": "task",
+      "pri": 2,
+      "title": "Expand the troubleshooting guide",
+      "parent": "P10",
+      "deps": ["g_doc_cmds", "g_register", "g_canary", "g_dup"],
+      "edges_added": ["g_doc_cmds", "g_register", "g_canary", "g_dup"],
+      "state": "active"
+    },
+    "dg_hub": {
+      "type": "task",
+      "pri": 1,
+      "title": "Reorganise the documentation hub by purpose",
+      "parent": "P10",
+      "deps": [
+        "a_sync",
+        "dg_tutorial",
+        "dg_api",
+        "dg_data",
+        "dg_errors",
+        "dg_obs",
+        "dg_perf",
+        "dg_security",
+        "dg_agent",
+        "dg_frontend",
+        "dg_testing",
+        "dg_config",
+        "dg_trouble",
+        "dg_libref"
+      ],
+      "edges_added": [
+        "a_sync",
+        "dg_tutorial",
+        "dg_api",
+        "dg_data",
+        "dg_errors",
+        "dg_obs",
+        "dg_perf",
+        "dg_security",
+        "dg_agent",
+        "dg_frontend",
+        "dg_testing",
+        "dg_config",
+        "dg_trouble",
+        "dg_libref"
+      ],
+      "state": "active"
+    },
+    "dg_tutorial_test": {
+      "type": "task",
+      "pri": 1,
+      "title": "Execute the tutorial's commands in the canary copy",
+      "parent": "P10",
+      "deps": ["dg_tutorial", "g_canary"],
+      "edges_added": ["dg_tutorial", "g_canary"],
+      "state": "active"
+    },
+    "e_adherence": {
+      "type": "spike",
+      "pri": 2,
+      "title": "Measure harness adherence on canned requests",
+      "parent": "P10",
+      "deps": ["a_agents", "a_context", "a_claude", "a_sync"],
+      "edges_added": ["a_agents", "a_context", "a_claude", "a_sync"],
+      "state": "active"
+    }
+  }
+}
