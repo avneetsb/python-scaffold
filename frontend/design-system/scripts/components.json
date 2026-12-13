@@ -1,5 +1,33 @@
 [
   {
+    "id": "scaffold-xjx.5.221",
+    "name": "Expectancy table"
+  },
+  {
+    "id": "scaffold-xjx.5.220",
+    "name": "Performance KPI grid"
+  },
+  {
+    "id": "scaffold-xjx.5.219",
+    "name": "Hour by weekday performance heatmap"
+  },
+  {
+    "id": "scaffold-xjx.5.218",
+    "name": "MAE/MFE scatter"
+  },
+  {
+    "id": "scaffold-xjx.5.217",
+    "name": "PnL histogram"
+  },
+  {
+    "id": "scaffold-xjx.5.216",
+    "name": "Drawdown chart"
+  },
+  {
+    "id": "scaffold-xjx.5.215",
+    "name": "Equity curve"
+  },
+  {
     "id": "scaffold-xjx.5.214",
     "name": "Invoice previews"
   },
