@@ -842,5 +842,41 @@
   {
     "id": "scaffold-xjx.5.226",
     "name": "Equity curve"
+  },
+  {
+    "id": "scaffold-xjx.5.227",
+    "name": "Price ladder (DOM)"
+  },
+  {
+    "id": "scaffold-xjx.5.228",
+    "name": "Order ticket"
+  },
+  {
+    "id": "scaffold-xjx.5.229",
+    "name": "Order blotter"
+  },
+  {
+    "id": "scaffold-xjx.5.230",
+    "name": "Positions with live P&L"
+  },
+  {
+    "id": "scaffold-xjx.5.231",
+    "name": "Market watch list"
+  },
+  {
+    "id": "scaffold-xjx.5.232",
+    "name": "Account summary bar"
+  },
+  {
+    "id": "scaffold-xjx.5.233",
+    "name": "Risk exposure gauge"
+  },
+  {
+    "id": "scaffold-xjx.5.234",
+    "name": "Feed status indicator"
+  },
+  {
+    "id": "scaffold-xjx.5.235",
+    "name": "Time and sales tape"
   }
 ]
