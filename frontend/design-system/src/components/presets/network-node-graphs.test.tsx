@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { NetworkNodeGraphs, networkSummary } from "./network-node-graphs";
@@ -66,5 +66,24 @@ describe("NetworkNodeGraphs", () => {
   it("shows an explicit empty state when there is no data", () => {
     const { container } = render(<NetworkNodeGraphs edges={[]} />);
     expect(container.textContent).toContain("No data to chart.");
+  });
+});
+
+describe("NetworkNodeGraphs container and states (research network-node-graphs.md)", () => {
+  it("names its region and emits its md container rule", () => {
+    const { container } = render(<NetworkNodeGraphs edges={[{ from: "Ada", to: "Bo" }]} />);
+    expect(screen.getByRole("region", { name: "Network node graphs" })).toBeTruthy();
+    expect(container.querySelector("style")?.textContent).toContain(
+      "@container network-node-graphs (min-width: 640px)",
+    );
+    const root = container.querySelector("[data-chart-frame]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
+  });
+
+  it("announces loading and errors in their own live regions", () => {
+    const { rerender } = render(<NetworkNodeGraphs edges={[{ from: "Ada", to: "Bo" }]} loading />);
+    expect(screen.getByRole("status").textContent).toBe("Loading network node graphs…");
+    rerender(<NetworkNodeGraphs edges={[{ from: "Ada", to: "Bo" }]} error="Data unavailable" />);
+    expect(screen.getByRole("alert").textContent).toBe("Data unavailable");
   });
 });

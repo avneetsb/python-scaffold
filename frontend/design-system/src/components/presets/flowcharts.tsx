@@ -1,4 +1,5 @@
-import { DsSurface, type DsSurfaceProps } from "../surface";
+import { ChartFrame, type ChartStateProps } from "../chart-frame";
+import { type DsSurfaceProps } from "../surface";
 
 /** A transition from one named step to the next. */
 export interface FlowTransition {
@@ -6,7 +7,8 @@ export interface FlowTransition {
   to: string;
 }
 
-export interface FlowchartsProps extends Omit<DsSurfaceProps, "component" | "label"> {
+export interface FlowchartsProps
+  extends Omit<DsSurfaceProps, "component" | "label">, ChartStateProps {
   transitions?: readonly FlowTransition[];
   title?: string;
 }
@@ -54,14 +56,25 @@ export function flowSummary(transitions: readonly FlowTransition[]): FlowSummary
  * Flowchart: steps laid out in a column, one arrow per transition. The accessible description comes from
  * the same summary the drawing uses.
  */
-export function Flowcharts({ transitions = [], title, ...surface }: FlowchartsProps) {
+export function Flowcharts({
+  transitions = [],
+  title,
+  loading,
+  error,
+  ...surface
+}: FlowchartsProps) {
   const summary = flowSummary(transitions);
   const label = title ?? "Flowcharts";
   if (summary.stepCount === 0) {
     return (
-      <DsSurface component="flowcharts" label={label} {...surface}>
-        <p className="ds-surface__empty">No data to chart.</p>
-      </DsSurface>
+      <ChartFrame
+        component="flowcharts"
+        label={label}
+        empty
+        loading={loading}
+        error={error}
+        {...surface}
+      />
     );
   }
   const valid = transitions.filter((t) => t.from && t.to && t.from !== t.to);
@@ -71,7 +84,14 @@ export function Flowcharts({ transitions = [], title, ...surface }: FlowchartsPr
   const height = steps.length * rowH + 8;
   const description = `Flowchart of ${summary.stepCount} steps and ${summary.transitionCount} transitions; starts at ${summary.starts.join(", ") || "none"}; ends at ${summary.ends.join(", ") || "none"}.`;
   return (
-    <DsSurface component="flowcharts" label={label} {...surface}>
+    <ChartFrame
+      component="flowcharts"
+      label={label}
+      empty={false}
+      loading={loading}
+      error={error}
+      {...surface}
+    >
       <svg
         role="img"
         aria-label={description}
@@ -102,6 +122,6 @@ export function Flowcharts({ transitions = [], title, ...surface }: FlowchartsPr
           );
         })}
       </svg>
-    </DsSurface>
+    </ChartFrame>
   );
 }

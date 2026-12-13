@@ -1,4 +1,5 @@
-import { DsSurface, type DsSurfaceProps } from "../surface";
+import { ChartFrame, type ChartStateProps } from "../chart-frame";
+import { type DsSurfaceProps } from "../surface";
 
 /** One person and the name of their manager (null for a top-level person). */
 export interface OrgMember {
@@ -6,7 +7,8 @@ export interface OrgMember {
   manager: string | null;
 }
 
-export interface OrgChartsProps extends Omit<DsSurfaceProps, "component" | "label"> {
+export interface OrgChartsProps
+  extends Omit<DsSurfaceProps, "component" | "label">, ChartStateProps {
   members?: readonly OrgMember[];
   title?: string;
 }
@@ -58,14 +60,19 @@ export function orgSummary(members: readonly OrgMember[]): OrgSummary {
 /**
  * Org chart: members drawn as rows indented by depth. The accessible description comes from the same summary.
  */
-export function OrgCharts({ members = [], title, ...surface }: OrgChartsProps) {
+export function OrgCharts({ members = [], title, loading, error, ...surface }: OrgChartsProps) {
   const summary = orgSummary(members);
   const label = title ?? "Org charts";
   if (summary.memberCount === 0 || !summary.broadest) {
     return (
-      <DsSurface component="org-charts" label={label} {...surface}>
-        <p className="ds-surface__empty">No data to chart.</p>
-      </DsSurface>
+      <ChartFrame
+        component="org-charts"
+        label={label}
+        empty
+        loading={loading}
+        error={error}
+        {...surface}
+      />
     );
   }
   const byName = new Map(members.map((m) => [m.name, m] as const));
@@ -83,7 +90,14 @@ export function OrgCharts({ members = [], title, ...surface }: OrgChartsProps) {
     .slice(0, 12);
   const description = `Org chart of ${summary.memberCount} people; ${summary.roots.length} top-level; depth ${summary.depth}; ${summary.broadest.name} has the most direct reports (${summary.broadest.reports}).`;
   return (
-    <DsSurface component="org-charts" label={label} {...surface}>
+    <ChartFrame
+      component="org-charts"
+      label={label}
+      empty={false}
+      loading={loading}
+      error={error}
+      {...surface}
+    >
       <svg
         role="img"
         aria-label={description}
@@ -97,6 +111,6 @@ export function OrgCharts({ members = [], title, ...surface }: OrgChartsProps) {
           </text>
         ))}
       </svg>
-    </DsSurface>
+    </ChartFrame>
   );
 }

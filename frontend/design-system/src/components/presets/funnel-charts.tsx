@@ -1,10 +1,10 @@
-import { createChartPreset, type ChartPresetProps } from "./chart-preset";
+import { createFramedChartPreset, type FramedChartProps } from "./chart-factory";
 import { funnel } from "./prepare";
 
-export type FunnelChartsProps = ChartPresetProps;
+export type FunnelChartsProps = FramedChartProps;
 
 /** Funnel preset: stages in order; the description gives each stage's conversion rates. */
-export const FunnelCharts = createChartPreset({
+export const FunnelCharts = createFramedChartPreset({
   type: "funnel",
   component: "funnel-charts",
   label: "Funnel charts",
