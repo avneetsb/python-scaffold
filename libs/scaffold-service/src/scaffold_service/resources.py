@@ -114,3 +114,19 @@ def get_resources(request: Request) -> ServiceResources:
     """FastAPI dependency: the app's resource container."""
     resources: ServiceResources = request.app.state.resources
     return resources
+
+
+def get_cache(request: Request) -> RedisCache:
+    """FastAPI dependency: the pooled cache. Raises when the service did not configure one."""
+    resources: ServiceResources = request.app.state.resources
+    if resources.cache is None:
+        raise RuntimeError("cache not configured for this app")
+    return resources.cache
+
+
+def get_producer(request: Request) -> Any:
+    """FastAPI dependency: the event producer. Raises when the service did not configure one."""
+    resources: ServiceResources = request.app.state.resources
+    if resources.producer is None:
+        raise RuntimeError("event producer not configured for this app")
+    return resources.producer

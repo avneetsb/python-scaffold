@@ -29,6 +29,7 @@ from scaffold_service.idempotency import IdempotencyConflictError, IdempotencyIn
 from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
 from scaffold_service.openapi_problems import install_problem_openapi
 from scaffold_service.problems import problem_response
+from scaffold_service.resources import ServiceResources
 from scaffold_service.settings import env_float, load_settings
 
 logger = logging.getLogger("scaffold_service.app")
@@ -81,13 +82,18 @@ def create_service_app(
     readiness_checks: Mapping[str, Check] | None = None,
     routers: Sequence[APIRouter] = (),
     auth: Callable[..., Any] | None = None,
+    resources: ServiceResources | None = None,
 ) -> FastAPI:
     """Build a FastAPI app with the standard platform endpoints and error handling."""
     checks = dict(readiness_checks or {})
+    if resources is not None:
+        checks.update(resources.readiness_checks())
     check_timeout = _readiness_timeout()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        if resources is not None:
+            await resources.startup()
         for hook in on_startup:
             await hook()
         try:
@@ -98,8 +104,11 @@ def create_service_app(
             app.state.draining = True
             for hook in on_shutdown:
                 await hook()
+            if resources is not None:
+                await resources.shutdown()
 
     app = FastAPI(title=title, version=version, description=description, lifespan=lifespan)
+    app.state.resources = resources
     app.add_middleware(MetricsMiddleware)
     app.add_middleware(CorrelationMiddleware)
     origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
