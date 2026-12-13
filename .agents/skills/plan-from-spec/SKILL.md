@@ -5,6 +5,26 @@ description: Decompose an accepted spec into atomic beads whose Definition of Do
 
 # Plan from spec
 
+## When to use
+
+An accepted spec in `docs/specs/` needs to become beads.
+
+## Clarify
+
+Confirm the spec is accepted. If it is not, stop and return to [intake](../intake/SKILL.md).
+
+## Steps
+
+Follow the numbered steps below: derive beads from each acceptance scenario, then write each Definition of Done.
+
+## Gates
+
+`python3 scripts/bead_lint.py --open` exits 0 after the beads are created.
+
+## Done when
+
+Every acceptance scenario maps to at least one bead whose Definition of Done is a command.
+
 Use after a spec in [docs/specs](../../../docs/specs/README.md) is accepted. Each acceptance
 scenario becomes one or more beads, and each bead's Definition of Done is a command that proves it.
 The spec comes first (see the [intake skill](../intake/SKILL.md)); this skill never plans from an

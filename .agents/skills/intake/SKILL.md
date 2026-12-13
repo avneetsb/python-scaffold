@@ -5,6 +5,22 @@ description: Turn a one-line product idea into an accepted spec in docs/specs, a
 
 # Intake: idea to clarified spec
 
+## When to use
+
+Any one-line product idea that should become tracked work.
+
+## Clarify
+
+Ask every open question in one batch, each with a recommended default. Never ask them one at a time.
+
+## Gates
+
+`python3 scripts/verify_docs.py` passes for the written spec.
+
+## Done when
+
+The spec is in `docs/specs/` with status accepted, and the user has seen it.
+
 Use when someone brings a one-line idea that should become work. The output is one file,
 `docs/specs/<slug>.md`, written from the [spec template](../../../docs/templates/SPEC_TEMPLATE.md).
 

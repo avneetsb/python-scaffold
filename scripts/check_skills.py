@@ -59,11 +59,32 @@ def check_skill(path: Path, targets: set[str], root: Path) -> list[str]:
     return errors
 
 
+REQUIRED_SECTIONS = ("When to use", "Clarify", "Steps", "Gates", "Done when")
+# Skills owned by external tooling (beads, GitNexus) are exempt from the repo's section structure.
+MANAGED_SKILLS = ("beads", "gitnexus")
+
+
+def _is_managed(name: str) -> bool:
+    return any(name == managed or name.startswith(managed + "-") for managed in MANAGED_SKILLS)
+
+
+def check_sections(path: Path) -> list[str]:
+    """Repo-owned skills must carry every section in REQUIRED_SECTIONS as a level-2 heading."""
+    headings = set(re.findall(r"^## (.+)$", path.read_text(), re.MULTILINE))
+    return [
+        f"{path}: missing section {section!r}"
+        for section in REQUIRED_SECTIONS
+        if section not in headings
+    ]
+
+
 def check_all(skills_dir: Path, makefile_text: str, root: Path) -> list[str]:
     targets = makefile_targets(makefile_text)
     errors: list[str] = []
     for path in sorted(skills_dir.glob("*/SKILL.md")):
         errors.extend(check_skill(path, targets, root))
+        if not _is_managed(path.parent.name):
+            errors.extend(check_sections(path))
     return errors
 
 

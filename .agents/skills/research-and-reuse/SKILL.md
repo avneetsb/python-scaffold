@@ -5,6 +5,26 @@ description: Before writing new code, find and cite what already exists in this 
 
 # Research and reuse
 
+## When to use
+
+Before creating a helper, module or dependency, and before any external research.
+
+## Clarify
+
+If the need is unclear, ask one batched question with a recommended default before searching.
+
+## Steps
+
+Work through the search order below, stopping at the first source that already answers the need.
+
+## Gates
+
+Every external claim carries a URL and a quote from this session's fetch output (see citation rules below).
+
+## Done when
+
+The search is recorded: the existing helper was found and reused, or its absence was confirmed at the paths checked.
+
 Use this before creating a helper, module, or dependency. The goal is to reuse what exists.
 
 ## Search order

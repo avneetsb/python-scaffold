@@ -5,6 +5,26 @@ description: Create services, workflows, UI client wiring and dashboards only th
 
 # Scaffold new work
 
+## When to use
+
+A change adds a service, a workflow, a UI client or a dashboard.
+
+## Clarify
+
+Confirm the component type: service, workflow, UI client or dashboard. The steps below depend on it.
+
+## Steps
+
+Use the section for your component type below, and only the generator or documented convention it names.
+
+## Gates
+
+`make check` passes for the new component (lint, types and tests), and `scripts/check_skills.py` passes for any skill touched.
+
+## Done when
+
+The generator's gates pass on the new component, and the decision is recorded with `make adr` when it is architectural.
+
 Use when a change adds a service, a workflow, a UI client, or a dashboard. The rule: create new
 components through the generator or the documented convention, so the gates and the import
 contracts apply from the first commit.

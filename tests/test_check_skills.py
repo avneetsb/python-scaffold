@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from scripts.check_skills import check_all, check_skill, makefile_targets
+from scripts.check_skills import (
+    _is_managed,
+    check_all,
+    check_sections,
+    check_skill,
+    makefile_targets,
+)
 
 MAKEFILE = "all:\n\ttrue\n\nlint:\n\truff check .\n\nnew-service:\n\ttrue\n"
 
@@ -57,3 +63,35 @@ def test_skills_missing_script_path_is_reported(tmp_path: Path) -> None:
 def test_skills_empty_skills_directory_passes(tmp_path: Path) -> None:
     (tmp_path / "skills").mkdir()
     assert check_all(tmp_path / "skills", MAKEFILE, tmp_path) == []
+
+
+FULL_SECTIONS = (
+    "## When to use\n\nx\n\n## Clarify\n\nx\n\n## Steps\n\nx\n\n"
+    "## Gates\n\nx\n\n## Done when\n\nx\n"
+)
+
+
+def test_skills_section_structure_passes_when_all_present(tmp_path: Path) -> None:
+    path = _skill(tmp_path, "demo", _doc(extra=FULL_SECTIONS))
+    assert check_sections(path) == []
+
+
+def test_skills_section_structure_names_each_missing_section(tmp_path: Path) -> None:
+    path = _skill(tmp_path, "demo", _doc(extra="## When to use\n\nx\n"))
+    missing = check_sections(path)
+    assert len(missing) == 4
+    assert any("'Done when'" in message for message in missing)
+    assert not any("'When to use'" in message for message in missing)
+
+
+def test_skills_managed_skills_are_exempt_from_sections() -> None:
+    assert _is_managed("beads")
+    assert _is_managed("gitnexus-cli")
+    assert not _is_managed("intake")
+    assert not _is_managed("beadsboard")
+
+
+def test_skills_check_all_reports_sections_for_repo_skills(tmp_path: Path) -> None:
+    _skill(tmp_path, "intake", _doc(name="intake", extra="no sections here"))
+    errors = check_all(tmp_path / "skills", MAKEFILE, tmp_path)
+    assert any("missing section" in e for e in errors)
