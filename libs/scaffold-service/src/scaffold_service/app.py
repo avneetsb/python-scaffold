@@ -132,7 +132,13 @@ def create_service_app(
 
     @app.exception_handler(ScaffoldError)
     async def scaffold_error_handler(request: Request, exc: ScaffoldError) -> JSONResponse:
-        logger.exception("scaffold error on %s %s", request.method, request.url.path)
+        route = getattr(request.scope.get("route"), "path", request.url.path)
+        logger.exception(
+            "scaffold error on %s %s",
+            request.method,
+            request.url.path,
+            extra={"status": exc.http_status, "route": route, "problem_type": "about:blank"},
+        )
         return problem_response(
             status=exc.http_status,
             title=_phrase(exc.http_status),
@@ -186,7 +192,13 @@ def create_service_app(
 
     @app.exception_handler(Exception)
     async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
-        logger.exception("unhandled error on %s %s", request.method, request.url.path)
+        route = getattr(request.scope.get("route"), "path", request.url.path)
+        logger.exception(
+            "unhandled error on %s %s",
+            request.method,
+            request.url.path,
+            extra={"status": 500, "route": route, "problem_type": "about:blank"},
+        )
         return problem_response(
             status=500,
             title=_phrase(500),

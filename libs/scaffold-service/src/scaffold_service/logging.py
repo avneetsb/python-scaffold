@@ -39,6 +39,9 @@ class _JsonFormatter(logging.Formatter):
             "correlation_id": current_correlation_id(),
             "run_id": getattr(record, "run_id", None),
             "step_id": getattr(record, "step_id", None),
+            "status": getattr(record, "status", None),
+            "route": getattr(record, "route", None),
+            "problem_type": getattr(record, "problem_type", None),
             "message": record.getMessage(),
         }
         if record.exc_info:
