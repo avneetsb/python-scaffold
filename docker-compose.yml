@@ -4,12 +4,11 @@
 # One command brings up the whole platform:  docker compose up -d
 #
 # Networking: services talk over the `scaffold` bridge network using Docker
-# hostnames (postgres, redis, nats, openbao, loki, grafana, mlflow). Host port
+# hostnames (postgres, redis, nats, openbao, loki, grafana). Host port
 # publishing is for direct access/debugging only.
 #
 # Host-port constraints discovered on this machine (verified via lsof):
 #   - 6379 is held by a host redis-server -> redis container is INTERNAL only.
-#   - 5000 is held by macOS ControlCenter -> mlflow publishes on host 5001.
 # Other published ports (80, 8080, 5432, 4222, 8222, 8200, 3000, 3100) are free.
 #
 # Images are pinned to locally cached versions where possible; traefik and
@@ -27,7 +26,6 @@ volumes:
   nats_data:
   loki_data:
   grafana_data:
-  mlflow_data:
 
 services:
   traefik:
@@ -205,179 +203,6 @@ services:
       retries: 5
     restart: unless-stopped
 
-  mlflow:
-    image: ghcr.io/mlflow/mlflow:v3.18.1@sha256:1e80413dc811c16a74a67d32092e144cd45b76bfb4fbabee23ea0d454b180607
-    container_name: scaffold-mlflow
-    command:
-      - mlflow
-      - server
-      - --backend-store-uri
-      - sqlite:////mlflow/mlflow.db
-      - --artifacts-destination
-      - /mlflow/artifacts
-      - --host
-      - 0.0.0.0
-      - --port
-      - "5000"
-      - --allowed-hosts
-      - "*"
-    ports:
-      - "${MLFLOW_HOST_PORT:-5001}:5000" # host 5000 often occupied (macOS ControlCenter); override per host
-    volumes:
-      - mlflow_data:/mlflow
-    networks:
-      - scaffold
-    healthcheck:
-      test:
-        - CMD
-        - python3
-        - -c
-        - import urllib.request as u;u.urlopen('http://localhost:5000/health')
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 25s
-    restart: unless-stopped
-
-  example-service:
-    build:
-      context: .
-      dockerfile: infra/docker/python-service.Dockerfile
-      args:
-        SERVICE: example-service
-        APP_FACTORY: example_service.main:create_app
-        PRE_START: alembic -c /app/services/example-service/alembic.ini upgrade head
-    environment:
-      POSTGRES_HOST: postgres
-      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
-      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
-      REDIS_URL: redis://redis:6379/0
-      NATS_URL: nats://nats:4222
-      NATS_STREAM: events
-      LOKI_URL: http://loki:3100
-      OPENBAO_ADDR: http://openbao:8200
-      LOG_LEVEL: INFO
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.example.rule=PathPrefix(`/api`)
-      - traefik.http.routers.example.service=example
-      - traefik.http.services.example.loadbalancer.server.port=8000
-      - traefik.http.middlewares.example-stripprefix.stripprefix.prefixes=/api
-      - traefik.http.routers.example.middlewares=example-stripprefix
-      - traefik.http.routers.example.priority=100
-    networks:
-      - scaffold
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      nats:
-        condition: service_healthy
-    healthcheck:
-      test:
-        - CMD
-        - python3
-        - -c
-        - import urllib.request as u;u.urlopen('http://localhost:8000/health')
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-    restart: unless-stopped
-    develop:
-      watch:
-        - action: rebuild
-          path: ./services/example-service/src
-        - action: rebuild
-          path: ./services/example-service/pyproject.toml
-        - action: rebuild
-          path: ./libs
-
-  ml-service:
-    build:
-      context: .
-      dockerfile: infra/docker/python-service.Dockerfile
-      args:
-        SERVICE: ml-service
-        APP_FACTORY: ml_service.main:create_app
-    environment:
-      MLFLOW_TRACKING_URI: http://mlflow:5000
-      ML_EXPERIMENT: ml-service-demo
-      ML_MODEL_NAME: scaffold-demo-model
-      MLFLOW_DISABLE_AGENT_HINT: "1"
-      LOG_LEVEL: INFO
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.ml.rule=PathPrefix(`/ml`)
-      - traefik.http.routers.ml.service=ml-service
-      - traefik.http.services.ml-service.loadbalancer.server.port=8000
-      - traefik.http.middlewares.ml-stripprefix.stripprefix.prefixes=/ml
-      - traefik.http.routers.ml.middlewares=ml-stripprefix
-      - traefik.http.routers.ml.priority=100
-    networks:
-      - scaffold
-    depends_on:
-      mlflow:
-        condition: service_healthy
-    healthcheck:
-      test:
-        - CMD
-        - python3
-        - -c
-        - import urllib.request as u;u.urlopen('http://localhost:8000/health')
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-    restart: unless-stopped
-    develop:
-      watch:
-        - action: rebuild
-          path: ./services/ml-service/src
-        - action: rebuild
-          path: ./services/ml-service/pyproject.toml
-        - action: rebuild
-          path: ./libs
-
-  example-worker:
-    build:
-      context: .
-      dockerfile: infra/docker/python-service.Dockerfile
-      args:
-        SERVICE: example-service
-        APP_FACTORY: example_service.main:create_app
-    # Same image as the API, but runs the consumer loop only: no HTTP, no migrations.
-    command: ["python", "-m", "example_service.worker"]
-    environment:
-      POSTGRES_HOST: postgres
-      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
-      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
-      REDIS_URL: redis://redis:6379/0
-      NATS_URL: nats://nats:4222
-      NATS_STREAM: events
-      LOG_LEVEL: INFO
-    networks:
-      - scaffold
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      nats:
-        condition: service_healthy
-    restart: unless-stopped
-    develop:
-      watch:
-        - action: rebuild
-          path: ./services/example-service/src
-        - action: rebuild
-          path: ./services/example-service/pyproject.toml
-        - action: rebuild
-          path: ./libs
-
   ui-app:
     build:
       context: .
@@ -403,6 +228,3 @@ services:
           path: ./frontend/ui-app/src
         - action: rebuild
           path: ./frontend/design-system/src
-include:
-  - services/link-summarizer/compose.yml
-  - services/workflow-service/compose.yml
