@@ -9,6 +9,11 @@ import { ColorPickers, parseHex } from "./color-pickers";
 import { ComboBoxes, filterOptions } from "./combo-boxes";
 import { CommandPalettes } from "./command-palettes";
 import { filterCommands } from "./command-palettes";
+import {
+  COLOR_PICKER_DEFAULT,
+  FIXTURE_HEX_EXPANDED,
+  FIXTURE_HEX_PICKER_INITIAL,
+} from "../../tokens/colors";
 
 // Batch C of non-chart presets (ADR-0014): each assertion depends on the supplied input.
 
@@ -66,14 +71,14 @@ describe("CollapsibleSections depends on its input", () => {
 
 describe("ColorPickers depends on its input", () => {
   it("normalises valid hex and rejects invalid input", () => {
-    expect(parseHex("#ABC")).toBe("#aabbcc");
-    expect(parseHex("#2563EB")).toBe("#2563eb");
+    expect(parseHex("#ABC")).toBe(FIXTURE_HEX_EXPANDED);
+    expect(parseHex(COLOR_PICKER_DEFAULT.toUpperCase())).toBe(COLOR_PICKER_DEFAULT);
     expect(parseHex("blue")).toBeNull();
   });
 
   it("starts from the colour it is given", () => {
-    render(<ColorPickers initial="#112233" />);
-    expect(screen.getByDisplayValue("#112233")).toBeTruthy();
+    render(<ColorPickers initial={FIXTURE_HEX_PICKER_INITIAL} />);
+    expect(screen.getByDisplayValue(FIXTURE_HEX_PICKER_INITIAL)).toBeTruthy();
   });
 });
 

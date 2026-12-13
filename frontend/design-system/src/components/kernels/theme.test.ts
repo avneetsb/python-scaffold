@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  COLOR_BLACK,
+  COLOR_BRAND_500,
+  COLOR_BRAND_600,
+  COLOR_WHITE,
+  FIXTURE_BRAND_200,
+  FIXTURE_GREY_AA,
+  FIXTURE_GREY_BELOW_AA,
+} from "../../tokens/colors";
+import {
   applyTheme,
   contrastRatio,
   meetsContrast,
@@ -51,7 +60,7 @@ describe("systemPrefersDark", () => {
 
 describe("parseHex", () => {
   it("parses six-digit and three-digit hex", () => {
-    expect(parseHex("#4f46e5")).toEqual([0x4f, 0x46, 0xe5]);
+    expect(parseHex(COLOR_BRAND_600)).toEqual([0x4f, 0x46, 0xe5]);
     expect(parseHex("#fff")).toEqual([255, 255, 255]);
   });
 
@@ -63,24 +72,24 @@ describe("parseHex", () => {
 
 describe("contrast", () => {
   it("black on white is 21:1", () => {
-    expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 5);
+    expect(contrastRatio(COLOR_BLACK, COLOR_WHITE)).toBeCloseTo(21, 5);
   });
 
   it("identical colours are 1:1", () => {
-    expect(contrastRatio("#4f46e5", "#4f46e5")).toBeCloseTo(1, 5);
+    expect(contrastRatio(COLOR_BRAND_600, COLOR_BRAND_600)).toBeCloseTo(1, 5);
   });
 
   it("relative luminance of white is 1 and black is 0", () => {
-    expect(relativeLuminance("#ffffff")).toBeCloseTo(1, 5);
-    expect(relativeLuminance("#000000")).toBeCloseTo(0, 5);
+    expect(relativeLuminance(COLOR_WHITE)).toBeCloseTo(1, 5);
+    expect(relativeLuminance(COLOR_BLACK)).toBeCloseTo(0, 5);
   });
 
   it("applies the WCAG thresholds for text and non-text", () => {
-    expect(meetsContrast("#000000", "#ffffff", "text")).toBe(true);
-    // #767676 on white is the canonical 4.54:1 text pass; #777777 fails below 4.5:1.
-    expect(meetsContrast("#767676", "#ffffff", "text")).toBe(true);
-    expect(meetsContrast("#777777", "#ffffff", "text")).toBe(false);
-    expect(meetsContrast("#c7d2fe", "#ffffff", "non-text")).toBe(false);
-    expect(meetsContrast("#6366f1", "#ffffff", "non-text")).toBe(true);
+    expect(meetsContrast(COLOR_BLACK, COLOR_WHITE, "text")).toBe(true);
+    // The canonical mid-grey on white is a 4.54:1 text pass; the grey one step darker fails below 4.5:1.
+    expect(meetsContrast(FIXTURE_GREY_AA, COLOR_WHITE, "text")).toBe(true);
+    expect(meetsContrast(FIXTURE_GREY_BELOW_AA, COLOR_WHITE, "text")).toBe(false);
+    expect(meetsContrast(FIXTURE_BRAND_200, COLOR_WHITE, "non-text")).toBe(false);
+    expect(meetsContrast(COLOR_BRAND_500, COLOR_WHITE, "non-text")).toBe(true);
   });
 });

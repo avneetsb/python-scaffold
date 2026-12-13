@@ -5,6 +5,7 @@ import { ColorPickers, parseHex } from "./color-pickers";
 import { CommandPalettes, filterCommands } from "./command-palettes";
 import { ComboBoxes, filterOptions } from "./combo-boxes";
 import { DatePickers, isAllowedDate } from "./date-pickers";
+import { FIXTURE_HEX_EXPANDED, FIXTURE_HEX_SAMPLE, FIXTURE_RED } from "../../tokens/colors";
 
 describe("filterOptions", () => {
   it("keeps options containing the query, case-insensitively", () => {
@@ -47,8 +48,8 @@ describe("CommandPalettes", () => {
 
 describe("parseHex", () => {
   it("accepts six-digit and shorthand hex, and rejects anything else", () => {
-    expect(parseHex("#1A2B3C")).toBe("#1a2b3c");
-    expect(parseHex("#abc")).toBe("#aabbcc");
+    expect(parseHex(FIXTURE_HEX_SAMPLE.toUpperCase())).toBe(FIXTURE_HEX_SAMPLE);
+    expect(parseHex("#abc")).toBe(FIXTURE_HEX_EXPANDED);
     expect(parseHex("blue")).toBeNull();
     expect(parseHex("#12345")).toBeNull();
   });
@@ -58,8 +59,8 @@ describe("ColorPickers", () => {
   it("applies and reports a valid colour, and flags an invalid one without reporting it", () => {
     const onChange = vi.fn();
     render(<ColorPickers onChange={onChange} />);
-    fireEvent.change(screen.getByLabelText("Brand colour"), { target: { value: "#ff0000" } });
-    expect(onChange).toHaveBeenLastCalledWith("#ff0000");
+    fireEvent.change(screen.getByLabelText("Brand colour"), { target: { value: FIXTURE_RED } });
+    expect(onChange).toHaveBeenLastCalledWith(FIXTURE_RED);
     fireEvent.change(screen.getByLabelText("Brand colour"), { target: { value: "nope" } });
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("alert")).toBeInTheDocument();

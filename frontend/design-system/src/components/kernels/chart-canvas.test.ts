@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { drawSeries, type SeriesContext } from "./chart-canvas";
 import type { LinearScale } from "./chart-geometry";
+import { COLOR_BRAND_500 } from "../../tokens/colors";
 
 function recorder(): SeriesContext & { calls: string[] } {
   const calls: string[] = [];
@@ -29,11 +30,11 @@ describe("drawSeries", () => {
       ],
       xs,
       ys,
-      "#6366f1",
+      COLOR_BRAND_500,
     );
     expect(n).toBe(2);
     expect(ctx.calls).toEqual(["beginPath", "moveTo 0.5 100.5", "lineTo 50.5 0.5", "stroke"]);
-    expect(ctx.strokeStyle).toBe("#6366f1");
+    expect(ctx.strokeStyle).toBe(COLOR_BRAND_500);
     expect(ctx.lineWidth).toBe(1);
   });
 

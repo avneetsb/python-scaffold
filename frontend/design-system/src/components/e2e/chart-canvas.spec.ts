@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { COLOR_BRAND_500 } from "../../tokens/colors";
 
 // Browser draw check for the canvas series body (scaffold-rx1.2.11). The polyline
 // uses the same half-pixel coordinates as chart-canvas.test.ts (moveTo 0.5 100.5,
@@ -7,7 +8,7 @@ const html = `
 <canvas id="c" width="100" height="100"></canvas>
 <script>
   const ctx = document.getElementById("c").getContext("2d");
-  ctx.strokeStyle = "#6366f1";
+  ctx.strokeStyle = "${COLOR_BRAND_500}";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0.5, 100.5);
