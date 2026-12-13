@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { CalendarHeatmaps } from "./calendar-heatmaps";
@@ -44,5 +44,35 @@ describe("CalendarHeatmaps input dependence", () => {
       />,
     );
     expect(a).not.toEqual(b);
+  });
+});
+
+describe("CalendarHeatmaps frame (research calendar-heatmaps.md)", () => {
+  it("names its grid region, shades each day with a token fill, and lays cells out in weeks", () => {
+    const { container } = render(
+      <CalendarHeatmaps
+        days={Array.from({ length: 8 }, (_, i) => ({ date: `d${i}`, count: i }))}
+      />,
+    );
+    expect(screen.getByRole("region", { name: "Activity" })).toBeTruthy();
+    expect(container.querySelectorAll('[role="row"]')).toHaveLength(2);
+    const busiest = screen.getByRole("gridcell", { name: "d7: 7" });
+    expect(busiest.getAttribute("style")).toContain("var(--ds-color-brand-700)");
+  });
+
+  it("states loading and errors, and the empty state when there are no days", () => {
+    const { rerender } = render(<CalendarHeatmaps loading />);
+    expect(screen.getByRole("status").textContent).toBe("Loading activity…");
+    rerender(<CalendarHeatmaps error="Activity unavailable" />);
+    expect(screen.getByRole("alert").textContent).toBe("Activity unavailable");
+    rerender(<CalendarHeatmaps days={[]} />);
+    expect(screen.getByText("No data to chart.")).toBeTruthy();
+  });
+
+  it("is an inline-size container and emits its md container rule", () => {
+    const { container } = render(<CalendarHeatmaps />);
+    expect(container.querySelector("style")?.textContent).toContain(
+      "@container calendar-heatmaps (min-width: 640px)",
+    );
   });
 });

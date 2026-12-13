@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { BubbleCharts, bubbleSummary } from "./bubble-charts";
@@ -64,5 +64,26 @@ describe("BubbleCharts", () => {
   it("shows an explicit empty state when there is no data", () => {
     const { container } = render(<BubbleCharts points={[]} />);
     expect(container.textContent).toContain("No data to chart.");
+  });
+});
+
+describe("BubbleCharts frame (research bubble-charts.md)", () => {
+  it("names its region and states loading, error and the empty state", () => {
+    const { rerender } = render(<BubbleCharts points={sample} loading />);
+    expect(screen.getByRole("region", { name: "Bubble charts" })).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("Loading bubble charts…");
+    rerender(<BubbleCharts points={sample} error="Bubbles unavailable" />);
+    expect(screen.getByRole("alert").textContent).toBe("Bubbles unavailable");
+    rerender(<BubbleCharts points={[]} />);
+    expect(screen.getByText("No data to chart.")).toBeTruthy();
+  });
+
+  it("is an inline-size container and emits its md container rule", () => {
+    const { container } = render(<BubbleCharts points={sample} />);
+    expect(container.querySelector("style")?.textContent).toContain(
+      "@container bubble-charts (min-width: 640px)",
+    );
+    const root = container.querySelector("[data-chart-frame]") as HTMLElement;
+    expect(root.style.containerType).toBe("inline-size");
   });
 });

@@ -1,10 +1,10 @@
-import { createChartPreset, type ChartPresetProps } from "./chart-preset";
+import { createFramedChartPreset, type FramedChartProps } from "./chart-factory";
 import { shares } from "./prepare";
 
-export type DonutChartsProps = ChartPresetProps;
+export type DonutChartsProps = FramedChartProps;
 
 /** Donut chart preset: slices of a whole; the description names the largest slice's share. */
-export const DonutCharts = createChartPreset({
+export const DonutCharts = createFramedChartPreset({
   type: "donut",
   component: "donut-charts",
   label: "Donut charts",
