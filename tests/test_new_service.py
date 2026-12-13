@@ -92,6 +92,7 @@ def test_new_service_compose_valid(tmp_path: Path) -> None:
     assert "traefik.enable=true" in labels
     assert any("PathPrefix(`/widget-api`)" in label for label in labels)
     assert "/health/live" in " ".join(service["healthcheck"]["test"])
+    assert service["deploy"]["resources"]["limits"]["memory"] == "256M"
 
 
 def test_new_service_generated_passes(tmp_path: Path) -> None:

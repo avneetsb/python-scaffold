@@ -31,3 +31,8 @@ services:
     networks:
       - scaffold
     restart: unless-stopped
+    # Default memory ceiling; refine from docs/perf/memory-baseline.md once measured.
+    deploy:
+      resources:
+        limits:
+          memory: 256M
