@@ -7,10 +7,12 @@ orchestrator can see which dependency is unready without reading logs.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from http import HTTPStatus
 from typing import Any
 
@@ -25,6 +27,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from scaffold_service.correlation import CORRELATION_SCOPE_KEY, CorrelationMiddleware
 from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_response
 from scaffold_service.problems import problem_response
+from scaffold_service.settings import env_float, load_settings
 
 logger = logging.getLogger("scaffold_service.app")
 
@@ -35,6 +38,31 @@ def _phrase(status_code: int) -> str:
         return HTTPStatus(status_code).phrase
     except ValueError:
         return "Error"
+
+
+@dataclass(frozen=True, slots=True)
+class _ReadinessEnv:
+    check_timeout_s: float
+
+
+_READINESS_SPEC = {"check_timeout_s": env_float("READINESS_CHECK_TIMEOUT_S", default=2.0)}
+
+
+def _readiness_timeout() -> float:
+    """Per-check readiness budget in seconds, from READINESS_CHECK_TIMEOUT_S (default 2.0)."""
+    return load_settings(_ReadinessEnv, _READINESS_SPEC).check_timeout_s
+
+
+async def _run_check(check: Check, budget_s: float) -> str:
+    """Run one readiness check under its own budget; a hung or failing check names itself."""
+    try:
+        async with asyncio.timeout(budget_s):
+            healthy = await check()
+    except TimeoutError:
+        return "timeout"
+    except Exception as exc:
+        return f"error: {type(exc).__name__}"
+    return "ok" if healthy else "unhealthy"
 
 
 Hook = Callable[[], Awaitable[None]]
@@ -54,6 +82,7 @@ def create_service_app(
 ) -> FastAPI:
     """Build a FastAPI app with the standard platform endpoints and error handling."""
     checks = dict(readiness_checks or {})
+    check_timeout = _readiness_timeout()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -136,13 +165,13 @@ def create_service_app(
 
     @app.get("/health/ready")
     async def ready() -> JSONResponse:
-        results: dict[str, str] = {}
-        for name, check in checks.items():
-            try:
-                healthy = await check()
-                results[name] = "ok" if healthy else "unhealthy"
-            except Exception as exc:
-                results[name] = f"error: {type(exc).__name__}"
+        # Checks run concurrently, each under its own budget, so one hung dependency cannot stall
+        # readiness for the others or for the orchestrator's probe.
+        names = list(checks)
+        outcomes = await asyncio.gather(
+            *(_run_check(checks[name], check_timeout) for name in names)
+        )
+        results = dict(zip(names, outcomes, strict=True))
         all_ok = all(value == "ok" for value in results.values())
         body: dict[str, Any] = {"status": "ok" if all_ok else "unready", "checks": results}
         code = status.HTTP_200_OK if all_ok else status.HTTP_503_SERVICE_UNAVAILABLE
