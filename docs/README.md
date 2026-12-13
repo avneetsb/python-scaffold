@@ -19,6 +19,10 @@ README.
 - [Technology stack](architecture/TECH_STACK.md): the fixed component-per-function stack and rationale.
 - [Spike: agent memory](architecture/spikes/agent-memory.md): exploratory research on agent memory.
 - [Agent security threat model](architecture/AGENT_SECURITY.md): threats, controls and residual risks for the agent runtime.
+- [Agent harnesses](guides/AGENT_HARNESSES.md): where each agent tool reads its instructions and skills, with sources and open gaps.
+- [Memory baseline](perf/memory-baseline.md): bare-app RSS, proposed container limits and the allocator verdict.
+- [Middleware benchmark](perf/middleware-bench.md): BaseHTTPMiddleware against pure ASGI, before and after conversion.
+- [mypy strict baseline](quality/mypy-strict-baseline.md): strict-mode error counts per lib that size the strict-mode bead.
 
 ## Guides
 
@@ -27,6 +31,7 @@ Build and develop:
 - [Development](guides/DEVELOPMENT.md): daily loop, quality gates, and the verify battery.
 - [Installation](guides/INSTALLATION.md): prerequisites, setup, and the cold-build walkthrough.
 - [Extending](guides/EXTENDING.md): add shared libs, services, and frontend packages.
+- [Application security](guides/SECURITY.md): API-key auth, secrets via OpenBao, input validation, the SSRF guard, headers, and supply-chain checks.
 - [Adding new features](guides/ADDING_NEW_FEATURES.md): beads-tracked feature workflow.
 - [Coding standards](guides/CODING_STANDARDS.md): code-level rules every component follows.
 - [Style guide](guides/STYLE_GUIDE.md): prose and documentation style.

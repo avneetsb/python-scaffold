@@ -51,6 +51,7 @@ NAMED_DOCS: dict[str, str] = {
     "ADR_TEMPLATE": "docs/adr/ADR_TEMPLATE.md",
     "RFC_TEMPLATE": "docs/rfc/RFC_TEMPLATE.md",
     "RELEASE_PROCESS": "docs/guides/RELEASE_PROCESS.md",
+    "SECURITY_GUIDE": "docs/guides/SECURITY.md",
     "CI_CD_SETUP": "docs/guides/CI_CD_SETUP.md",
     "GIT_WORKFLOW": "docs/guides/GIT_WORKFLOW.md",
     "SDLC": "docs/guides/SDLC.md",
