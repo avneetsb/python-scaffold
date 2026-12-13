@@ -878,5 +878,29 @@
   {
     "id": "scaffold-xjx.5.235",
     "name": "Time and sales tape"
+  },
+  {
+    "id": "scaffold-xjx.5.236",
+    "name": "Tradebook blotter (virtualized)"
+  },
+  {
+    "id": "scaffold-xjx.5.237",
+    "name": "Trade filter bar"
+  },
+  {
+    "id": "scaffold-xjx.5.238",
+    "name": "Trade detail drawer"
+  },
+  {
+    "id": "scaffold-xjx.5.239",
+    "name": "Bulk tag actions"
+  },
+  {
+    "id": "scaffold-xjx.5.240",
+    "name": "Paste-based trade import"
+  },
+  {
+    "id": "scaffold-xjx.5.241",
+    "name": "Trade export menu"
   }
 ]
