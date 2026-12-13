@@ -37,6 +37,7 @@ Use [ADR_TEMPLATE.md](ADR_TEMPLATE.md) to draft one.
 | 0017 | API conventions: problem details, cursor pagination, idempotency keys                                   | Proposed           |
 | 0018 | Alert delivery path                                                                                     | Proposed           |
 | 0019 | Ship no services: harvest reusable code into libs and the generator                                     | Proposed           |
+| 0020 | Documentation and agent guidance: router, skills, guides                                                | Proposed           |
 
 ## ADR-0001 — License: MIT
 
@@ -686,3 +687,29 @@ commit. The harvest beads in P8 move code and its tests; the samples' Prometheus
 them, and the agent metric names stay unchanged so `DeadLetterDepthHigh` keeps working. MLflow leaves the compose file,
 so any future ML work starts from a generator feature, not from a shared container. Owner overrides of the three defaults
 are recorded as a superseding ADR before P8 begins.
+
+## ADR-0020 — Documentation and agent guidance: router, skills, guides
+
+- **Status:** Proposed
+- **Date:** 2026-12-13
+- **Deciders:** owner
+
+**Context:** `AGENTS.md` (13790 bytes) carries commands, architecture and conventions but no request routing, and still
+describes the sample services. The four repo workflow skills live in `skills/`, which no harness discovers. Harnesses read
+different paths: pi reads `.agents/skills` and `.pi/skills`, Codex reads `.agents/skills`, and Claude Code reads
+`.claude/skills` and `CLAUDE.md`, not `AGENTS.md`. The guides are thin, and several areas (API design, errors,
+observability, security, agent workflows) have no guide at all. Sources are recorded in the quality-uplift plan, section 1d.
+
+**Decision:** The guidance has four layers. (1) `AGENTS.md` is a short router: golden rules, routing precedence (a new
+service goes to `scaffold-new-work`, a change touching `libs/` goes to `change-shared-lib`, otherwise the narrowest skill,
+and unclassified or multi-class requests go to `intake`), and a generated router table. Its hand-written part has a line
+budget, counted without the managed blocks. (2) `.agents/skills/<name>/SKILL.md` holds one procedure per request class.
+(3) `docs/guides/` holds tutorials, how-to guides, reference and explanation for people. Skills link guides rather than
+copying them. (4) Harness files are generated or pointer-only and never hand-edited: `CLAUDE.md` imports `@AGENTS.md`,
+Copilot and Cursor receive generated sections, and `.claude/skills` holds copies made by `sync_agent_files.py`.
+
+**Consequences:** Positive: one router and one procedure per request class; skills and generated tables cannot drift from
+their sources because each has a `--check`. Cost: `scripts/sync_agent_files.py`, a routing fixture and skill-structure
+checks must be built (`a_sync`, `a_route_fixture`, `a_skill_lint`). Antigravity's discovery paths are not verified; the
+`s_harness` spike records them as an open gap until they are. Harness behaviour is checked by a live adherence eval
+(`e_adherence`), outside the battery, because the structural checks cannot prove an agent follows the router.
