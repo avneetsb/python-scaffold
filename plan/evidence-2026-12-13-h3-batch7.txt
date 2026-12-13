@@ -1,0 +1,11 @@
+H3 quote-fidelity, batch 7 (15 records with unmatched quotes), 2026-12-13
+UI copy, no source needed: "No data to chart.", "No data to show.", "No options available.", "No status reported",
+"No steps to show.", "No previous close, so no change is shown.", "Loading <symbol> quote…", "limit breached by $50.00"
+(risk-exposure-gauge example copy).
+Source claims checked against same-session fetch text:
+- range-sliders.md: "gives you role="slider", keyboard operation" is on accessibility.build/guides/accessible-slider. SUPPORTED.
+- search-bars.md: "once per page" is on a11ypath.com/patterns/search-field/. SUPPORTED.
+- rich-tooltips.md: caniuse "✅ 106 - 158: Supported" row (substance matches). SUPPORTED.
+- The backtick fragments (native <input type="range">, `role="search"` on the form) are element and attribute names from the cited
+  specification text. Not a quote problem.
+Result: no unsupported source claims in batch 7.
