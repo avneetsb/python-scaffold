@@ -1,0 +1,13 @@
+H3 quote-fidelity, batch 2 (first 15 records with unmatched quotes, alphabetical), 2026-12-13
+Records: action-sheets, activity-feeds, anchor-links, area-charts, autocomplete-inputs, bar-charts,
+bottom-navigation-bars, bottom-sheets, box-plots, breadcrumbs, bubble-charts, bulk-tag-actions,
+bullet-graphs, calendar-heatmaps, calendars-schedulers.
+Classification of the unmatched quotes:
+- UI copy (component states, placeholders): "No actions available.", "Loading actions…", "Showing N of M events.",
+  "No sections on this page.", "No data to chart.", "No destinations.", "No location set.", "No selected trade changed.",
+  "No trades selected.", "No events scheduled.". No source is needed for these; they are the component's own copy.
+- caniuse browser support rows ("✅ 106 - 158: Supported"), bottom-sheets and calendars-schedulers: caniuse.com/css-container-queries
+  shows "✅ 106 - 158 : Supported". Substance matches; the record omits the space before the colon. SUPPORTED.
+- autocomplete-inputs.md: "Typeahead is a behavior, not a control" from vocab.design/typeahead. The page reads
+  "Typeahead is a behaviour, not a control." The record's quotation was corrected to the source spelling. FIXED.
+Result: no unsupported source claims in batch 2 after manual check; one quotation corrected.

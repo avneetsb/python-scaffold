@@ -17,7 +17,7 @@ Pattern (learned, not used):
 
 Behavior (learned, not used):
 
-- vocab.design typeahead, https://vocab.design/typeahead: "Typeahead is a behavior, not a control"; each keystroke
+- vocab.design typeahead, https://vocab.design/typeahead: "Typeahead is a behaviour, not a control"; each keystroke
   re-runs the lookup.
 - Bugwise autocomplete, https://bugwise.kairoom.dev/components/autocomplete/: decide whether the user must pick from the
   list or may type free text; a server search "is slow, can fail, and answers in an unpredictable order".
