@@ -55,6 +55,8 @@ def classify() -> tuple[list[str], list[str]]:
 
 
 def _list(name: str, items: list[str]) -> str:
+    if not items:
+        return f"export const {name} = [] as const;\n"
     body = "\n".join(f'  "{item}",' for item in items)
     return f"export const {name} = [\n{body}\n] as const;\n"
 
