@@ -8,6 +8,7 @@ request path; when the queue is full records are dropped and counted.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 from collections.abc import Awaitable, Callable
 from typing import Any
@@ -30,6 +31,7 @@ class LokiHandler(logging.Handler):
         batch_size: int = 100,
         flush_interval: float = 1.0,
         queue_maxsize: int = 1000,
+        on_drop: Callable[[], None] | None = None,
         level: int = logging.NOTSET,
     ) -> None:
         super().__init__(level)
@@ -49,6 +51,14 @@ class LokiHandler(logging.Handler):
         # onto this loop instead of touching the queue directly.
         self._loop: asyncio.AbstractEventLoop | None = None
         self.dropped = 0
+        self._on_drop = on_drop
+
+    def _count_drop(self) -> None:
+        """Count a dropped record and notify the optional callback (never raises into logging)."""
+        self.dropped += 1
+        if self._on_drop is not None:
+            with contextlib.suppress(Exception):
+                self._on_drop()
 
     def emit(self, record: logging.LogRecord) -> None:
         """Enqueue without blocking; drop-and-count when the queue is full or not running.
@@ -62,7 +72,7 @@ class LokiHandler(logging.Handler):
             self._enqueue(record)
             return
         if loop.is_closed():
-            self.dropped += 1
+            self._count_drop()
             return
         try:
             running = asyncio.get_running_loop()
@@ -74,14 +84,14 @@ class LokiHandler(logging.Handler):
             try:
                 loop.call_soon_threadsafe(self._enqueue, record)
             except RuntimeError:  # loop closed between the check and the call
-                self.dropped += 1
+                self._count_drop()
 
     def _enqueue(self, record: logging.LogRecord) -> None:
         """Runs on the handler's loop only."""
         try:
             self._queue.put_nowait(record)
         except asyncio.QueueFull:
-            self.dropped += 1
+            self._count_drop()
 
     def _build_payload(self, records: list[logging.LogRecord]) -> dict[str, Any]:
         values = [

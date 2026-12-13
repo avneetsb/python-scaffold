@@ -11,8 +11,14 @@ import json
 import logging
 from typing import Any
 
+from prometheus_client import Counter
 from scaffold_core.correlation import current_correlation_id
 from scaffold_logging import LokiHandler
+
+# Exported on /metrics as log_records_dropped_total: a non-zero rate means Loki shipping is behind.
+LOG_RECORDS_DROPPED = Counter(
+    "log_records_dropped_total", "Log records dropped by the Loki handler when its queue was full"
+)
 
 _TEXT_FORMAT = "%(asctime)s %(levelname)s %(name)s %(message)s"
 
@@ -65,6 +71,7 @@ def configure_logging(
         loki = LokiHandler(
             url=f"{loki_url.rstrip('/')}/loki/api/v1/push",
             labels={"service": service},
+            on_drop=LOG_RECORDS_DROPPED.inc,
         )
         # Attached but not started: the shipper needs a running event loop, and
         # create_app runs before uvicorn starts one. Services call
