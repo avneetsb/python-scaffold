@@ -1,0 +1,21 @@
+Gate re-run, session 2026-12-13 (raw outputs; exit codes shown)
+date: 2026-12-13T15:20:51Z
+HEAD: e43c3c2
+R2 hex6 gate: 0
+R3 runtime deps: []
+R8 manifest: manifest current: 283 components, 0 placeholders exit=0
+R8 manifest generator exit=0
+R2 vitest components exit=0
+ Test Files  360 passed (360)
+      Tests  2214 passed (2214)
+R2 tsc exit=0
+R4 check:tokens exit=0 token drift: checked 2 pair(s), problems 0
+R9 finance exit=0
+      Tests  159 passed (159)
+R11 closed rx1.5 children: 66  rx1.6 children: 6
+R6 viewport+matrix exit=0
+  12 passed (4.0s)
+R7 engine smoke exit=0
+  6 passed (1.7s)
+R5 dark probe exit=0
+BG light=rgb(248, 250, 252) dark=rgb(30, 41, 59)
