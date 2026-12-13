@@ -878,5 +878,37 @@
   {
     "id": "scaffold-xjx.5.235",
     "name": "Time and sales tape"
+  },
+  {
+    "id": "scaffold-xjx.5.236",
+    "name": "Live candlestick chart"
+  },
+  {
+    "id": "scaffold-xjx.5.237",
+    "name": "Live OHLC bar chart"
+  },
+  {
+    "id": "scaffold-xjx.5.238",
+    "name": "Chart toolbar (timeframes, chart type)"
+  },
+  {
+    "id": "scaffold-xjx.5.239",
+    "name": "Crosshair OHLC readout"
+  },
+  {
+    "id": "scaffold-xjx.5.240",
+    "name": "Indicator overlays (SMA, EMA, Bollinger, VWAP)"
+  },
+  {
+    "id": "scaffold-xjx.5.241",
+    "name": "Volume pane"
+  },
+  {
+    "id": "scaffold-xjx.5.242",
+    "name": "RSI pane"
+  },
+  {
+    "id": "scaffold-xjx.5.243",
+    "name": "MACD pane"
   }
 ]
