@@ -12,8 +12,43 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { values: [4, 9, 6], labels: ["Alpha", "Beta", "Gamma"] },
+const THEME_ARGS = { title: "Retention", body: "How long records are kept before archiving." };
+
+export const Default: Story = {};
+export const Empty: Story = {
+  args: { title: "", body: "" },
 };
 
-export const Empty: Story = {};
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const ErrorState: Story = {
+  args: { error: "Definition unavailable." },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true },
+};
+
+export const Light: Story = {
+  args: THEME_ARGS,
+  decorators: [
+    (Story) => (
+      <div data-theme="light">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Dark: Story = {
+  args: THEME_ARGS,
+  decorators: [
+    (Story) => (
+      <div data-theme="dark">
+        <Story />
+      </div>
+    ),
+  ],
+};
