@@ -54,3 +54,57 @@ function checkAscending(series: readonly EquityPoint[], name: string, problems: 
       problems.push(`${name} times are not strictly ascending at index ${i}`);
   }
 }
+
+/** Drawdown at one equity point: the running peak up to it and the fall from that peak, in minor units. */
+export interface EquityDrawdown {
+  readonly timeMs: number;
+  readonly equityMinor: bigint;
+  readonly peakMinor: bigint; // running peak of the series so far
+  readonly fallMinor: bigint; // peak minus equity, non-negative
+}
+
+/** Drawdown at every equity point of a run, measured from the running peak of its own series. Pure. */
+export function equityDrawdowns(series: readonly EquityPoint[]): EquityDrawdown[] {
+  const points: EquityDrawdown[] = [];
+  let peak = series[0]?.equityMinor ?? 0n;
+  for (const p of series) {
+    if (p.equityMinor > peak) peak = p.equityMinor;
+    points.push({
+      timeMs: p.timeMs,
+      equityMinor: p.equityMinor,
+      peakMinor: peak,
+      fallMinor: peak - p.equityMinor,
+    });
+  }
+  return points;
+}
+
+/** Sample run for the backtest presets: six weekly points, three closed-trade wins and two losses. Figures are hand-computed in backtest-run-summary.test.tsx. */
+export const SAMPLE_BACKTEST_RUN: BacktestRun = {
+  runId: "run-2024-q1-001",
+  parameters: { fast: 10, slow: 30, costBps: 5 },
+  equity: [
+    { timeMs: 1704067200000, equityMinor: 1000000n },
+    { timeMs: 1704672000000, equityMinor: 1020000n },
+    { timeMs: 1705276800000, equityMinor: 1005000n },
+    { timeMs: 1705881600000, equityMinor: 1040000n },
+    { timeMs: 1706486400000, equityMinor: 990000n },
+    { timeMs: 1707091200000, equityMinor: 1060000n },
+  ],
+  trades: [
+    { openMs: 1704067200000, closeMs: 1704672000000, netPnlMinor: 20000n },
+    { openMs: 1704672000000, closeMs: 1705276800000, netPnlMinor: -15000n },
+    { openMs: 1705276800000, closeMs: 1705881600000, netPnlMinor: 35000n },
+    { openMs: 1705881600000, closeMs: 1706486400000, netPnlMinor: -50000n },
+    { openMs: 1706486400000, closeMs: 1707091200000, netPnlMinor: 70000n },
+  ],
+  benchmark: [
+    { timeMs: 1704067200000, equityMinor: 1000000n },
+    { timeMs: 1704672000000, equityMinor: 1010000n },
+    { timeMs: 1705276800000, equityMinor: 1000000n },
+    { timeMs: 1705881600000, equityMinor: 1020000n },
+    { timeMs: 1706486400000, equityMinor: 1000000n },
+    { timeMs: 1707091200000, equityMinor: 1030000n },
+  ],
+  currency: "USD",
+};

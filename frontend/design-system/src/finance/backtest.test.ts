@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateRun, type BacktestRun } from "./backtest";
+import { equityDrawdowns, SAMPLE_BACKTEST_RUN, validateRun, type BacktestRun } from "./backtest";
 
 const valid: BacktestRun = {
   runId: "run-001",
@@ -60,5 +60,40 @@ describe("validateRun", () => {
   it("reports every problem, not just the first", () => {
     const bad = { ...valid, runId: "", currency: "x", parameters: {} };
     expect(validateRun(bad)).toHaveLength(3);
+  });
+});
+
+describe("equityDrawdowns (exact fall from the running peak)", () => {
+  it("measures each point from the peak so far, in minor units", () => {
+    // Equity 100000, 101500, 100500, 104000, 99000: peaks 100000, 101500, 101500, 104000, 104000; falls 0, 0, 1000, 0, 5000.
+    const points = equityDrawdowns([
+      { timeMs: 1, equityMinor: 100_000n },
+      { timeMs: 2, equityMinor: 101_500n },
+      { timeMs: 3, equityMinor: 100_500n },
+      { timeMs: 4, equityMinor: 104_000n },
+      { timeMs: 5, equityMinor: 99_000n },
+    ]);
+    expect(points.map((p) => p.peakMinor)).toEqual([
+      100_000n,
+      101_500n,
+      101_500n,
+      104_000n,
+      104_000n,
+    ]);
+    expect(points.map((p) => p.fallMinor)).toEqual([0n, 0n, 1_000n, 0n, 5_000n]);
+  });
+
+  it("an empty series has no drawdown points", () => {
+    expect(equityDrawdowns([])).toEqual([]);
+  });
+});
+
+describe("SAMPLE_BACKTEST_RUN", () => {
+  it("is a valid run whose trades add up to its equity change", () => {
+    expect(validateRun(SAMPLE_BACKTEST_RUN)).toEqual([]);
+    const first = SAMPLE_BACKTEST_RUN.equity[0]!.equityMinor;
+    const last = SAMPLE_BACKTEST_RUN.equity[SAMPLE_BACKTEST_RUN.equity.length - 1]!.equityMinor;
+    const closed = SAMPLE_BACKTEST_RUN.trades.reduce((a, t) => a + t.netPnlMinor, 0n);
+    expect(last - first).toBe(closed);
   });
 });

@@ -950,5 +950,25 @@
   {
     "id": "scaffold-xjx.5.253",
     "name": "MACD pane"
+  },
+  {
+    "id": "scaffold-xjx.5.254",
+    "name": "Backtest run summary"
+  },
+  {
+    "id": "scaffold-xjx.5.255",
+    "name": "Strategy vs benchmark equity"
+  },
+  {
+    "id": "scaffold-xjx.5.256",
+    "name": "Parameter sweep heatmap"
+  },
+  {
+    "id": "scaffold-xjx.5.257",
+    "name": "Walk-forward results table"
+  },
+  {
+    "id": "scaffold-xjx.5.258",
+    "name": "Historical replay scrubber"
   }
 ]
