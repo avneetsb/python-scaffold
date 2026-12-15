@@ -40,6 +40,7 @@ Build and develop:
 - [Glossary](guides/GLOSSARY.md): domain and platform vocabulary.
 - [SDLC](guides/SDLC.md): plan, implement, verify, review, record stages.
 - [Workflows](guides/WORKFLOWS.md): the request-router twin — which skill answers which class of request.
+- [Error handling](guides/ERROR_HANDLING.md): taxonomy, problem details, retries, degradation and logging rules.
 
 Operate:
 
