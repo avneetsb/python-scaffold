@@ -3,7 +3,7 @@ name = "scaffold-queue"
 version = "0.1.0"
 description = "NATS JetStream producer/consumer helpers with bounded worker pools and at-least-once delivery."
 requires-python = ">=3.12"
-dependencies = ["nats-py>=2.7", "scaffold-core"]
+dependencies = ["nats-py>=2.7", "scaffold-core", "prometheus-client>=0.26.0"]
 
 [build-system]
 requires = ["hatchling"]

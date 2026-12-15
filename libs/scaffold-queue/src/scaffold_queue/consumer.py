@@ -9,6 +9,7 @@ from collections.abc import Awaitable, Callable, Sequence
 from typing import Any, Protocol
 
 from nats.js import JetStreamContext
+from prometheus_client import Gauge
 from scaffold_core.correlation import (
     CORRELATION_HEADER,
     bind_correlation_id,
@@ -21,6 +22,13 @@ EventHandler = Callable[[bytes], Awaitable[None]]
 # last entry). Chosen so a transient failure recovers quickly while a persistent
 # one stops hammering the handler well before max_deliver is reached.
 DEFAULT_BACKOFF: tuple[float, ...] = (1.0, 2.0, 5.0, 10.0, 30.0)
+
+
+QUEUE_CONSUMER_PENDING = Gauge(
+    "queue_consumer_pending",
+    "Messages pending delivery for a JetStream consumer, refreshed on a bounded interval.",
+    ["consumer"],
+)
 
 
 class SeenStore(Protocol):
@@ -82,6 +90,7 @@ class EventConsumer:
         max_deliver: int = 5,
         backoff: Sequence[float] = DEFAULT_BACKOFF,
         dedupe: SeenStore | None = None,
+        refresh_interval: float = 15.0,
     ) -> None:
         if max_workers <= 0:
             raise ValueError(f"max_workers must be > 0, got {max_workers}")
@@ -89,6 +98,8 @@ class EventConsumer:
             raise ValueError(f"max_deliver must be > 0, got {max_deliver}")
         if not backoff or any(delay < 0 for delay in backoff):
             raise ValueError("backoff must be a non-empty sequence of non-negative delays")
+        if refresh_interval <= 0:
+            raise ValueError(f"refresh_interval must be > 0, got {refresh_interval}")
         self._js = js
         self._handler = handler
         self._stream = stream
@@ -100,8 +111,10 @@ class EventConsumer:
         self._dlq_subject = f"dlq.{stream}"
         self._backoff = tuple(backoff)
         self._dedupe = dedupe
+        self._refresh_interval = refresh_interval
         self._sub: Any = None
         self._pump: asyncio.Task[None] | None = None
+        self._pending_task: asyncio.Task[None] | None = None
         self._tasks: set[asyncio.Task[None]] = set()
         self._running = False
 
@@ -127,6 +140,26 @@ class EventConsumer:
         self._sub = await self._js.subscribe(self._subject, durable=self._durable)
         self._running = True
         self._pump = asyncio.create_task(self._pump_messages())
+        await self._refresh_pending_once()
+        self._pending_task = asyncio.create_task(self._refresh_pending_loop())
+
+    async def _refresh_pending_once(self) -> None:
+        """Sample consumer_info into the gauge once; transient failures are skipped."""
+        try:
+            info = await self._js.consumer_info(self._stream, self._durable)
+        except Exception:
+            # A metadata blip must never kill dispatch: the gauge keeps its last
+            # value and the next tick retries.
+            return
+        pending = info.num_pending
+        QUEUE_CONSUMER_PENDING.labels(self._durable).set(pending if pending is not None else 0)
+
+    async def _refresh_pending_loop(self) -> None:
+        while True:
+            await asyncio.sleep(self._refresh_interval)
+            if not self._running:
+                return
+            await self._refresh_pending_once()
 
     async def _pump_messages(self) -> None:
         sem = asyncio.Semaphore(self._max_workers)
@@ -206,6 +239,11 @@ class EventConsumer:
             with contextlib.suppress(asyncio.CancelledError):
                 await self._pump
             self._pump = None
+        if self._pending_task is not None:
+            self._pending_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await self._pending_task
+            self._pending_task = None
         if self._tasks:
             await asyncio.gather(*self._tasks, return_exceptions=True)
             self._tasks.clear()
