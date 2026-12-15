@@ -15,7 +15,14 @@ if command -v gitleaks >/dev/null 2>&1 && [ -f "$root/.gitleaks.toml" ]; then
 fi
 
 # 1b. Secret scan on added lines only (fallback when gitleaks is not installed).
-secret_hits=$(git diff --cached -U0 | grep -E '^\+[^+]' | grep -iE \
+# The passive beads export is machine-generated tracking prose — bead comments quote
+# diagnostic text verbatim — so it is excluded from this crude grep (2026-12-15, found
+# persisting scaffold-7xi.3.1: a Gate-3 comment quoting a false-positive trigger re-tripped
+# the very pattern it documented, and bd comments has no delete/edit to fix it at source).
+# gitleaks (1a) and the CI secrets job still scan it with the full ruleset and allowlists;
+# every human-authored file remains scanned by both layers. Precedent: .gitleaks.toml
+# allowlists tests/test_hooks.py for runtime-built key-shaped strings.
+secret_hits=$(git diff --cached -U0 -- . ':!.beads/issues.jsonl' | grep -E '^\+[^+]' | grep -iE \
   -e 'AKIA[0-9A-Z]{16}' \
   -e 'BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY' \
   -e '(password|secret|token|api[_-]?key)["'\'' ]*[:=]["'\'' ]*[A-Za-z0-9/+_-]{12,}' || true)
