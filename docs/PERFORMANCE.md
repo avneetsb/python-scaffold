@@ -32,6 +32,16 @@ Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report
 - Budgets: the only committed latency budget is `GET /api/health` p95 at most 100 ms
   (`tests/load/budgets.json`). The workflow profile has no budget yet.
 
+## Availability SLO (scaffold-7xi.5.9)
+
+Target: **99.5% availability per month per service** (error budget 0.005 of monthly requests),
+measured from the `http_requests_total` 5xx ratio keyed by the `service` label that file_sd target
+metadata provides. Burn-rate recording rules (`infra/prometheus/rules.yml`, group `slo-budget`)
+compute per-service budget burn over 5m/1h/6h windows; `SloBurnRateFast` pages at burn > 14.4 in
+both the 1h and 5m windows (2% of budget in one hour), `SloBurnRateSlow` tickets at burn > 6 in
+both the 6h and 1h windows (5% of budget in six hours). Zero-traffic services yield no results
+rather than false alerts.
+
 ## Follow-ups
 
 - Paginate `GET /workflows/runs` and re-measure.

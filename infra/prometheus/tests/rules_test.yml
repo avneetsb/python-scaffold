@@ -66,3 +66,65 @@ tests:
       - eval_time: 10m
         alertname: Http5xxRateHigh
         exp_alerts: []
+
+  - name: SloBurnRateFast fires when both windows burn past 14.4x
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="burn",status="200"}'
+        values: "0+9x80"
+      - series: 'http_requests_total{service="burn",status="503"}'
+        values: "0+1x80"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: SloBurnRateFast
+        exp_alerts: []
+      - eval_time: 70m
+        alertname: SloBurnRateFast
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              service: burn
+            exp_annotations:
+              summary: "HTTP error budget burning fast on burn"
+              description: "Burn rate exceeds 14.4x in the 1h and 5m windows: 2% of the monthly budget in one hour."
+
+  - name: SloBurnRateFast stays silent at healthy error ratios
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="healthy",status="200"}'
+        values: "0+9x80"
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: SloBurnRateFast
+        exp_alerts: []
+
+  - name: SloBurnRateSlow fires when both long windows burn past 6x
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="slowburn",status="200"}'
+        values: "0+9x400"
+      - series: 'http_requests_total{service="slowburn",status="503"}'
+        values: "0+1x400"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: SloBurnRateSlow
+        exp_alerts: []
+      - eval_time: 380m
+        alertname: SloBurnRateSlow
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              service: slowburn
+            exp_annotations:
+              summary: "HTTP error budget burning slowly on slowburn"
+              description: "Burn rate exceeds 6x in the 6h and 1h windows: 5% of the monthly budget in six hours."
+
+  - name: SloBurnRateSlow stays silent at healthy error ratios
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="slowok",status="200"}'
+        values: "0+9x400"
+    alert_rule_test:
+      - eval_time: 380m
+        alertname: SloBurnRateSlow
+        exp_alerts: []

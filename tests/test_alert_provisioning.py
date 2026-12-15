@@ -32,7 +32,11 @@ def _load(path: Path) -> dict[str, Any]:
 
 def _rule_names() -> set[str]:
     groups = _load(RULES).get("groups") or []
-    names = {rule["alert"] for group in groups for rule in group.get("rules") or []}
+    # Recording rules compute series and never fire; the delivery-path contract
+    # covers alert rules only.
+    names = {
+        rule["alert"] for group in groups for rule in group.get("rules") or [] if "alert" in rule
+    }
     assert names, "rules.yml defines no alerts; the provisioning contract would be vacuous"
     return names
 

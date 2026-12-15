@@ -35,3 +35,45 @@ groups:
         annotations:
           summary: "More than 5% of requests returning 5xx"
           description: "{{ $labels.job }} 5xx ratio is {{ $value | humanizePercentage }}."
+
+  - name: slo-budget
+    rules:
+      # Availability SLO is 99.5% monthly per service (docs/PERFORMANCE.md); the error
+      # budget is 0.005, so a burn rate of 1 consumes the budget exactly on pace.
+      # A service with no traffic yields no result instead of a false alert.
+      - record: slo:http_error_budget:burn_rate:rate5m
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[5m]))
+            / sum by (service) (rate(http_requests_total[5m])) / 0.005
+      - record: slo:http_error_budget:burn_rate:rate1h
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[1h]))
+            / sum by (service) (rate(http_requests_total[1h])) / 0.005
+      - record: slo:http_error_budget:burn_rate:rate6h
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[6h]))
+            / sum by (service) (rate(http_requests_total[6h])) / 0.005
+
+      - alert: SloBurnRateFast
+        expr: |
+          max by (service) (slo:http_error_budget:burn_rate:rate1h) > 14.4
+            and on(service)
+          max by (service) (slo:http_error_budget:burn_rate:rate5m) > 14.4
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "HTTP error budget burning fast on {{ $labels.service }}"
+          description: "Burn rate exceeds 14.4x in the 1h and 5m windows: 2% of the monthly budget in one hour."
+
+      - alert: SloBurnRateSlow
+        expr: |
+          max by (service) (slo:http_error_budget:burn_rate:rate6h) > 6
+            and on(service)
+          max by (service) (slo:http_error_budget:burn_rate:rate1h) > 6
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "HTTP error budget burning slowly on {{ $labels.service }}"
+          description: "Burn rate exceeds 6x in the 6h and 1h windows: 5% of the monthly budget in six hours."

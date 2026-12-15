@@ -60,8 +60,9 @@ names metrics that exist in code. Rule semantics are covered by
 `infra/prometheus/tests/rules_test.yml` and the provisioning guard
 `uv run pytest tests/test_alert_provisioning.py -q`. Grafana-side delivery (contact points and
 notification policies) is provisioned under `infra/grafana/provisioning/alerting/`. Availability
-SLO burn-rate alerts are planned work (scaffold-7xi.5.9); until they land, budget breaches surface
-through the p95 rule and the baselines in docs/PERFORMANCE.md.
+SLO burn-rate alerts are provisioned (scaffold-7xi.5.9): `SloBurnRateFast` pages at burn > 14.4 in
+the 1h and 5m windows and `SloBurnRateSlow` tickets at burn > 6 in the 6h and 1h windows, keyed by
+the service label; the SLO target and budgets live in docs/PERFORMANCE.md.
 
 ## Logs
 

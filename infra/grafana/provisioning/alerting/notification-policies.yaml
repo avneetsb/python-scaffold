@@ -19,3 +19,7 @@ policies:
         receiver: scaffold-webhook
       - matcher: alertname = Http5xxRateHigh
         receiver: scaffold-webhook
+      - matcher: alertname = SloBurnRateFast
+        receiver: scaffold-webhook
+      - matcher: alertname = SloBurnRateSlow
+        receiver: scaffold-webhook
