@@ -17,7 +17,13 @@ export interface BenchResult {
 }
 
 export function benchChart<C>(args: {
-  draw: (ctx: C, points: BenchSeries["points"], xScale: BenchSeries["xScale"], yScale: BenchSeries["yScale"], color: string) => number;
+  draw: (
+    ctx: C,
+    points: BenchSeries["points"],
+    xScale: BenchSeries["xScale"],
+    yScale: BenchSeries["yScale"],
+    color: string,
+  ) => number;
   ctx: C;
   n?: number;
   runs?: number;
