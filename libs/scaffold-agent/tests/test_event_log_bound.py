@@ -5,7 +5,8 @@ oldest events evict, and appends continue validating from the retained window he
 (``next_seq``) instead of the retained length.
 """
 
-from scaffold_agent.events import DEFAULT_EVENT_LOG_MAX
+import pytest
+from scaffold_agent.events import DEFAULT_EVENT_LOG_MAX, EventLog
 from scaffold_agent.store import InMemoryRunStore
 
 
@@ -24,3 +25,8 @@ async def test_cap_engages_and_appends_continue_past_the_eviction_boundary() -> 
     extra = await store.append_event("run-cap", "token", {"step": "after", "text": "x"})
     assert extra.seq == total + 2
     assert len(await store.events("run-cap")) == DEFAULT_EVENT_LOG_MAX
+
+
+def test_zero_max_events_is_rejected() -> None:
+    with pytest.raises(ValueError, match="max_events"):
+        EventLog(max_events=0)

@@ -166,7 +166,7 @@ class EventLog:
             raise ValueError(f"max_events must be >= 1, got {max_events}")
         self._events: list[RunEvent] = []
         self._max_events = max_events
-        self._head_seq = 0
+        self._head_seq = 1  # next expected seq; eviction advances it with the window
 
     @property
     def events(self) -> tuple[RunEvent, ...]:
@@ -181,7 +181,6 @@ class EventLog:
         if not self._events:
             if not isinstance(event, RunCreated):
                 raise ValueError("the first event of a run must be run.created")
-            self._head_seq = event.seq
         else:
             run_id = self._events[0].run_id
             if event.run_id != run_id:
