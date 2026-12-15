@@ -20,7 +20,8 @@ The scaffold is pre-1.0; breaking changes may land in MINOR until 1.0.
    heading.
 3. **Version** — bump the version in the root manifests (`pyproject.toml`,
    `package.json`, and each package).
-4. **Tag** — `git tag -a vX.Y.Z -m "vX.Y.Z"` and push the tag.
+4. **Tag** — `git tag -a vX.Y.Z -m "vX.Y.Z"` locally; pushing the tag is an owner
+   action (human gate — see the `release` skill in `.agents/skills/release/SKILL.md`).
 5. **Record** — note the release in the beads ledger (a `decision`/`chore`
    bead) and update [ROADMAP.md](../../ROADMAP.md).
 
