@@ -56,12 +56,6 @@ def test_homepage_shows_every_design_system_component() -> None:
 
 @acceptance
 @spec_homepage_showcase
-def test_homepage_shows_each_ui_app_page_linking_to_it() -> None:
-    _run_e2e("the homepage shows a section for each ui-app page, each linking to its page")
-
-
-@acceptance
-@spec_homepage_showcase
 def test_unreachable_service_shows_unavailable_and_page_still_loads() -> None:
     _run_e2e("a service that is unreachable shows an unavailable state and the page still loads")
 

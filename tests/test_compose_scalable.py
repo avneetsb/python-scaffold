@@ -10,7 +10,9 @@ from typing import Any
 import yaml
 
 COMPOSE = Path(__file__).resolve().parents[1] / "docker-compose.yml"
-APP_SERVICES = {"example-service", "example-worker", "ml-service", "ui-app"}
+# ui-app is the scaffold's only application service after the sample removal;
+# `docker compose up --scale ui-app=N` must still work for it through Traefik.
+APP_SERVICES = {"ui-app"}
 
 
 def _services() -> dict[str, dict[str, Any]]:

@@ -19,9 +19,9 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## Outcomes
 
-- The homepage shows one section per design-system component and per ui-app page (Home, Items,
-  Models, Runs, Events).
-- Each feature section links to its real page and shows live data when its backend is reachable.
+- The homepage shows one section per design-system component.
+- The approval demo shows live run state when its backend is reachable and an unavailable
+  state when it is not.
 - The approve and reject flow is demonstrated by a canned run that pauses for approval.
 - Each component section shows its variants and states.
 - The homepage links to Storybook.
@@ -30,7 +30,8 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 - Implementing the nine tranche-7 placeholders (third-party dependencies awaiting an owner decision,
   ADR-0015). The showcase labels them as placeholders and composes the implemented components.
-- Changing the behaviour of the Items, Models, Runs, or Events pages.
+- Restoring the removed sample pages (Items, Models, Runs, Events); the showcase shell keeps
+  Home and Showcase.
 - Public hosting, authentication, or any production deployment (H1 is out of scope).
 - Replacing Storybook.
 
@@ -38,8 +39,6 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 - **Given** the stack is running, **When** a person opens `http://localhost/`, **Then** the page
   returns HTTP 200 and shows a section for every exported design-system component.
-- **Given** the stack is running, **When** a person opens `http://localhost/`, **Then** the page
-  shows a section for each ui-app page (Home, Items, Models, Runs, Events), each linking to its page.
 - **Given** a backend is unreachable, **When** a person opens `http://localhost/`, **Then** the
   affected feature section shows a "service unavailable" state and the rest of the page still loads.
 - **Given** the stack is running, **When** a person starts the demo run on the homepage, **Then** an
@@ -71,8 +70,8 @@ what the scaffold offers. No public users and no authentication (local-only scaf
   lazy-loaded so the NFR budgets above hold. **Default (superseded by decision B):** every component
   exported from
   `frontend/design-system`, plus the ui-app's own components.
-- **Question:** Which features are shown? **Default:** the five ui-app pages (Home, Items, Models,
-  Runs, Events), each as a demo card linking to its real page.
+- **Question:** Which features are shown? **Default:** the design-system component sections and
+  the approval demo, matching the shipped showcase shell.
 - **Question:** Do the demos call live services or use fixtures? **Default:** live services, with a
   "service unavailable" state when a backend is down.
 - **Question:** What does the approval demo do? **Default:** a demo run that pauses for approval on
