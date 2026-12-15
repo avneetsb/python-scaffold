@@ -14,8 +14,9 @@ from __future__ import annotations
 from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
+from scaffold_service.pagination import Page, decode_cursor, encode_cursor, limit_param
 from scaffold_service.sse import SSEEvent, sse_response
 
 from scaffold_agent.approval import decide
@@ -102,9 +103,31 @@ def build_runs_router(
             await start(body.run_id, body.workflow)
         return await _view(body.run_id)
 
-    @router.get("", response_model=list[RunView])
-    async def list_runs() -> list[RunView]:
-        return [await _view(run_id) for run_id, _ in await store.list_runs()]
+    @router.get("", response_model=Page[RunView])
+    async def list_runs(
+        limit: int = Depends(limit_param), cursor: str | None = None
+    ) -> Page[RunView]:
+        after: str | None = None
+        if cursor is not None:
+            position = decode_cursor(cursor)
+            after = position.get("run_id")
+            if not isinstance(after, str):
+                raise HTTPException(status_code=400, detail="invalid cursor")
+        page = await store.list_run_page(limit, after)
+        events = await store.events_for([run_id for run_id, _ in page])
+        items = []
+        for run_id, workflow in page:
+            steps = workflows[workflow].step_names() if workflow in workflows else ()
+            run_events: tuple[RunEvent, ...] = events.get(run_id, ())
+            items.append(
+                RunView(
+                    run_id=run_id,
+                    workflow=workflow,
+                    status=derive_status(run_events, steps),
+                )
+            )
+        next_cursor = encode_cursor({"run_id": page[-1][0]}) if len(page) == limit else None
+        return Page(items=items, next_cursor=next_cursor)
 
     @router.get("/{run_id}", response_model=RunView)
     async def get_run(run_id: str) -> RunView:

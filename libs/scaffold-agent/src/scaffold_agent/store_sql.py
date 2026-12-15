@@ -9,6 +9,7 @@ runs in one transaction; the event sequence number is assigned inside it.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from typing import Any
 
 from scaffold_db.base import Base
@@ -116,6 +117,42 @@ class SqlRunStore:
                 select(RunRow.run_id, RunRow.workflow).order_by(RunRow.run_id)
             )
             return [(run_id, workflow) for run_id, workflow in rows.all()]
+
+    async def list_run_page(self, limit: int, after: str | None) -> list[tuple[str, str]]:
+        """One keyset page of ``(run_id, workflow)`` ordered by run_id — a single SELECT.
+
+        ``after`` is the exclusive lower bound carried by the pagination cursor. The PK is
+        the keyset column: the runs table has no timestamp, and list_runs() already orders
+        by run_id, so pages continue the existing order exactly.
+        """
+        async with self._sessions() as session:
+            query = select(RunRow.run_id, RunRow.workflow).order_by(RunRow.run_id)
+            if after is not None:
+                query = query.where(RunRow.run_id > after)
+            rows = await session.execute(query.limit(limit))
+            return [(run_id, workflow) for run_id, workflow in rows.all()]
+
+    async def events_for(self, run_ids: Sequence[str]) -> dict[str, tuple[RunEvent, ...]]:
+        """Events for many runs in ONE batched SELECT, grouped per run in seq order.
+
+        This is what keeps a paged list at most two statements per page: the page of runs
+        plus one IN-query over their event logs (the N+1 fix for E1's 3488.4 ms p95). An
+        empty request short-circuits to {} without touching the database.
+        """
+        if not run_ids:
+            return {}
+        async with self._sessions() as session:
+            rows = await session.scalars(
+                select(EventRow)
+                .where(EventRow.run_id.in_(run_ids))
+                .order_by(EventRow.run_id, EventRow.seq)
+            )
+            grouped: dict[str, list[RunEvent]] = {}
+            for row in rows:
+                grouped.setdefault(row.run_id, []).append(
+                    parse_event(_load_json(row.body, "event body", row.run_id))
+                )
+            return {run_id: tuple(events) for run_id, events in grouped.items()}
 
     async def claim_step(self, run_id: str, step: str, owner: str) -> bool:
         async with self._sessions() as session:

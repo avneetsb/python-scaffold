@@ -94,7 +94,8 @@ async def test_runs_api_create_lists_and_gets_a_run(client: httpx.AsyncClient) -
     assert created.json()["status"] == "running"
 
     listed = await client.get("/runs")
-    assert [r["run_id"] for r in listed.json()] == ["r1"]
+    assert [r["run_id"] for r in listed.json()["items"]] == ["r1"]
+    assert listed.json()["next_cursor"] is None
 
     fetched = await client.get("/runs/r1")
     assert fetched.status_code == 200
