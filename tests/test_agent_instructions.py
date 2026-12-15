@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from scripts.sync_agent_files import MARK_END, MARK_START
+
 ROOT = Path(__file__).resolve().parents[1]
 AGENTS = ROOT / "AGENTS.md"
 POINTERS = (ROOT / "CLAUDE.md", ROOT / ".github" / "copilot-instructions.md")
@@ -26,16 +28,27 @@ def _text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def _hand_written(path: Path) -> str:
+    """The pointer file without its generated router region (scaffold-7xi.11.5)."""
+    text = _text(path)
+    start = text.find(MARK_START)
+    if start == -1:
+        return text
+    end = text.find(MARK_END)
+    stop = end + len(MARK_END) if end != -1 else len(text)
+    return (text[:start] + text[stop:]).strip()
+
+
 def test_agent_instructions_pointers_are_short_and_link_to_agents() -> None:
     for pointer in POINTERS:
-        text = _text(pointer)
+        text = _hand_written(pointer)
         assert len(text.splitlines()) <= MAX_POINTER_LINES, pointer.name
         assert "AGENTS.md" in text, f"{pointer.name} must link to AGENTS.md"
 
 
 def test_agent_instructions_shared_sections_are_not_duplicated() -> None:
     for pointer in POINTERS:
-        text = _text(pointer)
+        text = _hand_written(pointer)
         for marker in CANONICAL_ONLY:
             assert marker not in text, f"{pointer.name} duplicates '{marker}' from AGENTS.md"
 

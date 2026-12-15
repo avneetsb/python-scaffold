@@ -50,6 +50,8 @@ jobs:
         run: uv run python scripts/check_coverage.py
       - name: Sync services check
         run: uv run python scripts/sync_services.py --check
+      - name: Sync agent files check
+        run: uv run python scripts/sync_agent_files.py --check
       - name: Doc command references
         run: uv run python -m scripts.check_doc_refs
       - name: Dependency audit (pip-audit)

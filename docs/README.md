@@ -39,6 +39,7 @@ Build and develop:
 - [Migration](guides/MIGRATION.md): schema and data migration procedure.
 - [Glossary](guides/GLOSSARY.md): domain and platform vocabulary.
 - [SDLC](guides/SDLC.md): plan, implement, verify, review, record stages.
+- [Workflows](guides/WORKFLOWS.md): the request-router twin — which skill answers which class of request.
 
 Operate:
 
