@@ -3870,22 +3870,26 @@ name = "scaffold-agent"
 version = "0.1.0"
 source = { editable = "libs/scaffold-agent" }
 dependencies = [
+    { name = "fastapi" },
     { name = "httpx" },
     { name = "pydantic" },
     { name = "scaffold-core" },
     { name = "scaffold-db" },
     { name = "scaffold-http" },
     { name = "scaffold-queue" },
+    { name = "scaffold-service" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "pydantic", specifier = ">=2" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
     { name = "scaffold-db", editable = "libs/scaffold-db" },
     { name = "scaffold-http", editable = "libs/scaffold-http" },
     { name = "scaffold-queue", editable = "libs/scaffold-queue" },
+    { name = "scaffold-service", editable = "libs/scaffold-service" },
 ]
 
 [[package]]
