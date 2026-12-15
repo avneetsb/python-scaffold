@@ -42,12 +42,20 @@ class RunStore(Protocol):
     ) -> RunEvent: ...
 
 
+# Upper bound on retained runs for InMemoryRunStore; past it the oldest run leaves all
+# four structures together so no partial state survives eviction.
+MAX_RETAINED_RUNS = 1000
+
+
 class InMemoryRunStore:
-    def __init__(self) -> None:
+    def __init__(self, max_retained_runs: int = MAX_RETAINED_RUNS) -> None:
+        if max_retained_runs < 1:
+            raise ValueError(f"max_retained_runs must be >= 1, got {max_retained_runs}")
         self._logs: dict[str, EventLog] = {}
         self._claims: dict[tuple[str, str], str] = {}
         self._done: set[tuple[str, str]] = set()
         self._inputs: dict[str, dict[str, Any]] = {}
+        self._max_retained_runs = max_retained_runs
 
     def _log(self, run_id: str) -> EventLog:
         try:
@@ -75,6 +83,12 @@ class InMemoryRunStore:
             )
         )
         self._logs[run_id] = log
+        while len(self._logs) > self._max_retained_runs:
+            oldest = next(iter(self._logs))
+            del self._logs[oldest]
+            self._inputs.pop(oldest, None)
+            self._claims = {k: v for k, v in self._claims.items() if k[0] != oldest}
+            self._done = {k for k in self._done if k[0] != oldest}
 
     async def run_input(self, run_id: str) -> dict[str, Any] | None:
         self._log(run_id)

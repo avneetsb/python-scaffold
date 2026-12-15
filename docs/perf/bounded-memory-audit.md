@@ -31,11 +31,10 @@ the SQL run store (`store_sql.py`) defers growth to database retention.
 
 ## Audited long-lived collections (status current)
 
-Unbounded: InMemoryRunStore maps — store.py:47-50 (scaffold-agent). Follow-up scaffold-7xi.6.8.
-
-`_logs`, `_claims`, `_done`, `_inputs` grow for the process lifetime with no cap,
-eviction or TTL. The class ships as the RunStore protocol implementation; no
-production instantiation was found outside tests during the audit.
+Bounded by scaffold-7xi.6.8: InMemoryRunStore maps — store.py caps retained runs at
+MAX_RETAINED_RUNS (constructor-overridable); create_run evicts the oldest run coherently
+from the four structures (`_logs`, `_inputs`, `_claims`, `_done`); reads of an evicted run
+unknown-run KeyError instead of resurrecting empty state.
 
 Bounded by scaffold-7xi.6.6: EventLog._events — events.py keeps a DEFAULT_EVENT_LOG_MAX
 retention window; overflow evicts the oldest events and seq validation continues from the
