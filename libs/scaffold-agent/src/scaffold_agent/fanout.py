@@ -5,7 +5,9 @@
 buffer while the store is read, replays persisted events after ``after_seq``, then follows
 live events. Live events are merged by ``seq``: a duplicate is dropped, and a gap is filled
 from the store, which already holds every event before it was published. The bus is a
-protocol, so the NATS core client binds here and tests use an in-memory bus.
+protocol, so the NATS core client binds here and tests use an in-memory bus. The live
+buffer is bounded (``FOLLOW_QUEUE_MAXSIZE``): overflow drops are safe because the store log
+recovers them.
 """
 
 from __future__ import annotations
@@ -21,6 +23,11 @@ from scaffold_agent.store import RunStore
 
 def subject_for(run_id: str) -> str:
     return f"runs.{run_id}.events"
+
+
+# Cap on the per-follower live buffer. Overflow drops are safe by design: the store holds
+# every event, so the replay/gap-fill path recovers anything the live queue discarded.
+FOLLOW_QUEUE_MAXSIZE = 256
 
 
 class Subscription(Protocol):
@@ -44,7 +51,7 @@ class RunFanout:
         await self._bus.publish(subject_for(event.run_id), dump_event(event).encode())
 
     async def follow(self, run_id: str, *, after_seq: int = 0) -> AsyncGenerator[RunEvent, None]:
-        live: asyncio.Queue[RunEvent] = asyncio.Queue()
+        live: asyncio.Queue[RunEvent] = asyncio.Queue(maxsize=FOLLOW_QUEUE_MAXSIZE)
 
         async def on_message(data: bytes) -> None:
             # A malformed live message is dropped, not raised into the bus callback. The
@@ -53,7 +60,12 @@ class RunFanout:
                 event = parse_event(json.loads(data))
             except ValueError:
                 return
-            live.put_nowait(event)
+            try:
+                live.put_nowait(event)
+            except asyncio.QueueFull:
+                # A stalled follower must not grow memory without bound; the store log
+                # recovers the dropped event on replay.
+                return
 
         subscription: Any = await self._bus.subscribe(subject_for(run_id), on_message)
         try:
