@@ -1,16 +1,16 @@
-"""Agent metrics: LLM tokens and latency, step duration, run outcomes and DLQ depth (5.2.1).
+"""Agent metrics: LLM tokens, latency, step duration, outcomes and DLQ depth (scaffold-7xi.9.5).
 
-The metrics live on the default Prometheus registry, which the shared factory already exposes
-on /metrics. Labels are bounded: run outcomes come from a fixed set, and step names come from
-the registered workflow, never from user input.
+Harvested from workflow-service's test_agent_metrics.py (scaffold-ogp.5.2.1); only the
+import repoints to the lib module. The metrics live on the default Prometheus registry,
+which the shared factory already exposes on /metrics. Labels are bounded: run outcomes
+come from a fixed set, and step names come from the registered workflow, never user input.
 """
 
 from __future__ import annotations
 
 import pytest
 from prometheus_client import REGISTRY, generate_latest
-
-from workflow_service.agent_metrics import (
+from scaffold_agent.metrics import (
     RUN_OUTCOMES,
     record_llm_call,
     record_run_outcome,
@@ -51,7 +51,7 @@ def test_agent_metrics_run_outcome_counts_by_bounded_outcome() -> None:
 
 
 def test_agent_metrics_unknown_outcome_is_refused() -> None:
-    assert RUN_OUTCOMES == frozenset({"succeeded", "failed", "cancelled", "waiting_approval"})
+    assert frozenset({"succeeded", "failed", "cancelled", "waiting_approval"}) == RUN_OUTCOMES
     with pytest.raises(ValueError, match="unknown run outcome"):
         record_run_outcome("research-and-summarize", "exploded")
 
