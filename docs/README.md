@@ -20,6 +20,7 @@ README.
 - [Spike: agent memory](architecture/spikes/agent-memory.md): exploratory research on agent memory.
 - [Agent security threat model](architecture/AGENT_SECURITY.md): threats, controls and residual risks for the agent runtime.
 - [Agent harnesses](guides/AGENT_HARNESSES.md): where each agent tool reads its instructions and skills, with sources and open gaps.
+- [Bounded-memory audit](perf/bounded-memory-audit.md): every long-lived collection in libs and the bound enforcing it.
 - [Memory baseline](perf/memory-baseline.md): bare-app RSS, proposed container limits and the allocator verdict.
 - [Middleware benchmark](perf/middleware-bench.md): BaseHTTPMiddleware against pure ASGI, before and after conversion.
 - [mypy strict baseline](quality/mypy-strict-baseline.md): strict-mode error counts per lib that size the strict-mode bead.
