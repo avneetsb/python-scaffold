@@ -30,6 +30,7 @@ from scaffold_service.metrics import METRICS_PATH, MetricsMiddleware, metrics_re
 from scaffold_service.openapi_problems import install_problem_openapi
 from scaffold_service.problems import problem_response
 from scaffold_service.resources import ServiceResources
+from scaffold_service.security_headers import SecurityHeadersMiddleware
 from scaffold_service.settings import env_float, load_settings
 
 logger = logging.getLogger("scaffold_service.app")
@@ -112,6 +113,7 @@ def create_service_app(
     app.state.resources = resources
     app.add_middleware(MetricsMiddleware)
     app.add_middleware(CorrelationMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware)
     origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
     if origins:
         # Browser access is restricted to the configured allowlist; unset means no CORS headers.
@@ -121,15 +123,6 @@ def create_service_app(
             allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
             allow_headers=["Content-Type", "Authorization", "X-Correlation-ID"],
         )
-
-    @app.middleware("http")
-    async def security_headers(request: Request, call_next: Any) -> Any:
-        response = await call_next(request)
-        response.headers.setdefault(
-            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
-        )
-        response.headers.setdefault("X-Content-Type-Options", "nosniff")
-        return response
 
     @app.exception_handler(ScaffoldError)
     async def scaffold_error_handler(request: Request, exc: ScaffoldError) -> JSONResponse:
