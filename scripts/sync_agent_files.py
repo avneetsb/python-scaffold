@@ -62,6 +62,11 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "one component per function kept; docker compose config renders; rules tests pass; "
         "ADR for any new component",
     ),
+    "diagnose-failure": (
+        "failure diagnosis",
+        "service failing; reproduce error; trace request; readiness failing; degraded stack",
+        "correlation id cited with evidence; reproduction deterministic; bug bead filed",
+    ),
     "fix-bug": (
         "bug fix",
         "fix a defect; reproduce a bug; trace an error; why is X failing",
