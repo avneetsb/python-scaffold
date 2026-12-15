@@ -148,27 +148,52 @@ def dump_event(event: RunEvent) -> str:
     return event.model_dump_json()
 
 
-class EventLog:
-    """Append-only run event log. Use ``append``; there is no way to mutate stored events."""
+# Retention window for a single run event log; overflow evicts the oldest events so a
+# long-running or retry-heavy run cannot grow its log without bound.
+DEFAULT_EVENT_LOG_MAX = 10_000
 
-    def __init__(self) -> None:
+
+class EventLog:
+    """Append-only run event log with a bounded retention window.
+
+    Use ``append``; there is no way to mutate stored events. Past ``max_events`` the
+    oldest events are evicted and seq validation continues from the retained window's
+    head (``next_seq``), so history-based consumers see only that window.
+    """
+
+    def __init__(self, max_events: int = DEFAULT_EVENT_LOG_MAX) -> None:
+        if max_events < 1:
+            raise ValueError(f"max_events must be >= 1, got {max_events}")
         self._events: list[RunEvent] = []
+        self._max_events = max_events
+        self._head_seq = 0
 
     @property
     def events(self) -> tuple[RunEvent, ...]:
         return tuple(self._events)
 
+    @property
+    def next_seq(self) -> int:
+        """Seq the next append must carry; survives eviction of the retention window."""
+        return self._head_seq + len(self._events)
+
     def append(self, event: RunEvent) -> None:
         if not self._events:
             if not isinstance(event, RunCreated):
                 raise ValueError("the first event of a run must be run.created")
+            self._head_seq = event.seq
         else:
             run_id = self._events[0].run_id
             if event.run_id != run_id:
                 raise ValueError(
                     f"event run_id '{event.run_id}' does not match log run_id '{run_id}'"
                 )
-        expected = len(self._events) + 1
+        expected = self._head_seq + len(self._events)
         if event.seq != expected:
             raise ValueError(f"event seq must be {expected}, got {event.seq}")
         self._events.append(event)
+        overflow = len(self._events) - self._max_events
+        if overflow > 0:
+            # Evict the oldest events; the seq basis moves with the retained window head.
+            del self._events[:overflow]
+            self._head_seq += overflow

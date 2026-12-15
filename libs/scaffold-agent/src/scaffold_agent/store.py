@@ -87,7 +87,7 @@ class InMemoryRunStore:
             {
                 "schema_version": 1,
                 "run_id": run_id,
-                "seq": len(log.events) + 1,
+                "seq": log.next_seq,
                 "type": type_name,
                 "payload": payload,
             }

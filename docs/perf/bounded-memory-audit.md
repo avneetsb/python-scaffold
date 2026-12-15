@@ -29,7 +29,7 @@ External state that would otherwise be in-process memory: idempotency records li
 in the Redis cache under a TTL (`libs/scaffold-service/src/scaffold_service/idempotency.py:7`);
 the SQL run store (`store_sql.py`) defers growth to database retention.
 
-## Unbounded collections
+## Audited long-lived collections (status current)
 
 Unbounded: InMemoryRunStore maps — store.py:47-50 (scaffold-agent). Follow-up scaffold-7xi.6.8.
 
@@ -37,15 +37,15 @@ Unbounded: InMemoryRunStore maps — store.py:47-50 (scaffold-agent). Follow-up 
 eviction or TTL. The class ships as the RunStore protocol implementation; no
 production instantiation was found outside tests during the audit.
 
-Unbounded: EventLog._events — events.py:155 (scaffold-agent). Follow-up scaffold-7xi.6.6.
+Bounded by scaffold-7xi.6.6: EventLog._events — events.py keeps a DEFAULT_EVENT_LOG_MAX
+retention window; overflow evicts the oldest events and seq validation continues from the
+window head (next_seq), so appends stay contiguous past the cap. History-based consumers
+(dispatch replay, follow gap-fill) see only the retention window beyond it.
 
-Append-only list with seq validation but no rotation or cap; a long-running or
-retry-heavy run accumulates events indefinitely.
-
-Unbounded: RunFanout.follow live queue — fanout.py:47 (scaffold-agent). Follow-up scaffold-7xi.6.5.
-
-`asyncio.Queue()` without maxsize; the bus callback `put_nowait`s faster than a
-stalled follower drains. The store gap-fill path makes drop-on-full safe.
+Bounded by scaffold-7xi.6.5: RunFanout.follow live queue — fanout.py caps the per-follower buffer
+at FOLLOW_QUEUE_MAXSIZE with drop-on-full. The bus callback put_nowait previously grew faster than
+a stalled follower drained; the store log recovers any dropped event through replay, proven by
+test_fanout_queue_bound.py.
 
 ## Out of scope
 
