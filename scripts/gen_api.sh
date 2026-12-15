@@ -12,5 +12,5 @@ services="$(python3 "$root/scripts/sync_services.py" --print-clients)"
 [ -n "$services" ] || exit 0
 while IFS= read -r svc; do
   pnpm exec openapi-typescript "../../services/${svc}/openapi.json" \
-    -o "src/api/generated/${svc}.ts" < /dev/null
-done <<< "$services"
+    -o "src/api/generated/${svc}.ts" </dev/null
+done <<<"$services"

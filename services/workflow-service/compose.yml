@@ -1,3 +1,4 @@
+---
 # workflow-service service. Included from the root docker-compose.yml.
 # Infrastructure ordering (postgres, nats, redis) is declared in the root file, because
 # an included file cannot depend on services defined outside it.

@@ -26,4 +26,5 @@ ignore: |
   storybook-static/
   .gitnexus/
   .agents/skills/
+  .claude/skills/beads/
   .beads/.backup/

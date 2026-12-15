@@ -1,3 +1,4 @@
+---
 # Production profile override (scaffold-ogp.9.1.1). Use with:
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 # Removes host bindings for data and infrastructure services, pins the Traefik static

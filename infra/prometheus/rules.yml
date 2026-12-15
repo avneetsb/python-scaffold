@@ -1,3 +1,4 @@
+---
 # Alert rules for the scaffold platform (scaffold-ogp.5.2.3).
 # Every expression names metrics that exist in code: http_requests_total,
 # http_request_duration_seconds (scaffold_service.metrics) and agent_dlq_depth

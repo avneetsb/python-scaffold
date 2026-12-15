@@ -19,9 +19,17 @@ fi
 
 PROFILE="${PROFILE:-example}"
 case "$PROFILE" in
-  example) LOCUSTFILE="$REPO_ROOT/tests/load/locustfile.py"; HEALTH_PATH="/api/health" ;;
-  workflow) LOCUSTFILE="$REPO_ROOT/tests/load/locustfile_workflow.py"; HEALTH_PATH="/workflows/health/live" ;;
-  *) echo "load-test: unknown PROFILE '$PROFILE' (expected example or workflow)" >&2; exit 2 ;;
+example)
+  LOCUSTFILE="$REPO_ROOT/tests/load/locustfile.py"
+  HEALTH_PATH="/api/health"
+  ;;
+workflow)
+  LOCUSTFILE="$REPO_ROOT/tests/load/locustfile_workflow.py"
+  HEALTH_PATH="/workflows/health/live"
+  ;;
+*)
+  echo "load-test: unknown PROFILE '$PROFILE' (expected example or workflow)" >&2; exit 2
+  ;;
 esac
 
 code="$(curl -s -o /dev/null -w '%{http_code}' "$HOST$HEALTH_PATH" || true)"
