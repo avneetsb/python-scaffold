@@ -55,6 +55,13 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "update the docs; document X; write an ADR; record a decision; fix stale docs",
         "docs-only change; decision recorded with rationale; links verified",
     ),
+    "change-infrastructure": (
+        "platform infrastructure change",
+        "compose change; add service to compose; traefik route; prometheus alert rule; "
+        "grafana dashboard; loki logs; openbao secret",
+        "one component per function kept; docker compose config renders; rules tests pass; "
+        "ADR for any new component",
+    ),
     "fix-bug": (
         "bug fix",
         "fix a defect; reproduce a bug; trace an error; why is X failing",
