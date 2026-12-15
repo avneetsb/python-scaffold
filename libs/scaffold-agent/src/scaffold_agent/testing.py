@@ -155,7 +155,8 @@ class CassetteClient:
             raise CassetteMismatchError(
                 f"no recorded interaction for {kind} request in {self._path}"
             )
-        return queue.popleft()["response"]
+        response: dict[str, Any] = queue.popleft()["response"]
+        return response
 
     def _append(
         self,

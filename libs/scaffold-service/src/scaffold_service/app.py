@@ -53,7 +53,8 @@ _READINESS_SPEC = {"check_timeout_s": env_float("READINESS_CHECK_TIMEOUT_S", def
 
 def _readiness_timeout() -> float:
     """Per-check readiness budget in seconds, from READINESS_CHECK_TIMEOUT_S (default 2.0)."""
-    return load_settings(_ReadinessEnv, _READINESS_SPEC).check_timeout_s
+    timeout: float = load_settings(_ReadinessEnv, _READINESS_SPEC).check_timeout_s
+    return timeout
 
 
 async def _run_check(check: Check, budget_s: float) -> str:

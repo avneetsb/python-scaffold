@@ -67,14 +67,16 @@ class HttpClient:
         self._backoff_base = backoff_base
         self._backoff_cap = backoff_cap
         self._sleep = sleep
-        self._rng = rng
+        self._rng: Callable[[], float] = rng
 
     @classmethod
     def from_config(cls, config: PoolConfig, **kwargs: Any) -> HttpClient:
         return cls(create_pooled_client(config), **kwargs)
 
     def _delay(self, retry_number: int) -> float:
-        ceiling = min(self._backoff_cap, self._backoff_base * (2 ** (retry_number - 1)))
+        # Annotated: mypy 2.4 infers the integer exponent expression as Any,
+        # which would otherwise leak through no-any-return (probed 2026-12-15).
+        ceiling: float = min(self._backoff_cap, self._backoff_base * (2 ** (retry_number - 1)))
         return self._rng() * ceiling
 
     async def _request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:

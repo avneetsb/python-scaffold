@@ -53,4 +53,5 @@ class EventProducer:
 
 def jetstream_context(connection: Any) -> JetStreamContext:
     """Convenience: obtain the JetStream context from a NATS connection."""
-    return connection.jetstream()
+    ctx: JetStreamContext = connection.jetstream()
+    return ctx

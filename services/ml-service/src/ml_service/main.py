@@ -62,7 +62,8 @@ def create_app(*, settings: Settings | None = None, ops: MlflowOps | None = None
         """Return the latest registered model, consulting the registry at most once per TTL."""
         now = time.monotonic()
         if cache["expires"] > now:
-            return cache["model"]
+            model: dict[str, Any] | None = cache["model"]
+            return model
         data = await asyncio.to_thread(ops.load_latest)
         cache["model"] = data
         cache["expires"] = now + settings.model_ttl_s

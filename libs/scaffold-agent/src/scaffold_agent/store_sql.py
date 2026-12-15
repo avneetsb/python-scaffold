@@ -191,7 +191,7 @@ class SqlRunStore:
 
 
 async def _require_run(session: Any, run_id: str) -> RunRow:
-    run = await session.get(RunRow, run_id)
+    run: RunRow | None = await session.get(RunRow, run_id)
     if run is None:
         raise KeyError(f"unknown run '{run_id}'")
     return run
@@ -199,7 +199,7 @@ async def _require_run(session: Any, run_id: str) -> RunRow:
 
 async def _claim_for(session: Any, run_id: str, step: str, owner: str) -> ClaimRow:
     await _require_run(session, run_id)
-    claim = await session.get(ClaimRow, (run_id, step))
+    claim: ClaimRow | None = await session.get(ClaimRow, (run_id, step))
     holder = None if claim is None else claim.owner
     if claim is None or holder != owner:
         raise PermissionError(f"step '{step}' is held by {holder!r}, not {owner!r}")

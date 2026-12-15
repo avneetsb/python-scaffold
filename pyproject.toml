@@ -126,6 +126,10 @@ warn_redundant_casts = true
 warn_unreachable = true
 no_implicit_optional = true
 
+[[tool.mypy.overrides]]
+module = "scaffold_*"
+strict = true
+
 [tool.importlinter]
 # BEGIN sync_services (generated; do not edit)
 root_packages = [
