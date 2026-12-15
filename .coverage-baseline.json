@@ -15,14 +15,14 @@
     "statements": 202
   },
   "scaffold_agent": {
-    "missing": 21,
-    "percent": 97.76,
-    "statements": 938
+    "missing": 32,
+    "percent": 97.63,
+    "statements": 1352
   },
   "scaffold_auth": {
     "missing": 0,
-    "percent": 0.0,
-    "statements": 0
+    "percent": 100.0,
+    "statements": 28
   },
   "scaffold_cache": {
     "missing": 4,
@@ -56,17 +56,17 @@
   },
   "scaffold_queue": {
     "missing": 15,
-    "percent": 91.43,
-    "statements": 175
+    "percent": 92.75,
+    "statements": 207
   },
   "scaffold_service": {
-    "missing": 11,
-    "percent": 96.03,
-    "statements": 277
+    "missing": 15,
+    "percent": 97.52,
+    "statements": 605
   },
   "workflow_service": {
-    "missing": 38,
-    "percent": 89.11,
-    "statements": 349
+    "missing": 42,
+    "percent": 86.71,
+    "statements": 316
   }
 }
