@@ -14,7 +14,7 @@ from typing import Any, Protocol
 from fastapi import Request
 from scaffold_cache import RedisCache
 from scaffold_core import resolve_pool_config
-from scaffold_db import create_pooled_engine
+from scaffold_db import create_pooled_engine, register_pool_metrics
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
@@ -92,6 +92,7 @@ def build_resources(
             resolve_pool_config("db", default_size=db_pool_size),
             search_path=f"{db_schema}, public",
         )
+        register_pool_metrics(engine)
         sessions = async_sessionmaker(engine, expire_on_commit=False)
     if redis_url:
         cache = RedisCache.from_url(

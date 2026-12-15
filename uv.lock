@@ -3946,6 +3946,7 @@ version = "0.1.0"
 source = { editable = "libs/scaffold-db" }
 dependencies = [
     { name = "asyncpg" },
+    { name = "prometheus-client" },
     { name = "scaffold-core" },
     { name = "sqlalchemy", extra = ["asyncio"] },
 ]
@@ -3953,6 +3954,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "asyncpg", specifier = ">=0.29" },
+    { name = "prometheus-client", specifier = ">=0.26.0" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0" },
 ]
