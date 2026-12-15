@@ -1,8 +1,10 @@
-# Prometheus scrape config (scaffold-c1m).
-# One job per service; add jobs here as further services expose /metrics.
-# Storage is ephemeral (the compose service mounts no data volume): the
-# scaffold treats Prometheus as a local observability aid, not a long-term
-# TSDB. Targets resolve over the compose `scaffold` network by service DNS.
+# Prometheus scrape config (scaffold-c1m; file_sd switch scaffold-7xi.10.2).
+# One target file per service under infra/prometheus/targets/, written by
+# scripts/sync_services.py --write — never a hand-edited job list. Storage is
+# ephemeral (the compose service mounts no data volume): the scaffold treats
+# Prometheus as a local observability aid, not a long-term TSDB. Targets resolve
+# over the compose `scaffold` network by service DNS name on port 8000, the app
+# port templates/service/compose.yml.tmpl declares.
 ---
 rule_files:
   - /etc/prometheus/rules.yml
@@ -11,4 +13,9 @@ global:
   scrape_interval: 15s
   evaluation_interval: 15s
 
-scrape_configs: []
+scrape_configs:
+  - job_name: scaffold-services
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets/*.json
+        refresh_interval: 30s

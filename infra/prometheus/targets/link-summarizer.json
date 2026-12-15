@@ -1,0 +1,9 @@
+[
+  {
+    "labels": {
+      "package": "link_summarizer",
+      "service": "link-summarizer"
+    },
+    "targets": ["link-summarizer:8000"]
+  }
+]

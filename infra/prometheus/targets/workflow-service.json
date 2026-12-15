@@ -1,0 +1,9 @@
+[
+  {
+    "labels": {
+      "package": "workflow_service",
+      "service": "workflow-service"
+    },
+    "targets": ["workflow-service:8000"]
+  }
+]

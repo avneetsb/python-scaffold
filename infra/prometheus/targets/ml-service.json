@@ -1,0 +1,9 @@
+[
+  {
+    "labels": {
+      "package": "ml_service",
+      "service": "ml-service"
+    },
+    "targets": ["ml-service:8000"]
+  }
+]

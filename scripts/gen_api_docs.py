@@ -1,22 +1,40 @@
 """Generate docs/API.md from the committed OpenAPI snapshots (scaffold-ogp.10.2.1).
 
 The hand-written preamble lives in scripts/api_docs_preamble.txt; this script appends one endpoint
-table per service, read from services/<name>/openapi.json. ``--check`` regenerates in memory and
-exits 1 if docs/API.md differs, so the docs cannot drift from the contract.
+table per service, read from services/<name>/openapi.json. The service list is NOT hardcoded: it
+is derived by scripts/sync_services.py (the single source of truth, scaffold-7xi.10.2) — the
+services with a committed openapi.json. ``--check`` regenerates in memory and exits 1 if
+docs/API.md differs, so the docs cannot drift from the contract.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "API.md"
 PREAMBLE = ROOT / "scripts" / "api_docs_preamble.txt"
-SERVICES = ("example-service", "ml-service", "workflow-service")
 METHODS = ("get", "post", "put", "patch", "delete")
+
+
+def _sync_module() -> ModuleType:
+    """Load scripts/sync_services.py by path — the check_coverage.py loader pattern."""
+    spec = importlib.util.spec_from_file_location(
+        "sync_services", ROOT / "scripts" / "sync_services.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _services() -> tuple[str, ...]:
+    return tuple(_sync_module().derive_clients(ROOT))
 
 
 def _table(service: str, spec: dict[str, Any]) -> list[str]:
@@ -36,7 +54,7 @@ def _table(service: str, spec: dict[str, Any]) -> list[str]:
 
 def render() -> str:
     parts = [PREAMBLE.read_text(encoding="utf-8").rstrip("\n"), "", "## Endpoints", ""]
-    for service in SERVICES:
+    for service in _services():
         snapshot = ROOT / "services" / service / "openapi.json"
         try:
             spec = json.loads(snapshot.read_text(encoding="utf-8"))
