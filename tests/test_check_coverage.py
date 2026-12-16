@@ -48,3 +48,27 @@ def test_check_coverage_below_target_is_advisory_only() -> None:
     gate = _gate()
     assert gate.below_target({"a": _row(60.0), "b": _row(90.0)}) == ["a"]
     assert gate.regressions({"a": _row(60.0)}, {"a": _row(60.0)}) == []
+
+
+def test_floor_constant_is_ninety_for_libs() -> None:
+    assert _gate().LIB_FLOOR_PERCENT == 90.0
+
+
+def test_floor_flags_only_the_scoped_packages_under_the_floor() -> None:
+    gate = _gate()
+    current = {
+        "scaffold_core": _row(89.0),
+        "example_service": _row(10.0),
+        "scaffold_db": _row(95.0),
+    }
+    assert gate.below_floor(current, 90.0, {"scaffold_core"}) == ["scaffold_core"]
+    assert gate.below_floor(current, 90.0, set()) == []
+    assert gate.below_floor(current, 90.0) == ["example_service", "scaffold_core"]
+
+
+def test_floor_violations_fail_even_without_a_regression() -> None:
+    gate = _gate()
+    baseline = {"scaffold_core": _row(89.0)}
+    current = {"scaffold_core": _row(89.0)}
+    assert gate.regressions(baseline, current) == []
+    assert gate.below_floor(current, 90.0, {"scaffold_core"}) == ["scaffold_core"]

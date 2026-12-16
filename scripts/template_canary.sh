@@ -42,8 +42,10 @@ grep -q "canary-svc" pyproject.toml
 grep -q "services/canary-svc/compose.yml" docker-compose.yml
 grep -q "canary-svc-worker:" services/canary-svc/compose.yml
 
-echo "== coverage floor =="
-python3 scripts/check_coverage.py
+echo "== coverage floor (ratchet + lib 90 + generated service 80) =="
+# Committed sample services keep their historical numbers until the P8 harvest removes them;
+# the canary's service floor guards the GENERATED package only.
+python3 scripts/check_coverage.py --floor-service 80 --floor-scope canary_svc
 
 END_S=$(date +%s)
 echo "template-canary wall-clock: $((END_S - START_S))s"
