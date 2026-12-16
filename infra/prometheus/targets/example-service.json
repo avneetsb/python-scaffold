@@ -1,9 +1,0 @@
-[
-  {
-    "labels": {
-      "package": "example_service",
-      "service": "example-service"
-    },
-    "targets": ["example-service:8000"]
-  }
-]

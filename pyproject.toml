@@ -28,14 +28,10 @@ dev = [
     "scaffold-agent",
     "scaffold-auth",
     # Services + test-only deps (installed editable for `uv run pytest`).
-    "example-service",
     "aiosqlite>=0.20",
-    "ml-service",
-    "workflow-service",
     "import-linter>=2.17",
     "hypothesis>=6.173.2",
     "pip-licenses>=6.0.1",
-    "link-summarizer",
 ]
 
 [tool.uv]
@@ -54,10 +50,6 @@ scaffold-queue = { workspace = true }
 scaffold-logging = { workspace = true }
 scaffold-http = { workspace = true }
 scaffold-agent = { workspace = true }
-example-service = { workspace = true }
-ml-service = { workspace = true }
-workflow-service = { workspace = true }
-link-summarizer = { workspace = true }
 
 # Workspace members are the shared libs and the services. Member pyproject.toml
 # files land with each package in its milestone; globs keep this valid as they appear.
@@ -132,6 +124,8 @@ strict = true
 
 [tool.importlinter]
 # BEGIN sync_services (generated; do not edit)
+include_external_packages = true
+
 root_packages = [
     "scaffold_agent",
     "scaffold_cache",
@@ -142,10 +136,6 @@ root_packages = [
     "scaffold_logging",
     "scaffold_queue",
     "scaffold_service",
-    "example_service",
-    "link_summarizer",
-    "ml_service",
-    "workflow_service",
 ]
 
 [[tool.importlinter.contracts]]
@@ -163,19 +153,6 @@ source_modules = [
     "scaffold_service",
 ]
 forbidden_modules = [
-    "example_service",
-    "link_summarizer",
-    "ml_service",
-    "workflow_service",
-]
-
-[[tool.importlinter.contracts]]
-name = "Services are independent of each other"
-type = "independence"
-modules = [
-    "example_service",
-    "link_summarizer",
-    "ml_service",
-    "workflow_service",
+    "__no_services__",
 ]
 # END sync_services

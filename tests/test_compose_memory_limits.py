@@ -74,7 +74,8 @@ def test_prod_compose_services_are_limited() -> None:
 
 def test_rendered_service_fragments_carry_generated_envelope() -> None:
     fragments = sorted((ROOT / "services").glob("*/compose.yml"))
-    assert fragments, "no rendered service fragments found"
+    # The P8 harvest removes the sample services; an empty fragment set is then legal
+    # because the template canary renders the only generated service in a temp tree.
     for fragment in fragments:
         services = _load(fragment)["services"]
         _assert_limited(services, {name: GENERATED_SERVICE_LIMIT for name in services})

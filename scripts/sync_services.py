@@ -112,6 +112,11 @@ def derive_clients(root: Path) -> list[str]:
 def render_block(services: list[str]) -> str:
     """Render the generated import-linter block for the given service packages."""
     lines = [BLOCK_START]
+    if not services:
+        # import-linter counts forbidden modules outside root_packages as external and
+        # requires this opt-in; the __no_services__ sentinel is exactly such a module.
+        lines.append("include_external_packages = true")
+        lines.append("")
     roots = [*LIB_PACKAGES, *services]
     lines.append("root_packages = [")
     lines.extend(f'    "{name}",' for name in roots)
@@ -123,10 +128,13 @@ def render_block(services: list[str]) -> str:
     lines.append("source_modules = [")
     lines.extend(f'    "{name}",' for name in LIB_PACKAGES)
     lines.append("]")
-    if services:
-        lines.append("forbidden_modules = [")
-        lines.extend(f'    "{name}",' for name in services)
-        lines.append("]")
+    # import-linter rejects an empty forbidden list ("No contracts found" otherwise);
+    # the sentinel keeps the contract valid and vacuously satisfied until a service
+    # exists again, where real module names replace it (scaffold-7xi.9.7).
+    lines.append("forbidden_modules = [")
+    for name in services or ["__no_services__"]:
+        lines.append(f'    "{name}",')
+    lines.append("]")
     if len(services) >= 2:
         lines.append("")
         lines.append("[[tool.importlinter.contracts]]")

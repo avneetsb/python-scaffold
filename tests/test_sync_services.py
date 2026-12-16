@@ -32,13 +32,17 @@ def _repo(tmp_path: Path, services: list[str]) -> Path:
     return tmp_path
 
 
-def test_sync_services_empty_services_omits_forbidden_and_independence(tmp_path: Path) -> None:
+def test_sync_services_empty_services_keep_a_valid_vacuous_forbidden_contract(
+    tmp_path: Path,
+) -> None:
     root = _repo(tmp_path, [])
     assert sync_services.derive_services(root) == []
     sync_services.write(root)
     block = sync_services.committed_block((root / "pyproject.toml").read_text())
     assert block is not None
-    assert "forbidden_modules" not in block
+    assert "forbidden_modules" in block
+    assert '"__no_services__"' in block
+    assert "include_external_packages = true" in block
     assert "independence" not in block
     assert sync_services.check(root) == []
 

@@ -19,9 +19,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVICES = {
-    "example-service": "example_service",
-    "ml-service": "ml_service",
-    "workflow-service": "workflow_service",
+    path.parent.name: path.parent.name.replace("-", "_")
+    for path in sorted(ROOT.glob("services/*/openapi.json"))
 }
 
 

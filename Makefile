@@ -65,7 +65,7 @@ changed-gates:
 	@if [ -n "$(RUN)" ]; then mode=--run; else mode=--print; fi; python3 scripts/changed_gates.py $$mode $(CHANGED)
 
 typecheck:
-	uv run mypy libs/*/src services/*/src
+	SERVICES_SRC=$$(ls -d services/*/src 2>/dev/null); uv run mypy libs/*/src $$SERVICES_SRC
 	pnpm --filter @scaffold/design-system typecheck
 	pnpm --filter @scaffold/ui-app typecheck
 

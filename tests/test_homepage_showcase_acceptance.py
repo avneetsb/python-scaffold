@@ -11,7 +11,9 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -19,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 UI_APP = "@scaffold/ui-app"
 E2E_SPEC = "e2e/showcase.spec.ts"
 
-spec_homepage_showcase = getattr(pytest.mark, "spec_homepage-showcase")
+spec_homepage_showcase: Callable[..., Any] = getattr(pytest.mark, "spec_homepage-showcase")
 acceptance = pytest.mark.acceptance
 
 
@@ -28,6 +30,25 @@ def _pnpm() -> str:
     if found is None:
         pytest.fail("pnpm is required to run the homepage showcase acceptance checks")
     return found
+
+
+def _stack_reachable() -> bool:
+    """True when the E2E base URL answers; the Playwright specs need the live stack."""
+    import socket
+    from urllib.parse import urlsplit
+
+    split = urlsplit(os.environ.get("E2E_BASE_URL", "http://localhost"))
+    if split.scheme not in ("http", "https"):
+        return False
+    port = split.port or (443 if split.scheme == "https" else 80)
+    try:
+        with socket.create_connection((split.hostname or "", port), timeout=2):
+            return True
+    except OSError:
+        return False
+
+
+STACK_UP = _stack_reachable()
 
 
 def _run_e2e(title: str) -> None:
@@ -50,24 +71,28 @@ def _run_e2e(title: str) -> None:
 
 @acceptance
 @spec_homepage_showcase
+@pytest.mark.skipif(not STACK_UP, reason="live stack required (make up)")
 def test_homepage_shows_every_design_system_component() -> None:
     _run_e2e("the homepage returns 200 and shows a section for every design-system component")
 
 
 @acceptance
 @spec_homepage_showcase
+@pytest.mark.skipif(not STACK_UP, reason="live stack required (make up)")
 def test_unreachable_service_shows_unavailable_and_page_still_loads() -> None:
     _run_e2e("a service that is unreachable shows an unavailable state and the page still loads")
 
 
 @acceptance
 @spec_homepage_showcase
+@pytest.mark.skipif(not STACK_UP, reason="live stack required (make up)")
 def test_approval_demo_completes_after_approval() -> None:
     _run_e2e("the approval demo shows the approve and reject card, and approval completes the run")
 
 
 @acceptance
 @spec_homepage_showcase
+@pytest.mark.skipif(not STACK_UP, reason="live stack required (make up)")
 def test_approval_demo_reject_completes_without_publishing() -> None:
     _run_e2e("rejecting the demo run completes it without publishing")
 
