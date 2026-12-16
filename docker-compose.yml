@@ -50,6 +50,10 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 352M
 
   postgres:
     image: timescale/timescaledb:2.32.2-pg16-oss@sha256:2fda76e293940177ef206bbd442037a1394fba0ed8d8502d33d4c23032a2545b
@@ -74,6 +78,10 @@ services:
       retries: 5
       start_period: 20s
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
 
   redis:
     image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
@@ -91,6 +99,10 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128M
 
   nats:
     image: nats:2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a
@@ -117,6 +129,10 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64M
 
   openbao:
     image: openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
@@ -142,6 +158,10 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
 
   loki:
     image: grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e
@@ -158,6 +178,10 @@ services:
     # loki 3.7.11 is distroless (no shell/wget/curl) -> no in-container
     # healthcheck. Readiness is verified via http://localhost:3100/ready.
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 320M
 
   grafana:
     image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
@@ -183,6 +207,10 @@ services:
       retries: 5
       start_period: 30s
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
 
   prometheus:
     image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
@@ -203,6 +231,10 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 288M
 
   ui-app:
     build:
@@ -223,6 +255,12 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+    # Static nginx shell; same envelope as generated service containers until
+    # the P8 harvest measures it.
+    deploy:
+      resources:
+        limits:
+          memory: 192M
     develop:
       watch:
         - action: rebuild

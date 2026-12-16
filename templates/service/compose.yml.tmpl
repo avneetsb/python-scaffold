@@ -31,8 +31,9 @@ services:
     networks:
       - scaffold
     restart: unless-stopped
-    # Default memory ceiling; refine from docs/perf/memory-baseline.md once measured.
+    # Measured ceiling: docs/perf/memory-baseline.md proposes 192 MiB for
+    # generated-service containers (peaks 110-112 MiB x 1.5, rounded to 32 MiB).
     deploy:
       resources:
         limits:
-          memory: 256M
+          memory: 192M

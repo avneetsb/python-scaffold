@@ -1,6 +1,7 @@
 """Service generator: the template and rendering contract (scaffold-ogp.3.3)."""
 
 from pathlib import Path
+from types import ModuleType
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "service"
 
@@ -24,7 +25,7 @@ def test_template_complete() -> None:
     assert missing == [], f"template files missing: {missing}"
 
 
-def _load_generator():
+def _load_generator() -> ModuleType:
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
@@ -92,7 +93,8 @@ def test_new_service_compose_valid(tmp_path: Path) -> None:
     assert "traefik.enable=true" in labels
     assert any("PathPrefix(`/widget-api`)" in label for label in labels)
     assert "/health/live" in " ".join(service["healthcheck"]["test"])
-    assert service["deploy"]["resources"]["limits"]["memory"] == "256M"
+    # Measured envelope from docs/perf/memory-baseline.md (scaffold-7xi.6.1).
+    assert service["deploy"]["resources"]["limits"]["memory"] == "192M"
 
 
 def test_new_service_generated_passes(tmp_path: Path) -> None:

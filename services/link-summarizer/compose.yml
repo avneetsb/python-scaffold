@@ -38,3 +38,7 @@ services:
     networks:
       - scaffold
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 192M

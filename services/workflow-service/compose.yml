@@ -40,6 +40,10 @@ services:
     networks:
       - scaffold
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 192M
 
   # Step executor: same image, no HTTP, no Traefik route. Scale with
   # `docker compose up --scale workflow-worker=N`; no container_name so replicas can start.
@@ -60,3 +64,7 @@ services:
     networks:
       - scaffold
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 192M

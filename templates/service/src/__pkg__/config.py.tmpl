@@ -16,4 +16,5 @@ class Settings:
 
 def load_settings() -> Settings:
     """Build settings from the process environment."""
-    return load_declared(Settings)
+    settings: Settings = load_declared(Settings)
+    return settings
