@@ -26,9 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = ROOT / "licenses" / "allowlist.txt"
 EXCEPTIONS = ROOT / "licenses" / "exceptions.txt"
 WORKSPACE = {
-    "example-service",
-    "ml-service",
-    "workflow-service",
     "ui-app",
     "design-system",
     "scaffold-core",

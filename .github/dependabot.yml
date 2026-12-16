@@ -56,7 +56,6 @@ updates:
       interval: "weekly"
       day: "monday"
 
-  - package-ecosystem: "docker"
     # Build-base tags: exact patch pins per ADR-0003 (docs/adr/ADR.md). No
     # Cooldown: default-days 7 on every updater (incl. docker/docker-compose)
     # per zizmor dependabot-cooldown gate (docs.zizmor.sh/audits/) and the
@@ -65,23 +64,6 @@ updates:
     # Security updates are never delayed by cooldown. Upgrade path for the
     # pinned bases: tag -> tag@sha256 rewrite output (dependabot-core #14071);
     # refresh fallback: docker buildx imagetools inspect (ADR-0003).
-    directory: "/services/example-service"
-    labels:
-      - "dependencies"
-    cooldown:
-      default-days: 7
-    schedule:
-      interval: "weekly"
-      day: "monday"
-  - package-ecosystem: "docker"
-    directory: "/services/ml-service"
-    labels:
-      - "dependencies"
-    cooldown:
-      default-days: 7
-    schedule:
-      interval: "weekly"
-      day: "monday"
   - package-ecosystem: "docker"
     directory: "/frontend/ui-app"
     labels:

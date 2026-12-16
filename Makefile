@@ -90,8 +90,8 @@ ps:
 
 metrics:
 	@echo "Prometheus UI:   http://localhost:9090/graph"
-	@echo "Grafana dashboard: http://localhost:3000/d/scaffold-example-service"
-	@echo "Raw scrape:      docker compose exec prometheus wget -qO- http://example-service:8000/metrics | head -20"
+	@echo "Grafana dashboards: http://localhost:3000/d/scaffold-service-red"
+	@echo "Raw scrape:      docker compose exec prometheus wget -qO- http://localhost:9090/api/v1/targets | head -20"
 
 load-test:
 	bash scripts/load-test.sh

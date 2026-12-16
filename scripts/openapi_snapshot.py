@@ -15,11 +15,18 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVICES = {
-    "example-service": "example_service",
-    "ml-service": "ml_service",
-    "workflow-service": "workflow_service",
-}
+
+
+def _service_packages() -> list[tuple[str, str]]:
+    """(directory name, import module) for every services/* package; empty is valid."""
+    root = ROOT / "services"
+    if not root.is_dir():
+        return []
+    return [
+        (p.name, p.name.replace("-", "_")) for p in sorted(root.iterdir()) if (p / "src").is_dir()
+    ]
+
+
 HTTP_METHODS = ("get", "put", "post", "delete", "patch", "options", "head", "trace")
 
 
@@ -56,7 +63,7 @@ def _live_spec(module_name: str) -> dict[str, Any]:
 
 
 def write_snapshots() -> int:
-    for service, module_name in SERVICES.items():
+    for service, module_name in _service_packages():
         target = ROOT / "services" / service / "openapi.json"
         target.write_text(
             json.dumps(_live_spec(module_name), indent=2, sort_keys=True) + "\n", encoding="utf-8"

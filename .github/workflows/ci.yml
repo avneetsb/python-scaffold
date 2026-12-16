@@ -55,7 +55,7 @@ jobs:
       - name: Doc command references
         run: uv run python -m scripts.check_doc_refs
       - name: Dependency audit (pip-audit)
-        # Workspace members (libs/*, ml-service) are not published to PyPI and
+        # Workspace members (libs/*, services/*) are not published to PyPI and
         # print "Dependency not found" lines by design; the exit code governs
         # (verified locally 2026-12-11: exit 0, no vulnerable third-party deps).
         run: uv run --with pip-audit pip-audit
@@ -181,7 +181,7 @@ jobs:
         # Selective bring-up: only the three services the integration tests
         # touch. Env defaults (scaffold/change-me) come from compose's own
         # ${VAR:-default} fallbacks, matching the test contract in
-        # services/example-service/tests/test_integration.py.
+        # each service's tests/test_integration.py.
         run: docker compose up -d postgres redis nats
       - name: Wait for services healthy
         run: |
@@ -214,7 +214,12 @@ jobs:
         # Full file, verbose: DoD requires visible integration counts > 0
         # (proof the skipif guard did NOT fire). Migrations run inside the
         # test fixture against a scratch database (scaffold_itest).
-        run: uv run pytest services/example-service/tests/test_integration.py -v
+        run: |
+          files=$(ls services/*/tests/test_integration.py 2>/dev/null || true)
+          if [ -z "$files" ]; then echo "no service integration tests under services/"; exit 0; fi
+          # Word splitting is intentional: one argument per test file.
+          # shellcheck disable=SC2086
+          uv run pytest $files -v
       - name: Teardown
         if: always()
         run: docker compose down -v
