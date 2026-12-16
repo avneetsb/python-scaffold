@@ -4020,16 +4020,25 @@ dependencies = [
     { name = "scaffold-logging" },
 ]
 
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "prometheus-client", specifier = ">=0.26.0" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+    { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.24" },
     { name = "scaffold-cache", editable = "libs/scaffold-cache" },
     { name = "scaffold-core", editable = "libs/scaffold-core" },
     { name = "scaffold-db", editable = "libs/scaffold-db" },
     { name = "scaffold-logging", editable = "libs/scaffold-logging" },
 ]
+provides-extras = ["test"]
 
 [[package]]
 name = "scikit-learn"

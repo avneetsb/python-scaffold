@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from ml_service.config import Settings
 from ml_service.main import create_app
+from scaffold_service.pytest_kit import ClientForApp
 
 
 class FakeMlflowOps:
@@ -47,7 +48,5 @@ def ops() -> FakeMlflowOps:
 
 
 @pytest.fixture()
-def client(ops: FakeMlflowOps) -> Any:
-    app = create_app(settings=Settings(mlflow_uri="http://fake"), ops=ops)
-    with TestClient(app) as test_client:
-        yield test_client
+def client(ops: FakeMlflowOps, client_for_app: ClientForApp) -> TestClient:
+    return client_for_app(create_app(settings=Settings(mlflow_uri="http://fake"), ops=ops))

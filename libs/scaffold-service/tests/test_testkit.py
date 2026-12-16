@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
 
 from fastapi import FastAPI
-from fastapi.testclient import TestClient
+from scaffold_service.pytest_kit import MakeAppState
 from scaffold_service.testing import FakeCache
-
-pytest_plugins = ["scaffold_service.pytest_kit"]
+from sqlalchemy import Column, Integer, MetaData, Table
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 
 def test_testkit_fake_cache_round_trips() -> None:
@@ -32,7 +33,7 @@ def test_testkit_fake_cache_fixture_is_fresh_per_test(fake_cache: FakeCache) -> 
 
 
 def test_testkit_client_for_app_serves_routes(
-    client_for_app: Callable[[FastAPI], TestClient],
+    client_for_app: Any,
 ) -> None:
     app = FastAPI()
 
@@ -44,3 +45,44 @@ def test_testkit_client_for_app_serves_routes(
     response = client.get("/ping")
     assert response.status_code == 200
     assert response.json() == {"ok": "yes"}
+
+
+def test_testkit_ephemeral_engine_round_trips(ephemeral_engine: AsyncEngine) -> None:
+    async def scalar() -> int:
+        async with ephemeral_engine.connect() as conn:
+            return int(
+                await conn.run_sync(
+                    lambda sync_conn: sync_conn.exec_driver_sql("select 1").scalar_one()
+                )
+            )
+
+    assert asyncio.run(scalar()) == 1
+
+
+def test_testkit_make_app_state_applies_metadata_and_wires_fakes(
+    make_app_state: MakeAppState,
+) -> None:
+    @dataclass
+    class ToyState:
+        settings: Any
+        engine: AsyncEngine
+        sessions: Any
+        cache: Any
+        producer: Any
+
+    metadata = MetaData()
+    Table("toy", metadata, Column("id", Integer, primary_key=True))
+
+    async def build() -> tuple[int, bool, bool]:
+        state = await make_app_state(ToyState, object(), metadata)
+        async with state.engine.connect() as conn:
+            count = int(
+                await conn.run_sync(
+                    lambda sync_conn: sync_conn.exec_driver_sql(
+                        "select count(*) from toy"
+                    ).scalar_one()
+                )
+            )
+        return count, isinstance(state.cache, FakeCache), state.producer is None
+
+    assert asyncio.run(build()) == (0, True, True)
