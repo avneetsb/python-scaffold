@@ -1,10 +1,89 @@
-"""{{service}} HTTP routes."""
+"""{{service}} HTTP routes: keyset-paginated list and an Idempotency-Key create."""
 
-from fastapi import APIRouter
+from __future__ import annotations
+
+import asyncio
+import itertools
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from pydantic import BaseModel, Field
+from scaffold_service.idempotency import (
+    body_fingerprint,
+    require_idempotency_key,
+    run_idempotent,
+)
+from scaffold_service.pagination import Page, decode_cursor, encode_cursor, limit_param
 
 router = APIRouter()
+
+_IDEMPOTENCY_TTL_S = 300.0
+
+
+class Item(BaseModel):
+    """One stored item: the template's smallest honest resource."""
+
+    id: int
+    name: str
+
+
+class ItemCreate(BaseModel):
+    """Create payload; validation failures render as problem details."""
+
+    name: str = Field(min_length=1, max_length=200)
+
+
+# Process-local store: demonstrates the conventions; a real service swaps this for its
+# database (the pagination and idempotency shapes stay identical).
+_STORE: list[Item] = []
+_NEXT_SEQ = itertools.count(1)
+_LOCK = asyncio.Lock()
+
+
+def _cache(request: Request) -> Any:
+    """The platform cache wired at startup; absent resources are a refusal, not a fallback."""
+    resources = getattr(request.app.state, "resources", None)
+    if resources is None or resources.cache is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="cache resource unavailable"
+        )
+    return resources.cache
 
 
 @router.get("/ping")
 async def ping() -> dict[str, str]:
     return {"service": "{{service}}", "status": "ok"}
+
+
+@router.get("/items", response_model=Page[Item])
+async def list_items(cursor: str | None = None, limit: int = Depends(limit_param)) -> Page[Item]:
+    """Keyset page over the store (ADR-0017); the cursor is an opaque token."""
+    position = int(decode_cursor(cursor)["id"]) if cursor else 0
+    window = [item for item in _STORE if item.id > position][: limit + 1]
+    items = window[:limit]
+    next_cursor = encode_cursor({"id": items[-1].id}) if len(window) > limit and items else None
+    return Page[Item](items=items, next_cursor=next_cursor)
+
+
+@router.post("/items", response_model=Item, status_code=status.HTTP_201_CREATED)
+async def create_item(
+    body: ItemCreate,
+    request: Request,
+    response: Response,
+    key: str = Depends(require_idempotency_key),
+) -> Item:
+    """Idempotent create: retrying the same key and body replays the stored response."""
+    fingerprint = body_fingerprint(await request.body())
+
+    async def produce() -> Item:
+        async with _LOCK:
+            item = Item(id=next(_NEXT_SEQ), name=body.name)
+            _STORE.append(item)
+            return item
+
+    created, replayed = await run_idempotent(
+        _cache(request), key, fingerprint, produce, ttl=_IDEMPOTENCY_TTL_S
+    )
+    if replayed:
+        response.status_code = status.HTTP_200_OK
+    return created

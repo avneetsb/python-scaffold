@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Awaitable, Callable
-from typing import Annotated, Any, Protocol
+from typing import Annotated, Any, Protocol, cast
 
 from fastapi import Header, HTTPException
 
@@ -52,14 +52,14 @@ def require_idempotency_key(
     return idempotency_key
 
 
-async def run_idempotent(
+async def run_idempotent[T](
     cache: JsonCache,
     key: str,
     fingerprint: str,
-    produce: Callable[[], Awaitable[Any]],
+    produce: Callable[[], Awaitable[T]],
     *,
     ttl: float,
-) -> tuple[Any, bool]:
+) -> tuple[T, bool]:
     """Run ``produce`` at most once per key; return ``(response, replayed)``.
 
     ``replayed`` is True when the response came from an earlier request with the same key.
@@ -77,7 +77,7 @@ async def run_idempotent(
             raise IdempotencyConflictError(key)
         if existing.get("state") == _PENDING:
             raise IdempotencyInProgressError(key)
-        return existing["response"], True
+        return cast(T, existing["response"]), True
 
     try:
         response = await produce()

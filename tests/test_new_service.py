@@ -15,6 +15,8 @@ REQUIRED = [
     "src/__pkg__/config.py.tmpl",
     "src/__pkg__/api.py.tmpl",
     "tests/test_api.py.tmpl",
+    "tests/test_errors.py.tmpl",
+    "tests/test_list.py.tmpl",
     "tests/test_loop_lag.py.tmpl",
     "tests/test_openapi_snapshot.py.tmpl",
 ]

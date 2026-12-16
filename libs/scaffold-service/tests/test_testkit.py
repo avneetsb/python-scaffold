@@ -28,6 +28,15 @@ def test_testkit_fake_cache_round_trips() -> None:
     assert alive is True
 
 
+def test_testkit_fake_cache_set_json_if_absent_reserves_once(fake_cache: FakeCache) -> None:
+    async def run() -> tuple[bool, bool]:
+        first = await fake_cache.set_json_if_absent("k", {"a": 1}, ttl=30)
+        second = await fake_cache.set_json_if_absent("k", {"b": 2}, ttl=30)
+        return first, second
+
+    assert asyncio.run(run()) == (True, False)
+
+
 def test_testkit_fake_cache_fixture_is_fresh_per_test(fake_cache: FakeCache) -> None:
     assert fake_cache.store == {}
 

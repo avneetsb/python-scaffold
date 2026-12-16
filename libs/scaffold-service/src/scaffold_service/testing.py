@@ -43,6 +43,13 @@ class FakeCache:
     async def set_json(self, key: str, value: Any, *, ttl: float | None = None) -> None:
         self.store[key] = value
 
+    async def set_json_if_absent(self, key: str, value: Any, *, ttl: float) -> bool:
+        """Reserve ``key`` once; False when a record already exists (idempotency protocol)."""
+        if key in self.store:
+            return False
+        self.store[key] = value
+        return True
+
     async def delete(self, *keys: str) -> int:
         return sum(1 for k in keys if self.store.pop(k, None) is not None)
 
