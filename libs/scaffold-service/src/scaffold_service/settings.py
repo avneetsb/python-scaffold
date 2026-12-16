@@ -14,7 +14,7 @@ from __future__ import annotations
 import os
 from collections.abc import Mapping
 from dataclasses import MISSING, dataclass, fields, replace
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 
 class SettingsError(RuntimeError):
@@ -119,17 +119,17 @@ def env_field(field: EnvField) -> dict[str, Any]:
     return {"env": field}
 
 
-def env_settings(cls: type[Any]) -> type[Any]:
+def env_settings[T](cls: type[T]) -> type[T]:
     """Derive the env spec from the dataclass fields so each setting is declared exactly once."""
     spec: dict[str, EnvField] = {}
-    for item in fields(cls):
+    for item in fields(cast("type[Any]", cls)):
         meta = item.metadata.get("env")
         if meta is not None:
             if meta.default is None and item.default is not MISSING:
                 # The dataclass field default is the single declared default; no second copy.
                 meta = replace(meta, default=item.default)
             spec[item.name] = meta
-    cls.__env_spec__ = spec
+    cast(Any, cls).__env_spec__ = spec
     return cls
 
 
