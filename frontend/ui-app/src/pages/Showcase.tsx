@@ -15,10 +15,6 @@ const STORYBOOK_URL = "http://localhost:6006";
 // Each feature card links to the real page it demonstrates (spec outcome: feature sections link).
 const FEATURES = [
   { to: "/#platform-status", title: "Platform status", body: "Live health of both services." },
-  { to: "/items", title: "Items", body: "Create and delete items in example-service." },
-  { to: "/models", title: "ML", body: "Train and predict with ml-service." },
-  { to: "/runs", title: "Runs", body: "Start workflow runs and watch them stream." },
-  { to: "/events", title: "Events", body: "Ingest events and read metric samples." },
 ] as const;
 
 type Probe =
