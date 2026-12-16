@@ -1,7 +1,7 @@
 """Deterministic testing support: fakes and cassette record/replay (scaffold-7xi.9.6).
 
 - FakeLLM answers from a scripted queue, or from a canned summary when built with no
-  script (the LLM_MODE=fake stand-in harvested from workflow-service's fake_mode.py;
+  script (the LLM_MODE=fake stand-in harvested from the workflow sample's fake_mode.py;
   scaffold-ogp.4.1.5 and scaffold-qp3), and records every call it receives.
 - FakeFetcher returns a deterministic page while still enforcing the SSRF guard against
   the offline resolver, so the fake run path never reaches a provider or a network.

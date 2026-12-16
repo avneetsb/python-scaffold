@@ -1,11 +1,11 @@
 """Run API router: create, get, list, cancel, approve, SSE events (scaffold-7xi.9.2).
 
-Harvested from workflow-service's api_runs.py (scaffold-ogp.4.6.3) so an agent service
+Harvested from the workflow sample's api_runs.py (scaffold-ogp.4.6.3) so an agent service
 mounts one router from the lib. The router is built from the store, the fanout and the
 workflow registry, so the HTTP layer holds no state of its own. A run's status is derived
 from its event log alone. Every event the API appends is published to the fanout, so live
 followers see it. The events stream replays the log after ``Last-Event-ID`` and ends at the
-run's terminal event. The workflow-service copy is removed with the samples in P8; until
+run's terminal event. The sample copy is removed with the rest in P8; until
 then the two copies are recorded interim duplication on the bead.
 """
 

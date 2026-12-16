@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 
 import { Text } from "@scaffold/design-system";
 
-import { api, mlApi, workflowApi, type HealthResponse } from "../api/client";
-import { ApprovalCard } from "../components/ApprovalCard";
+import { api, mlApi, type HealthResponse } from "../api/client";
 import { ComponentShowcase } from "../showcase/ComponentShowcase";
 
 import { HomePage } from "./Home";
@@ -50,73 +49,6 @@ function ServiceCard({ label, check }: { label: string; check: () => Promise<Hea
   );
 }
 
-const FINAL_STATUSES = ["succeeded", "failed", "rejected", "cancelled"];
-
-// Demo run: starts the canned research-and-summarize workflow (fake LLM_MODE registers it with a
-// canned fetcher and an in-memory sink, so nothing leaves the stack) and pauses at publish. The owner
-// approves or rejects it; the demo then polls the run until it reaches a final status and shows it.
-function DemoRun() {
-  const [runId, setRunId] = useState<string | null>(null);
-  const [status, setStatus] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  async function start() {
-    setError(null);
-    setStatus(null);
-    const id = `demo-${Date.now()}`;
-    try {
-      await workflowApi.startRun(id, "research-and-summarize", {
-        url: "https://example.invalid/fake",
-      });
-      setRunId(id);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    }
-  }
-
-  async function decide(approved: boolean) {
-    if (runId === null) return;
-    await workflowApi.decide(runId, "publish", approved);
-    // Poll until the run reaches a final status; bounded so a stuck run shows a message, not a spinner.
-    for (let attempt = 0; attempt < 30; attempt += 1) {
-      const runs = await workflowApi.listRuns();
-      const current = runs.find((run) => run.run_id === runId)?.status ?? null;
-      if (current !== null && FINAL_STATUSES.includes(current)) {
-        setStatus(current);
-        return;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-    setError("the run did not reach a final status in time");
-  }
-
-  return (
-    <section data-showcase-demo="approval" className="space-y-3 rounded border p-4">
-      <h3 className="text-sm font-semibold">Approval demo</h3>
-      <p className="text-sm">
-        Starts a canned run that pauses before publishing. Approve or reject it; neither choice has
-        outbound side effects.
-      </p>
-      {runId === null ? (
-        <button
-          type="button"
-          className="rounded border px-3 py-1 text-sm"
-          onClick={() => void start()}
-        >
-          Start demo run
-        </button>
-      ) : status === null ? (
-        <ApprovalCard runId={runId} step="publish" decide={(approved) => decide(approved)} />
-      ) : (
-        <p className="text-sm" data-showcase-run-status={status}>
-          Run {runId} completed with status: {status}
-        </p>
-      )}
-      {error ? <p className="text-sm text-red-700">Demo run unavailable: {error}</p> : null}
-    </section>
-  );
-}
-
 export function ShowcasePage() {
   return (
     <div className="space-y-10" data-testid="homepage-showcase">
@@ -158,8 +90,6 @@ export function ShowcasePage() {
           <ServiceCard label="ml-service" check={mlApi.health} />
         </div>
       </section>
-
-      <DemoRun />
 
       <section id="platform-status" aria-labelledby="status-heading" className="space-y-3">
         <h2 id="status-heading" className="text-lg font-semibold">

@@ -1,6 +1,6 @@
 """NatsCoreBus adapts CoreBus to a NATS connection, no broker needed (scaffold-7xi.9.3).
 
-Harvested from workflow-service's test_nats_bus.py (scaffold-ogp.5.3.7); only the import
+Harvested from the workflow sample's test_nats_bus.py (scaffold-ogp.5.3.7); only the import
 repoints to the lib module.
 """
 

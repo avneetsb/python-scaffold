@@ -21,14 +21,15 @@ def _record(**extra: object) -> logging.LogRecord:
 
 
 def _line(record: logging.LogRecord) -> dict[str, object]:
-    return json.loads(_JsonFormatter("workflow-service").format(record))
+    parsed: dict[str, object] = json.loads(_JsonFormatter("demo-service").format(record))
+    return parsed
 
 
 def test_log_fields_every_line_has_the_four_standard_keys() -> None:
     payload = _line(_record())
     for key in ("service", "correlation_id", "run_id", "step_id"):
         assert key in payload
-    assert payload["service"] == "workflow-service"
+    assert payload["service"] == "demo-service"
     assert payload["correlation_id"] is None
     assert payload["run_id"] is None
     assert payload["step_id"] is None

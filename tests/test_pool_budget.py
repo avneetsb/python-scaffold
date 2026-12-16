@@ -17,32 +17,32 @@ def test_pool_budget_default_postgres_limit_is_stated() -> None:
     assert POSTGRES_DEFAULT_MAX_CONNECTIONS == 100
 
 
-def test_pool_budget_two_replicas_of_the_example_service_fit() -> None:
-    violations = check_budget({"example-service": 2}, {"example-service": 10})
+def test_pool_budget_two_replicas_of_a_service_fit() -> None:
+    violations = check_budget({"svc-a": 2}, {"svc-a": 10})
     assert violations == []
 
 
 def test_pool_budget_scaling_a_service_multiplies_its_pool() -> None:
-    assert total_connections({"example-service": 3}, {"example-service": 10}) == 30
+    assert total_connections({"svc-a": 3}, {"svc-a": 10}) == 30
 
 
 def test_pool_budget_over_the_limit_is_a_violation() -> None:
-    violations = check_budget({"example-service": 12}, {"example-service": 10})
+    violations = check_budget({"svc-a": 12}, {"svc-a": 10})
     assert len(violations) == 1
     assert "120" in violations[0]
 
 
 def test_pool_budget_sums_services_before_comparing() -> None:
-    fits = {"example-service": 4, "workflow-worker": 4}
-    over = {"example-service": 6, "workflow-worker": 6}
-    pools = {"example-service": 10, "workflow-worker": 10}
+    fits = {"svc-a": 4, "workflow-worker": 4}
+    over = {"svc-a": 6, "workflow-worker": 6}
+    pools = {"svc-a": 10, "workflow-worker": 10}
     assert check_budget(fits, pools) == []  # 80 of 97 usable
     assert check_budget(over, pools) != []  # 120 of 97 usable: each service fits alone
 
 
 def test_pool_budget_every_replicated_service_needs_a_declared_pool() -> None:
-    violations = check_budget({"workflow-worker": 2}, {})
-    assert violations == ["no pool size declared for workflow-worker"]
+    violations = check_budget({"worker-b": 2}, {})
+    assert violations == ["no pool size declared for worker-b"]
 
 
 def test_pool_budget_reserve_is_kept_free() -> None:

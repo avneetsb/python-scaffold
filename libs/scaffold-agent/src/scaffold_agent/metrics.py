@@ -1,6 +1,6 @@
 """Agent metrics for the agent runtime (scaffold-7xi.9.5).
 
-Harvested from workflow-service's agent_metrics.py (scaffold-ogp.5.2.1). Metric names are
+Harvested from the workflow sample's agent_metrics.py (scaffold-ogp.5.2.1). Metric names are
 a monitoring contract — the DeadLetterDepthHigh alert rule and the workflow dashboard read
 them — so they stay unchanged. Metrics sit on the default Prometheus registry, which the
 shared factory exposes on /metrics. Labels are bounded by construction: run outcomes must

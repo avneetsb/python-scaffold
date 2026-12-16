@@ -28,35 +28,6 @@ test("a service that is unreachable shows an unavailable state and the page stil
   await expect(page.getByTestId("homepage-showcase")).toBeVisible();
 });
 
-test("the approval demo shows the approve and reject card, and approval completes the run", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const demo = page.locator('[data-showcase-demo="approval"]');
-  await demo.getByRole("button", { name: "Start demo run" }).click();
-  await expect(demo.getByRole("button", { name: /^approve$/i })).toBeVisible({ timeout: 30_000 });
-  await expect(demo.getByRole("button", { name: /^reject$/i })).toBeVisible();
-  await demo.getByRole("button", { name: /^approve$/i }).click();
-  await expect(demo.locator("[data-showcase-run-status]")).toHaveAttribute(
-    "data-showcase-run-status",
-    "succeeded",
-    { timeout: 30_000 },
-  );
-});
-
-test("rejecting the demo run completes it without publishing", async ({ page }) => {
-  await page.goto("/");
-  const demo = page.locator('[data-showcase-demo="approval"]');
-  await demo.getByRole("button", { name: "Start demo run" }).click();
-  await expect(demo.getByRole("button", { name: /^reject$/i })).toBeVisible({ timeout: 30_000 });
-  await demo.getByRole("button", { name: /^reject$/i }).click();
-  const status = demo.locator("[data-showcase-run-status]");
-  await expect(status).toBeVisible({ timeout: 30_000 });
-  // A rejected publish step fails the run (api_runs.derive_status: run.failed -> "failed"); it is
-  // terminal and never reaches "succeeded".
-  await expect(status).toHaveAttribute("data-showcase-run-status", "failed");
-});
-
 test("the homepage first contentful paint is at most 2000 ms", async ({ page }) => {
   await page.goto("/");
   const fcp = await page.evaluate(

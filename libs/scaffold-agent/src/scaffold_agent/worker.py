@@ -1,6 +1,6 @@
 """Worker process parts: consume step.requested events and run steps (scaffold-7xi.9.4).
 
-Harvested from workflow-service's worker.py (scaffold-ogp.4.6.4). The registry is a
+Harvested from the workflow sample's worker.py (scaffold-ogp.4.6.4). The registry is a
 parameter, not a module global: the caller supplies the workflows this worker can run.
 Unlike the service original, :func:`serve` receives the fanout ready-made instead of
 building one from the NATS core bus, which stays in the service until the core-bus

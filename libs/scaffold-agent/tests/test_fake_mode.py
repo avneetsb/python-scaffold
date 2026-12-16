@@ -1,6 +1,6 @@
 """Fake-mode stand-ins: SSRF-enforced fetcher and canned summary (scaffold-7xi.9.6).
 
-Harvested from workflow-service: test_fake_fetch_ssrf.py and test_fake_llm_output.py
+Harvested from the workflow sample: test_fake_fetch_ssrf.py and test_fake_llm_output.py
 (scaffold-ogp.11.1.3 / scaffold-qp3). The service's registry-level test_fake_mode.py
 stays with the worker because the demo registry was not harvested. The last test pins
 the union boundary: scripted responses keep precedence and still raise when exhausted.

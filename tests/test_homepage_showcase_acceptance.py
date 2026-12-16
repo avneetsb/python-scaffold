@@ -85,20 +85,6 @@ def test_unreachable_service_shows_unavailable_and_page_still_loads() -> None:
 
 @acceptance
 @spec_homepage_showcase
-@pytest.mark.skipif(not STACK_UP, reason="live stack required (make up)")
-def test_approval_demo_completes_after_approval() -> None:
-    _run_e2e("the approval demo shows the approve and reject card, and approval completes the run")
-
-
-@acceptance
-@spec_homepage_showcase
-@pytest.mark.skipif(not STACK_UP, reason="live stack required (make up)")
-def test_approval_demo_reject_completes_without_publishing() -> None:
-    _run_e2e("rejecting the demo run completes it without publishing")
-
-
-@acceptance
-@spec_homepage_showcase
 def test_new_component_not_on_homepage_fails_coverage() -> None:
     """The coverage test compares the design-system export list with the committed manifest; a
     component exported but missing from the manifest fails it and is named."""

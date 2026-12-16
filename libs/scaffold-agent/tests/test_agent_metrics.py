@@ -1,6 +1,6 @@
 """Agent metrics: LLM tokens, latency, step duration, outcomes and DLQ depth (scaffold-7xi.9.5).
 
-Harvested from workflow-service's test_agent_metrics.py (scaffold-ogp.5.2.1); only the
+Harvested from the workflow sample's test_agent_metrics.py (scaffold-ogp.5.2.1); only the
 import repoints to the lib module. The metrics live on the default Prometheus registry,
 which the shared factory already exposes on /metrics. Labels are bounded: run outcomes
 come from a fixed set, and step names come from the registered workflow, never user input.

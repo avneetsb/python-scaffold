@@ -5,8 +5,7 @@
  * `/api/*` reaches example-service and `/ml/*` reaches ml-service. (Bead 6.4
  * names scaffold-http, which is Python-only; this is the TS equivalent.)
  * Page-exclusive endpoint helpers were removed with the sample pages
- * (scaffold-7xi.9.9); what remains is health polling and the Showcase-owned
- * workflow run API behind the approval demo.
+ * (scaffold-7xi.9.9); what remains is health polling.
  */
 
 export interface HealthResponse {
@@ -38,26 +37,4 @@ export const api = {
 /** ml-service endpoints (via the /ml Traefik route). */
 export const mlApi = {
   health: () => request<HealthResponse>("/ml/health"),
-};
-
-/**
- * workflow-service run API (via the /workflows Traefik route, which strips the prefix).
- * Request bodies match the generated workflow-service types (CreateRunBody, ApproveBody).
- */
-export const workflowApi = {
-  startRun: (runId: string, workflow: string, input?: Record<string, unknown>) =>
-    request<{ run_id: string; workflow: string; status: string }>("/workflows/runs", {
-      method: "POST",
-      body: JSON.stringify(
-        input ? { run_id: runId, workflow, input } : { run_id: runId, workflow },
-      ),
-    }),
-  decide: (runId: string, step: string, approved: boolean, actor = "owner") =>
-    request<void>(`/workflows/runs/${encodeURIComponent(runId)}/approve`, {
-      method: "POST",
-      body: JSON.stringify({ actor, approved, step }),
-    }),
-  listRuns: () =>
-    request<{ run_id: string; workflow: string; status: string }[]>("/workflows/runs"),
-  streamUrl: (runId: string) => `/workflows/runs/${encodeURIComponent(runId)}/events`,
 };

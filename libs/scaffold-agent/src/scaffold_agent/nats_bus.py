@@ -1,6 +1,6 @@
 """NATS core-subject adapter for the run fanout (scaffold-7xi.9.3).
 
-Harvested from workflow-service's nats_bus.py (scaffold-ogp.5.3.7) — a pure move: the
+Harvested from the workflow sample's nats_bus.py (scaffold-ogp.5.3.7) — a pure move: the
 connection is injected via ``attach``, so this module imports nothing NATS-specific and
 needs no broker. Implements the ``CoreBus`` protocol from scaffold_agent.fanout over a
 NATS connection. Run events are published on core subjects and followed by SSE clients;

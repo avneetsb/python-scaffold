@@ -58,12 +58,12 @@ def test_floor_flags_only_the_scoped_packages_under_the_floor() -> None:
     gate = _gate()
     current = {
         "scaffold_core": _row(89.0),
-        "example_service": _row(10.0),
+        "demo_pkg": _row(10.0),
         "scaffold_db": _row(95.0),
     }
     assert gate.below_floor(current, 90.0, {"scaffold_core"}) == ["scaffold_core"]
     assert gate.below_floor(current, 90.0, set()) == []
-    assert gate.below_floor(current, 90.0) == ["example_service", "scaffold_core"]
+    assert gate.below_floor(current, 90.0) == ["demo_pkg", "scaffold_core"]
 
 
 def test_floor_violations_fail_even_without_a_regression() -> None:

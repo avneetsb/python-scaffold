@@ -1,6 +1,6 @@
 """Runs API router contract (scaffold-7xi.9.2).
 
-Harvested from workflow-service: test_runs_api.py (endpoint and SSE contract,
+Harvested from the workflow sample: test_runs_api.py (endpoint and SSE contract,
 scaffold-ogp.4.6.3) plus the self-contained start/resume callback tests of
 test_run_start.py and test_approve_resume.py (scaffold-ogp.5.3.2), so the lib
 router's callback branches are covered here too. Tests drive the router through

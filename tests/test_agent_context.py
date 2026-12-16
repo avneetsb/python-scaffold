@@ -33,12 +33,12 @@ def test_agent_context_renders_four_sections() -> None:
         ready=["scaffold-ogp.1 a task"],
         status=" M file.py",
         verify="battery ok 2026-12-12",
-        services=["example-service", "ml-service"],
+        services=["canary-service", "demo-service"],
     )
     for heading in ("## Ready beads", "## Git status", "## Last verify", "## Services"):
         assert heading in text, heading
     assert "scaffold-ogp.1 a task" in text
-    assert "example-service" in text
+    assert "canary-service" in text
 
 
 def test_agent_context_handles_empty_inputs() -> None:

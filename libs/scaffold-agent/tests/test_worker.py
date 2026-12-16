@@ -1,6 +1,6 @@
 """Worker contract: step dispatch, fanout, successors and serve lifecycle (scaffold-7xi.9.4).
 
-Harvested from workflow-service: test_worker.py (dispatch routing and DLQ wiring,
+Harvested from the workflow sample: test_worker.py (dispatch routing and DLQ wiring,
 scaffold-ogp.4.6.4), test_worker_fanout.py, test_worker_successors.py and
 test_worker_serve.py (scaffold-ogp.5.3.2 coverage), merged into the DoD-named file.
 The serve test adapts to the lib's serve signature: workflows and fanout are
