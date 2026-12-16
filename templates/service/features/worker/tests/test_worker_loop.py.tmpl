@@ -1,0 +1,79 @@
+"""The worker feature drives one handler through run_worker (scaffold-7xi.10.1)."""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+
+import pytest
+
+from {{pkg}}.worker import WorkerSettings, handle, main
+
+
+class _FakeConsumer:
+    def __init__(self, js: Any, handler: Any, **kwargs: Any) -> None:
+        self._handler = handler
+        self.started = False
+
+    async def start(self) -> None:
+        await self._handler(b"payload")
+        self.started = True
+
+    async def stop(self) -> None:
+        return None
+
+
+class _FakeJetStream:
+    pass
+
+
+class _FakeConn:
+    def jetstream(self) -> _FakeJetStream:
+        return _FakeJetStream()
+
+    async def close(self) -> None:
+        return None
+
+
+async def _fake_connect(url: str) -> _FakeConn:
+    return _FakeConn()
+
+
+def test_run_worker_feeds_the_handler_and_stops_cleanly() -> None:
+    seen: list[bytes] = []
+
+    async def handler(message: bytes) -> None:
+        seen.append(message)
+
+    from scaffold_queue.worker import run_worker
+
+    stop = asyncio.Event()
+
+    async def run() -> None:
+        await run_worker(
+            handler,
+            nats_url="nats://fake",
+            install_signal_handlers=False,
+            stop=stop,
+            connect=_fake_connect,
+            consumer_factory=_FakeConsumer,
+        )
+
+    # start() delivers one payload; setting stop first lets the runner drain and exit.
+    stop.set()
+    asyncio.run(run())
+    assert seen == [b"payload"]
+
+
+def test_run_worker_without_nats_url_is_a_refusal() -> None:
+    from scaffold_queue.worker import run_worker
+
+    with pytest.raises(RuntimeError):
+        asyncio.run(run_worker(handle, nats_url="", install_signal_handlers=False))
+
+
+def test_main_requires_a_configured_nats_url(monkeypatch) -> None:
+    monkeypatch.delenv("NATS_URL", raising=False)
+    assert WorkerSettings().nats_url == ""
+    with pytest.raises(RuntimeError):
+        main()

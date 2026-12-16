@@ -1,0 +1,30 @@
+"""Agent runtime for {{service}} (feature flag: agent): step workflows served over NATS.
+
+Migrations for the agent run tables ship with this fragment (``migrations/versions``);
+a consuming service registers its ``Workflow`` objects in :func:`build_workflows`.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import inspect
+from collections.abc import Mapping
+from typing import Any
+
+from scaffold_agent.worker import serve
+
+
+def build_workflows() -> Mapping[str, Any]:
+    """Registry of this service's agent workflows; empty until a consumer adds them."""
+    return {}
+
+
+async def serve_runtime(
+    nc: Any, store: Any, stop: asyncio.Event, *, owner: str | None = None
+) -> None:
+    """Consume agent step requests with the workflows this service declares."""
+    await serve(nc, store, stop, workflows=build_workflows(), owner=owner)
+
+
+def _assert_serve_is_coroutine() -> None:
+    assert inspect.iscoroutinefunction(serve_runtime)

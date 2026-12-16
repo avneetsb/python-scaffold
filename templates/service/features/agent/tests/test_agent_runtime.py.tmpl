@@ -1,0 +1,15 @@
+"""The agent feature ships migrations and a serve entrypoint (scaffold-7xi.10.1)."""
+
+from __future__ import annotations
+
+import inspect
+
+from {{pkg}}.agent_runtime import build_workflows, serve_runtime
+
+
+def test_agent_registry_starts_empty() -> None:
+    assert build_workflows() == {}
+
+
+def test_serve_runtime_is_a_coroutine_entrypoint() -> None:
+    assert inspect.iscoroutinefunction(serve_runtime)

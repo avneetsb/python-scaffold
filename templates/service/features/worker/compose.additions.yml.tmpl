@@ -1,0 +1,19 @@
+  {{service}}-worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: {{service}}
+        APP_FACTORY: {{pkg}}.main:create_app
+    command: ["python", "-m", "{{pkg}}.worker"]
+    environment:
+      NATS_URL: nats://nats:4222
+      SERVICE_SCHEMA: {{pkg}}
+      LOG_LEVEL: INFO
+    networks:
+      - scaffold
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 192M

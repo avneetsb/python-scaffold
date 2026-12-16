@@ -3,6 +3,8 @@
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "service"
 
 REQUIRED = [
@@ -133,3 +135,105 @@ def test_new_service_generated_passes(tmp_path: Path) -> None:
     assert types.returncode == 0, types.stdout + types.stderr
     tests = run("pytest", str(out / "tests"), "-q", "-p", "no:cacheprovider")
     assert tests.returncode == 0, tests.stdout + tests.stderr
+
+
+FEATURE_MARKERS = {
+    "db": ["src/{pkg}/db.py", "tests/test_db_wiring.py"],
+    "cache": ["src/{pkg}/cache.py", "tests/test_cache_wiring.py"],
+    "queue": ["src/{pkg}/events.py", "tests/test_queue_wiring.py"],
+    "worker": ["src/{pkg}/worker.py", "tests/test_worker_loop.py"],
+    "agent": [
+        "src/{pkg}/agent_runtime.py",
+        "tests/test_agent_runtime.py",
+        "migrations/versions/0001_runs_steps_events.py",
+    ],
+}
+
+
+def _render_with_features(tmp_path: Path, name: str, flags: tuple[str, ...]) -> Path:
+    gen = _load_generator()
+    root = tmp_path / "repo"
+    (root / "services").mkdir(parents=True)
+    (root / "pyproject.toml").write_text(
+        '[dependency-groups]\ndev = [\n    "scaffold-core",\n]\n\n'
+        "[tool.uv.sources]\nscaffold-core = { workspace = true }\n"
+    )
+    (root / "docker-compose.yml").write_text("name: scaffold\nservices: {}\n")
+    generated: Path = gen.generate(name, root=root, lock=False, features=flags)
+    return generated
+
+
+def _missing(out: Path, flag: str, pkg: str) -> list[str]:
+    return [rel for rel in FEATURE_MARKERS[flag] if not (out / rel.format(pkg=pkg)).is_file()]
+
+
+def _leaked(out: Path, flags: tuple[str, ...], flag: str, pkg: str) -> list[str]:
+    leaks = []
+    for other in flags:
+        if other == flag:
+            continue
+        for rel in FEATURE_MARKERS[other]:
+            if (out / rel.format(pkg=pkg)).exists():
+                leaks.append(f"{other}:{rel}")
+    return leaks
+
+
+@pytest.mark.parametrize("flag", sorted(FEATURE_MARKERS))
+def test_features_flag_renders_alone(tmp_path: Path, flag: str) -> None:
+    pkg = "widget_api"
+    out = _render_with_features(tmp_path, "widget-api", (flag,))
+    assert _missing(out, flag, pkg) == []
+    assert _leaked(out, (flag,), flag, pkg) == []
+
+
+def test_features_minimal_render_has_no_fragments(tmp_path: Path) -> None:
+    pkg = "widget_api"
+    out = _render_with_features(tmp_path, "widget-api", ())
+    for markers in FEATURE_MARKERS.values():
+        for rel in markers:
+            assert not (out / rel.format(pkg=pkg)).exists(), f"minimal render leaked {rel}"
+
+
+def test_features_all_together_add_worker_compose_service(tmp_path: Path) -> None:
+    import yaml
+
+    pkg = "widget_api"
+    flags = tuple(sorted(FEATURE_MARKERS))
+    out = _render_with_features(tmp_path, "widget-api", flags)
+    for flag in flags:
+        assert _missing(out, flag, pkg) == [], f"{flag} fragments missing"
+    compose = yaml.safe_load((out / "compose.yml").read_text(encoding="utf-8"))
+    worker = compose["services"]["widget-api-worker"]
+    assert worker["command"] == ["python", "-m", "widget_api.worker"]
+    assert worker["deploy"]["resources"]["limits"]["memory"] == "192M"
+    import os
+    import shutil
+    import subprocess
+
+    repo = Path(__file__).resolve().parents[1]
+    uv = shutil.which("uv")
+    assert uv is not None, "uv must be on PATH to check the all-features render"
+    env = {**os.environ, "PYTHONPATH": str(out / "src")}
+    lint = subprocess.run(  # noqa: S603
+        [uv, "run", "ruff", "check", str(out)],
+        cwd=repo,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert lint.returncode == 0, lint.stdout + lint.stderr
+    types = subprocess.run(  # noqa: S603
+        [uv, "run", "mypy", str(out / "src" / "widget_api")],
+        cwd=repo,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert types.returncode == 0, types.stdout + types.stderr
+
+
+def test_features_unknown_flag_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValueError):
+        _render_with_features(tmp_path, "widget-api", ("teleport",))

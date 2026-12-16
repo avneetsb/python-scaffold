@@ -1,0 +1,38 @@
+"""Worker process for {{service}} (feature flag: worker): one handler plus run_worker."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from dataclasses import dataclass, field
+
+from scaffold_queue.worker import run_worker
+from scaffold_service.settings import env_field, env_int, env_settings, env_str, load_declared
+
+logger = logging.getLogger("{{pkg}}.worker")
+
+
+@env_settings
+@dataclass(frozen=True, slots=True)
+class WorkerSettings:
+    """Runtime knobs for the {{service}} worker; one declaration per variable."""
+
+    nats_url: str = field(default="", metadata=env_field(env_str("NATS_URL")))
+    max_workers: int = field(default=4, metadata=env_field(env_int("QUEUE_CONSUMER_WORKERS")))
+
+
+async def handle(message: bytes) -> None:
+    """Consume one event payload; a consuming service extends this with domain work."""
+    logger.info("received %d byte(s)", len(message))
+
+
+def main() -> None:
+    """Process entrypoint: ``python -m {{pkg}}.worker``."""
+    settings = load_declared(WorkerSettings)
+    asyncio.run(
+        run_worker(handle, nats_url=settings.nats_url, max_workers=settings.max_workers)
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,18 @@
+"""The cache feature wires a pooled Redis client from its declared settings (scaffold-7xi.10.1)."""
+
+from __future__ import annotations
+
+from scaffold_cache import RedisCache
+
+from {{pkg}}.cache import CacheSettings, build_cache
+
+
+def test_build_cache_returns_pooled_client() -> None:
+    cache = build_cache(CacheSettings(redis_url="redis://localhost:6379/0", pool_size=4))
+    assert isinstance(cache, RedisCache)
+    assert cache.config.max_size == 4
+
+
+def test_build_cache_honours_environment(monkeypatch) -> None:
+    monkeypatch.setenv("CACHE_POOL_SIZE", "5")
+    assert build_cache().config.max_size == 5

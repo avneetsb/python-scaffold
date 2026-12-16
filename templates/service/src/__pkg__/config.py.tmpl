@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from scaffold_service.settings import env_field, env_int, env_settings, env_str, load_declared
+from scaffold_service.settings import env_field, env_settings, env_str, load_declared
 
 
 @env_settings
@@ -12,10 +12,6 @@ from scaffold_service.settings import env_field, env_int, env_settings, env_str,
 class Settings:
     log_level: str = field(default="INFO", metadata=env_field(env_str("LOG_LEVEL")))
     db_schema: str = field(default="{{pkg}}", metadata=env_field(env_str("SERVICE_SCHEMA")))
-    redis_url: str = field(
-        default="redis://localhost:6379/0", metadata=env_field(env_str("REDIS_URL"))
-    )
-    cache_pool_size: int = field(default=20, metadata=env_field(env_int("CACHE_POOL_SIZE")))
 
 
 def load_settings() -> Settings:

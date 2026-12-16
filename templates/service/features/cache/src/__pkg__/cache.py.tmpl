@@ -1,0 +1,29 @@
+"""Cache wiring for {{service}} (feature flag: cache)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from scaffold_cache import RedisCache
+from scaffold_core import resolve_pool_config
+from scaffold_service.settings import env_field, env_int, env_settings, env_str, load_declared
+
+
+@env_settings
+@dataclass(frozen=True, slots=True)
+class CacheSettings:
+    """Connection knobs for {{service}}'s cache; one declaration per variable."""
+
+    redis_url: str = field(
+        default="redis://localhost:6379/0", metadata=env_field(env_str("REDIS_URL"))
+    )
+    pool_size: int = field(default=20, metadata=env_field(env_int("CACHE_POOL_SIZE")))
+
+
+def build_cache(settings: CacheSettings | None = None) -> RedisCache:
+    """Pooled Redis cache honouring REDIS_URL / CACHE_POOL_SIZE."""
+    resolved = settings if settings is not None else load_declared(CacheSettings)
+    return RedisCache.from_url(
+        resolved.redis_url,
+        resolve_pool_config("cache", default_size=resolved.pool_size),
+    )
