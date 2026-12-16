@@ -24,6 +24,7 @@ registered by `create_service_app`:
 | `db_pool_size`                  | —                           | `libs/scaffold-db/src/scaffold_db/metrics.py`           |
 | `queue_consumer_pending`        | `consumer`                  | `libs/scaffold-queue/src/scaffold_queue/consumer.py`    |
 | `log_records_dropped_total`     | —                           | `libs/scaffold-service/src/scaffold_service/logging.py` |
+| `process_memory_limit_bytes`    | —                           | `libs/scaffold-service/src/scaffold_service/metrics.py` |
 
 Per-library API pages are indexed in [docs/LIBS_INDEX.md](../LIBS_INDEX.md). Run `make metrics`
 for the Prometheus and Grafana URLs of the running stack.
@@ -63,6 +64,14 @@ notification policies) is provisioned under `infra/grafana/provisioning/alerting
 SLO burn-rate alerts are provisioned (scaffold-7xi.5.9): `SloBurnRateFast` pages at burn > 14.4 in
 the 1h and 5m windows and `SloBurnRateSlow` tickets at burn > 6 in the 6h and 1h windows, keyed by
 the service label; the SLO target and budgets live in docs/PERFORMANCE.md.
+
+Saturation alerts (scaffold-7xi.5.6) guard the bounded resources: `DbPoolSaturated` warns when
+checked-out connections hold above 90% of `db_pool_size` for 5m, `ConsumerBacklogHigh` warns
+when a durable consumer holds above 1000 pending messages for 10m, `LogRecordsDropped` warns on
+any rising `log_records_dropped_total` rate for 5m, and `MemoryNearLimit` raises critical when
+RSS holds above 90% of `process_memory_limit_bytes` — the cgroup limit the compose deploy
+resources set — for 5m. A process without a container limit exports 0 and is excluded, so host
+runs stay silent.
 
 ## Logs
 

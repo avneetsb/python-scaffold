@@ -78,3 +78,51 @@ groups:
         annotations:
           summary: "HTTP error budget burning slowly on {{ $labels.service }}"
           description: "Burn rate exceeds 6x in the 6h and 1h windows: 5% of the monthly budget in six hours."
+  - name: saturation
+    rules:
+      # Saturation alerts (scaffold-7xi.5.6). Every expression names a metric that
+      # exists in code: db_pool_checked_out / db_pool_size (scaffold-db),
+      # queue_consumer_pending (scaffold-queue), log_records_dropped_total
+      # (scaffold-service logging) and process_resident_memory_bytes against
+      # process_memory_limit_bytes (scaffold-service metrics, cgroup-backed).
+      # The "and ... > 0" guards keep an empty pool or a host process without a
+      # container limit from alerting on a division that has no meaning.
+      - alert: DbPoolSaturated
+        expr: |
+          db_pool_checked_out / db_pool_size > 0.9
+            and db_pool_size > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DB pool nearly saturated on {{ $labels.job }}"
+          description: "db_pool_checked_out is {{ $value | humanizePercentage }} of db_pool_size for 5m on {{ $labels.job }}; new requests wait for a checkout."
+
+      - alert: ConsumerBacklogHigh
+        expr: queue_consumer_pending > 1000
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer backlog growing on {{ $labels.job }}"
+          description: "queue_consumer_pending is {{ $value }} for durable {{ $labels.consumer }} on {{ $labels.job }} for 10m; the worker pool is behind."
+
+      - alert: LogRecordsDropped
+        expr: rate(log_records_dropped_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Log records dropped on {{ $labels.job }}"
+          description: "log_records_dropped_total is rising on {{ $labels.job }}: the Loki shipper queue overflowed and records are lost."
+
+      - alert: MemoryNearLimit
+        expr: |
+          process_resident_memory_bytes / process_memory_limit_bytes > 0.9
+            and process_memory_limit_bytes > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Process memory near the container limit on {{ $labels.job }}"
+          description: "{{ $labels.job }} RSS holds above 90% of process_memory_limit_bytes for 5m; the OOM killer is next."

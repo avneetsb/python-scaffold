@@ -128,3 +128,127 @@ tests:
       - eval_time: 380m
         alertname: SloBurnRateSlow
         exp_alerts: []
+  - name: DbPoolSaturated fires when checked-out connections hold the pool
+    interval: 1m
+    input_series:
+      - series: 'db_pool_checked_out{job="example-service"}'
+        values: "0 0 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+      - series: 'db_pool_size{job="example-service"}'
+        values: "10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: DbPoolSaturated
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: DbPoolSaturated
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: example-service
+            exp_annotations:
+              summary: "DB pool nearly saturated on example-service"
+              description: "db_pool_checked_out is 100% of db_pool_size for 5m on example-service; new requests wait for a checkout."
+
+  - name: DbPoolSaturated stays silent at half the pool
+    interval: 1m
+    input_series:
+      - series: 'db_pool_checked_out{job="example-service"}'
+        values: "0 0 5 5 5 5 5 5 5 5 5 5 5 5 5 5"
+      - series: 'db_pool_size{job="example-service"}'
+        values: "10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: DbPoolSaturated
+        exp_alerts: []
+
+  - name: ConsumerBacklogHigh fires when pending messages stay above 1000
+    interval: 1m
+    input_series:
+      - series: 'queue_consumer_pending{job="example-service",consumer="scaffold-worker"}'
+        values: "0 0 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ConsumerBacklogHigh
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: ConsumerBacklogHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: example-service
+              consumer: scaffold-worker
+            exp_annotations:
+              summary: "Consumer backlog growing on example-service"
+              description: "queue_consumer_pending is 2000 for durable scaffold-worker on example-service for 10m; the worker pool is behind."
+
+  - name: ConsumerBacklogHigh stays silent on a drained consumer
+    interval: 1m
+    input_series:
+      - series: 'queue_consumer_pending{job="example-service",consumer="scaffold-worker"}'
+        values: "0 0 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: ConsumerBacklogHigh
+        exp_alerts: []
+
+  - name: LogRecordsDropped fires on any rising drop rate
+    interval: 1m
+    input_series:
+      - series: 'log_records_dropped_total{job="example-service"}'
+        values: "0+1x20"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: LogRecordsDropped
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: LogRecordsDropped
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: example-service
+            exp_annotations:
+              summary: "Log records dropped on example-service"
+              description: "log_records_dropped_total is rising on example-service: the Loki shipper queue overflowed and records are lost."
+
+  - name: LogRecordsDropped stays silent on a flat counter
+    interval: 1m
+    input_series:
+      - series: 'log_records_dropped_total{job="example-service"}'
+        values: "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: LogRecordsDropped
+        exp_alerts: []
+
+  - name: MemoryNearLimit fires when RSS holds above 90% of the container limit
+    interval: 1m
+    input_series:
+      - series: 'process_resident_memory_bytes{job="example-service"}'
+        values: "0 0 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000"
+      - series: 'process_memory_limit_bytes{job="example-service"}'
+        values: "0 0 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: MemoryNearLimit
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: MemoryNearLimit
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: example-service
+            exp_annotations:
+              summary: "Process memory near the container limit on example-service"
+              description: "example-service RSS holds above 90% of process_memory_limit_bytes for 5m; the OOM killer is next."
+
+  - name: MemoryNearLimit stays silent without a container limit
+    interval: 1m
+    input_series:
+      - series: 'process_resident_memory_bytes{job="example-service"}'
+        values: "0 0 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000"
+      - series: 'process_memory_limit_bytes{job="example-service"}'
+        values: "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: MemoryNearLimit
+        exp_alerts: []

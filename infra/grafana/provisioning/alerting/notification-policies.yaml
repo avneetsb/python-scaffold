@@ -23,3 +23,11 @@ policies:
         receiver: scaffold-webhook
       - matcher: alertname = SloBurnRateSlow
         receiver: scaffold-webhook
+      - matcher: alertname = DbPoolSaturated
+        receiver: scaffold-webhook
+      - matcher: alertname = ConsumerBacklogHigh
+        receiver: scaffold-webhook
+      - matcher: alertname = LogRecordsDropped
+        receiver: scaffold-webhook
+      - matcher: alertname = MemoryNearLimit
+        receiver: scaffold-webhook
