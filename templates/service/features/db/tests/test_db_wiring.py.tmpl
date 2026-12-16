@@ -12,11 +12,14 @@ def test_default_dsn_names_the_package() -> None:
 
 
 def test_build_engine_honours_environment(monkeypatch) -> None:
-    monkeypatch.setenv("DATABASE_URL", "sqlite+aiosqlite://")
+    monkeypatch.setenv(
+        "DATABASE_URL", "postgresql+asyncpg://scaffold:scaffold@localhost:5432/scaffold"
+    )
     monkeypatch.setenv("DATABASE_POOL_SIZE", "3")
     engine = build_engine()
     try:
-        assert engine.url.drivername == "sqlite+aiosqlite"
+        # Construction is lazy: the pooled engine exists without ever connecting.
+        assert engine.url.drivername == "postgresql+asyncpg"
         sessions = build_sessions(engine)
         assert sessions is not None
     finally:

@@ -1,7 +1,7 @@
 # python-scaffold — developer task runner.
 # `make help` lists targets. Python tooling is ruff; frontend tooling is eslint + prettier.
 
-.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval accept hooks
+.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval accept hooks template-canary
 
 help:
 	@echo "Targets:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make storybook-serve Serve design-system Storybook on http://localhost:6006"
 	@echo "  make load-test     Opt-in locust load profile vs live stack (needs: make up)"
 	@echo "  make new-service name=<x>  Generate a service from templates/service and register it in the workspace"
+	@echo "  make template-canary  Render an all-features throwaway service in a temp tree copy and verify it end-to-end"
 	@echo "  make up           docker compose up -d (whole stack)"
 	@echo "  make down         docker compose down"
 	@echo "  make logs         Tail stack logs"
@@ -97,7 +98,9 @@ load-test:
 
 new-service:
 	@[ -n "$(name)" ] || (echo 'usage: make new-service name=<service>' >&2; exit 2)
-	python3 scripts/new_service.py $(name)
+	python3 scripts/new_service.py $(name) $(if $(features),--features $(features))
+template-canary:
+	@bash scripts/template_canary.sh
 storybook-serve:
 	pnpm --filter @scaffold/design-system storybook:serve
 clean:

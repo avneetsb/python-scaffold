@@ -25,9 +25,7 @@ def test_unknown_route_renders_problem_details(client: Any) -> None:
 
 
 def test_validation_error_renders_problem_details(client: Any) -> None:
-    response = client.post(
-        "/items", json={}, headers={"Idempotency-Key": "validation-key"}
-    )
+    response = client.post("/items", json={}, headers={"Idempotency-Key": "validation-key"})
     assert response.status_code == 422
     assert response.headers["content-type"].startswith("application/problem+json")
     assert response.json()["status"] == 422

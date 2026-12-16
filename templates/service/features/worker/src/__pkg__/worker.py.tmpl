@@ -29,9 +29,7 @@ async def handle(message: bytes) -> None:
 def main() -> None:
     """Process entrypoint: ``python -m {{pkg}}.worker``."""
     settings = load_declared(WorkerSettings)
-    asyncio.run(
-        run_worker(handle, nats_url=settings.nats_url, max_workers=settings.max_workers)
-    )
+    asyncio.run(run_worker(handle, nats_url=settings.nats_url, max_workers=settings.max_workers))
 
 
 if __name__ == "__main__":

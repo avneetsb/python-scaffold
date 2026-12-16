@@ -44,6 +44,8 @@ add "api-docs-check" "python3 scripts/gen_api_docs.py --check"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "uv run mypy libs/*/src services/*/src"
+# End-to-end generator proof: all-features throwaway service in a temp tree copy (scaffold-7xi.10.3).
+add "template-canary" "bash scripts/template_canary.sh"
 add "eslint" "pnpm lint"
 add "prettier" "pnpm format:check"
 add "tsc-design-system" "pnpm --filter @scaffold/design-system typecheck"
