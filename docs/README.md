@@ -45,6 +45,7 @@ Build and develop:
 - [SDLC](guides/SDLC.md): plan, implement, verify, review, record stages.
 - [Workflows](guides/WORKFLOWS.md): the request-router twin — which skill answers which class of request.
 - [Error handling](guides/ERROR_HANDLING.md): taxonomy, problem details, retries, degradation and logging rules.
+- [API design](guides/API_DESIGN.md): the HTTP contract every service follows — problems, lists, idempotency, validation.
 
 Operate:
 

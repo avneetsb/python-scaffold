@@ -58,6 +58,7 @@ NAMED_DOCS: dict[str, str] = {
     "SDLC": "docs/guides/SDLC.md",
     "ERROR_HANDLING": "docs/guides/ERROR_HANDLING.md",
     "TUTORIAL_FIRST_SERVICE": "docs/guides/TUTORIAL_FIRST_SERVICE.md",
+    "API_DESIGN": "docs/guides/API_DESIGN.md",
 }
 
 ARCH_DOCS: list[str] = [
