@@ -199,6 +199,41 @@ _COPILOT_INTRO = (
 )
 
 
+def matching_skills(text: str) -> list[str]:
+    """Skills whose trigger phrases appear in ``text``, best (longest phrase) first."""
+    lowered = text.lower()
+    scores: dict[str, int] = {}
+    for skill, row in ROUTER_ROWS.items():
+        if skill == "intake":
+            continue
+        best = 0
+        for phrase in row[1].split(";"):
+            needle = phrase.strip().lower()
+            if needle and needle in lowered:
+                best = max(best, len(needle))
+        if best:
+            scores[skill] = best
+    return sorted(scores, key=lambda s: (-scores[s], s))
+
+
+def match_request(text: str) -> str:
+    """Deterministic router answer; equal-scoring skills are a tie error, never a coin flip."""
+    ranked = matching_skills(text)
+    if not ranked:
+        return "intake"
+    lowered = text.lower()
+
+    def score(skill: str) -> int:
+        needles = [p.strip().lower() for p in ROUTER_ROWS[skill][1].split(";")]
+        return max((len(n) for n in needles if n and n in lowered), default=0)
+
+    top = score(ranked[0])
+    tied = [s for s in ranked if score(s) == top]
+    if len(tied) > 1:
+        raise ValueError(f"router tie for {text!r}: {sorted(tied)}")
+    return ranked[0]
+
+
 def _skill_dirs(root: Path) -> list[str]:
     src = root / SKILLS_SRC
     if not src.is_dir():

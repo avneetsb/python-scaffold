@@ -1,0 +1,22 @@
+add a new service for billing	scaffold-new-work
+add an endpoint to the demo service	add-feature
+fix a defect in the export worker	fix-bug
+the billing service failing, readiness failing after deploy	diagnose-failure
+the /orders endpoint is slow, p95 breached the budget	fix-performance
+add a column to the runs table	change-data-model
+shared helper for pagination used by two services	change-shared-lib
+add an LLM workflow with retries and budgets	add-agent-workflow
+add a screen to show orders in the app	add-ui-screen
+bump a package version for fastapi	upgrade-dependency
+add a prometheus alert rule for queue depth	change-infrastructure
+update the docs for the release process	change-docs
+cut a release and tag v1.2.0	release
+here is a one-line product idea for a habit tracker	intake
+list ready work and claim tasks	beads
+blast radius of changing create_pooled_engine	gitnexus-impact-analysis
+walk the execution flows of the request path	gitnexus-exploring
+index a repo and reanalyze	gitnexus-cli
+rename the execute_step symbol safely	gitnexus-refactoring
+extract the shared client into its own module	gitnexus-refactoring
+is there an existing helper? reuse first	research-and-reuse
+break down a spec into atomic tasks	plan-from-spec
