@@ -9,19 +9,18 @@
 
 ## Gate results
 
-| Gate             | Tool                                           | Result                                                                                 |
-| ---------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Lint (Python)    | `ruff check .`                                 | No issues found                                                                        |
-| Lint (frontend)  | `pnpm lint` (eslint)                           | No issues found                                                                        |
-| Format (Python)  | `ruff format --check .`                        | 100 files already formatted                                                            |
-| Format (all)     | `pnpm format:check` (prettier)                 | All matched files use Prettier code style                                              |
-| Tests (Python)   | `uv run pytest`                                | 71 passed, 0 failed, 6 skipped                                                         |
-| Tests (frontend) | `pnpm --filter @scaffold/ui-app test` (vitest) | 8 passed                                                                               |
-| Types (frontend) | `tsc --noEmit` (both packages)                 | clean                                                                                  |
-| Build (frontend) | `pnpm build`                                   | design-system built; ui-app main bundle gzip 56.60 kB                                  |
-| OpenAPI          | generated service `/openapi.json`              | openapi 3.1.0, title `<service>`, auto-generated — compliant                           |
-| Compose e2e      | `docker compose ps` + smoke                    | 10/11 healthy + loki running (distroless); `api/health` ok, `ml/health` ok, SPA served |
-| Docs             | `scripts/verify_docs.py`                       | 40/40 named docs, 3/3 architecture docs, 0 broken links (59 md scanned) — PASS         |
+| Gate             | Tool                                           | Result                                                                         |
+| ---------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| Lint (Python)    | `ruff check .`                                 | No issues found                                                                |
+| Lint (frontend)  | `pnpm lint` (eslint)                           | No issues found                                                                |
+| Format (Python)  | `ruff format --check .`                        | 100 files already formatted                                                    |
+| Format (all)     | `pnpm format:check` (prettier)                 | All matched files use Prettier code style                                      |
+| Tests (Python)   | `uv run pytest`                                | 71 passed, 0 failed, 6 skipped                                                 |
+| Tests (frontend) | `pnpm --filter @scaffold/ui-app test` (vitest) | 8 passed                                                                       |
+| Types (frontend) | `tsc --noEmit` (both packages)                 | clean                                                                          |
+| Build (frontend) | `pnpm build`                                   | design-system built; ui-app main bundle gzip 56.60 kB                          |
+| OpenAPI          | generated service `/openapi.json`              | openapi 3.1.0, title `<service>`, auto-generated — compliant                   |
+| Docs             | `scripts/verify_docs.py`                       | 40/40 named docs, 3/3 architecture docs, 0 broken links (59 md scanned) — PASS |
 
 ## Enforcement mechanisms
 
@@ -35,26 +34,35 @@ The five SDLC stages (plan/implement/verify/review/record) are canonically
 mapped in [SDLC.md](guides/SDLC.md): per-stage tools, artifacts, and the
 enforcing gate, plus the battery↔CI parity table.
 
-| Guideline                    | Gate                                          | Config / rule that implements it                            |
-| ---------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
-| Python lint                  | `ruff check .`                                | `[tool.ruff]` in `pyproject.toml`                           |
-| Python format                | `ruff format --check .`                       | `[tool.ruff]` in `pyproject.toml`                           |
-| Python types                 | `uv run mypy libs/*/src services/*/src`       | `[tool.mypy]` in `pyproject.toml`; PEP 561 `py.typed` marks |
-| Python tests                 | `uv run pytest`                               | uv workspace; integration gated by `RUN_INTEGRATION`        |
-| Frontend lint                | `pnpm lint` (eslint)                          | `eslint.config.mjs` (root flat config)                      |
-| Frontend types               | `tsc --noEmit` per package                    | `typecheck` scripts + tsconfig                              |
-| Frontend tests               | vitest per package                            | `test` scripts                                              |
-| Formatting (all files)       | `pnpm format:check` (prettier)                | `.prettierrc.json`, `.prettierignore`                       |
-| Markdown lint                | `pnpm exec markdownlint-cli2 "**/*.md"`       | `.markdownlint-cli2.jsonc`                                  |
-| YAML lint                    | `yamllint .`                                  | `.yamllint.yaml`                                            |
-| Workflow syntax              | `actionlint`                                  | default rules over `.github/workflows/`                     |
-| Workflow/dependency security | `zizmor .`                                    | default audits; dependabot cooldown ≥ 7 days everywhere     |
-| Shell scripts                | `shellcheck scripts/*.sh`                     | default rules                                               |
-| Docs integrity               | `python3 scripts/verify_docs.py`              | named-docs set + link scan                                  |
-| Component coverage           | `python3 scripts/audit_component_coverage.py` | declared components vs implementations (local-only)         |
-| Dependency freshness/safety  | dependabot, pip-audit, pnpm audit             | `.github/dependabot.yml`; CI audit steps                    |
-| Image reproducibility        | digest pins                                   | `docker-compose.yml` `repo:tag@sha256` (ADR-0003)           |
-| Clean-checkout rebuild       | `scripts/clean-export-check.sh`               | git archive HEAD → compose up --build --wait → probes       |
+| Guideline                    | Gate                                          | Config / rule that implements it                                                      |
+| ---------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Python lint                  | `ruff check .`                                | `[tool.ruff]` in `pyproject.toml`                                                     |
+| Python format                | `ruff format --check .`                       | `[tool.ruff]` in `pyproject.toml`                                                     |
+| Python types                 | `uv run mypy libs/*/src services/*/src`       | `[tool.mypy]` in `pyproject.toml`; PEP 561 `py.typed` marks                           |
+| Python tests                 | `uv run pytest`                               | uv workspace; integration gated by `RUN_INTEGRATION`                                  |
+| Frontend lint                | `pnpm lint` (eslint)                          | `eslint.config.mjs` (root flat config)                                                |
+| Frontend types               | `tsc --noEmit` per package                    | `typecheck` scripts + tsconfig                                                        |
+| Frontend tests               | vitest per package                            | `test` scripts                                                                        |
+| Formatting (all files)       | `pnpm format:check` (prettier)                | `.prettierrc.json`, `.prettierignore`                                                 |
+| Markdown lint                | `pnpm exec markdownlint-cli2 "**/*.md"`       | `.markdownlint-cli2.jsonc`                                                            |
+| YAML lint                    | `yamllint .`                                  | `.yamllint.yaml`                                                                      |
+| Workflow syntax              | `actionlint`                                  | default rules over `.github/workflows/`                                               |
+| Workflow/dependency security | `zizmor .`                                    | default audits; dependabot cooldown ≥ 7 days everywhere                               |
+| Shell scripts                | `shellcheck scripts/*.sh`                     | default rules                                                                         |
+| Docs integrity               | `python3 scripts/verify_docs.py`              | named-docs set + link scan                                                            |
+| Component coverage           | `python3 scripts/audit_component_coverage.py` | declared components vs implementations (local-only)                                   |
+| Dependency freshness/safety  | dependabot, pip-audit, pnpm audit             | `.github/dependabot.yml`; CI audit steps                                              |
+| Image reproducibility        | digest pins                                   | `docker-compose.yml` `repo:tag@sha256` (ADR-0003)                                     |
+| Clean-checkout rebuild       | `scripts/clean-export-check.sh`               | git archive HEAD → compose up --build --wait → probes                                 |
+| Template canary              | `make template-canary`                        | all-features render of `templates/service`; battery stages in `scripts/verify_all.sh` |
+| Service sync                 | `python3 scripts/sync_services.py --check`    | markers + generated baseline and file_sd targets in `pyproject.toml`                  |
+| Agent-file sync              | `python3 scripts/sync_agent_files.py --check` | `ROUTER_ROWS` in the script; AGENTS.md, CLAUDE.md, Copilot and Cursor mirrors         |
+| Doc target refs              | `python3 scripts/check_doc_refs.py`           | Makefile targets and repo paths named in docs                                         |
+| Code duplication             | `pnpm exec jscpd --config .jscpd.json`        | `.jscpd.json` thresholds                                                              |
+| API conventions              | `python3 scripts/check_api_conventions.py`    | ADR-0017 rules; runs over the canary's OpenAPI snapshot                               |
+| Rule behaviour tests         | `make rules-test`                             | design-system behaviour and preset tests (vitest)                                     |
+| Python lint rule-set         | `ruff check .`                                | `[tool.ruff.lint]` select incl. C90/BLE/PERF/PT/RET/T20 + `[tool.ruff.lint.mccabe]`   |
+| Coverage floors              | `python3 scripts/check_coverage.py`           | `.coverage-baseline.json`; libs floor 90%, callers against the baseline               |
 
 ## Performance review (per component)
 
