@@ -4,7 +4,7 @@
 
 ```bash
 uv run pytest -q                          # all Python tests
-uv run pytest services/example-service -q # one service
+uv run pytest services/<name> -q         # one generated service
 uv run pytest libs/scaffold-cache -q      # one lib
 ```
 
@@ -26,10 +26,12 @@ pnpm --filter @scaffold/ui-app test        # vitest
 
 ## Load testing (opt-in)
 
-`tests/load/locustfile.py` drives the live stack through Traefik with a
-weighted mix across its proving surfaces: pooled-DB health reads, cache-aside
-item lists, item creates (uuid-unique names), NATS event ingest, and
-TimescaleDB metric inserts. Prerequisite: `make up` with a healthy stack.
+`scripts/load-test.sh` runs a Locust profile (`tests/load/<PROFILE>.py`,
+default `canary`) against the live stack through Traefik. The scaffold ships no
+profile yet — a generated service adds one under `tests/load/`, and points
+`LOAD_HEALTH_PATH` at its health endpoint (the default `/api/health` answers
+nothing once the sample services are gone). Prerequisite: `make up` with a
+healthy stack.
 
 ```bash
 make load-test                                   # default: 10 users, 5/s spawn, 60s
@@ -38,10 +40,10 @@ LOAD_USERS=50 LOAD_DURATION=300s make load-test  # heavier profile
 
 Every run writes nearest-rank p50/p95/p99/max/count per endpoint plus an
 aggregate to `~/.agents/verification/load/<UTC timestamp>/` (`report.json` +
-`summary.md`). The locust extra is pinned in `uv.lock` under
-`services/example-service [project.optional-dependencies].load`; normal
-`uv sync` workflows are unaffected. Request failures surface in locust's own
-console table — the reporter measures latency, not correctness.
+`summary.md`). Locust is resolved by the runner itself (`uv run --with locust` in
+`scripts/load-test.sh`), so normal `uv sync` workflows are unaffected. Request
+failures surface in locust's own console table — the reporter measures latency,
+not correctness.
 
 ## What to test
 

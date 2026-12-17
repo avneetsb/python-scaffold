@@ -14,7 +14,6 @@ groups:
 - **Queue:** `NATS_URL`, `NATS_STREAM`, `QUEUE_CONSUMER_WORKERS`.
 - **Secrets:** `OPENBAO_ADDR`, `OPENBAO_TOKEN`, `OPENBAO_MOUNT`.
 - **Logging:** `LOKI_URL`, `LOG_LEVEL`.
-- **ML:** `MLFLOW_TRACKING_URI`.
 - **Ingress:** `TRAEFIK_API_INSECURE`, `TRAEFIK_ENTRYPOINT_WEB`.
 - **Grafana:** `GRAFANA_USER`, `GRAFANA_ADMIN_PASSWORD`.
 
@@ -35,4 +34,4 @@ cache, http, queue, and logging all take pool sizes from configuration
 ## Per-service config
 
 Each service reads its settings from the environment via its `config.py`
-(`example_service.config`, `ml_service.config`). No secrets in images or code.
+(`services/<name>/src/<pkg>/config.py`, rendered from the template). No secrets in images or code.

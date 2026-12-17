@@ -1,7 +1,9 @@
 # Architecture
 
-This scaffold proves one pattern end to end so every future service copies a
-working shape. The example is `example-service`; the pattern is the point.
+This scaffold proves one pattern end to end so every future service is generated
+from a working shape: `make new-service` renders a complete microservice from
+`templates/service`, `libs/` carries the shared pattern stack, and the compose
+stack carries the infrastructure. The pattern is the point.
 
 ## System overview
 
@@ -9,31 +11,30 @@ working shape. The example is `example-service`; the pattern is the point.
                          ┌──────────────────────────────────────────────┐
                          │                  Traefik                      │
                          │        (single ingress / egress gateway)      │
-                         └───────┬───────────────┬──────────────┬────────┘
+                         └───────┬───────────────┬──────────────┬───────┘
                                  │               │              │
                                  ▼               ▼              ▼
-                          ┌────────────┐   ┌──────────┐   ┌──────────────┐
-                          │ example-   │   │ ml-      │   │ ui-app       │
-                          │ service    │   │ service  │   │ (React/Vite) │
-                          │ (FastAPI)  │   │ (MLflow) │   └──────────────┘
-                          └─┬──┬──┬──┬─┘   └────┬─────┘          uses
-                            │  │  │  │          │            design-system
-   ┌────────────┐           │  │  │  │          │
-   │  OpenBao   │◄──────────┘  │  │  └────────────────► NATS JetStream ──► consumers
-   │ (secrets)  │  secrets     │  │                        (event ingestion +
-   └────────────┘  at startup  │  │                         at-least-once delivery)
-                               │  └──────────────────────► Redis (cache)
-                               └─────────────────────────► PostgreSQL + TimescaleDB
-                                     (SQLAlchemy ORM, Alembic migrations)
-
-   every service ── async, non-blocking ──► Loki ◄── Grafana (query/visualize)
+                        ┌────────────────┐  ┌──────────┐  ┌──────────────┐
+                        │ generated      │  │ ui-app   │  │ Grafana      │
+                        │ service(s)     │  │ (React/  │  │ (dashboards  │
+                        │ (FastAPI, from │  │  Vite)   │  │  + Loki UI)  │
+                        │ the generator) │  └──────────┘  └──────────────┘
+                        └─┬──┬──┬──┬────┘        uses
+                          │  │  │  │          design-system
+   ┌────────────┐         │  │  │  └────────────────► NATS JetStream ──► workers
+   │  OpenBao   │◄────────┘  │  └──────────────────────(at-least-once delivery)
+   │ (secrets)  │  secrets   └─────────────────────────► Redis (cache)
+   └────────────┘  at startup
+                      every service ── async, non-blocking ──► Loki
+                      services ─────────────────────────────► PostgreSQL + TimescaleDB
+                                                               (SQLAlchemy ORM, Alembic migrations)
 ```
 
 ## Request / event flow
 
 1. **Ingress.** All north-south traffic enters through **Traefik**, which routes
    to the internal services. Services are not exposed directly.
-2. **API.** `example-service` (FastAPI) exposes an endpoint for every
+2. **API.** Each generated service (FastAPI) exposes an endpoint for every
    functionality. The OpenAPI schema is generated automatically and served.
 3. **Database.** Persistence goes through **SQLAlchemy ORM**; the schema is
    governed by **Alembic migrations**. No raw DDL outside migrations. Time-series
@@ -47,8 +48,6 @@ working shape. The example is `example-service`; the pattern is the point.
    handler); Grafana is the single surface for querying and dashboards.
 7. **Secrets.** Services read configuration and secrets from **OpenBao** at
    startup. No secrets in images, env files committed, or code.
-8. **ML.** `ml-service` runs a training + inference pipeline skeleton and records
-   experiments/models to **MLflow**. No real models or datasets ship.
 
 ## Architecture rules (enforced)
 
@@ -99,8 +98,8 @@ working shape. The example is `example-service`; the pattern is the point.
 
 ## Boundaries
 
-- **In scope:** the scaffold, infra, shared libs, example microservice,
-  ml-service, UI + design system, beads ledger, agent configs, docs suite,
+- **In scope:** the scaffold, infra, shared libs, the service generator
+  (templates + `make new-service`), UI + design system, beads ledger, agent configs, docs suite,
   quality gates, final report, agentic workflow runtime (runs/steps/events,
   LLM client, tools), single-user API-key auth, and single-host web
   deployment (Compose prod profile + Traefik TLS) per ADR-0011.

@@ -8,20 +8,22 @@ about deepening that proof, not about shipping a product.
 
 - [x] Enforced repo structure, tech stack, and architecture rules (docs-first).
 - [x] Shared Python helper libraries with enforced connection pooling.
-- [x] `example-service`: FastAPI + PostgreSQL/TimescaleDB + Redis + NATS
-      JetStream + Loki, with Alembic migrations and tests.
-- [x] `ml-service`: training/inference skeleton wired to MLflow.
+- [x] Example microservices proving the full stack end to end; harvested into
+      `libs/` and the generator, then removed (P8 — see CHANGELOG history).
+- [x] Service generator (`make new-service`): FastAPI + PostgreSQL/TimescaleDB + Redis + NATS JetStream + Loki, Alembic migrations and tests; feature
+      fragments db/cache/queue/worker/agent.
 - [x] `design-system`: tokens, primitives, 209-component catalog, Storybook.
 - [x] `ui-app`: React + Vite + Tailwind SPA consuming the design system.
-- [x] Docker Compose stack behind Traefik; OpenBao, Loki + Grafana, MLflow.
+- [x] Docker Compose stack behind Traefik; OpenBao, Loki + Grafana, Prometheus.
 - [x] Full documentation suite and beads task ledger.
 - [x] Agent lifecycle configuration (pi, codex, claude, antigravity, copilot).
 
 ## Near term
 
 - [x] CI pipeline (lint, format-check, test, build) wired in `.github/workflows`.
-- [ ] Grafana dashboards provisioned as code for the example service.
-- [ ] A second example service spawned from the scaffold to prove reusability.
+- [ ] Grafana dashboards provisioned as code for generated services.
+- [x] Reusability proven: the template canary renders an all-features service
+      and runs the battery over it (`make template-canary`).
 - [ ] Performance and accuracy baselines recorded per task.
 
 ## Ideas / not committed

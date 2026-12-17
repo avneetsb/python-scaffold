@@ -13,7 +13,7 @@ numbers below are their output and the load reports are artifacts on disk.
   infrastructure set, wait for healthy, one `docker stats --no-stream` idle
   snapshot. Under-load peak: a sampler records `docker stats --no-stream`
   every 5 s while `scripts/load-test.sh PROFILE=workflow` runs 60 s of locust
-  traffic (10 users, spawn 5) through Traefik into workflow-service, which
+  traffic (10 users, spawn 5) through Traefik into the stand-in service, which
   exercises the app container plus Postgres, NATS and Redis over the shared
   network. Peak = maximum sampled RSS per container.
 - Allocator repeat: the two app containers are recreated from a compose
@@ -41,12 +41,12 @@ rounded up to a multiple of 32 MiB.
 | loki             |      186.7 |                 201.9 |                  320 |
 | grafana          |      663.3 |                 669.4 |                 1024 |
 | prometheus       |      176.9 |                 178.9 |                  288 |
-| workflow-service |       98.4 |                 110.1 |                  192 |
-| workflow-worker  |      110.1 |                 112.1 |                  192 |
+| stand-in service |       98.4 |                 110.1 |                  192 |
+| stand-in worker  |      110.1 |                 112.1 |                  192 |
 
 Grafana dominates the fleet at idle (663 MiB before any load); its proposed
-limit is dominated by that floor, not by request handling. Workflow-service
-and workflow-worker stand in for the template canary service (see Gaps).
+limit is dominated by that floor, not by request handling. The two measured app
+containers stand in for the template canary service (see Gaps).
 
 ## Proposed limits
 
@@ -56,9 +56,9 @@ rounded up to 32 MiB:
 
 - traefik 352 MiB, postgres 256 MiB, redis 128 MiB, nats 64 MiB,
   openbao 256 MiB, loki 320 MiB, grafana 1024 MiB, prometheus 288 MiB.
-- Generated-service containers: 192 MiB based on the workflow-service and
-  workflow-worker peaks (110-112 MiB); revalidate once the harvested services
-  and the real template canary exist (P8/P9).
+- Generated-service containers: 192 MiB based on the stand-in service and worker
+  peaks (110-112 MiB); revalidate against the template canary
+  (`make template-canary`) battery runs.
 - Alert when RSS exceeds 80% of the limit for 10 minutes; this is the
   saturation signal that feeds the alert work in P6.
 
@@ -70,8 +70,8 @@ container.
 
 | Process          | Idle, default (MiB) | Idle, arena=2 (MiB) | Peak, default (MiB) | Peak, arena=2 (MiB) |
 | ---------------- | ------------------: | ------------------: | ------------------: | ------------------: |
-| workflow-service |                98.4 |                77.2 |               110.1 |                91.8 |
-| workflow-worker  |               110.1 |                58.0 |               112.1 |                59.7 |
+| stand-in service |                98.4 |                77.2 |               110.1 |                91.8 |
+| stand-in worker  |               110.1 |                58.0 |               112.1 |                59.7 |
 
 Capping the arenas cuts idle RSS by about 21% on the service container and
 about 47% on the worker, and cuts the under-load peak by about 17% and 47%.
@@ -97,9 +97,9 @@ cache, queue or agent dependencies, no cgroup limit.
 
 ## Gaps (named, not closed)
 
-- The template canary service does not exist yet (generator feature work,
-  P9/P10); workflow-service and its worker stand in for it. The 192 MiB
-  generated-service limit must be revalidated against the real canary.
+- The 192 MiB generated-service limit was measured on the stand-in service and
+  worker; the template canary (`make template-canary`) now exists, so revalidate
+  the limit against its battery runs.
 - ui-app (nginx static) was not measured; it is not part of the memory story
   the bead targets.
 - One run, one platform (macOS host, Linux containers), sequential-spawn

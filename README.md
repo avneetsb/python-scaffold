@@ -1,9 +1,9 @@
 # python-scaffold
 
-A **domain-agnostic, microservice-based platform scaffold**. It ships one example
-boilerplate microservice that proves the full pattern stack end to end — API,
-database, cache, queue, async logging, tests — so every future service can be
-spawned from a proven shape instead of a blank page.
+A **domain-agnostic, microservice-based platform scaffold**. It ships the full
+pattern stack as shared `libs/` plus a generator that renders a complete
+microservice — API, database, cache, queue, async logging, tests — so every
+future service is spawned from a proven shape instead of a blank page.
 
 - **Local setup only**, directly accessible. **No authentication/authorization.**
 - **Docker Compose only** — one person can bring up the whole stack. No Kubernetes, no Helm.
@@ -15,7 +15,7 @@ the project is linked from here, either directly or through its hierarchy index.
 ## Start here
 
 - [Installation](docs/guides/INSTALLATION.md): prerequisites and the cold-build walkthrough.
-- [Usage](docs/guides/USAGE.md): run the example service end to end.
+- [Usage](docs/guides/USAGE.md): run the stack and a generated service end to end.
 - [Development](docs/guides/DEVELOPMENT.md): daily loop, quality gates, and the verify battery.
 - [Documentation hub](docs/README.md): the hierarchy index for everything under `docs/`.
 - [llms.txt](llms.txt): machine-readable index for LLM agents.
@@ -28,23 +28,27 @@ make up                     # docker compose up -d  (whole stack)
 make ps                     # confirm every service is healthy
 ```
 
-Then open the example service API docs at the Traefik route. See
-[API](docs/API.md) and [Architecture](docs/architecture/ARCHITECTURE.md).
+Then generate a service and open its API docs at its Traefik route
+(`http://localhost/demo/docs`):
+
+```bash
+make new-service name=demo   # renders services/demo, registers it in the workspace
+make up                      # the root compose includes services/demo/compose.yml
+```
+
+See [API](docs/API.md) and [Architecture](docs/architecture/ARCHITECTURE.md).
 
 ```mermaid
 flowchart LR
   client([client / UI]) --> traefik[Traefik :80]
-  traefik -->|/api| example[example-service]
-  traefik -->|/ml| ml[ml-service]
-  traefik -->|/workflows| wf[workflow-service]
-  example --> pg[(Postgres + TimescaleDB)]
-  example --> redis[(Redis cache)]
-  example --> nats[[NATS JetStream]]
-  wf --> nats
-  nats --> worker[workflow worker]
+  traefik -->|/| ui[ui-app showcase]
+  traefik -->|/<service>| svc[generated service]
+  svc --> pg[(Postgres + TimescaleDB)]
+  svc --> redis[(Redis cache)]
+  svc --> nats[[NATS JetStream]]
+  nats --> worker[worker loop]
   worker --> pg
-  ml --> mlflow[MLflow]
-  example -.secrets.-> openbao[OpenBao]
+  svc -.secrets.-> openbao[OpenBao]
 ```
 
 Building a new product from an idea? Start with the [idea-to-product runbook](docs/guides/IDEA_TO_PRODUCT.md).
@@ -52,8 +56,9 @@ Building a new product from an idea? Start with the [idea-to-product runbook](do
 ## Repository layout
 
 ```text
-libs/        shared Python helper libraries (config, db, cache, queue, logging, http)
-services/    deployable microservices (example-service, ml-service)
+libs/        shared Python helper libraries (core, config, db, cache, queue, logging, http, service, agent, auth)
+services/    deployable units produced by the generator (empty in a fresh checkout)
+templates/   the service template rendered by scripts/new_service.py (+ feature fragments)
 frontend/    design-system (component library + Storybook) and ui-app (React app)
 infra/       Traefik / OpenBao / Loki / Grafana / shared Docker config
 docs/        the enforced documentation suite (ADR, SPEC, WIKI, RFC, guides, templates)
@@ -66,19 +71,18 @@ The full enforced tree and the rules for where code lives are in
 
 ## Technology stack (fixed)
 
-| Function             | Component                                |
-| -------------------- | ---------------------------------------- |
-| API framework        | FastAPI                                  |
-| ORM / migrations     | SQLAlchemy + Alembic                     |
-| Database             | PostgreSQL + TimescaleDB                 |
-| Cache                | Redis                                    |
-| Queue (events)       | NATS JetStream                           |
-| Ingress / egress     | Traefik                                  |
-| Secrets              | OpenBao                                  |
-| Async logging        | Grafana Loki + Grafana                   |
-| ML tracking/registry | MLflow                                   |
-| UI                   | React + TypeScript + Vite + Tailwind CSS |
-| Task ledger          | beads CLI (`bd`), `.beads/` committed    |
+| Function         | Component                                |
+| ---------------- | ---------------------------------------- |
+| API framework    | FastAPI                                  |
+| ORM / migrations | SQLAlchemy + Alembic                     |
+| Database         | PostgreSQL + TimescaleDB                 |
+| Cache            | Redis                                    |
+| Queue (events)   | NATS JetStream                           |
+| Ingress / egress | Traefik                                  |
+| Secrets          | OpenBao                                  |
+| Async logging    | Grafana Loki + Grafana                   |
+| UI               | React + TypeScript + Vite + Tailwind CSS |
+| Task ledger      | beads CLI (`bd`), `.beads/` committed    |
 
 One component per function. Full rationale in
 [Technology stack](docs/architecture/TECH_STACK.md) and the
@@ -133,10 +137,11 @@ Working guides: [Coding standards](docs/guides/CODING_STANDARDS.md),
 - [Goal diagnostics](plan/2026-12-11_goal-mxj7wzp8-diagnostics.md), [hardening](plan/2026-12-11_goal-mxj7wzp8-hardening.md), and [final report](plan/2026-12-11_goal-mxj7wzp8-final-report.md).
 - [Final report](FINAL_REPORT.md).
 
-## Services
+## Generator
 
-- [workflow-service](services/workflow-service/README.md): the run API, worker and reference workflow.
-- [link-summarizer](services/link-summarizer/README.md): the dogfood service; its acceptance scenarios are in [the spec](docs/specs/link-summarizer.md).
+- `make new-service name=<x>` renders a complete service from `templates/service`, registers it
+  in the uv workspace and the root compose's include list, and wires its Traefik route. Opt-in
+  feature fragments (`db`, `cache`, `queue`, `worker`, `agent`) live in `templates/service/features/`.
 - [Summarise prompt v1](libs/scaffold-agent/prompts/summarize/v1.md): the versioned prompt the shared research-and-summarize workflow renders.
 
 ## Frontend

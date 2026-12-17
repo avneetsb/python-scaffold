@@ -3,12 +3,16 @@
 Measured numbers behind the budgets in `tests/load/budgets.json` (scaffold-ogp.5.3.6).
 Each row comes from a real Locust run. Latency is per endpoint, in milliseconds.
 
-## Workflow profile (`make load-test PROFILE=workflow`)
+## Workflow profile (historical, pre-harvest)
+
+Measured 2026-12-12 against the run-API service then under `services/`; that
+service and its load profile were removed with the sample harvest (P8). Kept as
+the latency baseline for the generated-service shape.
 
 Run: 10 users, 60 s, local compose stack behind Traefik, `LLM_MODE=fake`.
 Note on timestamps: the artifact directory is stamped when the run starts; the report header is stamped when the test stops, so the two
 differ by the run length. Run parameters: `LOAD_USERS` defaults to 10 and `LOAD_DURATION` to 60s in `scripts/load-test.sh`; `LLM_MODE: fake`
-is set for the API and the worker in `services/workflow-service/compose.yml`.
+is set for the API and the worker in the service's compose environment.
 
 Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report.json`, `summary.md`).
 
@@ -29,8 +33,9 @@ Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report
 - Listing runs (`GET /workflows/runs`) is the outlier: p95 about 3.5 s and it grows with history.
   The endpoint returns every run with no pagination. This is an open follow-up, not a budget
   breach, because no budget is set for it yet.
-- Budgets: the only committed latency budget is `GET /api/health` p95 at most 100 ms
-  (`tests/load/budgets.json`). The workflow profile has no budget yet.
+- Budgets: `tests/load/budgets.json` still carries the pre-harvest entry
+  (`GET /api/health`, p95 at most 100 ms); re-target or retire it when the
+  first load profile ships. No committed budget measures a generated service yet.
 
 ## Availability SLO (scaffold-7xi.5.9)
 
@@ -42,15 +47,12 @@ both the 1h and 5m windows (2% of budget in one hour), `SloBurnRateSlow` tickets
 both the 6h and 1h windows (5% of budget in six hours). Zero-traffic services yield no results
 rather than false alerts.
 
-## Follow-ups
+## Scale-out evidence: two service replicas
 
-- Paginate `GET /workflows/runs` and re-measure.
-- Add a workflow p95 budget once the list endpoint is paginated.
-
-## Scale-out evidence: two example-service replicas
-
-Run: `make load-test` after `docker compose up -d --scale example-service=2 --wait`, behind
-Traefik, 899 requests, zero failures. Artifact: `/Users/avbindra/.agents/verification/load/20261211T223210Z/` (`report.json`, `summary.md`).
+Run pre-harvest against the sample service then in `services/`: `make load-test`
+after `docker compose up -d --scale <service>=2 --wait`, behind Traefik, 899
+requests, zero failures. Artifact:
+`/Users/avbindra/.agents/verification/load/20261211T223210Z/` (`report.json`, `summary.md`).
 
 | Endpoint                          | Count | Avg ms | p50 ms | p95 ms | p99 ms | Max ms |
 | --------------------------------- | ----- | ------ | ------ | ------ | ------ | ------ |

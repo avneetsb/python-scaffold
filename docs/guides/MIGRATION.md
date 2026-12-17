@@ -6,7 +6,7 @@ migrations (architecture rule 5). No raw DDL outside migrations.
 ## Layout
 
 ```text
-services/example-service/
+services/<name>/            # generated service with the db feature
 ├── alembic.ini
 └── migrations/
     ├── env.py              # async env; URL from the environment
@@ -17,7 +17,7 @@ services/example-service/
 ## Workflow
 
 ```bash
-cd services/example-service
+cd services/<name>
 
 # Apply all migrations to the target database
 DATABASE_URL=postgresql+asyncpg://... uv run alembic upgrade head
@@ -29,10 +29,10 @@ uv run alembic revision --autogenerate -m "describe the change"
 uv run alembic downgrade -1
 ```
 
-Under Docker Compose, `make up` runs `alembic upgrade head` at
-example-service container start (migrate-first CMD), so a fresh volume is
-provisioned automatically. The manual command above remains the host-dev
-path for when you point migrations at a database outside the stack.
+The stack does not migrate automatically. Apply revisions from host dev with
+the command above, or set `PRE_START` in a service's compose environment to
+run `alembic upgrade head` before the container starts — the shared Dockerfile
+honours `PRE_START`.
 
 ## Rules
 
@@ -40,13 +40,12 @@ path for when you point migrations at a database outside the stack.
   secrets in files.
 - `target_metadata` is the shared `scaffold_db.Base` metadata, so migrations
   track the models exactly.
-- The baseline migration creates `item` + `metric_sample` and converts
-  `metric_sample` into a TimescaleDB hypertable (guarded so it also runs on
-  plain PostgreSQL).
+- The agent feature ships baseline revisions for runs/steps/events; a
+  db-backed service adds its own revisions for its models.
 - Never edit an applied migration in a shared branch — add a new one.
 
 ## Time-series
 
-`metric_sample` is a hypertable (TimescaleDB). The composite primary key keeps
+Time-series tables are TimescaleDB hypertables. A composite primary key keeps
 `time` in the key, as hypertables require. See
 [CONFIGURATION.md](../CONFIGURATION.md) for the database environment surface.

@@ -5,7 +5,7 @@ Each product idea that becomes work gets one spec here, written from
 outcomes, non-goals, checkable acceptance scenarios, NFR budgets, risks, and open questions
 with their defaults.
 
-Dogfood spec (draft, awaiting owner review): [link-summarizer](link-summarizer.md), written by the agent pipeline.
+Specs are written from the [spec template](../templates/SPEC_TEMPLATE.md) after one intake round; the scaffold's own capabilities are specified in [SPEC](../SPEC.md).
 
 Intake draft (awaiting owner review): [homepage-showcase](homepage-showcase.md), the default homepage demoing every UI component and feature.
 

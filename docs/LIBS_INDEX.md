@@ -11,6 +11,14 @@ Source: `libs/scaffold-agent/src/scaffold_agent/`
 
 Public names: `__version__`
 
+## `scaffold_auth`
+
+Single-user API-key auth as one reusable FastAPI dependency (scaffold-ogp.9.2.1).
+
+Source: `libs/scaffold-auth/src/scaffold_auth/`
+
+Public names: `hash_key`, `load_key_hashes`, `require_api_key`, `verify_api_key`
+
 ## `scaffold_cache`
 
 Pooled Redis client with explicit TTLs.
@@ -41,7 +49,7 @@ Pooled async SQLAlchemy engine factory and shared declarative base.
 
 Source: `libs/scaffold-db/src/scaffold_db/`
 
-Public names: `Base`, `NAMING_CONVENTION`, `create_pooled_engine`
+Public names: `Base`, `NAMING_CONVENTION`, `create_pooled_engine`, `register_pool_metrics`
 
 ## `scaffold_http`
 

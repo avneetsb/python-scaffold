@@ -7,7 +7,7 @@ must keep. Each invariant names the code that enforces it and the decision recor
 
 ```mermaid
 flowchart LR
-  client([client]) -->|POST /runs| api[workflow-service API]
+  client([client]) -->|POST /runs| api[run API (agent feature)]
   api --> log[(run event log, append-only)]
   api -->|step.requested| js[[NATS JetStream]]
   js --> disp[StepDispatcher: claim, run, record]
@@ -44,14 +44,16 @@ flowchart LR
 
 5. **Streams replay from the last event and end on a terminal event.** A client resumes from the
    `Last-Event-ID` it saw, and the stream closes after `run.succeeded`, `run.failed` or
-   `run.cancelled`. Enforced in `services/workflow-service/src/workflow_service/api_runs.py`
-   (`stream_events`). The browser client deduplicates replayed ids (`frontend/ui-app/src/api/useRunStream.ts`).
+   `run.cancelled`. Enforced in `libs/scaffold-agent/src/scaffold_agent/http.py`
+   (`stream_events`, served under the `/runs` router).
 
-6. **Request spikes and run cost are bounded separately.** The production profile applies a Traefik
-   `ratelimit` middleware to the example API router: an average of 20 requests per second with a burst
-   of 40 (scaffold-ogp.9.2.3). That bounds abusive or spiky traffic at the edge. The run budget guard
-   (invariant 4) bounds model cost per run (steps, tokens, wall-clock). The two caps are independent:
-   a rate-limited request never starts a run, and a run can exhaust its budget even at a low request rate.
+6. **Request spikes and run cost are bounded separately.** Traefik can bound abusive or spiky
+   traffic at the edge with its `ratelimit` middleware, applied per router through labels in a
+   service's `compose.yml` (the pattern pinned at scaffold-ogp.9.2.3: an average of 20 requests
+   per second with a burst of 40); no service ships with it by default. The run budget guard
+   (invariant 4) bounds model cost per run (steps, tokens, wall-clock). The two caps are
+   independent: a rate-limited request never starts a run, and a run can exhaust its budget even
+   at a low request rate.
 7. **Production exposes only what it must.** Data services publish no host ports, containers are
    read-only with dropped capabilities, and the API key guards domain routes. See ADR-0011 (single-host
    Compose prod, TLS and API key) and `docker-compose.prod.yml`.

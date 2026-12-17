@@ -62,5 +62,5 @@ request with no per-service special cases:
 | `step_id`        | `extra={"step_id": ...}` on the log call, or `null`           | no (high cardinality) |
 
 Filter by `correlation_id` or `run_id` as line filters in LogQL, for example
-`{service="workflow-service"} |= "run-9"`. Only `service` is a stream label: promoting run or
+`{service="demo"} |= "run-9"`. Only `service` is a stream label: promoting run or
 request ids to labels would create one Loki stream per run.

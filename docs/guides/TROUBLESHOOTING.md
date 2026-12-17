@@ -10,11 +10,10 @@ docker compose down && make up   # clean restart
 
 ## Port conflicts
 
-The compose file already works around two host conflicts:
+The compose file already works around one host conflict:
 
 - **6379** is held by a host redis-server → the redis container is **internal
   only** (services reach it at `redis:6379` on the network).
-- **5000** is held by macOS ControlCenter → mlflow publishes on host **5001**.
 
 If another port is taken, edit `docker-compose.yml` and `make up` again.
 
@@ -29,7 +28,7 @@ OpenBao runs in dev mode (in-memory). After any restart, re-run:
 ## Database migrations
 
 ```bash
-cd services/example-service
+cd services/demo   # a generated service with the db feature
 DATABASE_URL=postgresql+asyncpg://... uv run alembic upgrade head
 ```
 
@@ -40,7 +39,7 @@ then `alembic downgrade` to a clean revision before retrying. See
 ## Service unhealthy
 
 ```bash
-docker compose logs example-service   # application logs
+docker compose logs demo            # application logs
 docker compose logs loki              # loki is distroless — check /ready
 ```
 

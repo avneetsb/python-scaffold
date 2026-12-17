@@ -77,6 +77,7 @@ SKIP_DIRS = {
     ".beads",
     ".agents",
     ".claude",  # GitNexus-generated skill files
+    "test-results",  # Playwright failure artifacts (gitignored; not authored docs)
 }
 
 # Markdown link/image target: [text](target) or ![alt](target).

@@ -42,8 +42,6 @@ Traefik routes; measured ~37 s with warm BuildKit cache on 2026-12-11.
 cp .env.example .env                    # defaults work locally
 docker compose up -d --build --wait     # THE single command: builds + healthy
 make ps                                 # every service reports healthy
-curl -s http://localhost/api/health     # example-service via Traefik
-curl -s http://localhost/ml/health      # ml-service via Traefik
 curl -s http://localhost/               # ui-app SPA served
 make verify                             # 18-stage offline quality battery
 ```
@@ -54,18 +52,16 @@ Editing code additionally needs the dev toolchains from Setup (`uv sync`,
 ## Verify
 
 ```bash
-curl -s http://localhost/api/health    # example-service via Traefik
-curl -s http://localhost/ml/health     # ml-service via Traefik
 curl -s http://localhost/              # ui-app SPA
 ```
 
 ## Troubleshooting install
 
 See [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Common issues: port conflicts
-(6379 and 5000 are handled — redis is internal, mlflow publishes on 5001), and
-OpenBao needing re-init after a restart.
+(6379 is handled — redis is internal), and OpenBao needing re-init after a
+restart.
 
 ## Next
 
-- [USAGE.md](USAGE.md) — run the example service end to end.
+- [USAGE.md](USAGE.md) — run a generated service end to end.
 - [DEVELOPMENT.md](DEVELOPMENT.md) — develop against the scaffold.

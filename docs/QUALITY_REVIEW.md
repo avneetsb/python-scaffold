@@ -19,7 +19,7 @@
 | Tests (frontend) | `pnpm --filter @scaffold/ui-app test` (vitest) | 8 passed                                                                               |
 | Types (frontend) | `tsc --noEmit` (both packages)                 | clean                                                                                  |
 | Build (frontend) | `pnpm build`                                   | design-system built; ui-app main bundle gzip 56.60 kB                                  |
-| OpenAPI          | `GET /api/openapi.json`                        | openapi 3.1.0, title `example-service`, 5 paths — compliant                            |
+| OpenAPI          | generated service `/openapi.json`              | openapi 3.1.0, title `<service>`, auto-generated — compliant                           |
 | Compose e2e      | `docker compose ps` + smoke                    | 10/11 healthy + loki running (distroless); `api/health` ok, `ml/health` ok, SPA served |
 | Docs             | `scripts/verify_docs.py`                       | 40/40 named docs, 3/3 architecture docs, 0 broken links (59 md scanned) — PASS         |
 
@@ -73,25 +73,18 @@ enforcing gate, plus the battery↔CI parity table.
 - **Posture:** fully async I/O end to end; the request path does not block on
   network I/O. Throughput is bounded by the DB pool size and downstream latency.
 
-### example-service (`services/example-service`)
+### Generated service (`templates/service` + `make new-service`)
 
-- Async FastAPI handlers; DB access through the pooled asyncpg connection;
-  cache-aside reads; a queue producer publishes events and a consumer processes
-  them asynchronously.
-- **Edge cases / graceful degradation:** invalid JSON cached for a key falls
-  back to a database fetch (`Cache.get_json` catches `JSONDecodeError`); missing
-  rows return 404; a downstream (DB/cache/queue) failure makes `/health` report
-  `degraded` with per-dependency checks instead of crashing the service.
-- **Posture:** appropriate for the example workload — one pooled connection per
-  request (no N+1), caching reduces DB load on repeated reads.
-
-### ml-service (`services/ml-service`)
-
-- Async FastAPI skeleton with MLflow tracking wired (experiment + model
-  registration); **no real model or dataset** (per goal). The inference endpoint
-  returns a deterministic stub.
-- **Posture:** skeleton — performance is not meaningful until a real model is
-  added; the async + MLflow wiring is in place for it.
+- Async FastAPI handlers from the template; the db feature wires the pooled
+  async engine, cache feature the pooled Redis client, queue feature the NATS
+  producer/consumer helpers; the worker feature runs the background loop.
+- **Edge cases / graceful degradation:** validation failures render as problem
+  details; a missing cache resource is a refusal (503), never a silent
+  fallback; liveness and readiness (`/health/live`, `/health/ready`) come from
+  `libs/scaffold-service`.
+- **Posture:** idempotent create (`Idempotency-Key`) and keyset pagination
+  (ADR-0017) ship in the template; `make template-canary` runs the battery
+  over an all-features generated service.
 
 ### design-system (`frontend/design-system`)
 
@@ -115,9 +108,10 @@ scaffold guarantees, not load-test results (see Known limitations below).
 - **Logging path:** per TECH_STACK.md, "Applications log asynchronously to
   Loki (non-blocking); Grafana is the single query/visualization surface."
   Log emission must never sit on a request handler's path.
-- **Metrics path:** per TECH_STACK.md, example-service "exposes `/metrics`
-  (request count by route/status, latency histogram, build info); Prometheus
-  scrapes it over the compose network". Cadence is fixed in
+- **Metrics path:** per TECH_STACK.md, each generated service "exposes
+  `/metrics` via `libs/scaffold-service` (request count by route/status,
+  latency histogram, build info)"; Prometheus scrapes it over the compose
+  network. Cadence is fixed in
   `infra/prometheus/prometheus.yml`: `scrape_interval: 15s` and
   `evaluation_interval: 15s`.
 - **Schema governance:** per TECH_STACK.md, "No raw DDL outside migrations."
@@ -152,11 +146,13 @@ scaffold guarantees, not load-test results (see Known limitations below).
 
 - **loki** is distroless: no in-container healthcheck by design; it is verified
   via its `/ready` endpoint instead.
-- **ml-service** is a skeleton (no real model/dataset) — per goal.
+- **No load profile ships yet:** `make load-test` needs a `tests/load/<PROFILE>.py`;
+  the sample profiles were removed with the harvest (scaffold-7xi.9.13 tracks the
+  canary profile).
 - **No authentication/authorization** — per goal.
 - **Performance is measured only under declared opt-in profiles:** the
   pooling/async/caching/batching posture is sound, and the locust suite
-  (`tests/load/locustfile.py`, `make load-test`) emits nearest-rank
+  (`tests/load/<PROFILE>.py` profile via `make load-test`) emits nearest-rank
   p50/p95/p99 artifacts per endpoint against the live stack. First clean
   profile (run 20261211T180449Z, 10 users / 60s): 1007 requests, 0
   failures, aggregate p95 5.9 ms / p99 10.2 ms at ~16.8 req/s; artifacts

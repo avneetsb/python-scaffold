@@ -94,10 +94,11 @@ make metrics                 # print Prometheus/Grafana URLs for the running sta
 ### Architecture
 
 - `libs/` — shared Python helper libraries (core, config, db, cache, queue,
-  logging, http). No IO at import time.
-- `services/` — deployable microservices: `example-service` (FastAPI proving
-  API + Postgres/TimescaleDB + Redis + NATS JetStream + Loki) and `ml-service`
-  (training/inference skeleton wired to MLflow).
+  logging, http, service, agent, auth). No IO at import time.
+- `services/` — deployable units produced by the generator; empty in a fresh
+  checkout. `make new-service name=<x>` renders one from `templates/service`
+  (FastAPI + Postgres/TimescaleDB + Redis + NATS JetStream + Loki, with opt-in
+  db/cache/queue/worker/agent feature fragments).
 - `frontend/` — `design-system` (React+TS component library + Storybook) and
   `ui-app` (React+Vite+Tailwind SPA).
 - `infra/` — Traefik / OpenBao / Loki / Grafana / shared Docker config.

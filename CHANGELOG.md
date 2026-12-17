@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `make check` is the fast tier (lint, types, unit tests) and completes in about 10 seconds.
 - Removed unused documents (AUTHORS, CITATION, CODE_OF_CONDUCT, GENERAL_TEMPLATE, the wiki pages)
   and merged USER_GUIDE into USAGE and TOOLS_AND_TECH_STACK into architecture/TECH_STACK.
+- Docs rewritten for the service-less scaffold (scaffold-7xi.9.12): README, AGENTS.md, ROADMAP,
+  the architecture docs, guides, specs and measured baselines now describe libs + generator +
+  infra; the sample services remain only in ADRs, this changelog and FINAL_REPORT. The dogfood
+  spec was removed with the services; `docs/LIBS_INDEX.md` regenerated; the docs gate no longer
+  scans generated Playwright `test-results`.
 
 ### Fixed
 
