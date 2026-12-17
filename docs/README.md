@@ -35,6 +35,7 @@ Build and develop:
 - [Observability](guides/OBSERVABILITY.md): emitted metrics, dashboards, alert rules, logs, and correlation tracing.
 - [Performance tuning](guides/PERFORMANCE_TUNING.md): pools, async posture, caching, keyset lists, load-test budgets and memory limits.
 - [Agent workflows](guides/AGENT_WORKFLOWS.md): step chains with retries and budgets, approvals, the runs API, fake-mode tests and evals.
+- [Frontend](guides/FRONTEND.md): the ui-app shell, design-system components, typed clients, problem-details errors, accessibility and the bundle budget.
 - [Installation](guides/INSTALLATION.md): prerequisites, setup, and the cold-build walkthrough.
 - [Extending](guides/EXTENDING.md): add shared libs, services, and frontend packages.
 - [Application security](guides/SECURITY.md): API-key auth, secrets via OpenBao, input validation, the SSRF guard, headers, and supply-chain checks.
