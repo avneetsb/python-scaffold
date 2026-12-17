@@ -101,6 +101,12 @@ stack carries the infrastructure. The pattern is the point.
     query parameter (default 50, maximum 200) and returns a keyset page; the
     implementation is `libs/scaffold-service/src/scaffold_service/pagination.py`.
     Enforced by `scripts/check_api_conventions.py` on the OpenAPI snapshots.
+20. **Every compose service carries a measured memory limit.**
+    `deployment.resources.limits.memory` is set per service class from the
+    measurements in `docs/perf/memory-baseline.md`, and long-lived collections
+    stay bounded per `docs/perf/bounded-memory-audit.md`; an unbounded service or
+    a guessed limit is a defect. Enforced by
+    `tests/test_compose_memory_limits.py`.
 
 ## Performance posture
 
