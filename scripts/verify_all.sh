@@ -41,6 +41,10 @@ add "coverage-ratchet" "python3 scripts/check_coverage.py"
 add "gen-api-check" "bash scripts/gen_api_check.sh"
 # API reference docs match the OpenAPI snapshots (scaffold-ogp.10.2.1).
 add "api-docs-check" "python3 scripts/gen_api_docs.py --check"
+# API conventions (ADR-0017): bounded list limits and problem+json error media types
+# (scaffold-7xi.7.1). An empty services/ passes with a note; the template canary stage
+# proves the generated output.
+add "api-conventions" "python3 scripts/check_api_conventions.py"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "if ls -d services/*/src >/dev/null 2>&1; then uv run mypy libs/*/src services/*/src; else uv run mypy libs/*/src; fi"

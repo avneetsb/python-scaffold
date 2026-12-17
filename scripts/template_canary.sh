@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Template canary (scaffold-7xi.10.3): render a throwaway service carrying every
 # feature flag into a temporary copy of the working tree, verify it end to end
-# (sync, generate, check, import contracts, registration, coverage floor), then
+# (sync, generate, check, import contracts, registration, api conventions, coverage floor), then
 # delete the copy. The copy includes uncommitted edits because it is built from
 # `git ls-files -co --exclude-standard`, not just committed files. Nothing here
 # is ever committed; the battery artifact carries its wall-clock.
@@ -41,6 +41,10 @@ echo "== registration check =="
 grep -q "canary-svc" pyproject.toml
 grep -q "services/canary-svc/compose.yml" docker-compose.yml
 grep -q "canary-svc-worker:" services/canary-svc/compose.yml
+
+echo "== api conventions gate (ADR-0017) =="
+uv run python scripts/openapi_snapshot.py --write
+python3 scripts/check_api_conventions.py
 
 echo "== coverage floor (ratchet + lib 90 + generated service 80) =="
 # Committed sample services keep their historical numbers until the P8 harvest removes them;

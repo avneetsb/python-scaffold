@@ -48,6 +48,10 @@ jobs:
         run: uv run pytest
       - name: Coverage ratchet
         run: uv run python scripts/check_coverage.py
+      - name: API conventions gate (ADR-0017)
+        # Bounded list limits and problem+json error media types (scaffold-7xi.7.1);
+        # an empty services/ passes with a note, the template canary proves output.
+        run: uv run python scripts/check_api_conventions.py
       - name: Sync services check
         run: uv run python scripts/sync_services.py --check
       - name: Sync agent files check
