@@ -89,6 +89,12 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "fix a defect; reproduce a bug; trace an error; why is X failing",
         "failing regression test first; the smallest change turns it green",
     ),
+    "fix-performance": (
+        "performance fix",
+        "speed up X; why is this endpoint slow; reduce memory; p95 breached the budget",
+        "measure first with make load-test and the dashboards; one change at "
+        "a time; before/after numbers recorded",
+    ),
     "gitnexus-cli": (
         "code-intelligence tooling",
         "index a repo; reanalyze; generate a wiki; index status",
