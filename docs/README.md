@@ -24,6 +24,7 @@ README.
 - [Memory baseline](perf/memory-baseline.md): bare-app RSS, proposed container limits and the allocator verdict.
 - [Middleware benchmark](perf/middleware-bench.md): BaseHTTPMiddleware against pure ASGI, before and after conversion.
 - [mypy strict baseline](quality/mypy-strict-baseline.md): strict-mode error counts per lib that size the strict-mode bead.
+- [Duplication baseline](quality/duplication-baseline.md): measured jscpd duplication and the threshold the dup gate enforces.
 
 ## Guides
 
