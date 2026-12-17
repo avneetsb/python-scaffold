@@ -43,6 +43,13 @@ GOLDEN_RULES: tuple[str, ...] = (
 # from the name; keep cells pipe-free. The catch-all row routes anything unclassified or
 # multi-class to intake, and is not keyed by a skill directory.
 ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
+    "add-feature": (
+        "service feature addition",
+        "add a feature; add an endpoint; extend the service with X; "
+        "new capability in an existing service",
+        "failing test first; API conventions hold; snapshot and typed "
+        "client regenerated; make check green",
+    ),
     "beads": (
         "task tracking",
         "ready work; claim or close tasks; issue dependencies; blockers; "
