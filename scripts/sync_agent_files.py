@@ -74,6 +74,11 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "one component per function kept; docker compose config renders; rules tests pass; "
         "ADR for any new component",
     ),
+    "change-shared-lib": (
+        "shared-library change",
+        "code two services need; move into a lib; change a lib public API; shared helper",
+        "no service copies; lib reference regenerated; contracts and canary green",
+    ),
     "diagnose-failure": (
         "failure diagnosis",
         "service failing; reproduce error; trace request; readiness failing; degraded stack",
