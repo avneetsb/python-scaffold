@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib
+import os
+from typing import Any
 
 from fastapi import APIRouter, FastAPI
 from scaffold_service.app import create_service_app
@@ -12,13 +14,18 @@ from {{pkg}} import api
 from {{pkg}}.config import load_settings
 
 
+def _agent_module() -> Any | None:
+    """The agent fragment when rendered; None without the agent flag."""
+    try:  # dynamic import: rendered only with the agent flag (scaffold-7xi.10.8)
+        return importlib.import_module("{{pkg}}.agent_http")
+    except ModuleNotFoundError:
+        return None
+
+
 def _feature_routers() -> list[APIRouter]:
     """Routers contributed by feature fragments; the agent flag adds the runs API."""
-    try:  # dynamic import: rendered only with the agent flag (scaffold-7xi.10.8)
-        module = importlib.import_module("{{pkg}}.agent_http")
-    except ModuleNotFoundError:
-        return []
-    return list(module.feature_routers())
+    module = _agent_module()
+    return list(module.feature_routers()) if module is not None else []
 
 
 def create_app() -> FastAPI:
@@ -27,11 +34,20 @@ def create_app() -> FastAPI:
 
     async def _start() -> None:
         await start_log_shipping()
+        module = _agent_module()
+        if module is not None:
+            await module.attach_bus(os.environ.get("NATS_URL", "nats://nats:4222"))
+
+    async def _stop() -> None:
+        module = _agent_module()
+        if module is not None:
+            await module.detach_bus()
 
     return create_service_app(
         title="{{service}}",
         version="0.1.0",
         description="{{service}}: a scaffold microservice.",
         on_startup=[_start],
+        on_shutdown=[_stop],
         routers=[api.router, *_feature_routers()],
     )

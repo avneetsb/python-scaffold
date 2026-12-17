@@ -10,6 +10,8 @@ at a temporary store and an in-memory bus.
 
 from __future__ import annotations
 
+from typing import Any
+
 from dataclasses import dataclass, field
 
 from fastapi import APIRouter
@@ -39,13 +41,36 @@ def build_engine() -> AsyncEngine:
     return create_async_engine(load_declared(AgentSettings).database_url)
 
 
+_BUS = NatsCoreBus()
+
+
 def build_bus() -> NatsCoreBus:
-    """NATS bus for run fanout; the consuming lifespan attaches the connection."""
-    return NatsCoreBus()
+    """The module bus for run fanout; the consuming lifespan attaches it."""
+    return _BUS
 
 
 def feature_routers() -> list[APIRouter]:
     """The runs API, wired to the store, the fanout and the registered workflows."""
     store = SqlRunStore(build_engine())
-    fanout = RunFanout(store, build_bus())
+    fanout = RunFanout(store, _BUS)
     return [build_runs_router(store, fanout, build_workflows())]
+
+
+_CONNECTIONS: list[Any] = []
+
+
+async def attach_bus(url: str) -> None:
+    """Connect NATS and attach it to the module bus; the service lifespan calls
+    this at startup so POST /runs can fan out (scaffold-xbs)."""
+    import nats  # local: services without the agent flag never import NATS
+
+    connection = await nats.connect(url)
+    _BUS.attach(connection)
+    _CONNECTIONS.append(connection)
+
+
+async def detach_bus() -> None:
+    """Close every connection attach_bus opened; the lifespan shutdown calls it."""
+    for connection in _CONNECTIONS:
+        await connection.close()
+    _CONNECTIONS.clear()
