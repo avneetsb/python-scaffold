@@ -57,6 +57,11 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "bd for ALL tracking; verify command recorded pre-start; close only "
         "with quoted verification",
     ),
+    "change-data-model": (
+        "data-model change",
+        "new table; add a column; change an index; schema migration; backfill rows",
+        "reversible migration tested both ways; backfill verified; queries stay paginated",
+    ),
     "change-docs": (
         "documentation change",
         "update the docs; document X; write an ADR; record a decision; fix stale docs",
