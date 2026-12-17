@@ -13,6 +13,9 @@ services:
     environment:
       REDIS_URL: redis://redis:6379/0
       NATS_URL: nats://nats:4222
+      # Same credentials/defaults as the root compose postgres service; the
+      # service dials it by service name inside the compose network (scaffold-xbs).
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scaffold}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-scaffold}
       SERVICE_SCHEMA: {{pkg}}
       LOG_LEVEL: INFO
       # Allocator cap per the docs/perf/memory-baseline.md verdict (scaffold-7xi.1.5).
