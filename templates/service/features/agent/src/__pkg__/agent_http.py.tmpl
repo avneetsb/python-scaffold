@@ -1,0 +1,51 @@
+"""Runs HTTP API for {{service}} (feature flag: agent) (scaffold-7xi.10.8).
+
+Mounts ``scaffold_agent.http.build_runs_router`` on the service's SqlRunStore and a
+RunFanout over NATS, serving the workflows ``agent_runtime.build_workflows`` declares.
+Connections are lazy: importing this module and calling ``feature_routers`` never dials
+Postgres or NATS, and the consuming lifespan attaches the bus connection. The
+``build_engine`` and ``build_bus`` factories are the seam tests use to point the mount
+at a temporary store and an in-memory bus.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from fastapi import APIRouter
+from scaffold_agent.fanout import RunFanout
+from scaffold_agent.http import build_runs_router
+from scaffold_agent.nats_bus import NatsCoreBus
+from scaffold_agent.store_sql import SqlRunStore
+from scaffold_service.settings import env_field, env_settings, env_str, load_declared
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+
+from {{pkg}}.agent_runtime import build_workflows
+
+
+@env_settings
+@dataclass(frozen=True, slots=True)
+class AgentSettings:
+    """Connection knob for the runs API; one declaration per variable."""
+
+    database_url: str = field(
+        default="postgresql+asyncpg://localhost:5432/{{pkg}}",
+        metadata=env_field(env_str("DATABASE_URL")),
+    )
+
+
+def build_engine() -> AsyncEngine:
+    """Engine for the runs store; connections are lazy, nothing dials at import."""
+    return create_async_engine(load_declared(AgentSettings).database_url)
+
+
+def build_bus() -> NatsCoreBus:
+    """NATS bus for run fanout; the consuming lifespan attaches the connection."""
+    return NatsCoreBus()
+
+
+def feature_routers() -> list[APIRouter]:
+    """The runs API, wired to the store, the fanout and the registered workflows."""
+    store = SqlRunStore(build_engine())
+    fanout = RunFanout(store, build_bus())
+    return [build_runs_router(store, fanout, build_workflows())]

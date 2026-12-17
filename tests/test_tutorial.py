@@ -38,6 +38,10 @@ BASH = shutil.which("bash") or "/bin/bash"
 MARKER_RE = re.compile(r"<!-- tutorial:\s*(run|stack)\s*-->\s*\n```bash\n(.*?)```", re.DOTALL)
 BLOCK_TIMEOUT_S = 1800
 
+pytestmark = pytest.mark.skipif(
+    not (ROOT / ".git").exists(), reason="the copy helper needs a git working tree"
+)
+
 _BLOCKS: list[tuple[str, str]] = [
     (kind, body.strip()) for kind, body in MARKER_RE.findall(TUTORIAL.read_text())
 ]

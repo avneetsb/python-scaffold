@@ -144,6 +144,7 @@ FEATURE_MARKERS = {
     "worker": ["src/{pkg}/worker.py", "tests/test_worker_loop.py"],
     "agent": [
         "src/{pkg}/agent_runtime.py",
+        "src/{pkg}/agent_http.py",
         "tests/test_agent_runtime.py",
         "migrations/versions/0001_runs_steps_events.py",
     ],

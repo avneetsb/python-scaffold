@@ -2,12 +2,23 @@
 
 from __future__ import annotations
 
-from fastapi import FastAPI
+import importlib
+
+from fastapi import APIRouter, FastAPI
 from scaffold_service.app import create_service_app
 from scaffold_service.logging import configure_logging, start_log_shipping
 
 from {{pkg}} import api
 from {{pkg}}.config import load_settings
+
+
+def _feature_routers() -> list[APIRouter]:
+    """Routers contributed by feature fragments; the agent flag adds the runs API."""
+    try:  # dynamic import: rendered only with the agent flag (scaffold-7xi.10.8)
+        module = importlib.import_module("{{pkg}}.agent_http")
+    except ModuleNotFoundError:
+        return []
+    return list(module.feature_routers())
 
 
 def create_app() -> FastAPI:
@@ -22,5 +33,5 @@ def create_app() -> FastAPI:
         version="0.1.0",
         description="{{service}}: a scaffold microservice.",
         on_startup=[_start],
-        routers=[api.router],
+        routers=[api.router, *_feature_routers()],
     )
