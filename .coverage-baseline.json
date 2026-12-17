@@ -45,8 +45,8 @@
     "statements": 234
   },
   "scaffold_service": {
-    "missing": 54,
-    "percent": 91.9,
+    "missing": 12,
+    "percent": 98.2,
     "statements": 667
   }
 }
