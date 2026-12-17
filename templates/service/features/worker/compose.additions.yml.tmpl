@@ -10,6 +10,8 @@
       NATS_URL: nats://nats:4222
       SERVICE_SCHEMA: {{pkg}}
       LOG_LEVEL: INFO
+      # Allocator cap per the docs/perf/memory-baseline.md verdict (scaffold-7xi.1.5).
+      MALLOC_ARENA_MAX: "2"
     networks:
       - scaffold
     restart: unless-stopped
