@@ -87,6 +87,20 @@ stack carries the infrastructure. The pattern is the point.
     domain routes (`libs/scaffold-auth`) and the production profile runs on one host
     behind Traefik TLS (ADR-0011). Multi-tenant auth and multi-host deployment are out
     of scope.
+17. **Services come only from the generator.** A service is rendered by
+    `scripts/new_service.py` (`make new-service`), never hand-written, and every
+    registration it needs (import-linter roots, coverage baseline entries,
+    Prometheus targets, frontend client) is derived by
+    `scripts/sync_services.py --check`; the rendered tree passes the whole gate
+    chain under `make template-canary`.
+18. **Errors are problem details.** Every declared 4xx/5xx response is
+    `application/problem+json` (RFC 9457) with `type`, `title`, `status`,
+    `detail` and `instance` (ADR-0017). Enforced by
+    `scripts/check_api_conventions.py` over every `services/*/openapi.json`.
+19. **Lists are bounded and paginated.** Every list endpoint declares a `limit`
+    query parameter (default 50, maximum 200) and returns a keyset page; the
+    implementation is `libs/scaffold-service/src/scaffold_service/pagination.py`.
+    Enforced by `scripts/check_api_conventions.py` on the OpenAPI snapshots.
 
 ## Performance posture
 
