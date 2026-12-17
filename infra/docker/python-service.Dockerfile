@@ -21,7 +21,10 @@ COPY pyproject.toml uv.lock ./
 COPY libs ./libs
 COPY services/${SERVICE} ./services/${SERVICE}
 
-RUN uv sync --frozen --no-dev --package ${SERVICE}
+# Frozen first (reproducible path); if the copied lock predates a freshly
+# rendered service member, fall back to a resolving sync so the feature
+# libraries the fragments import are present in the image (scaffold-7xi.10.4).
+RUN uv sync --frozen --no-dev --package ${SERVICE} || uv sync --no-dev --package ${SERVICE}
 
 # --- Runtime stage: venv + sources only. Excludes the uv binary and the uv
 # package cache (builder-local), and runs as a dedicated non-root user. ---

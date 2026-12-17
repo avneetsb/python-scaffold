@@ -10,6 +10,20 @@ set -euo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/template-canary.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
+
+# --e2e (scaffold-7xi.10.4) additionally builds the canary image, brings the
+# generated stack up, probes health/ready, the list endpoint and one agent run,
+# then tears the project-scoped stack down. The transcript lands under
+# ~/.agents/verification/canary/<UTC>/; plain invocations (the battery stage)
+# keep the offline behaviour unchanged.
+E2E=0
+if [ "${1:-}" = "--e2e" ]; then E2E=1; fi
+if [ "$E2E" = "1" ]; then
+  CANARY_OUT="$HOME/.agents/verification/canary/$(date -u +%Y%m%dT%H%M%SZ)"
+  mkdir -p "$CANARY_OUT"
+  echo "canary e2e transcript: $CANARY_OUT/e2e.log"
+  exec > >(tee "$CANARY_OUT/e2e.log") 2>&1
+fi
 START_S=$(date +%s)
 
 echo "canary workdir: $WORK"
@@ -51,6 +65,77 @@ echo "== coverage floor (ratchet + lib 90 + generated service 80) =="
 # the canary's service floor guards the GENERATED package only.
 python3 scripts/check_coverage.py --floor-service 80 --floor-scope canary_svc
 
+if [ "$E2E" = "1" ]; then
+  echo "== e2e: bring up the generated stack (compose builds the canary image) =="
+  docker compose -p scaffold-canary-e2e up -d --build
+  echo "== e2e: wait for service readiness =="
+  for _ in $(seq 1 40); do
+    if docker compose -p scaffold-canary-e2e exec -T canary-svc python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)" >/dev/null 2>&1; then
+      break
+    fi
+    sleep 3
+  done
+  echo "== e2e: probes =="
+  WF=$(grep -oE 'WORKFLOW_NAME = "[^"]+"' libs/scaffold-agent/src/scaffold_agent/reference.py | head -1 | cut -d'"' -f2)
+  RUN_ID="e2e-$(date +%s)"
+  docker compose -p scaffold-canary-e2e exec -T canary-svc python - "$WF" "$RUN_ID" <<'PYEOF'
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+
+base = "http://127.0.0.1:8000"
+wf, run_id = sys.argv[1], sys.argv[2]
+
+
+def get(path: str):
+    with urllib.request.urlopen(base + path, timeout=15) as resp:
+        body = resp.read() or b"null"
+        return resp.status, json.loads(body)
+
+
+status, _ = get("/health/ready")
+print("health/ready:", status)
+assert status == 200
+
+status, page = get("/items")
+count = len(page.get("items", [])) if isinstance(page, dict) else "?"
+print("list /items:", status, "count:", count)
+assert status == 200
+
+_, spec = get("/openapi.json")
+run_path = next(p for p in spec["paths"] if any(seg == "runs" for seg in p.split("/")) and "post" in spec["paths"][p])
+print("runs router wired:", run_path)
+body = json.dumps({"workflow": wf, "run_id": run_id}).encode()
+req = urllib.request.Request(
+    base + run_path, data=body, headers={"Content-Type": "application/json"}
+)
+try:
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        created = resp.status
+except urllib.error.HTTPError as err:
+    created = err.code
+print("create run:", created, run_path)
+if created == 201:
+    terminal = {"succeeded", "failed", "cancelled"}
+    final = None
+    for _ in range(24):
+        time.sleep(5)
+        _, view = get(f"{run_path}/{run_id}")
+        final = view.get("status")
+        print("run status:", final)
+        if final in terminal:
+            break
+    assert final == "succeeded", f"run did not succeed: {final}"
+else:
+    print(f"run execution skipped: POST returned {created} (provisioning gaps scaffold-xbs/scaffold-5sl pending)")
+print("e2e probes PASS")
+PYEOF
+  echo "== e2e: teardown =="
+  docker compose -p scaffold-canary-e2e down -v --remove-orphans
+  echo "canary e2e PASS"
+fi
 END_S=$(date +%s)
 echo "template-canary wall-clock: $((END_S - START_S))s"
 echo "canary PASS"

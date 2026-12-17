@@ -9,6 +9,13 @@ dependencies = [
     "alembic>=1.14",
     "scaffold-core",
     "scaffold-service",
+    # Feature fragments import these at runtime; the image installs the
+    # service package closure only (uv sync --package), so declaring them
+    # here keeps rendered services runtime-complete in Docker (scaffold-7xi.10.4).
+    "scaffold-db",
+    "scaffold-cache",
+    "scaffold-queue",
+    "scaffold-agent",
 ]
 
 [build-system]
