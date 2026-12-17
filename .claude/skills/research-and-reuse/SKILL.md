@@ -20,6 +20,8 @@ Work through the search order below, stopping at the first source that already a
 ## Gates
 
 Every external claim carries a URL and a quote from this session's fetch output (see citation rules below).
+The duplication gate stays green: `pnpm exec jscpd --config .jscpd.json` is part of the
+battery, and a reuse finding that duplicates existing logic fails it.
 
 ## Done when
 

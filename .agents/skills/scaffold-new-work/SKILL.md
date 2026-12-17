@@ -31,10 +31,34 @@ contracts apply from the first commit.
 
 ## Add a service
 
-1. Run `make new-service name=<service>`. It renders the template, registers the workspace package,
-   and generates the tests. Do not copy an existing service directory by hand.
-2. Run `make check` (the fast tier). Confirm the generated service passes lint, types and tests.
-3. Run `make accept SPEC=<slug>` once the service has a spec under `docs/specs/`.
+1. Run `make new-service name=<service> features=db,cache,queue,worker,agent` with only
+   the features the spec needs. The generator renders the service, registers the workspace
+   package and derives every registration; `python3 scripts/sync_services.py --check`
+   keeps those registrations honest. Never copy an existing service directory by hand.
+2. Reuse before writing: shared logic belongs in `libs/` (see the research-and-reuse
+   skill), and tests start from the kit in `libs/scaffold-service` (pytest fixtures and
+   the testing doubles) instead of new harness code.
+3. Declare every route under the API conventions in the next section.
+4. Before committing run `make check`, `python3 scripts/check_api_conventions.py`,
+   `python3 scripts/sync_services.py --check` and the jscpd duplication gate.
+5. Run `make accept SPEC=<slug>` once the service has a spec under `docs/specs/`.
+
+## API conventions
+
+Every declared route follows the platform contract: errors are
+`application/problem+json` (RFC 9457) with `type`, `title`, `status`, `detail`
+and `instance`, and list endpoints declare a bounded `limit` with a keyset page
+([ADR-0017](../../../docs/adr/ADR.md)). The gate is
+`python3 scripts/check_api_conventions.py` over every `services/*/openapi.json`;
+a route that drifts from the contract fails the battery, not review.
+
+## No duplication
+
+Copy-pasted logic is a defect: the duplication gate
+(`pnpm exec jscpd --config .jscpd.json`, threshold from
+`docs/quality/duplication-baseline.md`) fails the battery above it. Fix a
+finding by extracting into the owning lib (see the change-shared-lib skill),
+never by suppressing the rule or renaming identifiers.
 
 ## Add a workflow
 
