@@ -24,7 +24,11 @@ class _FakeConsumer:
 
 
 class _FakeJetStream:
-    pass
+    async def stream_info(self, name: str) -> object:
+        return object()
+
+    async def add_stream(self, name: str, subjects: list[str]) -> object:
+        return object()
 
 
 class _FakeConn:
