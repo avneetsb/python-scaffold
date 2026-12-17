@@ -13,6 +13,8 @@ Install the prerequisites with docs/guides/INSTALLATION.md: Docker with
 Compose, uv, and Node 22 with pnpm. From a clean checkout, sync both
 workspaces:
 
+<!-- tutorial: run -->
+
 ```bash
 uv sync
 pnpm install
@@ -25,6 +27,8 @@ from `templates/service`, and work stays tracked in beads (`bd ready`).
 
 Generate the service with the feature fragments you need:
 
+<!-- tutorial: run -->
+
 ```bash
 make new-service name=shop-api features=db,cache,queue,worker,agent
 ```
@@ -35,6 +39,8 @@ Postgres/TimescaleDB engine and Alembic wiring), `cache` (pooled Redis
 client), `queue` (NATS JetStream events), `worker` (the worker loop) and
 `agent` (the runs/steps/events state machine). Confirm the result is green
 before building on it:
+
+<!-- tutorial: deliberately unmarked — make check IS the battery fast tier; nesting it inside this test would double the wall-clock. -->
 
 ```bash
 make check
@@ -47,6 +53,8 @@ conventions stay visible; a real service swaps that for tables. Define
 SQLAlchemy models in the service package (`services/shop-api/src/shop_api/`)
 against the shared Base the `db` feature wires, then render the schema change
 with Alembic:
+
+<!-- tutorial: stack -->
 
 ```bash
 cd services/shop-api
@@ -71,15 +79,18 @@ rather than copying them; docs/LIBS_INDEX.md lists every public helper.
 
 Refresh the contract artifacts in the same commit as the routes:
 
+<!-- tutorial: run -->
+
 ```bash
-python3 scripts/openapi_snapshot.py --write
+uv run python scripts/openapi_snapshot.py --write
 make gen-api
-make gen-api-check
 ```
 
 `make gen-api` regenerates the typed client the frontend imports; never
-hand-write request or response shapes. The error taxonomy lives in
-docs/guides/ERROR_HANDLING.md.
+hand-write request or response shapes. Commit the snapshot and the client
+with your routes — `make gen-api-check` then regenerates and fails on any
+difference, making it the drift gate for the committed tree. The error
+taxonomy lives in docs/guides/ERROR_HANDLING.md.
 
 ## Add background work
 
@@ -97,6 +108,8 @@ The generator writes the service tests: `test_api.py`, `test_list.py`,
 `test_errors.py`, `test_openapi_snapshot.py`, plus wiring tests per feature.
 Unit tests run on fakes everywhere:
 
+<!-- tutorial: deliberately unmarked — uv run pytest IS the battery suite; the canary already proves generated-service tests. -->
+
 ```bash
 uv run pytest
 ```
@@ -109,6 +122,8 @@ first — it pins the contract. docs/guides/TESTING.md owns the strategy, and
 ## Run it
 
 Bring the stack up and confirm health:
+
+<!-- tutorial: stack -->
 
 ```bash
 make up

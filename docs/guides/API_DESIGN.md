@@ -80,7 +80,7 @@ async def list_items(cursor: str | None = None, limit: int = Depends(limit_param
 ## Contracts and clients
 
 - Refresh a service snapshot after every route change:
-  `python3 scripts/openapi_snapshot.py --write`. The generated service's
+  `uv run python scripts/openapi_snapshot.py --write`. The generated service's
   `test_openapi_snapshot.py` pins it, and the conventions gate enforces
   ADR-0017 over it.
 - `make gen-api` regenerates the typed frontend client; `make gen-api-check`
