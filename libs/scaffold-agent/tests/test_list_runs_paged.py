@@ -101,6 +101,9 @@ async def test_one_page_costs_at_most_two_statements(
 ) -> None:
     store = SqlRunStore(engine)
     await _seed(store, 5)
+    # Warm the client's own store instance first: its schema DDL must not
+    # land in the measured window (scaffold-xbs makes the store self-provisioning).
+    await client.get("/runs", params={"limit": 1})
     statements.clear()  # seeding wrote; only the page request is measured
 
     response = await client.get("/runs", params={"limit": 3})

@@ -8,14 +8,16 @@ runs in one transaction; the event sequence number is assigned inside it.
 
 from __future__ import annotations
 
+import asyncio
 import json
-from collections.abc import Sequence
+from collections.abc import AsyncIterator, Sequence
+from contextlib import asynccontextmanager
 from typing import Any
 
 from scaffold_db.base import Base
 from sqlalchemy import Boolean, Index, Integer, String, Text, UniqueConstraint, func, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import Mapped, mapped_column
 
 from scaffold_agent.events import RunEvent, dump_event, parse_event
@@ -68,12 +70,41 @@ async def create_schema(engine: AsyncEngine) -> None:
 
 class SqlRunStore:
     def __init__(self, engine: AsyncEngine) -> None:
+        self._engine = engine
         self._sessions = async_sessionmaker(engine, expire_on_commit=False)
+        self._schema_lock = asyncio.Lock()
+        self._schema_done = asyncio.Event()
+
+    async def _ensure_schema(self) -> None:
+        """Create the store's tables on first use.
+
+        Rendered services ship no migration files (the db feature renders code
+        only), so the runs store owns its DDL: every table it queries is
+        created with checkfirst before the first session (scaffold-xbs).
+        Tables come from Base.metadata so type checkers see real Table
+        objects; the Event guard lets concurrent first callers share one DDL.
+        """
+        if self._schema_done.is_set():
+            return
+        async with self._schema_lock:
+            if not self._schema_done.is_set():
+                async with self._engine.begin() as conn:
+                    for name in ("runs", "run_events", "step_claims"):
+                        table = Base.metadata.tables[name]
+                        await conn.run_sync(table.create, checkfirst=True)
+                self._schema_done.set()
+
+    @asynccontextmanager
+    async def _session(self) -> AsyncIterator[AsyncSession]:
+        """One session with the schema guaranteed present."""
+        await self._ensure_schema()
+        async with self._sessions() as session:
+            yield session
 
     async def create_run(
         self, run_id: str, workflow: str, input: dict[str, Any] | None = None
     ) -> None:
-        async with self._sessions() as session:
+        async with self._session() as session:
             try:
                 async with session.begin():
                     if await session.get(RunRow, run_id) is not None:
@@ -92,7 +123,7 @@ class SqlRunStore:
                 raise ValueError(f"run '{run_id}' already exists") from exc
 
     async def run_input(self, run_id: str) -> dict[str, Any] | None:
-        async with self._sessions() as session:
+        async with self._session() as session:
             row = await session.get(RunRow, run_id)
             if row is None or row.input_json is None:
                 return None
@@ -104,7 +135,7 @@ class SqlRunStore:
             return await _append(session, run_id, type_name, payload)
 
     async def events(self, run_id: str) -> tuple[RunEvent, ...]:
-        async with self._sessions() as session:
+        async with self._session() as session:
             await _require_run(session, run_id)
             rows = await session.scalars(
                 select(EventRow).where(EventRow.run_id == run_id).order_by(EventRow.seq)
@@ -112,7 +143,7 @@ class SqlRunStore:
             return tuple(parse_event(_load_json(row.body, "event body", run_id)) for row in rows)
 
     async def list_runs(self) -> list[tuple[str, str]]:
-        async with self._sessions() as session:
+        async with self._session() as session:
             rows = await session.execute(
                 select(RunRow.run_id, RunRow.workflow).order_by(RunRow.run_id)
             )
@@ -125,7 +156,7 @@ class SqlRunStore:
         the keyset column: the runs table has no timestamp, and list_runs() already orders
         by run_id, so pages continue the existing order exactly.
         """
-        async with self._sessions() as session:
+        async with self._session() as session:
             query = select(RunRow.run_id, RunRow.workflow).order_by(RunRow.run_id)
             if after is not None:
                 query = query.where(RunRow.run_id > after)
@@ -141,7 +172,7 @@ class SqlRunStore:
         """
         if not run_ids:
             return {}
-        async with self._sessions() as session:
+        async with self._session() as session:
             rows = await session.scalars(
                 select(EventRow)
                 .where(EventRow.run_id.in_(run_ids))
@@ -155,7 +186,7 @@ class SqlRunStore:
             return {run_id: tuple(events) for run_id, events in grouped.items()}
 
     async def claim_step(self, run_id: str, step: str, owner: str) -> bool:
-        async with self._sessions() as session:
+        async with self._session() as session:
             try:
                 async with session.begin():
                     await _require_run(session, run_id)
