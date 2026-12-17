@@ -35,25 +35,28 @@ CASES=(
 # local (pi) unless the owner approves provider spend.
 FILTER="$*"
 
-
 RESULTS=()
 for harness in pi claude codex; do
   if [ -n "$FILTER" ]; then
     case " $FILTER " in *" $harness "*) ;; *) continue ;; esac
   fi
   case $harness in
-    pi) ;;
-    claude)
-      command -v claude >/dev/null 2>&1 || { RESULTS+=("$harness: not installed"); continue; }
-      ;;
-    codex)
-      command -v codex >/dev/null 2>&1 || { RESULTS+=("$harness: not installed"); continue; }
-      ;;
+  pi) ;;
+  claude)
+    command -v claude >/dev/null 2>&1 || {
+      RESULTS+=("$harness: not installed"); continue
+    }
+    ;;
+  codex)
+    command -v codex >/dev/null 2>&1 || {
+      RESULTS+=("$harness: not installed"); continue
+    }
+    ;;
   esac
   case $harness in
-    pi) RUNNER=(pi -p) ;;
-    claude) RUNNER=(claude -p) ;;
-    codex) RUNNER=(codex exec) ;;
+  pi) RUNNER=(pi -p) ;;
+  claude) RUNNER=(claude -p) ;;
+  codex) RUNNER=(codex exec) ;;
   esac
   for case in "${CASES[@]}"; do
     IFS='|' read -r request skill gate <<<"$case"
@@ -74,7 +77,7 @@ for harness in pi claude codex; do
     if [ -n "$jsonl" ]; then
       proof=$(python3 scripts/adherence_probe.py "$jsonl" "$skill" "$gate")
     fi
-    stdout_sig="stdout open=$( [ $open_ok -eq 0 ] && echo yes || echo no) named=$( [ $named_ok -eq 0 ] && echo yes || echo no)"
+    stdout_sig="stdout open=$([ $open_ok -eq 0 ] && echo yes || echo no) named=$([ $named_ok -eq 0 ] && echo yes || echo no)"
     rc=1
     case $proof in "open=yes exec=yes") rc=0 ;; esac
     if [ "$rc" -eq 0 ]; then
