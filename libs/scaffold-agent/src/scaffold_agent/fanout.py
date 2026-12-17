@@ -42,6 +42,9 @@ class CoreBus(Protocol):
     ) -> Subscription: ...
 
 
+EventStream = AsyncGenerator[RunEvent, None]
+
+
 class RunFanout:
     def __init__(self, store: RunStore, bus: CoreBus) -> None:
         self._store = store
@@ -50,7 +53,9 @@ class RunFanout:
     async def publish(self, event: RunEvent) -> None:
         await self._bus.publish(subject_for(event.run_id), dump_event(event).encode())
 
-    async def follow(self, run_id: str, *, after_seq: int = 0) -> AsyncGenerator[RunEvent, None]:
+    # C901 accepted: replay, gap-fill and the live queue interleave over one cursor.
+    async def follow(self, run_id: str, *, after_seq: int = 0) -> EventStream:  # noqa: C901
+
         live: asyncio.Queue[RunEvent] = asyncio.Queue(maxsize=FOLLOW_QUEUE_MAXSIZE)
 
         async def on_message(data: bytes) -> None:

@@ -126,7 +126,7 @@ class LokiHandler(logging.Handler):
             return
         try:
             await self._send(self._build_payload(batch))
-        except Exception:
+        except Exception:  # noqa: BLE001  # logging must never crash the app
             # Logging must never crash the app or block: report and move on.
             self.handleError(batch[0])
 

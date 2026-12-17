@@ -26,7 +26,8 @@ def test_cursor_round_trips_a_keyset_position() -> None:
 def test_cursor_is_opaque_url_safe_text_without_padding() -> None:
     cursor_text = encode_cursor({"id": 7})
     assert "=" not in cursor_text
-    assert "+" not in cursor_text and "/" not in cursor_text
+    assert "+" not in cursor_text
+    assert "/" not in cursor_text
 
 
 def test_tampered_cursor_is_a_400_problem() -> None:

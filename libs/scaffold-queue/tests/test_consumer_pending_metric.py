@@ -106,7 +106,8 @@ async def test_stop_cancels_the_refresh_task() -> None:
     consumer = _consumer(FakeJS(1), "w-cancel", refresh_interval=3600.0)
     await consumer.start()
     task = consumer._pending_task
-    assert task is not None and not task.done()
+    assert task is not None
+    assert not task.done()
     await consumer.stop()
     assert task.done()
 

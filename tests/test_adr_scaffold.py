@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def _adr() -> ModuleType:
     path = ROOT / "scripts" / "new_adr.py"
     spec = importlib.util.spec_from_file_location("new_adr", path)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -58,5 +59,5 @@ def test_adr_never_rewrites_existing_sections() -> None:
 
 
 def test_adr_rejects_empty_title() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="an ADR needs a title"):
         _adr().add_adr(BASE, "   ", date="2026-12-12", deciders="tester")

@@ -31,12 +31,12 @@ class _NxRedis:
         return True
 
 
-@pytest.fixture()
+@pytest.fixture
 def fake() -> _NxRedis:
     return _NxRedis()
 
 
-@pytest.fixture()
+@pytest.fixture
 def cache(fake: _NxRedis) -> RedisCache:
     return RedisCache(cast(Any, fake), PoolConfig(name="cache", max_size=20))
 

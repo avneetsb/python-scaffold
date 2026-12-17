@@ -42,7 +42,7 @@ class _Redis:
         return sum(1 for k in keys if self.data.pop(k, None) is not None)
 
 
-@pytest.fixture()
+@pytest.fixture
 def cache() -> RedisCache:
     return RedisCache(cast(Any, _Redis()), PoolConfig(name="cache", max_size=20))
 

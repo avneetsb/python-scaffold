@@ -32,7 +32,7 @@ class FakeRedis:
         self.store.clear()
 
 
-@pytest.fixture()
+@pytest.fixture
 def cache() -> RedisCache:
     return RedisCache(cast(Any, FakeRedis()), PoolConfig(name="cache", max_size=20))
 

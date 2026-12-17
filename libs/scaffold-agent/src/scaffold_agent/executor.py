@@ -79,14 +79,15 @@ async def attempt_step(spec: StepSpec, ctx: StepContext) -> tuple[str | None, st
             last = f"timed out after {spec.timeout_seconds}s"
         except PermanentStepError:
             raise
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001  # any step failure is retried
             last = f"{type(exc).__name__}: {exc}"
         else:
             return None, result if isinstance(result, str) else None
     return last, None
 
 
-async def run_workflow(
+# C901 accepted: approval, budget and retry orchestration is one step state machine;
+async def run_workflow(  # noqa: C901
     wf: Workflow,
     store: RunStore,
     run_id: str,

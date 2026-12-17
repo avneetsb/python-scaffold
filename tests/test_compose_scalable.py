@@ -17,7 +17,8 @@ APP_SERVICES = {"ui-app"}
 
 def _services() -> dict[str, dict[str, Any]]:
     data = yaml.safe_load(COMPOSE.read_text())
-    return data["services"]
+    services: dict[str, dict[str, Any]] = data["services"]
+    return services
 
 
 def test_app_services_have_no_container_name() -> None:
@@ -28,9 +29,10 @@ def test_app_services_have_no_container_name() -> None:
 
 def test_app_services_publish_no_fixed_host_ports() -> None:
     services = _services()
-    published = []
-    for name in APP_SERVICES:
-        for port in services[name].get("ports", []) or []:
-            if isinstance(port, str) and ":" in port:
-                published.append(f"{name}:{port}")
+    published = [
+        f"{name}:{port}"
+        for name in APP_SERVICES
+        for port in services[name].get("ports", []) or []
+        if isinstance(port, str) and ":" in port
+    ]
     assert published == [], f"app services publish fixed host ports: {published}"

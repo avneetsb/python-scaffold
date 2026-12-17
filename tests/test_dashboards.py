@@ -45,15 +45,12 @@ PROMQL_WORDS = {
 
 
 def _load(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text())
+    loaded: dict[str, Any] = json.loads(path.read_text())
+    return loaded
 
 
 def _exprs(dashboard: dict[str, Any]) -> list[str]:
-    exprs: list[str] = []
-    for panel in dashboard["panels"]:
-        for target in panel.get("targets", []):
-            exprs.append(target["expr"])
-    return exprs
+    return [target["expr"] for panel in dashboard["panels"] for target in panel.get("targets", [])]
 
 
 @pytest.mark.parametrize("path", [RED, WORKFLOW])
@@ -74,7 +71,8 @@ def test_dashboards_red_is_parameterised_by_the_service_variable() -> None:
     names = [v["name"] for v in dashboard["templating"]["list"]]
     assert "service" in names
     exprs = _exprs(dashboard)
-    assert exprs and all('job=~"$service"' in e for e in exprs if "http_" in e)
+    assert exprs
+    assert all('job=~"$service"' in e for e in exprs if "http_" in e)
 
 
 def test_dashboards_every_queried_metric_exists_in_the_code() -> None:

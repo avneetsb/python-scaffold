@@ -147,7 +147,7 @@ class EventConsumer:
         """Sample consumer_info into the gauge once; transient failures are skipped."""
         try:
             info = await self._js.consumer_info(self._stream, self._durable)
-        except Exception:
+        except Exception:  # noqa: BLE001  # metadata blip must not kill dispatch
             # A metadata blip must never kill dispatch: the gauge keeps its last
             # value and the next tick retries.
             return
@@ -181,7 +181,7 @@ class EventConsumer:
                 return str(value)
         try:
             return str(msg.metadata.sequence.stream)
-        except Exception:
+        except (AttributeError, TypeError):
             return None
 
     async def _run_handler(self, msg: Any) -> None:
@@ -203,12 +203,12 @@ class EventConsumer:
             if msg_id is not None and self._dedupe is not None:
                 self._dedupe.mark(msg_id)
             await msg.ack()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001  # dispatch failure retries/DLQs
             # num_delivered is 1 on the first delivery; fall back to 1 when the
             # transport does not expose metadata.
             try:
                 attempt = int(msg.metadata.num_delivered)
-            except Exception:
+            except (AttributeError, TypeError, ValueError):
                 attempt = 1
             if attempt < self._max_deliver:
                 await msg.nak(delay=self.redelivery_delay(attempt))
@@ -226,7 +226,7 @@ class EventConsumer:
         headers = {"error": f"{type(exc).__name__}: {exc}", "deliveries": str(attempt)}
         try:
             await self._js.publish(self._dlq_subject, msg.data, headers=headers)
-        except Exception:
+        except Exception:  # noqa: BLE001  # DLQ publish fallback re-naks the message
             await msg.nak(delay=self.redelivery_delay(attempt))
             return
         await msg.term()

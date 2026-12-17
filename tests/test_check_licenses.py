@@ -13,7 +13,8 @@ ALLOW = {"MIT", "Apache-2.0", "BSD-3-Clause", "ISC"}
 def _lic() -> ModuleType:
     path = ROOT / "scripts" / "check_licenses.py"
     spec = importlib.util.spec_from_file_location("check_licenses", path)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -25,7 +26,8 @@ def test_check_licenses_allowlisted_license_passes() -> None:
 
 def test_check_licenses_unlisted_license_fails() -> None:
     problems = _lic().evaluate([("gpl-thing", "GPL-3.0-only")], ALLOW)
-    assert problems and "gpl-thing" in problems[0]
+    assert problems
+    assert "gpl-thing" in problems[0]
 
 
 def test_check_licenses_or_expression_passes_if_one_alternative_is_allowed() -> None:

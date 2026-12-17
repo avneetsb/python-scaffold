@@ -65,7 +65,7 @@ async def _run_check(check: Check, budget_s: float) -> str:
             healthy = await check()
     except TimeoutError:
         return "timeout"
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001  # readiness reports, never raises
         return f"error: {type(exc).__name__}"
     return "ok" if healthy else "unhealthy"
 
@@ -74,7 +74,8 @@ Hook = Callable[[], Awaitable[None]]
 Check = Callable[[], Awaitable[object]]
 
 
-def create_service_app(
+# C901 accepted: wiring factory (lifespan, middleware, handlers); the branches are
+def create_service_app(  # noqa: C901
     *,
     title: str,
     version: str,

@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def _gate() -> ModuleType:
     path = ROOT / "scripts" / "check_coverage.py"
     spec = importlib.util.spec_from_file_location("check_coverage", path)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -35,7 +36,8 @@ def test_check_coverage_rise_passes() -> None:
 def test_check_coverage_drop_fails() -> None:
     base = {"scaffold_core": _row(90.0)}
     problems = _gate().regressions(base, {"scaffold_core": _row(89.9)})
-    assert problems and "scaffold_core" in problems[0]
+    assert problems
+    assert "scaffold_core" in problems[0]
 
 
 def test_check_coverage_missing_package_fails() -> None:

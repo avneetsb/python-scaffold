@@ -50,12 +50,16 @@ def check_skill(path: Path, targets: set[str], root: Path) -> list[str]:
         )
     if not fields.get("description"):
         errors.append(f"{path}: description is required")
-    for target in sorted(set(MAKE_CALL.findall(text))):
-        if target not in targets:
-            errors.append(f"{path}: references make {target}, which is not a Makefile target")
-    for script in sorted(set(SCRIPT_PATH.findall(text))):
-        if not (root / script).exists():
-            errors.append(f"{path}: references {script}, which does not exist")
+    errors += [
+        f"{path}: references make {target}, which is not a Makefile target"
+        for target in sorted(set(MAKE_CALL.findall(text)))
+        if target not in targets
+    ]
+    errors += [
+        f"{path}: references {script}, which does not exist"
+        for script in sorted(set(SCRIPT_PATH.findall(text)))
+        if not (root / script).exists()
+    ]
     return errors
 
 

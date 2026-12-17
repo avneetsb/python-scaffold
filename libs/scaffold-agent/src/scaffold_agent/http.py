@@ -65,7 +65,8 @@ def derive_status(events: tuple[RunEvent, ...], steps: tuple[str, ...]) -> str:
     return status
 
 
-def build_runs_router(
+# C901 accepted: closure factory; mccabe sums the six route handlers it builds.
+def build_runs_router(  # noqa: C901
     store: SqlRunStore,
     fanout: RunFanout,
     workflows: Mapping[str, Workflow],

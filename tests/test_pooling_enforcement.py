@@ -5,6 +5,8 @@ architecture rule 4. This test fails loudly if a factory regresses to
 implicit or driver-default pooling.
 """
 
+from typing import Any
+
 import pytest
 from scaffold_cache import RedisCache
 from scaffold_core import PoolConfig, PoolConfigError, resolve_pool_config
@@ -31,7 +33,8 @@ def test_env_override_wins_over_default(monkeypatch: pytest.MonkeyPatch) -> None
 async def test_db_engine_pool_limits() -> None:
     engine = create_pooled_engine(DB_URL, PoolConfig(name="db", max_size=6, max_overflow=2))
     try:
-        assert engine.pool.size() == 6
+        pool: Any = engine.pool
+        assert pool.size() == 6
     finally:
         await engine.dispose()
 
@@ -47,7 +50,8 @@ async def test_cache_pool_limits() -> None:
 async def test_http_pool_limits() -> None:
     client = create_pooled_client(PoolConfig(name="http", max_size=12))
     try:
-        pool = client._transport._pool
+        transport: Any = client._transport
+        pool: Any = transport._pool
         assert pool._max_connections == 12
     finally:
         await client.aclose()
@@ -57,10 +61,10 @@ def test_consumer_worker_bound() -> None:
     async def handler(data: bytes) -> None:
         return None
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="max_workers must be > 0"):
         EventConsumer(None, handler, max_workers=0)  # type: ignore[arg-type]
 
 
 def test_logging_queue_bounds() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must be > 0"):
         LokiHandler(queue_maxsize=0)

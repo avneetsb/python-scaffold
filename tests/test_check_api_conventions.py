@@ -22,7 +22,8 @@ def _helper() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
         "check_api_conventions", ROOT / "scripts" / "check_api_conventions.py"
     )
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -83,7 +84,8 @@ def test_list_endpoint_without_limit_fails() -> None:
     helper = _helper()
     operation = {"responses": {"200": _page_response(), "422": _problem_response()}}
     problems = helper.convention_violations(_doc(operation))
-    assert len(problems) == 1 and "limit" in problems[0]
+    assert len(problems) == 1
+    assert "limit" in problems[0]
 
 
 def test_unbounded_limit_fails() -> None:
@@ -93,7 +95,8 @@ def test_unbounded_limit_fails() -> None:
         "responses": {"200": _page_response(), "422": _problem_response()},
     }
     problems = helper.convention_violations(_doc(operation))
-    assert len(problems) == 1 and "unbounded" in problems[0]
+    assert len(problems) == 1
+    assert "unbounded" in problems[0]
 
 
 def test_limit_maximum_above_the_adr_bound_fails() -> None:
@@ -103,7 +106,8 @@ def test_limit_maximum_above_the_adr_bound_fails() -> None:
         "responses": {"200": _page_response(), "422": _problem_response()},
     }
     problems = helper.convention_violations(_doc(operation))
-    assert len(problems) == 1 and "exceeds" in problems[0]
+    assert len(problems) == 1
+    assert "exceeds" in problems[0]
 
 
 def test_limit_of_a_non_integer_type_fails() -> None:
@@ -113,7 +117,8 @@ def test_limit_of_a_non_integer_type_fails() -> None:
         "responses": {"200": _page_response(), "422": _problem_response()},
     }
     problems = helper.convention_violations(_doc(operation))
-    assert len(problems) == 1 and "integer" in problems[0]
+    assert len(problems) == 1
+    assert "integer" in problems[0]
 
 
 def test_bare_array_response_is_a_list_and_needs_a_limit() -> None:
@@ -148,14 +153,16 @@ def test_error_response_with_the_wrong_media_type_fails() -> None:
     }
     problems = helper.convention_violations(_doc(operation))
     assert len(problems) == 1
-    assert "500" in problems[0] and PROBLEM_MEDIA_TYPE in problems[0]
+    assert "500" in problems[0]
+    assert PROBLEM_MEDIA_TYPE in problems[0]
 
 
 def test_error_response_without_content_fails() -> None:
     helper = _helper()
     operation = {"responses": {"503": {"description": "Service Unavailable"}}}
     problems = helper.convention_violations(_doc(operation))
-    assert len(problems) == 1 and "503" in problems[0]
+    assert len(problems) == 1
+    assert "503" in problems[0]
 
 
 def test_non_list_endpoint_only_needs_problem_errors() -> None:

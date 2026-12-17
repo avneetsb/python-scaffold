@@ -49,7 +49,8 @@ def _published_failures(sink: list[str], expected: list[str], *, live: bool) -> 
     return [f"published lacks required facts {missing}"] if missing else []
 
 
-async def _run_case(case: dict[str, Any]) -> list[str]:
+# C901 accepted: eval case setup (mock transport, cassette, expectations).
+async def _run_case(case: dict[str, Any]) -> list[str]:  # noqa: C901
     failures: list[str] = []
     page = case["input"]["page"]
     url = case["input"]["url"]

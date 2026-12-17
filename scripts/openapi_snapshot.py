@@ -34,26 +34,34 @@ def breaking_changes(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     old_paths = old.get("paths", {})
     new_paths = new.get("paths", {})
-    for path, item in sorted(old_paths.items()):
-        if path not in new_paths:
-            problems.append(f"removed path {path}")
-            continue
-        for method in HTTP_METHODS:
-            if method in item and method not in new_paths[path]:
-                problems.append(f"removed operation {method.upper()} {path}")
+    problems += [f"removed path {path}" for path in sorted(old_paths) if path not in new_paths]
+    problems += [
+        f"removed operation {method.upper()} {path}"
+        for path, item in sorted(old_paths.items())
+        if path in new_paths
+        for method in HTTP_METHODS
+        if method in item and method not in new_paths[path]
+    ]
     old_schemas = old.get("components", {}).get("schemas", {})
     new_schemas = new.get("components", {}).get("schemas", {})
+    problems += [
+        f"removed schema {name}" for name in sorted(old_schemas) if name not in new_schemas
+    ]
     for name, schema in sorted(old_schemas.items()):
         if name not in new_schemas:
-            problems.append(f"removed schema {name}")
             continue
         new_schema = new_schemas[name]
-        for prop in sorted(schema.get("properties", {})):
-            if prop not in new_schema.get("properties", {}):
-                problems.append(f"removed property '{prop}' from {name}")
-        newly_required = set(new_schema.get("required", [])) - set(schema.get("required", []))
-        for prop in sorted(newly_required):
-            problems.append(f"field '{prop}' became required in {name}")
+        problems += [
+            f"removed property '{prop}' from {name}"
+            for prop in sorted(schema.get("properties", {}))
+            if prop not in new_schema.get("properties", {})
+        ]
+        problems += [
+            f"field '{prop}' became required in {name}"
+            for prop in sorted(
+                set(new_schema.get("required", [])) - set(schema.get("required", []))
+            )
+        ]
     return problems
 
 

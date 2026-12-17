@@ -60,4 +60,5 @@ async def test_rejected_approval_fails_the_run_without_running_the_step() -> Non
     await StepDispatcher(wf, store, owner="w1").handle(encode_step_request("r-rej2", "publish"))
     assert ran == []
     failed = [e for e in await store.events("r-rej2") if e.type == "run.failed"]
-    assert failed and "rejected" in str(failed[0].payload)
+    assert failed
+    assert "rejected" in str(failed[0].payload)

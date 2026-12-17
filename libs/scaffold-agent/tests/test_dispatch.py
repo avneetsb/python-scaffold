@@ -14,6 +14,7 @@ from collections.abc import AsyncIterator, Callable
 from types import SimpleNamespace
 from typing import Any, cast
 
+import pytest
 from scaffold_agent.dispatch import (
     StepDispatcher,
     dead_letter_handler,
@@ -216,13 +217,10 @@ async def test_dispatch_request_for_an_unknown_step_is_refused_loudly() -> None:
     wf = _workflow([])
     await _prepare(wf, store, "run-1")
     dispatcher = StepDispatcher(wf, store, owner="worker-a")
-    try:
-        request = {"type": "step.requested", "run_id": "run-1", "step": "nope"}
-        await dispatcher.handle(json.dumps(request).encode())
-    except KeyError as exc:
-        assert "nope" in str(exc)
-    else:
-        raise AssertionError("an unknown step must raise, not be silently acked")
+    with pytest.raises(KeyError, match="nope"):
+        await dispatcher.handle(
+            json.dumps({"type": "step.requested", "run_id": "run-1", "step": "nope"}).encode()
+        )
 
 
 async def test_dispatch_malformed_request_is_a_loud_value_error() -> None:
@@ -231,9 +229,5 @@ async def test_dispatch_malformed_request_is_a_loud_value_error() -> None:
     await _prepare(wf, store, "run-1")
     dispatcher = StepDispatcher(wf, store, owner="worker-a")
     for raw in (b"{not json", b"[1, 2]", b'{"type": "step.requested"}'):
-        try:
+        with pytest.raises(ValueError, match=r"malformed|expected"):
             await dispatcher.handle(raw)
-        except ValueError as exc:
-            assert "malformed" in str(exc) or "expected" in str(exc)
-        else:
-            raise AssertionError(f"malformed request {raw!r} must raise ValueError")

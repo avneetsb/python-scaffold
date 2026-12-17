@@ -48,7 +48,8 @@ def test_write_creates_copies_workflows_and_router_blocks(tmp_path: Path) -> Non
     workflows = (root / "docs" / "guides" / "WORKFLOWS.md").read_text()
     assert workflows.startswith("# Workflow guide")
     assert saf.MARK_START in workflows
-    assert "`intake`" in workflows and "`fix-bug`" in workflows
+    assert "`intake`" in workflows
+    assert "`fix-bug`" in workflows
     assert "Catch-all" in workflows
 
     agents = (root / "AGENTS.md").read_text()

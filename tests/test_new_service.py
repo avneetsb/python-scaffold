@@ -35,7 +35,8 @@ def _load_generator() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
         "new_service", Path(__file__).resolve().parents[1] / "scripts" / "new_service.py"
     )
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -68,7 +69,7 @@ def test_new_service_rejects_bad_name(tmp_path: Path) -> None:
     import pytest
 
     gen = _load_generator()
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="service name must match"):
         gen.generate("Bad Name!", root=tmp_path, lock=False)
 
 
@@ -169,14 +170,13 @@ def _missing(out: Path, flag: str, pkg: str) -> list[str]:
 
 
 def _leaked(out: Path, flags: tuple[str, ...], flag: str, pkg: str) -> list[str]:
-    leaks = []
-    for other in flags:
-        if other == flag:
-            continue
-        for rel in FEATURE_MARKERS[other]:
-            if (out / rel.format(pkg=pkg)).exists():
-                leaks.append(f"{other}:{rel}")
-    return leaks
+    return [
+        f"{other}:{rel}"
+        for other in flags
+        if other != flag
+        for rel in FEATURE_MARKERS[other]
+        if (out / rel.format(pkg=pkg)).exists()
+    ]
 
 
 @pytest.mark.parametrize("flag", sorted(FEATURE_MARKERS))
@@ -236,5 +236,5 @@ def test_features_all_together_add_worker_compose_service(tmp_path: Path) -> Non
 
 
 def test_features_unknown_flag_is_refused(tmp_path: Path) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="unknown feature flags"):
         _render_with_features(tmp_path, "widget-api", ("teleport",))

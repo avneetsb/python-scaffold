@@ -174,9 +174,11 @@ def check_specs(root: Path) -> list[str]:
         if path.name == "README.md":
             continue
         text = path.read_text(encoding="utf-8")
-        for section in SPEC_SECTIONS:
-            if f"## {section}" not in text:
-                problems.append(f"{path.relative_to(root)}: missing section '{section}'")
+        problems += [
+            f"{path.relative_to(root)}: missing section '{section}'"
+            for section in SPEC_SECTIONS
+            if f"## {section}" not in text
+        ]
         if "## Acceptance scenarios" in text and not GIVEN_WHEN_THEN.search(text):
             problems.append(f"{path.relative_to(root)}: acceptance scenarios need Given/When/Then")
     return problems

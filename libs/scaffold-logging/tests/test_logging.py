@@ -51,7 +51,7 @@ async def test_handler_drops_when_queue_full() -> None:
 
 
 def test_handler_rejects_non_positive_limits() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must be > 0"):
         LokiHandler(batch_size=0)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must be > 0"):
         LokiHandler(queue_maxsize=0)

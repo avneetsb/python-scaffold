@@ -1,5 +1,7 @@
 """Unit tests for scaffold-db (engines are lazy: no live database needed)."""
 
+from typing import Any
+
 import pytest
 from scaffold_core import PoolConfig, PoolConfigError
 from scaffold_db import NAMING_CONVENTION, Base, create_pooled_engine
@@ -12,9 +14,10 @@ async def test_engine_carries_explicit_pool_limits() -> None:
         DB_URL, PoolConfig(name="db", max_size=7, max_overflow=3, timeout=12.0)
     )
     try:
-        assert engine.pool.size() == 7
-        assert engine.pool.timeout() == 12.0
-        assert engine.pool._max_overflow == 3
+        pool: Any = engine.pool
+        assert pool.size() == 7
+        assert pool.timeout() == 12.0
+        assert pool._max_overflow == 3
     finally:
         await engine.dispose()
 
@@ -45,7 +48,8 @@ def test_timeout_engine_options_guard_dropped_and_runaway_connections(
     create_pooled_engine(DB_URL, PoolConfig(name="db", max_size=5))
 
     assert captured["pool_pre_ping"] is True
-    assert isinstance(captured["pool_recycle"], int) and captured["pool_recycle"] > 0
+    assert isinstance(captured["pool_recycle"], int)
+    assert captured["pool_recycle"] > 0
     connect_args = captured["connect_args"]
     assert isinstance(connect_args, dict)
     server_settings = connect_args["server_settings"]

@@ -29,4 +29,5 @@ def test_battery_tiers_nightly_runs_storybook_build() -> None:
 def test_battery_tiers_freeze_policy_is_documented() -> None:
     assert FREEZE.exists(), "docs/design-system/FREEZE.md must state the tier policy"
     text = FREEZE.read_text(encoding="utf-8").lower()
-    assert "nightly" in text and "storybook" in text
+    assert "nightly" in text
+    assert "storybook" in text

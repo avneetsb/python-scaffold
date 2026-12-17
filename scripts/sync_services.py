@@ -88,9 +88,11 @@ def derive_packages(root: Path) -> list[str]:
             src = pkg_dir / "src"
             if not src.is_dir():
                 continue
-            for module in sorted(src.iterdir()):
-                if module.is_dir() and (module / "__init__.py").exists():
-                    names.append(module.name)
+            names += [
+                module.name
+                for module in sorted(src.iterdir())
+                if module.is_dir() and (module / "__init__.py").exists()
+            ]
     return names
 
 
@@ -132,8 +134,7 @@ def render_block(services: list[str]) -> str:
     # the sentinel keeps the contract valid and vacuously satisfied until a service
     # exists again, where real module names replace it (scaffold-7xi.9.7).
     lines.append("forbidden_modules = [")
-    for name in services or ["__no_services__"]:
-        lines.append(f'    "{name}",')
+    lines.extend(f'    "{name}",' for name in services or ["__no_services__"])
     lines.append("]")
     if len(services) >= 2:
         lines.append("")
@@ -284,7 +285,8 @@ def write(root: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    doc_lines = (__doc__ or "sync services").splitlines()
+    parser = argparse.ArgumentParser(description=doc_lines[0])
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="fail on drift")
     mode.add_argument("--write", action="store_true", help="regenerate every artifact")

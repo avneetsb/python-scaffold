@@ -74,7 +74,8 @@ async def test_worker_consumes_until_stop_then_drains_and_closes() -> None:
     )
     await trigger_task
     (consumer,) = created
-    assert consumer.started and consumer.stopped
+    assert consumer.started
+    assert consumer.stopped
     assert consumer.stream == "orders"
     assert consumer.max_workers == 2
     assert conn.closed

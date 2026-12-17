@@ -28,12 +28,12 @@ type MakeAppState = Callable[..., Awaitable[Any]]
 type ClientForApp = Callable[[FastAPI], TestClient]
 
 
-@pytest.fixture()
+@pytest.fixture
 def fake_cache() -> FakeCache:
     return FakeCache()
 
 
-@pytest.fixture()
+@pytest.fixture
 def client_for_app() -> Iterator[ClientForApp]:
     opened: list[TestClient] = []
 

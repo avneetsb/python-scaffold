@@ -26,9 +26,11 @@ def _packages() -> list[tuple[str, Path, str]]:
             src = pkg_dir / "src"
             if not src.is_dir():
                 continue
-            for module in sorted(src.iterdir()):
-                if module.is_dir() and (module / "__init__.py").exists():
-                    found.append((pkg_dir.name, pkg_dir, module.name))
+            found += [
+                (pkg_dir.name, pkg_dir, module.name)
+                for module in sorted(src.iterdir())
+                if module.is_dir() and (module / "__init__.py").exists()
+            ]
     return found
 
 

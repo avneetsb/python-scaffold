@@ -126,7 +126,8 @@ def _limit_problem(operation: dict[str, Any], path_item: dict[str, Any], label: 
     return None
 
 
-def convention_violations(document: dict[str, Any]) -> list[str]:
+# C901 accepted: per-operation, per-response enumeration over the document.
+def convention_violations(document: dict[str, Any]) -> list[str]:  # noqa: C901
     """Return every ADR-0017 violation in one OpenAPI document, as readable lines."""
     problems: list[str] = []
     components = document.get("components")

@@ -41,7 +41,8 @@ CATALOG_ROOT = os.path.realpath(
 MANIFEST_PATH = os.path.join(REPO_ROOT, "docs", "design-system", "catalog-manifest.txt")
 
 
-def load_enumeration() -> list[str]:
+# C901 accepted: manifest-versus-legacy enumeration fallback chain.
+def load_enumeration() -> list[str]:  # noqa: C901
     """Load the component enumeration.
 
     Primary source: the repo-owned manifest at
@@ -123,7 +124,8 @@ def variants(name: str) -> set[str]:
     return forms
 
 
-def main() -> int:
+# C901 accepted: variant matching accumulates over the enumerated components.
+def main() -> int:  # noqa: C901
     enumerated = load_enumeration()
     try:
         entries = os.listdir(CATALOG_DIR)

@@ -53,5 +53,5 @@ def test_pool_budget_reserve_is_kept_free() -> None:
 
 def test_pool_budget_max_replicas_respects_the_reserve() -> None:
     assert max_replicas(10) == (100 - DEFAULT_RESERVED_CONNECTIONS) // 10
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="pool_size must be > 0"):
         max_replicas(0)

@@ -64,7 +64,8 @@ def _render(tmp_path: Path, name: str, flags: tuple[str, ...]) -> Path:
     (root / "docker-compose.yml").write_text("name: scaffold\nservices: {}\n")
     script = REPO / "scripts" / "new_service.py"
     spec = importlib.util.spec_from_file_location("new_service", script)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     generated: Path = gen.generate(name, root=root, lock=False, features=flags)

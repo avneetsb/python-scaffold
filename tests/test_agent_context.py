@@ -22,7 +22,8 @@ CONFIGS = {
 def _context() -> ModuleType:
     path = ROOT / "scripts" / "agent_context.py"
     spec = importlib.util.spec_from_file_location("agent_context", path)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

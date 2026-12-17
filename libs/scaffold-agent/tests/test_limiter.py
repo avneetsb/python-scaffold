@@ -102,7 +102,8 @@ async def test_limiter_metrics_hook_reports_each_throttled_wait() -> None:
 def test_limiter_from_env_defaults_and_optional_budgets() -> None:
     limiter = Limiter.from_env({})
     assert limiter.max_concurrent == 4
-    assert limiter.rpm is None and limiter.tpm is None
+    assert limiter.rpm is None
+    assert limiter.tpm is None
 
     limiter = Limiter.from_env({"LLM_MAX_CONCURRENCY": "8", "LLM_RPM": "120", "LLM_TPM": "90000"})
     assert limiter.max_concurrent == 8

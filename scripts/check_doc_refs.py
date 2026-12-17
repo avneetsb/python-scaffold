@@ -48,13 +48,16 @@ def documents(root: Path) -> list[Path]:
 
 def check_document(path: Path, targets: set[str], root: Path) -> list[str]:
     text = path.read_text()
-    errors: list[str] = []
-    for target in sorted(set(DOC_MAKE_CALL.findall(text))):
-        if target not in targets:
-            errors.append(f"{path}: names make {target}, which is not a Makefile target")
-    for script in sorted(set(DOC_SCRIPT_PATH.findall(text))):
-        if not (root / script).exists():
-            errors.append(f"{path}: names {script}, which does not exist")
+    errors = [
+        f"{path}: names make {target}, which is not a Makefile target"
+        for target in sorted(set(DOC_MAKE_CALL.findall(text)))
+        if target not in targets
+    ]
+    errors += [
+        f"{path}: names {script}, which does not exist"
+        for script in sorted(set(DOC_SCRIPT_PATH.findall(text)))
+        if not (root / script).exists()
+    ]
     return errors
 
 

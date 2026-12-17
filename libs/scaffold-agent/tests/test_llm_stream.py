@@ -100,9 +100,13 @@ async def test_stream_mid_stream_error_raises_typed_error() -> None:
         transport=httpx.MockTransport(lambda request: _sse_response(body)),
     )
     received: list[str] = []
-    with pytest.raises(LLMStreamError, match="context length exceeded"):
+
+    async def _consume() -> None:
         async for delta in client.chat_stream([{"role": "user", "content": "hi"}]):
-            received.append(delta.text)
+            received.append(delta.text)  # noqa: PERF401  # list must exist after the raise
+
+    with pytest.raises(LLMStreamError, match="context length exceeded"):
+        await _consume()
     await client.aclose()
 
     assert received == ["partial"]

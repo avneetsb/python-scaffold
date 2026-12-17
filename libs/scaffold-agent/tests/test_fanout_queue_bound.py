@@ -42,10 +42,10 @@ async def _harvest(run_id: str, count: int) -> list[RunEvent]:
     """Append ``count`` events to a throwaway store and hand back the RunEvent objects."""
     store = InMemoryRunStore()
     await store.create_run(run_id, workflow="w")
-    events: list[RunEvent] = []
-    for i in range(count):
-        events.append(await store.append_event(run_id, "token", {"step": "draft", "text": str(i)}))
-    return events
+    return [
+        await store.append_event(run_id, "token", {"step": "draft", "text": str(i)})
+        for i in range(count)
+    ]
 
 
 async def _burst(fanout: RunFanout, events: list[RunEvent]) -> None:

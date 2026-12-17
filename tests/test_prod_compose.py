@@ -7,13 +7,14 @@ check the configuration only; issuance is recorded UNVERIFIED on the bead until 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _yaml(rel: str) -> dict:
+def _yaml(rel: str) -> dict[str, Any]:
     # Compose's !reset tag is not plain YAML; strip it (the value it resets is not asserted here).
     text = (ROOT / rel).read_text(encoding="utf-8").replace("!reset", "")
     loaded = yaml.safe_load(text)
@@ -48,4 +49,5 @@ def test_prod_compose_tls_acme_volume_is_mounted_and_email_comes_from_env() -> N
 def test_prod_compose_ratelimit_caps_are_documented_against_budget() -> None:
     doc = (ROOT / "docs" / "architecture" / "AGENTIC_ARCHITECTURE.md").read_text(encoding="utf-8")
     assert "ratelimit" in doc.lower()
-    assert "average" in doc.lower() and "burst" in doc.lower()
+    assert "average" in doc.lower()
+    assert "burst" in doc.lower()

@@ -56,9 +56,11 @@ def test_contact_points_parse_and_define_placeholder_webhook() -> None:
     data = _load(CONTACT_POINTS)
     assert data.get("apiVersion") == 1, "contact points must use provisioning apiVersion 1"
     points = data.get("contactPoints")
-    assert isinstance(points, list) and points, "no contact points provisioned"
+    assert isinstance(points, list), "no contact points provisioned"
+    assert points
     receivers = points[0].get("receivers")
-    assert isinstance(receivers, list) and receivers, "contact point has no receivers"
+    assert isinstance(receivers, list), "contact point has no receivers"
+    assert receivers
     receiver = receivers[0]
     assert receiver.get("type") == "webhook", "the scaffold contact point is a webhook"
     url = receiver.get("settings", {}).get("url", "")
@@ -75,7 +77,8 @@ def test_policies_route_to_a_provisioned_contact_point() -> None:
     policies_doc = _load(POLICIES)
     assert policies_doc.get("apiVersion") == 1, "policies must use provisioning apiVersion 1"
     policies = policies_doc.get("policies")
-    assert isinstance(policies, list) and policies, "no notification policies provisioned"
+    assert isinstance(policies, list), "no notification policies provisioned"
+    assert policies
     contact_names = {
         point["name"] for point in _load(CONTACT_POINTS).get("contactPoints", []) if "name" in point
     }

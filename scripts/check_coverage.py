@@ -61,7 +61,8 @@ def _baseline_module() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
         "coverage_baseline", ROOT / "scripts" / "coverage_baseline.py"
     )
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -78,7 +79,8 @@ def measure_current() -> dict[str, Any]:
     return current
 
 
-def main() -> int:
+# C901 accepted: CLI guards, floor parsing and the regression report in one entry.
+def main() -> int:  # noqa: C901
     if not BASELINE.exists():
         print(
             "no .coverage-baseline.json; run python3 scripts/coverage_baseline.py", file=sys.stderr

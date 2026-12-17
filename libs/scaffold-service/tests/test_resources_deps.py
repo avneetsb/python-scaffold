@@ -22,7 +22,7 @@ def _request(resources: ServiceResources) -> Any:
     return SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(resources=resources)))
 
 
-@pytest.fixture()
+@pytest.fixture
 async def sqlite_resources() -> Any:
     engine = create_async_engine("sqlite+aiosqlite://")
     resources = ServiceResources(engine=engine, sessions=async_sessionmaker(engine))

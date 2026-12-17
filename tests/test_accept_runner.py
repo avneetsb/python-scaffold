@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def _runner() -> ModuleType:
     path = ROOT / "scripts/accept_runner.py"
     spec = importlib.util.spec_from_file_location("accept_runner", path)
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -77,8 +78,10 @@ def test_accept_runner_renders_scenario_table() -> None:
     table = _runner().render_table([("t::one", "PASS"), ("t::two", "FAIL")])
     lines = table.splitlines()
     assert lines[0].split() == ["outcome", "scenario"]
-    assert "PASS" in lines[2] and "t::one" in lines[2]
-    assert "FAIL" in lines[3] and "t::two" in lines[3]
+    assert "PASS" in lines[2]
+    assert "t::one" in lines[2]
+    assert "FAIL" in lines[3]
+    assert "t::two" in lines[3]
 
 
 @pytest.mark.skipif(not (ROOT / "Makefile").exists(), reason="no Makefile")
@@ -89,4 +92,5 @@ def test_accept_make_target_dispatches_to_runner() -> None:
     out = subprocess.run(  # noqa: S603
         [make, "-n", "accept", "SPEC=demo"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
-    assert "scripts/accept_runner.py" in out and "demo" in out
+    assert "scripts/accept_runner.py" in out
+    assert "demo" in out

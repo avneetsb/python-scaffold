@@ -80,6 +80,12 @@ select = [
     "ASYNC", # flake8-async (blocking calls in async code)
     "S",     # flake8-bandit (security)
     "RUF",   # ruff-specific rules
+    "C90",   # flake8-mccabe (max-complexity 10, set below)
+    "BLE",   # flake8-blind-except
+    "PERF",  # perflint performance pitfalls
+    "PT",    # flake8-pytest-style
+    "RET",   # flake8-return simplifications
+    "T20",   # flake8-print (scripts and plan ignored per file below)
 ]
 ignore = [
     "S101", # assert is allowed (used in tests)
@@ -89,11 +95,21 @@ ignore = [
 # FastAPI's idiomatic DI: Depends()/Query() in argument defaults is the pattern.
 extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
 
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "S105", "S106"]
 "**/migrations/**" = ["E501"]
-# plan/*.py are data-heavy bead specs (long prose strings, terse E()/L() builders).
-"plan/**" = ["E501", "N802", "S603", "S607"]
+# scripts/ are stdlib-only CLI tools whose interface is stdout; print is the output channel.
+"scripts/**" = ["T201"]
+# tests/evals and the load-report helpers are CLI entry points; stdout is their interface.
+"tests/evals/**" = ["T201"]
+"tests/load/budget.py" = ["T201"]
+"tests/load/load_report.py" = ["T201"]
+# plan/*.py are data-heavy bead specs (long prose strings, terse E()/L() builders);
+# complexity, manual loops and progress prints are intrinsic to them.
+"plan/**" = ["E501", "N802", "S603", "S607", "C901", "PERF401", "T201"]
 
 [tool.ruff.format]
 quote-style = "double"

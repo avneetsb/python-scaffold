@@ -73,7 +73,8 @@ def test_sync_services_hand_added_drift_is_reported(tmp_path: Path) -> None:
     (root / "services" / "gamma-service" / "src" / "gamma_service").mkdir(parents=True)
     (root / "services" / "gamma-service" / "src" / "gamma_service" / "__init__.py").write_text("")
     problems = sync_services.check(root)
-    assert problems and "stale" in problems[0]
+    assert problems
+    assert "stale" in problems[0]
 
 
 def test_sync_services_rejects_a_service_without_one_package(tmp_path: Path) -> None:
@@ -146,7 +147,8 @@ def test_sync_services_target_content_drift_is_reported(tmp_path: Path) -> None:
     path = root / "infra" / "prometheus" / "targets" / "alpha-service.json"
     path.write_text("[]\n")
     problems = sync_services.targets_drift(root)
-    assert problems and ("stale" in problems[0] or "missing" in problems[0])
+    assert problems
+    assert "stale" in problems[0] or "missing" in problems[0]
 
 
 def test_sync_services_typed_clients_need_a_committed_snapshot(tmp_path: Path) -> None:

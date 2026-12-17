@@ -130,11 +130,11 @@ def _node_entries() -> list[tuple[str, str]]:
         text=True,
         check=True,
     )
-    entries: list[tuple[str, str]] = []
-    for license_name, packages in _parse(out.stdout, "pnpm licenses").items():
-        for pkg in packages:
-            entries.append((str(pkg.get("name", "?")), str(license_name)))
-    return entries
+    return [
+        (str(pkg.get("name", "?")), str(license_name))
+        for license_name, packages in _parse(out.stdout, "pnpm licenses").items()
+        for pkg in packages
+    ]
 
 
 def main() -> int:

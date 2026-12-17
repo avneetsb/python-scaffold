@@ -24,4 +24,5 @@ async def test_permanent_error_fails_the_run_without_retry() -> None:
     await StepDispatcher(wf, store, owner="w1").handle(encode_step_request("r-perm", "fetch"))
     assert len(calls) == 1
     failed = [e for e in await store.events("r-perm") if e.type == "run.failed"]
-    assert failed and "private address" in str(failed[0].payload)
+    assert failed
+    assert "private address" in str(failed[0].payload)

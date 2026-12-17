@@ -99,7 +99,8 @@ def _first_doc_line(node: ast.stmt) -> str | None:
     return None
 
 
-def _unparse_args(args: ast.arguments) -> str:
+# C901 accepted: each AST argument kind has its own formatting branch.
+def _unparse_args(args: ast.arguments) -> str:  # noqa: C901
     parts: list[str] = []
     plain = [*args.posonlyargs, *args.args]
     missing_defaults = len(plain) - len(args.defaults)

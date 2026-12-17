@@ -42,7 +42,8 @@ async def test_correlation_roundtrip_producer_to_consumer_handler() -> None:
         await producer.publish("events.run.created", {"run": "r1"})
 
     sent = js.published[0]["headers"]
-    assert sent is not None and sent["X-Correlation-ID"] == "req-42"
+    assert sent is not None
+    assert sent["X-Correlation-ID"] == "req-42"
 
     seen: list[str | None] = []
 

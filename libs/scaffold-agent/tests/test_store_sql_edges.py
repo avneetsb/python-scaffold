@@ -9,7 +9,7 @@ from scaffold_agent.store_sql import SqlRunStore, create_schema
 from sqlalchemy.ext.asyncio import create_async_engine
 
 
-@pytest.fixture()
+@pytest.fixture
 async def store(tmp_path: Path) -> SqlRunStore:
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'edges.db'}")
     await create_schema(engine)

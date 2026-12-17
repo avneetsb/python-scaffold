@@ -109,7 +109,7 @@ def test_consumer_rejects_non_positive_workers() -> None:
     async def handler(data: bytes) -> None:
         return None
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="max_workers must be > 0"):
         EventConsumer(cast(Any, FakeJS([])), handler, max_workers=0)
 
 
@@ -317,7 +317,8 @@ async def test_idempotent_handler_skips_already_processed_message() -> None:
     await consumer._handle(again, sem)
 
     assert calls == [b"payload"]
-    assert first.acked and again.acked
+    assert first.acked
+    assert again.acked
 
 
 async def test_idempotent_failed_handler_does_not_mark_seen() -> None:

@@ -36,7 +36,7 @@ class EventProducer:
     async def _ensure(self, name: str, subjects: list[str]) -> None:
         try:
             await self._js.stream_info(name)
-        except Exception:
+        except Exception:  # noqa: BLE001  # create-on-missing covers transport errors
             # Any JetStream error here means "stream missing/unreachable": create it.
             await self._js.add_stream(name=name, subjects=subjects)
 
