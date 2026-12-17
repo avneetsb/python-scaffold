@@ -30,6 +30,7 @@ README.
 
 Build and develop:
 
+- [Build your first service](guides/TUTORIAL_FIRST_SERVICE.md): checkout to a running generated service with tests, logs and metrics.
 - [Development](guides/DEVELOPMENT.md): daily loop, quality gates, and the verify battery.
 - [Observability](guides/OBSERVABILITY.md): emitted metrics, dashboards, alert rules, logs, and correlation tracing.
 - [Installation](guides/INSTALLATION.md): prerequisites, setup, and the cold-build walkthrough.
