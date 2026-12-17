@@ -51,6 +51,19 @@ def lib_packages() -> set[str]:
     }
 
 
+def vacuous_lib_error(libs: set[str]) -> str | None:
+    """Message when the lib set resolves empty (a vacuous floor proves nothing)."""
+    if libs:
+        return None
+    return "lib set is empty: package discovery is broken; the lib floor would be vacuous"
+
+
+def split_counts(current: dict[str, Any], libs: set[str]) -> tuple[int, int]:
+    """(lib, service) package counts of the current measurement (scaffold-7xi.7.14)."""
+    lib_count = len(libs & set(current))
+    return lib_count, len(current) - lib_count
+
+
 def below_floor(current: dict[str, Any], floor: float, names: set[str] | None = None) -> list[str]:
     """Packages whose percent sits under ``floor``; restricted to ``names`` when given."""
     scoped = {n: r for n, r in current.items() if names is None or n in names}
@@ -114,6 +127,11 @@ def main() -> int:  # noqa: C901
             return 2
 
     libs = lib_packages()
+    vacuous = vacuous_lib_error(libs)
+    if vacuous:
+        print(vacuous, file=sys.stderr)
+        return 1
+    lib_n, service_n = split_counts(current, libs)
     floors = [
         f"{name}: {current[name]['percent']}% is below the {LIB_FLOOR_PERCENT}% lib floor"
         for name in below_floor(current, LIB_FLOOR_PERCENT, libs)
@@ -131,7 +149,7 @@ def main() -> int:  # noqa: C901
         print(f"advisory: {name} is below the {TARGET_PERCENT}% target")
     print(
         f"coverage gate: {len(problems)} regression(s), {len(floors)} floor violation(s) "
-        f"across {len(baseline)} baseline package(s)"
+        f"across {len(baseline)} baseline package(s) (lib {lib_n}, service {service_n})"
     )
     return 1 if problems or floors else 0
 

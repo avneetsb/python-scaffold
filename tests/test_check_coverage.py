@@ -6,6 +6,8 @@ import importlib.util
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -74,3 +76,27 @@ def test_floor_violations_fail_even_without_a_regression() -> None:
     current = {"scaffold_core": _row(89.0)}
     assert gate.regressions(baseline, current) == []
     assert gate.below_floor(current, 90.0, {"scaffold_core"}) == ["scaffold_core"]
+
+
+def test_empty_lib_set_is_a_loud_failure() -> None:
+    gate = _gate()
+    error = gate.vacuous_lib_error(set())
+    assert error is not None
+    assert "lib set is empty" in error
+    assert gate.vacuous_lib_error({"scaffold_core"}) is None
+
+
+def test_summary_split_counts_lib_and_service() -> None:
+    gate = _gate()
+    current = {"scaffold_core": _row(95.0), "demo_pkg": _row(95.0)}
+    assert gate.split_counts(current, {"scaffold_core"}) == (1, 1)
+
+
+def test_main_fails_loudly_when_the_lib_set_is_empty(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    gate = _gate()
+    monkeypatch.setattr(gate, "lib_packages", lambda: set())
+    monkeypatch.setattr(gate, "measure_current", lambda: {})
+    assert gate.main() == 1
+    assert "lib set is empty" in capsys.readouterr().err
