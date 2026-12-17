@@ -59,6 +59,8 @@ add "tsc-design-system" "pnpm --filter @scaffold/design-system typecheck"
 add "tsc-ui-app" "pnpm --filter @scaffold/ui-app typecheck"
 add "vitest-design-system" "pnpm --filter @scaffold/design-system test"
 add "vitest-ui-app" "pnpm --filter @scaffold/ui-app test"
+# Per-lib API reference pages and the index match the code (scaffold-7xi.11.13).
+add "libs-index" "python3 scripts/gen_libs_index.py --check"
 add "docs-verifier" "python3 scripts/verify_docs.py"
 add "doc-refs" "python3 -m scripts.check_doc_refs"
 add "sync-services" "python3 scripts/sync_services.py --check"
