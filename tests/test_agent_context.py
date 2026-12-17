@@ -63,6 +63,8 @@ def test_router_block_is_compact_and_covers_the_catchall() -> None:
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
     block = mod.router_block(agents)
     lines = [ln for ln in block.splitlines() if ln.strip()]
+    # The 40-line cap applies to the router SECTION only; ready/git/verify
+    # sections are data-bound and uncapped (scaffold-7xi.11.40 review).
     assert len(lines) <= 40, "the session-start router section must stay under 40 lines"
     assert "`intake`" in block
     assert "Clarify once" in block

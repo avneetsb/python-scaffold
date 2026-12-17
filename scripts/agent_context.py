@@ -28,7 +28,9 @@ def router_block(agents_text: str) -> str:
     """Compact request-router lines from the generated AGENTS.md table.
 
     One line per skill plus the clarify-once rule; the session-start budget keeps
-    the whole section under 40 lines (scaffold-7xi.11.25).
+    the whole section under 40 lines (scaffold-7xi.11.25). This session-start
+    budget is distinct from the AGENTS.md hand-written budget pinned by
+    tests/test_agent_instructions.py::MAX_HANDWRITTEN_AGENTS_LINES.
     """
     start = agents_text.find(ROUTER_START)
     end = agents_text.find(ROUTER_END)
