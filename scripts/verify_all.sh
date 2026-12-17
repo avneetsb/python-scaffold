@@ -45,6 +45,9 @@ add "api-docs-check" "python3 scripts/gen_api_docs.py --check"
 # (scaffold-7xi.7.1). An empty services/ passes with a note; the template canary stage
 # proves the generated output.
 add "api-conventions" "python3 scripts/check_api_conventions.py"
+# Cross-package duplication (plan g_dup, scaffold-7xi.10.5): threshold from the
+# measured baseline in docs/quality/duplication-baseline.md.
+add "dup" "pnpm exec jscpd --config .jscpd.json"
 # Workspace type check scoped to src trees: package-wide invocation collides
 # on duplicate bare conftest module names across service test dirs.
 add "mypy" "if ls -d services/*/src >/dev/null 2>&1; then uv run mypy libs/*/src services/*/src; else uv run mypy libs/*/src; fi"

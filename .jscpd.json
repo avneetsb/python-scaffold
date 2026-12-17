@@ -1,0 +1,19 @@
+{
+  "//": "Cross-package duplication gate (plan g_dup, bead scaffold-7xi.10.5). Baseline measured 2026-12-17 with jscpd 5.4.3: 8.34% duplicated lines; threshold 9 leaves churn headroom and fails systematic growth. See docs/quality/duplication-baseline.md. Re-measure: pnpm exec jscpd --config .jscpd.json",
+  "path": ["libs", "scripts", "frontend", "services"],
+  "format": ["python", "typescript", "tsx"],
+  "minTokens": 50,
+  "failOnEmpty": true,
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/fixtures/**",
+    "services/*/src/*/main.py",
+    "services/*/src/*/config.py",
+    "services/*/compose.yml",
+    "services/*/migrations/**",
+    "frontend/ui-app/src/api/generated/**"
+  ],
+  "threshold": 9,
+  "reporters": ["console"]
+}

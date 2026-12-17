@@ -91,6 +91,10 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Cross-package duplication gate (jscpd)
+        # Threshold from the measured baseline in docs/quality/duplication-baseline.md
+        # (scaffold-7xi.10.5); mirrors the battery dup stage. jscpd needs no build output.
+        run: pnpm exec jscpd --config .jscpd.json
       - name: Build design-system
         # ui-app's tsc resolves @scaffold/design-system via exports.types ->
         # ./dist/index.d.ts (build artifact). Fresh checkouts have no dist/,
