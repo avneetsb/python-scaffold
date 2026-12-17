@@ -37,6 +37,7 @@ NAMED_DOCS: dict[str, str] = {
     "TROUBLESHOOTING": "docs/guides/TROUBLESHOOTING.md",
     "OBSERVABILITY": "docs/guides/OBSERVABILITY.md",
     "PERFORMANCE_TUNING": "docs/guides/PERFORMANCE_TUNING.md",
+    "AGENT_WORKFLOWS": "docs/guides/AGENT_WORKFLOWS.md",
     "STYLE_GUIDE": "docs/guides/STYLE_GUIDE.md",
     "CODING_STANDARDS": "docs/guides/CODING_STANDARDS.md",
     "GLOSSARY": "docs/guides/GLOSSARY.md",
