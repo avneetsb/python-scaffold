@@ -11,5 +11,5 @@ Source: `libs/scaffold-agent/src/scaffold_agent/` · [Back to the index](../LIBS
 ## `__version__`
 
 ```python
-__version__ = '0.1.0'
+__version__ = "0.1.0"
 ```

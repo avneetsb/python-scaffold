@@ -19,13 +19,27 @@ Base for every scaffold model; metadata carries the Alembic naming convention.
 ## `NAMING_CONVENTION`
 
 ```python
-NAMING_CONVENTION: dict[str, str] = {'ix': 'ix_%(column_0_label)s', 'uq': 'uq_%(table_name)s_%(column_0_name)s', 'ck': 'ck_%(table_name)s_%(constraint_name)s', 'fk': 'fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s', 'pk': 'pk_%(table_name)s'}
+NAMING_CONVENTION: dict[str, str] = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
 ```
 
 ## `create_pooled_engine`
 
 ```python
-def create_pooled_engine(url: str, config: PoolConfig, *, echo: bool = False, statement_timeout_ms: int = DEFAULT_STATEMENT_TIMEOUT_MS, pool_recycle_s: int = DEFAULT_POOL_RECYCLE_S, search_path: str | None = None) -> AsyncEngine: ...
+def create_pooled_engine(
+    url: str,
+    config: PoolConfig,
+    *,
+    echo: bool = False,
+    statement_timeout_ms: int = DEFAULT_STATEMENT_TIMEOUT_MS,
+    pool_recycle_s: int = DEFAULT_POOL_RECYCLE_S,
+    search_path: str | None = None,
+) -> AsyncEngine: ...
 ```
 
 Create an async engine with explicit, enforced pool limits and health checks.

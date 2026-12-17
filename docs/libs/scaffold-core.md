@@ -55,7 +55,9 @@ A backing service (db, cache, queue, secrets, logging) is unreachable.
 ## `resolve_pool_config`
 
 ```python
-def resolve_pool_config(name: str, *, default_size: int, env_var: str | None = None) -> PoolConfig: ...
+def resolve_pool_config(
+    name: str, *, default_size: int, env_var: str | None = None
+) -> PoolConfig: ...
 ```
 
 Build a PoolConfig, preferring the `SCAFFOLD_<NAME>_POOL_SIZE` env override.

@@ -11,5 +11,5 @@ Source: `libs/scaffold-service/src/scaffold_service/` · [Back to the index](../
 ## `__version__`
 
 ```python
-__version__ = '0.1.0'
+__version__ = "0.1.0"
 ```

@@ -12,6 +12,8 @@ Run ``python3 scripts/gen_libs_index.py`` to regenerate after changing a lib's p
 from __future__ import annotations
 
 import ast
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +21,39 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBS = ROOT / "libs"
 OUTPUT = ROOT / "docs" / "LIBS_INDEX.md"
 PAGES_DIR = ROOT / "docs" / "libs"
+
+
+def _find_ruff() -> str | None:
+    """Prefer the workspace-pinned ruff so snippets match the repo's format gate."""
+    venv_ruff = ROOT / ".venv" / "bin" / "ruff"
+    if venv_ruff.exists():
+        return str(venv_ruff)
+    return shutil.which("ruff")
+
+
+_RUFF = _find_ruff()
+
+
+def _format_signature(signature: str) -> str:
+    """Render one snippet through ruff so pages survive ``ruff format --check .``.
+
+    ruff 0.17 checks ```python fences inside Markdown; the raw ast.unparse form
+    (single-quoted literals, unwrapped long signatures) does not survive it.
+    """
+    if _RUFF is None:
+        raise SystemExit("gen_libs_index.py needs ruff to format snippets; run `uv sync`")
+    # S603: fixed argv with the resolved ruff binary; every argument is a literal.
+    proc = subprocess.run(  # noqa: S603
+        [_RUFF, "format", "--stdin-filename", "snippet.py", "-"],
+        input=signature + "\n",
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=str(ROOT),
+    )
+    if proc.returncode != 0:
+        raise SystemExit(f"ruff format failed on {signature!r}: {proc.stderr.strip()}")
+    return proc.stdout.rstrip("\n")
 
 
 def _package_init(lib: Path) -> Path | None:
@@ -172,7 +207,7 @@ def render_page(lib_name: str, package: str, summary: str, names: list[str]) -> 
         if signature is None:
             lines += ["(no top-level definition found in the package)", ""]
             continue
-        lines += ["```python", signature, "```", ""]
+        lines += ["```python", _format_signature(signature), "```", ""]
         doc_line = _first_doc_line(node)
         if doc_line is not None:
             lines += [doc_line, ""]

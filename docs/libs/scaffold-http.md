@@ -19,7 +19,9 @@ Pooled wrapper with JSON helpers and bounded, jittered retries.
 ## `create_pooled_client`
 
 ```python
-def create_pooled_client(config: PoolConfig, *, timeout: float = 30.0, connect_timeout: float = 5.0, **kwargs: Any) -> httpx.AsyncClient: ...
+def create_pooled_client(
+    config: PoolConfig, *, timeout: float = 30.0, connect_timeout: float = 5.0, **kwargs: Any
+) -> httpx.AsyncClient: ...
 ```
 
 Build an AsyncClient with enforced pool limits and per-phase timeouts.
