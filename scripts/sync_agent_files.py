@@ -56,6 +56,12 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "failing test first; API conventions hold; snapshot and typed "
         "client regenerated; make check green",
     ),
+    "add-ui-screen": (
+        "ui screen addition",
+        "add a screen; new page in the ui; frontend view for a service; show X in the app",
+        "design-system components only; typed client for services; problem-details "
+        "errors surfaced; size-limit and vitest green",
+    ),
     "beads": (
         "task tracking",
         "ready work; claim or close tasks; issue dependencies; blockers; "
