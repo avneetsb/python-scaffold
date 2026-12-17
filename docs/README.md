@@ -9,7 +9,7 @@ README.
 
 - [Spec](SPEC.md): functional specification of the scaffolded capabilities.
 - [API](API.md): the example service's API surface.
-- [Configuration](CONFIGURATION.md): environment and configuration contracts.
+- [Configuration](guides/CONFIGURATION.md): environment and configuration contracts.
 - [Quality review](QUALITY_REVIEW.md): measured gate results and the per-component review.
 
 ## Architecture
