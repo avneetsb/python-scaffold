@@ -129,6 +129,13 @@ ROUTER_ROWS: dict[str, tuple[str, str, str]] = {
         "break down a spec; make beads; decompose into atomic tasks",
         "every leaf atomic with a machine-verifiable DoD derived from acceptance scenarios",
     ),
+    "refactor": (
+        "behaviour-preserving refactor",
+        "refactor X; clean this up; restructure safely; rename or extract "
+        "without changing behaviour",
+        "characterization tests pin behaviour first; impact before editing a "
+        "symbol; duplication gate green",
+    ),
     "release": (
         "release cut",
         "cut a release; tag a version; bump versions; prepare changelog; ship this",
