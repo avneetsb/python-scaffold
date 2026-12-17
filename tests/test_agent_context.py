@@ -56,3 +56,21 @@ def test_agent_context_wired_into_all_three_tools_and_keeps_beads_hook() -> None
         data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         assert "bd " in json.dumps(data), f"{rel} lost its beads hook"
         assert _has_context_hook(data), f"{rel} is not wired to agent_context.py"
+
+
+def test_router_block_is_compact_and_covers_the_catchall() -> None:
+    mod = _context()
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    block = mod.router_block(agents)
+    lines = [ln for ln in block.splitlines() if ln.strip()]
+    assert len(lines) <= 40, "the session-start router section must stay under 40 lines"
+    assert "`intake`" in block
+    assert "Clarify once" in block
+
+
+def test_render_includes_router_section_when_given() -> None:
+    mod = _context()
+    block = mod.router_block((ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+    text = mod.render(ready=[], status="", verify="none", services=[], router=block)
+    assert "## Request router" in text
+    assert "`intake`" in text
