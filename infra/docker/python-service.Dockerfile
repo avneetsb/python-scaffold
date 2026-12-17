@@ -36,6 +36,9 @@ ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
     SERVICE_NAME=${SERVICE} \
     APP_FACTORY=${APP_FACTORY} \
     PRE_START=${PRE_START}
+# Allocator cap per the memory-baseline verdict (scaffold-7xi.6.2): glibc arena
+# capping is measurably better for this workload inside a Linux container.
+ENV MALLOC_ARENA_MAX=2
 COPY --from=builder --chown=app:app /app /app
 USER app
 EXPOSE 8000

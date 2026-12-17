@@ -83,6 +83,23 @@ tracked as a follow-up bead, not folded into this one. Infrastructure images
 were not re-measured with the cap; their limits above use default-allocator
 peaks and are therefore conservative.
 
+## After
+
+Measured under the same load as the verdict table (2026-12-16 container
+measurements) with `MALLOC_ARENA_MAX=2` applied:
+
+| Process          | Idle RSS (MiB) | Peak RSS (MiB) |
+| ---------------- | -------------: | -------------: |
+| stand-in service |           77.2 |           91.8 |
+| stand-in worker  |           58.0 |           59.7 |
+
+These are the arena=2 columns of the verdict table, now enforced at image build
+time: `infra/docker/python-service.Dockerfile` sets the ENV in its runtime stage
+(scaffold-7xi.6.2). The image rebuild and a confirming RSS re-run are parked
+until the Docker daemon is available (follow-up bead, trigger `make up`);
+infrastructure images remain unmeasured with the cap, so their limits stay
+conservative.
+
 ## Bare-app floor (2026-12-13)
 
 | Measurement         | RSS (MiB) |
