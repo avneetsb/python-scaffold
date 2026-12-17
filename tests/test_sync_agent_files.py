@@ -54,8 +54,6 @@ def test_write_creates_copies_workflows_and_router_blocks(tmp_path: Path) -> Non
 
     agents = (root / "AGENTS.md").read_text()
     assert agents.index(saf.MARK_START) < agents.index("## Repository guide")
-    for rule in saf.GOLDEN_RULES:
-        assert rule in agents
     copilot = (root / ".github" / "copilot-instructions.md").read_text()
     assert "Copilot cannot load skills" in copilot
     assert saf.check(root, FIXTURE_ROWS) == []
@@ -111,7 +109,7 @@ def test_hand_written_prose_outside_markers_survives(tmp_path: Path) -> None:
     agents = root / "AGENTS.md"
     agents.write_text(agents.read_text() + "\n## Hand-written extra\n\nOwner prose stays.\n")
     assert saf.check(root, FIXTURE_ROWS) == []
-    stale_region = agents.read_text().replace("### Golden rules", "### Deleted rules", 1)
+    stale_region = agents.read_text().replace("### Routes", "### Deleted routes", 1)
     agents.write_text(stale_region)
     problems = saf.check(root, FIXTURE_ROWS)
     assert any("stale" in problem for problem in problems)

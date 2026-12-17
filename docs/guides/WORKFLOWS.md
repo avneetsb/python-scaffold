@@ -12,15 +12,6 @@ Every request starts at the most specific row below; unclassified or multi-class
 requests go to intake. Skills live at `.agents/skills/<name>/SKILL.md`; the harness
 copies under `.claude/skills/` sync from there via this script.
 
-### Golden rules
-
-- Read `AGENTS.md` first; it is canonical — pointers and generated sections defer to it.
-- Use `bd` for ALL task tracking; never markdown TODO lists.
-- One source per fact: skills link guides; generated sections are never hand-edited.
-- Before editing a symbol run impact analysis; before committing run change detection.
-- Verify before claiming: re-run the check and quote its output in the same turn.
-- Route unclassified or multi-class requests through intake.
-
 ### Routes
 
 | Request class                           | Trigger phrases                                                                                                            | Skill                      | Main gate                                                                                                               |

@@ -274,9 +274,7 @@ def _table_rows(rows: dict[str, tuple[str, str, str]]) -> list[tuple[str, str, s
 
 
 def render_block(intro: str, rows: dict[str, tuple[str, str, str]]) -> str:
-    lines = [MARK_START, "", "## Request router", "", intro, "", "### Golden rules", ""]
-    lines += [f"- {rule}" for rule in GOLDEN_RULES]
-    lines += ["", "### Routes", ""]
+    lines = [MARK_START, "", "## Request router", "", intro, "", "### Routes", ""]
     lines += _align_table(
         ("Request class", "Trigger phrases", "Skill", "Main gate"), _table_rows(rows)
     )

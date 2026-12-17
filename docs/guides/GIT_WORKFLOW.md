@@ -46,3 +46,12 @@ ledger alongside the code it describes. Cross-machine sync uses
 ## Releases
 
 Tagged per [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+
+### Beads sync (Dolt)
+
+Issues live in a local Dolt database (`.beads/dolt/`); cross-machine sync uses
+`bd dolt push/pull` (a git-compatible protocol) stored under `refs/dolt/data` on
+the git remote — separate from `refs/heads/*` where code lives.
+`.beads/issues.jsonl` is a passive export, not the wire protocol. Anti-patterns:
+don't treat the JSONL as source of truth, don't `bd import` during normal
+operation. See the beads sync-concepts doc for the one-screen overview.

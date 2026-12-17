@@ -16,15 +16,6 @@ disagree, `AGENTS.md` wins and this file should be corrected.
 Copilot cannot load skills, so the router is inline here. Skill paths are
 repository-relative; the canonical guide is [AGENTS.md](../AGENTS.md).
 
-### Golden rules
-
-- Read `AGENTS.md` first; it is canonical — pointers and generated sections defer to it.
-- Use `bd` for ALL task tracking; never markdown TODO lists.
-- One source per fact: skills link guides; generated sections are never hand-edited.
-- Before editing a symbol run impact analysis; before committing run change detection.
-- Verify before claiming: re-run the check and quote its output in the same turn.
-- Route unclassified or multi-class requests through intake.
-
 ### Routes
 
 | Request class                           | Trigger phrases                                                                                                            | Skill                      | Main gate                                                                                                               |
