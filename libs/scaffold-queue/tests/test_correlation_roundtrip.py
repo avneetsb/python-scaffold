@@ -24,6 +24,12 @@ class _RecordingJS:
         self.published.append({"subject": subject, "data": data, "headers": headers})
         return SimpleNamespace(seq=len(self.published))
 
+    async def stream_info(self, name: str) -> object:
+        return object()
+
+    async def add_stream(self, name: str, subjects: list[str]) -> object:
+        return object()
+
 
 class _Msg:
     def __init__(self, data: bytes, headers: dict[str, str] | None) -> None:

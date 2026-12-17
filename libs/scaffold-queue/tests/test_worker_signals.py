@@ -11,12 +11,20 @@ import pytest
 from scaffold_queue.worker import run_worker
 
 
+class _FakeJS:
+    async def stream_info(self, name: str) -> object:
+        return object()
+
+    async def add_stream(self, name: str, subjects: list[str]) -> object:
+        return object()
+
+
 class _FakeConn:
     def __init__(self) -> None:
         self.closed = False
 
     def jetstream(self) -> object:
-        return object()
+        return _FakeJS()
 
     async def close(self) -> None:
         self.closed = True

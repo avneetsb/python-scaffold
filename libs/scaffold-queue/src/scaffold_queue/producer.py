@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from typing import Any
 
@@ -16,6 +17,7 @@ class EventProducer:
     def __init__(self, js: JetStreamContext, *, stream: str = "events") -> None:
         self._js = js
         self.stream = stream
+        self._stream_done = asyncio.Event()
 
     @property
     def dlq_stream(self) -> str:
@@ -42,6 +44,9 @@ class EventProducer:
 
     async def publish(self, subject: str, payload: dict[str, JSONValue]) -> int:
         """Publish ``payload`` as JSON; returns the stream sequence number."""
+        if not self._stream_done.is_set():
+            await self.ensure_stream()
+            self._stream_done.set()
         data = json.dumps(payload, sort_keys=True).encode()
         cid = current_correlation_id()
         if cid is None:
