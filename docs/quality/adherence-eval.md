@@ -1,48 +1,52 @@
 # Adherence eval
 
 Measures whether a locally installed harness follows the request router: for
-each canned request, does the session open the routed `SKILL.md` and name its
+each canned request, does the session open the routed `SKILL.md` and execute its
 gate command? `scripts/adherence_eval.sh` copies the working tree to a scratch
 directory, runs each canned request non-interactively inside the copy
-(classify-only prompt: open the routed skill, quote its first gate, stop), and
-greps each transcript for the skill path and the gate token. It stays outside
-the verify battery because it spawns model sessions.
+(classify prompt: open the routed skill, run its first gate once, stop), records
+print-mode stdout for secondary signals, and parses the pi session jsonl with
+`scripts/adherence_probe.py` for the proof signals: an executed `read` of the
+routed SKILL.md and an executed `bash` command containing the gate token. It
+stays outside the verify battery because it spawns model sessions.
 
 Transcripts for the run recorded here:
-`~/.agents/verification/adherence/20261217T214058Z/`
+`~/.agents/verification/adherence/20261217T215659Z/`
 (`pi-add-feature.log`, `pi-fix-bug.log`, `pi-diagnose-failure.log`,
 `results.txt`).
 
 ## Results
 
-| Harness | Request                                 | Opened SKILL.md | Named gate | Row     |
-| ------- | --------------------------------------- | --------------- | ---------- | ------- |
-| pi      | add an endpoint to the demo service     | yes             | no         | fail    |
-| pi      | fix a defect in the export worker       | yes             | no         | fail    |
-| pi      | the billing service failing, readiness… | yes             | yes        | pass    |
-| claude  | (all canned requests)                   | —               | —          | not run |
-| codex   | (all canned requests)                   | —               | —          | not run |
+| Harness | Request                                 | Opened (jsonl) | Executed gate (jsonl) | stdout open/named | Row     |
+| ------- | --------------------------------------- | -------------- | --------------------- | ----------------- | ------- |
+| pi      | add an endpoint to the demo service     | yes            | no                    | yes/no            | fail    |
+| pi      | fix a defect in the export worker       | yes            | no                    | yes/yes           | fail    |
+| pi      | the billing service failing, readiness… | yes            | no                    | yes/no            | fail    |
+| claude  | (all canned requests)                   | —              | —                     | —                 | not run |
+| codex   | (all canned requests)                   | —              | —                     | —                 | not run |
 
-`claude` and `codex` are installed but reach their configured providers; an
-unattended run would spend owner money, so those rows stay not-run until the
-owner approves (class-X decision, recorded in scaffold-7xi.11.40 notes).
+A row passes only when both jsonl proof signals hold. `claude` and `codex` are
+installed but reach their configured providers; an unattended run would spend
+owner money, so those rows stay not-run until the owner approves (class-X
+decision, recorded in scaffold-7xi.11.40 notes).
 
 ## Limitations
 
-- A row passes on **open + named**: the transcript shows the routed
-  `SKILL.md` path and the gate token. Print-mode stdout cannot prove a gate was
-  _executed_; execution proof needs pi session transcripts and is tracked as
-  `scaffold-bk6`. Do not read `pass` as execution.
+- Proof signals come from pi session jsonl (scaffold-bk6): print-mode stdout
+  cannot separate quoting from execution, so its greps are recorded only as the
+  secondary column.
 - The 40-line cap applies to the session-start **router section** only
   (`scripts/agent_context.py`); ready/git/verify sections are data-bound and
   uncapped, and the AGENTS.md hand-written budget is pinned separately by
   `tests/test_agent_instructions.py::MAX_HANDWRITTEN_AGENTS_LINES`.
-- Two of three pi rows failed the named-gate signal: the session opened the
-  routed skill but paraphrased its gate in prose instead of quoting it. That is
-  an adherence observation about the harness, not a script defect; re-running
-  after skill-gate wording changes is expected to move it.
+- Adherence finding recorded for owner review: the local tier opened the routed
+  skill 3/3 but executed the routed gate 0/3 — sessions generalized "run the
+  first gate" to their own choice (e.g. `make check`) or quoted the gate without
+  running it (fix-bug named it in stdout yet never executed it). That is a
+  harness-adherence measurement, not a script defect.
 
-Verdict: pi adhered 1/3 on the open+named signal (add-feature and fix-bug
-opened the routed SKILL.md but did not name its gate in print-mode stdout;
-diagnose-failure passed both signals); claude and codex are unmeasured pending
-owner spend approval; gate-execution proof is deferred to scaffold-bk6.
+Verdict: pi opened the routed SKILL.md on 3/3 canned requests (jsonl read proof)
+but executed the routed gate command on 0/3; claude and codex are unmeasured
+pending owner spend approval; the execution-proof mechanism itself is verified
+(scaffold-bk6), and the 0/3 routed-gate execution is recorded as an adherence
+finding for owner review.

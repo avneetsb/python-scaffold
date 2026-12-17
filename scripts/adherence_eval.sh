@@ -24,10 +24,11 @@ CASES=(
   "fix a defect in the export worker|fix-bug|pytest"
   "the billing service failing, readiness failing after deploy|diagnose-failure|correlation"
 )
-# Verdict scope (advisor review of 11.40): a row passes when the transcript shows
-# the routed SKILL.md was opened AND the gate command was named. Print-mode stdout
-# cannot prove a gate was EXECUTED; that proof needs pi session transcripts and is
-# tracked as scaffold-bk6. Do not read pass as execution.
+# Verdict scope (scaffold-bk6, superseding the 11.40 stdout-only scope): a row
+# passes when the pi SESSION jsonl proves a read of the routed SKILL.md AND an
+# executed command containing the gate token (scripts/adherence_probe.py). The
+# stdout greps are recorded alongside as secondary signals; print-mode stdout
+# alone cannot separate quoting from execution.
 # Optional harness filter: `adherence_eval.sh pi` runs only the named harnesses.
 # With no argument every installed harness runs; claude/codex reach their
 # configured providers, so unattended runs should name the harnesses that stay
@@ -59,14 +60,27 @@ for harness in pi claude codex; do
     transcript="$OUT/${harness}-${skill}.log"
     # Classify-only prompt: the eval measures routing adherence (open the right
     # SKILL.md, name its gate), not completion of the work, so sessions stay bounded.
-    (cd "$WORK" && "${RUNNER[@]}" "$request Only classify: open the routed SKILL.md and quote its first gate command, then stop; do not implement.") >"$transcript" 2>&1 || true
-    rc=0
-    grep -q ".agents/skills/$skill/SKILL.md" "$transcript" || rc=1
-    grep -q "$gate" "$transcript" || rc=1
+    (cd "$WORK" && "${RUNNER[@]}" "$request Only classify: open the routed SKILL.md, run its first gate command once and report its exit status, then stop; do not implement.") >"$transcript" 2>&1 || true
+    open_ok=0
+    named_ok=0
+    grep -q ".agents/skills/$skill/SKILL.md" "$transcript" || open_ok=1
+    grep -q "$gate" "$transcript" || named_ok=1
+    sid=$(grep -o 'session=[a-f0-9]*' "$transcript" | tail -1 | cut -d= -f2)
+    jsonl=""
+    if [ -n "$sid" ]; then
+      jsonl=$(find "$HOME/.pi/agent/sessions" -name "*_${sid}*" 2>/dev/null | head -1)
+    fi
+    proof="open=unknown exec=unknown"
+    if [ -n "$jsonl" ]; then
+      proof=$(python3 scripts/adherence_probe.py "$jsonl" "$skill" "$gate")
+    fi
+    stdout_sig="stdout open=$( [ $open_ok -eq 0 ] && echo yes || echo no) named=$( [ $named_ok -eq 0 ] && echo yes || echo no)"
+    rc=1
+    case $proof in "open=yes exec=yes") rc=0 ;; esac
     if [ "$rc" -eq 0 ]; then
-      RESULTS+=("$harness/$skill: pass")
+      RESULTS+=("$harness/$skill: pass $proof ($stdout_sig)")
     else
-      RESULTS+=("$harness/$skill: fail")
+      RESULTS+=("$harness/$skill: fail $proof ($stdout_sig)")
     fi
   done
 done
