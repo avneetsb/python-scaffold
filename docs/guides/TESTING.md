@@ -26,12 +26,15 @@ pnpm --filter @scaffold/ui-app test        # vitest
 
 ## Load testing (opt-in)
 
-`scripts/load-test.sh` runs a Locust profile (`tests/load/<PROFILE>.py`,
-default `canary`) against the live stack through Traefik. The scaffold ships no
-profile yet — a generated service adds one under `tests/load/`, and points
-`LOAD_HEALTH_PATH` at its health endpoint (the default `/api/health` answers
-nothing once the sample services are gone). Prerequisite: `make up` with a
-healthy stack.
+`scripts/load-test.sh` runs a Locust profile (`tests/load/locustfile_<PROFILE>.py`,
+default `canary`) against the live stack through Traefik. The shipped canary profile
+targets `LOAD_SERVICE` (default `canary-svc`, the name `scripts/template_canary.sh`
+renders): keyset list, idempotent create, ping and the runs API (`POST /runs`
+creating the keyless reference workflow, `GET /runs` listing pages); the health
+precheck probes `/<service>/health/live` (override with `LOAD_HEALTH_PATH`). Only
+the ping budget is committed; measured list/create/runs budgets land with
+scaffold-7xi.3.3.
+Prerequisite: `make up` with a generated service deployed and healthy.
 
 ```bash
 make load-test                                   # default: 10 users, 5/s spawn, 60s

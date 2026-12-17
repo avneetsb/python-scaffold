@@ -1,6 +1,6 @@
 {
-  "description": "p95 response-time budgets per endpoint, in milliseconds. Checked by tests/load/budget.py after a locust --csv run.",
+  "description": "p95 response-time budgets per endpoint, in milliseconds. Checked by tests/load/budget.py after a locust --csv run. Keys assume LOAD_SERVICE=canary-svc (the default target); re-key them when testing another service. The ping budget carries the pre-harvest health-read budget (GET /api/health, p95 at most 100 ms, measured 8.2 ms); scaffold-7xi.3.3 replaces it with measured canary budgets (p95 x 1.5).",
   "endpoints": {
-    "GET /api/health": { "p95_ms": 100 }
+    "GET /canary-svc/ping": { "p95_ms": 100 }
   }
 }

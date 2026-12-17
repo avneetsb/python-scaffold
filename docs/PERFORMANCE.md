@@ -33,9 +33,10 @@ Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report
 - Listing runs (`GET /workflows/runs`) is the outlier: p95 about 3.5 s and it grows with history.
   The endpoint returns every run with no pagination. This is an open follow-up, not a budget
   breach, because no budget is set for it yet.
-- Budgets: `tests/load/budgets.json` still carries the pre-harvest entry
-  (`GET /api/health`, p95 at most 100 ms); re-target or retire it when the
-  first load profile ships. No committed budget measures a generated service yet.
+- Budgets: `tests/load/budgets.json` carries the re-targeted health-class budget
+  (`GET /canary-svc/ping`, p95 at most 100 ms — the canary profile's ping route; the
+  pre-harvest `GET /api/health` entry it replaces measured 8.2 ms). Measured budgets for
+  the generated service's list, create and runs-list routes land with scaffold-7xi.3.3.
 
 ## Availability SLO (scaffold-7xi.5.9)
 

@@ -146,13 +146,15 @@ scaffold guarantees, not load-test results (see Known limitations below).
 
 - **loki** is distroless: no in-container healthcheck by design; it is verified
   via its `/ready` endpoint instead.
-- **No load profile ships yet:** `make load-test` needs a `tests/load/<PROFILE>.py`;
-  the sample profiles were removed with the harvest (scaffold-7xi.9.13 tracks the
-  canary profile).
+- **The canary load profile ships but is unmeasured:** `make load-test` (default
+  `PROFILE=canary`) runs `tests/load/locustfile_canary.py` against a generated service;
+  only the ping budget is committed (carried from the pre-harvest health read). Measured
+  list/create/runs budgets land with scaffold-7xi.3.3; the profile already exercises
+  the runs API that the agent feature mounts (scaffold-7xi.10.8).
 - **No authentication/authorization** — per goal.
 - **Performance is measured only under declared opt-in profiles:** the
   pooling/async/caching/batching posture is sound, and the locust suite
-  (`tests/load/<PROFILE>.py` profile via `make load-test`) emits nearest-rank
+  (`tests/load/locustfile_<PROFILE>.py` via `make load-test`) emits nearest-rank
   p50/p95/p99 artifacts per endpoint against the live stack. First clean
   profile (run 20261211T180449Z, 10 users / 60s): 1007 requests, 0
   failures, aggregate p95 5.9 ms / p99 10.2 ms at ~16.8 req/s; artifacts
