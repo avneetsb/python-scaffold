@@ -2,7 +2,7 @@
   "scaffold_agent": {
     "missing": 37,
     "percent": 97.38,
-    "statements": 1411
+    "statements": 1412
   },
   "scaffold_auth": {
     "missing": 0,
@@ -46,7 +46,7 @@
   },
   "scaffold_service": {
     "missing": 54,
-    "percent": 91.65,
-    "statements": 647
+    "percent": 91.9,
+    "statements": 667
   }
 }
