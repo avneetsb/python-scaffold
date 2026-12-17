@@ -82,6 +82,11 @@ fi
 
 echo "battery start: $(date -u +%FT%TZ)  repo=$PWD  full=$FULL" | tee "$OUT/summary.txt"
 FAILURES=0
+
+# Decision 4A (scaffold-7xi.8.6): stages whose target set is empty pass vacuously;
+# mark them DORMANT in the summary instead of presenting a green no-op as proof.
+DORMANT_LINES=$(python3 scripts/battery_dormant.py || true)
+DORMANT_NAMES=$(printf '%s\n' "$DORMANT_LINES" | cut -d: -f1 | tr '\n' ' ')
 for i in "${!NAMES[@]}"; do
   name="${NAMES[$i]}"
   cmd="${CMDS[$i]}"
@@ -90,6 +95,16 @@ for i in "${!NAMES[@]}"; do
     echo "=== $name :: $cmd ==="
     date -u +%FT%TZ
   } >"$log"
+  if [[ " $DORMANT_NAMES " == *" $name "* ]]; then
+    reason=$(printf '%s\n' "$DORMANT_LINES" | sed -n "s/^$name: //p" | head -1)
+    {
+      echo "=== $name :: DORMANT ==="
+      date -u +%FT%TZ
+      echo "$reason"
+    } >"$log"
+    printf '%-24s %s\n' "$name" "DORMANT: $reason" | tee -a "$OUT/summary.txt"
+    continue
+  fi
   if eval "$cmd" >>"$log" 2>&1; then rc=0; else rc=$?; fi
   verdict="PASS"
   [ "$rc" != "0" ] && {
