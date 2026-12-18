@@ -3,6 +3,27 @@
 Measured numbers behind the budgets in `tests/load/budgets.json` (scaffold-ogp.5.3.6).
 Each row comes from a real Locust run. Latency is per endpoint, in milliseconds.
 
+## Canary profile (current baseline)
+
+Measured 2026-12-18 against a freshly rendered all-feature canary service, 10 users,
+60 s, behind Traefik. The budgets in `tests/load/budgets.json` are this run's p95
+times 1.5, rounded up to 10 ms; `make load-test PROFILE=canary` re-measures and
+enforces them through `tests/load/budget.py`.
+
+Artifact: `/Users/avbindra/.agents/verification/load/20261218T054018Z/`
+(`report.json`, `summary.md`, `stats_stats.csv`).
+
+- host: http://localhost
+- duration: 59.9s
+
+| Endpoint                      | Count | Avg ms | p50 ms | p95 ms | p99 ms | Max ms |
+| ----------------------------- | ----- | ------ | ------ | ------ | ------ | ------ |
+| GET /canary-svc/items         | 741   | 2.8    | 2.6    | 4.7    | 6.5    | 18.3   |
+| GET /canary-svc/ping          | 261   | 2.1    | 2.0    | 3.3    | 4.2    | 4.5    |
+| GET /canary-svc/runs          | 249   | 6.0    | 6.1    | 9.1    | 10.9   | 23.4   |
+| POST /canary-svc/items#create | 466   | 3.1    | 2.8    | 5.0    | 7.4    | 18.5   |
+| POST /canary-svc/runs#create  | 230   | 8.3    | 8.4    | 12.5   | 14.6   | 16.9   |
+
 ## Workflow profile (historical, pre-harvest)
 
 Measured 2026-12-12 against the run-API service then under `services/`; that
@@ -19,24 +40,17 @@ Artifact: `/Users/avbindra/.agents/verification/load/20261212T020738Z/` (`report
 - host: http://localhost
 - duration: 59.9s
 
-| Endpoint                     | Count | Avg ms | p50 ms | p95 ms | p99 ms | Max ms |
-| ---------------------------- | ----- | ------ | ------ | ------ | ------ | ------ |
-| GET GET /workflows/runs      | 137   | 2467.2 | 2562.2 | 3488.4 | 3520.1 | 3536.8 |
-| GET GET /workflows/runs/{id} | 265   | 7.1    | 6.0    | 15.5   | 25.1   | 33.0   |
-| POST POST /workflows/runs    | 407   | 15.9   | 14.8   | 28.0   | 37.9   | 54.5   |
-| AGGREGATE                    | 809   | 428.1  | 13.6   | 2942.4 | 3485.1 | 3536.8 |
+The pre-harvest table is superseded by the canary baseline above; its raw
+artifact remains at `/Users/avbindra/.agents/verification/load/20261212T020738Z/`.
 
 ## What the numbers say
 
-- Creating a run (`POST /workflows/runs`) and reading one run (`GET /workflows/runs/{id}`) stay
-  under 30 ms at p95.
-- Listing runs (`GET /workflows/runs`) is the outlier: p95 about 3.5 s and it grows with history.
-  The endpoint returns every run with no pagination. This is an open follow-up, not a budget
-  breach, because no budget is set for it yet.
-- Budgets: `tests/load/budgets.json` carries the re-targeted health-class budget
-  (`GET /canary-svc/ping`, p95 at most 100 ms — the canary profile's ping route; the
-  pre-harvest `GET /api/health` entry it replaces measured 8.2 ms). Measured budgets for
-  the generated service's list, create and runs-list routes land with scaffold-7xi.3.3.
+- Every canary route stays at or under 12.5 ms p95 under 10 users; the keyset-paged
+  runs list (scaffold-7xi.3.1) removed the pre-harvest 3.5 s outlier entirely.
+- Budgets are committed in `tests/load/budgets.json` (p95 x 1.5, rounded up to 10 ms)
+  and enforced on every `make load-test PROFILE=canary` run by `tests/load/budget.py`.
+- The pre-harvest run remains the shape reference for pagination work, not a budget
+  source.
 
 ## Availability SLO (scaffold-7xi.5.9)
 

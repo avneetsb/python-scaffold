@@ -41,7 +41,9 @@ class CanaryUser(HttpUser):
     def create_item(self) -> None:
         body: dict[str, Any] = {"name": f"load-{uuid.uuid4().hex[:12]}"}
         headers = {"Idempotency-Key": uuid.uuid4().hex}
-        self.client.post(f"{PREFIX}/items", json=body, headers=headers, name=f"{PREFIX}/items")
+        self.client.post(
+            f"{PREFIX}/items", json=body, headers=headers, name=f"{PREFIX}/items#create"
+        )
 
     @task(1)
     def ping(self) -> None:
@@ -50,7 +52,7 @@ class CanaryUser(HttpUser):
     @task(1)
     def create_run(self) -> None:
         body = {"workflow": WORKFLOW, "run_id": uuid.uuid4().hex}
-        self.client.post(f"{PREFIX}/runs", json=body, name=f"{PREFIX}/runs")
+        self.client.post(f"{PREFIX}/runs", json=body, name=f"{PREFIX}/runs#create")
 
     @task(1)
     def list_runs(self) -> None:

@@ -40,6 +40,10 @@ LOAD_SERVICE="$SERVICE" LOAD_ARTIFACT_DIR="$OUT" uv run --with locust locust \
   --users "$USERS" \
   --spawn-rate "$SPAWN" \
   --run-time "$DURATION" \
+  --csv "$OUT/stats" \
   --headless
+
+cd "$REPO_ROOT"
+uv run python -m tests.load.budget "$OUT/stats_stats.csv" "$REPO_ROOT/tests/load/budgets.json"
 
 echo "load-test: done; artifacts in $OUT"
