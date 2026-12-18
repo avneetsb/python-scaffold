@@ -109,9 +109,14 @@ async def run_idempotent[T](
         # Release the key so a retry can run the request again.
         await cache.delete(record_key)
         raise
-    await cache.set_json(
-        record_key,
-        {"fingerprint": fingerprint, "state": _DONE, "response": _cacheable(response)},
-        ttl=ttl,
-    )
+    try:
+        await cache.set_json(
+            record_key,
+            {"fingerprint": fingerprint, "state": _DONE, "response": _cacheable(response)},
+            ttl=ttl,
+        )
+    except Exception as exc:
+        raise ServiceUnavailableError(
+            f"cache dependency unavailable: {exc}", component="redis"
+        ) from exc
     return response, False

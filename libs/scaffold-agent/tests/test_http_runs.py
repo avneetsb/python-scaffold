@@ -23,6 +23,7 @@ from scaffold_agent.fanout import RunFanout
 from scaffold_agent.http import build_runs_router
 from scaffold_agent.store_sql import SqlRunStore, create_schema
 from scaffold_agent.workflow import Workflow
+from scaffold_core.errors import ServiceUnavailableError
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 
@@ -291,3 +292,23 @@ async def test_reject_also_resumes_the_step_so_the_run_fails(tmp_path: Path) -> 
     assert response.status_code == 200
     assert resumed == [("r-rej", "publish")]
     await engine.dispose()
+
+
+class _DeadFanout(RunFanout):
+    """A fanout whose publish fails: the queue dependency is down."""
+
+    async def publish(self, event: object) -> None:
+        raise OSError("nats down")
+
+
+async def test_create_run_maps_queue_down_to_service_unavailable(
+    engine: AsyncEngine,
+) -> None:
+    store = SqlRunStore(engine)
+    fanout = _DeadFanout(store, _Bus())
+    app = FastAPI()
+    app.include_router(build_runs_router(store, fanout, {"release": _release()}))
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as http:
+        with pytest.raises(ServiceUnavailableError):
+            await http.post("/runs", json={"workflow": "release", "run_id": "r1"})

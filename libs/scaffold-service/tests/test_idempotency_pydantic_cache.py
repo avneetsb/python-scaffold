@@ -62,3 +62,17 @@ async def test_pydantic_response_is_cached_serialisable() -> None:
     second, replayed = await run_idempotent(cache, "k1", "fp", produce, ttl=30.0)
     assert replayed is True
     assert second == {"name": "drill", "id": 1}
+
+
+@pytest.mark.asyncio
+async def test_dict_response_is_cached_verbatim() -> None:
+    cache = _RecordingCache()
+
+    async def produce() -> Any:
+        return {"name": "drill", "id": 1}
+
+    first, replayed = await run_idempotent(cache, "k2", "fp", produce, ttl=30.0)
+    assert first == {"name": "drill", "id": 1}
+    assert replayed is False
+    record = next(iter(cache.stored.values()))
+    assert record["response"] == {"name": "drill", "id": 1}
