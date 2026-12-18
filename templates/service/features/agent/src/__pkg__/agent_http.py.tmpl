@@ -13,7 +13,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from {{pkg}}.agent_runtime import build_workflows
 from fastapi import APIRouter
 from scaffold_agent.fanout import RunFanout
 from scaffold_agent.http import build_runs_router
@@ -21,6 +20,8 @@ from scaffold_agent.nats_bus import NatsCoreBus
 from scaffold_agent.store_sql import SqlRunStore
 from scaffold_service.settings import env_field, env_settings, env_str, load_declared
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+
+from {{pkg}}.agent_runtime import build_workflows
 
 
 @env_settings
