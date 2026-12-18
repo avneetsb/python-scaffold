@@ -56,10 +56,15 @@
 - [Release process](docs/guides/RELEASE_PROCESS.md): versioning and release steps.
 - [User guide](docs/guides/USAGE.md): operating the stack day to day.
 - [Troubleshooting](docs/guides/TROUBLESHOOTING.md): common install and runtime failures with fixes.
+- [Secrets and passwords](docs/guides/SECRETS.md): create, rotate and update credentials — environment, OpenBao KV v2, fail-closed overlay.
+- [Docker configurations](docs/guides/DOCKER.md): the three compose files, pinned images, shared service image, volumes and limits.
+- [Ports, ingress and egress](docs/guides/NETWORKING.md): published ports, Traefik routers, egress and production TLS.
+- [Events and queues](docs/guides/EVENTS_QUEUES.md): NATS JetStream streams, at-least-once consumers, dead letters, workers.
 
 ## Infrastructure and observability
 
 - [Observability](docs/guides/OBSERVABILITY.md): metrics, logs, dashboards and alert rules for the compose stack.
+- [Logging](docs/guides/LOGGING.md): structured logs, Loki shipping and correlation-id request tracing.
 - [Technology stack](docs/architecture/TECH_STACK.md): the infra components (Traefik, OpenBao, Loki, Grafana) and why each exists once.
 
 ## Decisions and quality

@@ -15,7 +15,7 @@ The compose file already works around one host conflict:
 - **6379** is held by a host redis-server → the redis container is **internal
   only** (services reach it at `redis:6379` on the network).
 
-If another port is taken, edit `docker-compose.yml` and `make up` again.
+If another port is taken, edit `docker-compose.yml` and `make up` again. Full port and routing reference: [Networking](NETWORKING.md).
 
 ## OpenBao sealed / secrets missing
 
@@ -24,6 +24,8 @@ OpenBao runs in dev mode (in-memory). After any restart, re-run:
 ```bash
 ./scripts/openbao-init.sh
 ```
+
+Full secret lifecycle — create, rotate, update: [Secrets and passwords](SECRETS.md).
 
 ## Database migrations
 

@@ -81,6 +81,8 @@ in `log_records_dropped_total` rather than blocking the request path — a risin
 to investigate, not noise to ignore. Common failure modes and fixes are in
 [docs/guides/TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
+The setup, shipping and tracing how-to is [Logging](LOGGING.md).
+
 ## Correlation
 
 One correlation id attaches to a request and follows it everywhere: `libs/scaffold-core/src/scaffold_core/correlation.py`
@@ -88,4 +90,4 @@ creates and propagates it, `libs/scaffold-http/src/scaffold_http/client.py` carr
 calls, and the queue producer and consumer stamp it on messages, so a workflow step and its
 published event share one id. The logging formatter includes it on every record. To trace a single
 request, take its correlation id from the response or the first log line and search Loki for that
-id; the matching records are the request's full path across services.
+id; the matching records are the request's full path across services. Step-by-step: [Logging](LOGGING.md).

@@ -12,6 +12,9 @@ README.
 - [Configuration](guides/CONFIGURATION.md): environment and configuration contracts.
 - [Quality review](QUALITY_REVIEW.md): measured gate results and the per-component review.
 
+- [Adherence eval](quality/adherence-eval.md): whether harness sessions open the routed
+  skill and execute its gate, with run transcripts.
+
 ## Architecture
 
 - [Architecture overview](architecture/ARCHITECTURE.md): system topology, request paths, enforced rules.
@@ -63,6 +66,16 @@ Operate:
 - [Agentic architecture](architecture/AGENTIC_ARCHITECTURE.md): runs, steps, events, budgets and streaming invariants.
 - [Design-system freeze and tiers](design-system/FREEZE.md): what runs per push and what runs nightly.
 - [API key rotation](guides/API_KEY_ROTATION.md): create, rotate and revoke the single-user API key.
+- [Secrets and passwords](guides/SECRETS.md): create, rotate and update credentials —
+  environment surface, OpenBao KV v2, and the fail-closed overlay.
+- [Docker configurations](guides/DOCKER.md): the three compose files, pinned images,
+  the shared service image recipe, volumes and limits.
+- [Ports, ingress and egress](guides/NETWORKING.md): published ports, Traefik routers
+  by label, service egress and production TLS.
+- [Logging](guides/LOGGING.md): structured records, Loki shipping, and tracing a
+  request by correlation id.
+- [Events and queues](guides/EVENTS_QUEUES.md): NATS JetStream streams, at-least-once
+  consumers, dead letters and workers.
 - [Docs audit](DOCS_AUDIT.md): keep, merge or delete verdict and evidence for every document.
 - [From idea to product](guides/IDEA_TO_PRODUCT.md): the agent flow and its single human touchpoint.
 - [Shared libraries index](LIBS_INDEX.md): the helpers that already exist, generated from the code.

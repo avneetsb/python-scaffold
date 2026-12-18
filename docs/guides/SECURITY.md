@@ -19,7 +19,7 @@ the orchestrator injects. Settings loading (`scaffold_service.settings`) fails c
 value stops startup and the error names the variable, never its value.
 
 Secret scanning runs before commit and in CI: `.gitleaks.toml` is read by the local hook and by the CI
-job, so a committed credential blocks the change in both places.
+job, so a committed credential blocks the change in both places. The operational how-to is [Secrets and passwords](SECRETS.md).
 
 ## Input validation
 

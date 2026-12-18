@@ -29,7 +29,7 @@ Do not put credentials in code or in compose files. Read them from the
 environment or from OpenBao through `scaffold_config.OpenBaoClient`; the
 OpenBao overlay is part of the compose stack and local development can use env
 values instead. A secret that appears in a commit is a defect with no grace
-period — rotate it and say so in the bead.
+period — rotate it and say so in the bead. The procedure lives in [Secrets and passwords](SECRETS.md).
 
 ## Feature settings
 
