@@ -16,6 +16,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
+from scaffold_core import ServiceUnavailableError
 from scaffold_service.pagination import Page, decode_cursor, encode_cursor, limit_param
 from scaffold_service.sse import SSEEvent, sse_response
 
@@ -98,8 +99,13 @@ def build_runs_router(  # noqa: C901
             await store.create_run(body.run_id, workflow=body.workflow, input=body.input)
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
-        for event in await store.events(body.run_id):
-            await fanout.publish(event)
+        try:
+            for event in await store.events(body.run_id):
+                await fanout.publish(event)
+        except Exception as exc:
+            raise ServiceUnavailableError(
+                f"queue dependency unavailable: {exc}", component="nats"
+            ) from exc
         if start is not None:
             await start(body.run_id, body.workflow)
         return await _view(body.run_id)

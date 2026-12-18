@@ -14,6 +14,7 @@ from collections.abc import Awaitable, Callable
 from typing import Annotated, Any, Protocol, cast
 
 from fastapi import Header, HTTPException
+from scaffold_core import ServiceUnavailableError
 
 _PREFIX = "idem:"
 _PENDING = "pending"
@@ -65,11 +66,21 @@ async def run_idempotent[T](
     ``replayed`` is True when the response came from an earlier request with the same key.
     """
     record_key = f"{_PREFIX}{key}"
-    reserved = await cache.set_json_if_absent(
-        record_key, {"fingerprint": fingerprint, "state": _PENDING}, ttl=ttl
-    )
+    try:
+        reserved = await cache.set_json_if_absent(
+            record_key, {"fingerprint": fingerprint, "state": _PENDING}, ttl=ttl
+        )
+    except Exception as exc:
+        raise ServiceUnavailableError(
+            f"cache dependency unavailable: {exc}", component="redis"
+        ) from exc
     if not reserved:
-        existing = await cache.get_json(record_key)
+        try:
+            existing = await cache.get_json(record_key)
+        except Exception as exc:
+            raise ServiceUnavailableError(
+                f"cache dependency unavailable: {exc}", component="redis"
+            ) from exc
         if existing is None:
             # The record expired between the reservation and this read: treat as a fresh request.
             return await run_idempotent(cache, key, fingerprint, produce, ttl=ttl)
