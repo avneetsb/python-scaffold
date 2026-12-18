@@ -20,10 +20,10 @@ class _DeadCache:
     async def get_json(self, key: str) -> Any:
         raise ConnectionError("redis down")
 
-    async def set_json(self, key: str, value: Any, *, ttl: float) -> Any:
+    async def set_json(self, key: str, value: Any, *, ttl: float | None = None) -> None:
         raise ConnectionError("redis down")
 
-    async def delete(self, key: str) -> None:
+    async def delete(self, *keys: str) -> int:
         raise ConnectionError("redis down")
 
 

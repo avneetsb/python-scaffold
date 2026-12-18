@@ -1,7 +1,7 @@
 # python-scaffold — developer task runner.
 # `make help` lists targets. Python tooling is ruff; frontend tooling is eslint + prettier.
 
-.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval accept hooks template-canary template-canary-e2e
+.PHONY: help lint format format-check lint-py format-py check test verify verify-full up down logs ps clean storybook-serve load-test new-service eval accept hooks template-canary template-canary-e2e fault-drill
 
 help:
 	@echo "Targets:"
@@ -14,6 +14,7 @@ help:
 	@echo "  make verify-full  verify + RUN_INTEGRATION=1 pytest (needs live stack)"
 	@echo "  make storybook-serve Serve design-system Storybook on http://localhost:6006"
 	@echo "  make load-test     Opt-in locust load profile vs live stack (needs: make up)"
+	@echo "  make fault-drill   Redis/NATS outage drill against a rendered canary stack"
 	@echo "  make new-service name=<x>  Generate a service from templates/service and register it in the workspace"
 	@echo "  make template-canary  Render an all-features throwaway service in a temp tree copy and verify it end-to-end"
 	@echo "  make template-canary-e2e  Build the canary image, run it on the stack, probe health/list/agent-run, tear down"
@@ -93,6 +94,9 @@ metrics:
 	@echo "Prometheus UI:   http://localhost:9090/graph"
 	@echo "Grafana dashboards: http://localhost:3000/d/scaffold-service-red"
 	@echo "Raw scrape:      docker compose exec prometheus wget -qO- http://localhost:9090/api/v1/targets | head -20"
+
+fault-drill:
+	@bash scripts/fault_drill.sh
 
 load-test:
 	bash scripts/load-test.sh
