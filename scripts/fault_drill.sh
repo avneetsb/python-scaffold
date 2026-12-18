@@ -79,9 +79,15 @@ case "$problem" in
 esac
 docker compose -p "$PROJECT" start redis > /dev/null
 expect "recovery readiness" "$(wait_ready 200)" "200"
-expect "create after redis recovery" \
-  "$(status_of POST /items -H 'Content-Type: application/json' -H "Idempotency-Key: drill-c-$STAMP" -d '{"name": "drill"}')" \
-  "201"
+# Readiness does not monitor the cache (scaffold-z5o), so its 200 does not
+# prove redis accepts connections again: retry the write until it lands.
+code=""
+for _ in $(seq 1 10); do
+  code="$(status_of POST /items -H 'Content-Type: application/json' -H "Idempotency-Key: drill-c-$STAMP" -d '{"name": "drill"}')"
+  [ "$code" = "201" ] && break
+  sleep 3
+done
+expect "create after redis recovery" "$code" "201"
 
 echo "== stop nats: runs degrade to 503, reads stay correct =="
 docker compose -p "$PROJECT" stop nats > /dev/null
