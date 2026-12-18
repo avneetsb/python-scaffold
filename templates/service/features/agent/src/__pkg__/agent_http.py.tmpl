@@ -51,7 +51,7 @@ def build_bus() -> NatsCoreBus:
 def feature_routers() -> list[APIRouter]:
     """The runs API, wired to the store, the fanout and the registered workflows."""
     store = SqlRunStore(build_engine())
-    fanout = RunFanout(store, _BUS)
+    fanout = RunFanout(store, build_bus())
     return [build_runs_router(store, fanout, build_workflows())]
 
 
