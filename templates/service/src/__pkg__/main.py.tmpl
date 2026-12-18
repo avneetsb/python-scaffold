@@ -6,12 +6,12 @@ import importlib
 import os
 from typing import Any
 
+from {{pkg}} import api
+from {{pkg}}.config import load_settings
 from fastapi import APIRouter, FastAPI
 from scaffold_service.app import create_service_app
 from scaffold_service.logging import configure_logging, start_log_shipping
-
-from {{pkg}} import api
-from {{pkg}}.config import load_settings
+from scaffold_service.resources import ServiceResources, build_resources
 
 
 def _agent_module() -> Any | None:
@@ -26,6 +26,21 @@ def _feature_routers() -> list[APIRouter]:
     """Routers contributed by feature fragments; the agent flag adds the runs API."""
     module = _agent_module()
     return list(module.feature_routers()) if module is not None else []
+
+
+def _resources() -> ServiceResources:
+    """Pooled resources for this service; only what the env declares is created.
+
+    The cache accessor in the API refuses requests without a wired cache, and
+    readiness aggregates the container's checks, so both must exist (scaffold-z5o).
+    The check pool stays small: the db feature owns the request-time pool.
+    """
+    return build_resources(
+        postgres_dsn=os.environ.get("DATABASE_URL"),
+        db_schema=os.environ.get("SERVICE_SCHEMA", "public"),
+        db_pool_size=2,
+        redis_url=os.environ.get("REDIS_URL"),
+    )
 
 
 def create_app() -> FastAPI:
@@ -46,6 +61,7 @@ def create_app() -> FastAPI:
             await module.detach_bus()
 
     return create_service_app(
+        resources=_resources(),
         title="{{service}}",
         version="0.1.0",
         description="{{service}}: a scaffold microservice.",

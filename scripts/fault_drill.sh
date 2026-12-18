@@ -62,6 +62,9 @@ echo "== baseline through Traefik =="
 code="$(wait_ready 200)"
 expect "baseline readiness" "$code" "200"
 expect "list items" "$(status_of GET '/items?limit=5')" "200"
+expect "baseline create (cache wired)" \
+  "$(status_of POST /items -H 'Content-Type: application/json' -H "Idempotency-Key: drill-base-$STAMP" -d '{"name": "drill"}')" \
+  "201"
 
 echo "== stop redis: reads fall back to the DB, writes and readiness degrade =="
 docker compose -p "$PROJECT" stop redis > /dev/null
