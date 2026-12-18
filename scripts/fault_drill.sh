@@ -74,7 +74,7 @@ expect "create with redis down" \
   "503"
 problem="$(body_of POST /items -H 'Content-Type: application/json' -H "Idempotency-Key: drill-b-$STAMP" -d '{"name": "drill"}')"
 case "$problem" in
-  *'"status": 503'*) echo "ok: problem details body names 503" ;;
+  *'"status":503'*) echo "ok: problem details body names 503" ;;
   *) echo "FAIL: problem body: $problem"; exit 1 ;;
 esac
 docker compose -p "$PROJECT" start redis > /dev/null
