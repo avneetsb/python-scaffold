@@ -64,20 +64,24 @@ rather than false alerts.
 
 ## Scale-out evidence: two service replicas
 
-Run pre-harvest against the sample service then in `services/`: `make load-test`
-after `docker compose up -d --scale <service>=2 --wait`, behind Traefik, 899
-requests, zero failures. Artifact:
-`/Users/avbindra/.agents/verification/load/20261211T223210Z/` (`report.json`, `summary.md`).
+Clean two-replica run: 2026-12-18, rendered all-feature canary service brought up
+with `--scale canary-svc=2 --wait` (project `scaffold-scale`), both replicas
+`running healthy` before and after the run, 60 s / 10 users behind Traefik, zero
+failed requests (`stats_failures.csv` header-only). The service compose template no
+longer pins `container_name`, so replicas get unique compose-prefixed names and the
+scale command never recreates them (scaffold-7xi.3.11; regression test
+`test_service_template_has_no_container_name`). Artifact:
+`/Users/avbindra/.agents/verification/load/20261218T054839Z/` (`report.json`,
+`summary.md`, `stats_stats.csv`).
 
-| Endpoint                          | Count | Avg ms | p50 ms | p95 ms | p99 ms | Max ms |
-| --------------------------------- | ----- | ------ | ------ | ------ | ------ | ------ |
-| GET /api/health (GET)             | 214   | 4.8    | 4.6    | 8.2    | 11.4   | 14.5   |
-| GET /api/items (GET, cache-aside) | 303   | 4.5    | 4.2    | 8.8    | 11.9   | 16.6   |
-| POST /api/events (POST)           | 157   | 4.0    | 3.6    | 7.1    | 13.9   | 21.0   |
-| POST /api/items (POST)            | 84    | 8.7    | 9.3    | 12.1   | 19.6   | 19.6   |
-| POST /api/metrics/samples (POST)  | 141   | 7.6    | 7.8    | 11.5   | 12.5   | 19.4   |
-| AGGREGATE                         | 899   | 5.4    | 4.7    | 10.8   | 13.8   | 21.0   |
+| Endpoint                      | Count | Avg ms | p50 ms | p95 ms | p99 ms | Max ms |
+| ----------------------------- | ----- | ------ | ------ | ------ | ------ | ------ |
+| GET /canary-svc/items         | 726   | 2.5    | 2.1    | 4.0    | 4.6    | 36.3   |
+| GET /canary-svc/ping          | 219   | 2.1    | 1.8    | 3.3    | 4.6    | 12.9   |
+| GET /canary-svc/runs          | 259   | 5.9    | 4.8    | 9.0    | 14.4   | 62.9   |
+| POST /canary-svc/items#create | 522   | 3.2    | 2.8    | 4.9    | 8.6    | 38.6   |
+| POST /canary-svc/runs#create  | 221   | 8.3    | 7.4    | 12.9   | 22.5   | 25.2   |
 
-Caveat recorded at closure of scaffold-ogp.5.3.3: the scale command recreated both replicas
-during that run, so the run includes an outage window. The replica count was confirmed healthy
-afterwards (two replica JSON lines). A clean rerun without the recreate is an open follow-up.
+The pre-harvest two-replica run (sample service, recreate outage window) is
+superseded by the run above; its raw artifact remains at
+`/Users/avbindra/.agents/verification/load/20261211T223210Z/`.

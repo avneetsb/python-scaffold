@@ -9,7 +9,6 @@ services:
       args:
         SERVICE: {{service}}
         APP_FACTORY: {{pkg}}.main:create_app
-    container_name: scaffold-{{service}}
     environment:
       REDIS_URL: redis://redis:6379/0
       NATS_URL: nats://nats:4222

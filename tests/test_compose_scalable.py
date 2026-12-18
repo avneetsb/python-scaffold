@@ -27,6 +27,15 @@ def test_app_services_have_no_container_name() -> None:
     assert named == [], f"app services still pin container_name: {named}"
 
 
+def test_service_template_has_no_container_name() -> None:
+    """Rendered services must stay scalable (scaffold-7xi.3.11)."""
+    template = Path(__file__).resolve().parents[1] / "templates/service/compose.yml.tmpl"
+    assert "container_name" not in template.read_text(), (
+        "the service compose template pins container_name again; two-replica "
+        "scaling (--scale <service>=2) is impossible with a fixed name"
+    )
+
+
 def test_app_services_publish_no_fixed_host_ports() -> None:
     services = _services()
     published = [
