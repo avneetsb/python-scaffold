@@ -52,7 +52,7 @@ def feature_routers() -> list[APIRouter]:
     """The runs API, wired to the store, the fanout and the registered workflows."""
     store = SqlRunStore(build_engine())
     fanout = RunFanout(store, build_bus())
-    return [build_runs_router(store, fanout, build_workflows())]
+    return [build_runs_router(store, fanout, build_workflows(), start=start_run)]
 
 
 _CONNECTIONS: list[Any] = []
@@ -66,6 +66,33 @@ async def attach_bus(url: str) -> None:
     connection = await nats.connect(url)
     _BUS.attach(connection)
     _CONNECTIONS.append(connection)
+
+
+def _entry_step(workflow: Any, name: str) -> str:
+    """The dependency-free first step of ``workflow`` (declaration order wins ties)."""
+    for step_name in workflow.step_names():
+        if not workflow.spec(step_name).depends_on:
+            return step_name
+    raise KeyError(f"workflow '{name}' declares no dependency-free step")
+
+
+async def start_run(run_id: str, workflow: str) -> None:
+    """Publish the entry step request of a new run so a worker drains it.
+
+    Dispatch is self-propagating from there (StepDispatcher.on_ready), so one
+    publish per run starts the whole chain (scaffold-xbs). Without an attached
+    connection (unit tests) the run simply stays queued: nothing dials at
+    request time and no NATS is needed to answer 201.
+    """
+    if not _CONNECTIONS:
+        return
+    from scaffold_agent.dispatch import encode_step_request
+    from scaffold_agent.worker import STEP_SUBJECT
+
+    entry = _entry_step(build_workflows()[workflow], workflow)
+    await _CONNECTIONS[-1].jetstream().publish(
+        STEP_SUBJECT, encode_step_request(run_id, entry)
+    )
 
 
 async def detach_bus() -> None:
