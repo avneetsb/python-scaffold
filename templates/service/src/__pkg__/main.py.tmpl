@@ -6,12 +6,13 @@ import importlib
 import os
 from typing import Any
 
-from {{pkg}} import api
-from {{pkg}}.config import load_settings
 from fastapi import APIRouter, FastAPI
 from scaffold_service.app import create_service_app
 from scaffold_service.logging import configure_logging, start_log_shipping
 from scaffold_service.resources import ServiceResources, build_resources
+
+from {{pkg}} import api
+from {{pkg}}.config import load_settings
 
 
 def _agent_module() -> Any | None:
