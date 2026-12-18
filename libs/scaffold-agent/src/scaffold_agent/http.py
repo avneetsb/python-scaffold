@@ -102,12 +102,12 @@ def build_runs_router(  # noqa: C901
         try:
             for event in await store.events(body.run_id):
                 await fanout.publish(event)
+            if start is not None:
+                await start(body.run_id, body.workflow)
         except Exception as exc:
             raise ServiceUnavailableError(
                 f"queue dependency unavailable: {exc}", component="nats"
             ) from exc
-        if start is not None:
-            await start(body.run_id, body.workflow)
         return await _view(body.run_id)
 
     @router.get("", response_model=Page[RunView])
