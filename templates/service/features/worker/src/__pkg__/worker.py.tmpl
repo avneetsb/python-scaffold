@@ -41,10 +41,14 @@ async def _serve_runtime(settings: WorkerSettings, stop: asyncio.Event, module: 
     """Consume the agent run fanout while this worker lives (scaffold-xbs)."""
     import nats
     from scaffold_agent.store_sql import SqlRunStore
+    from scaffold_queue.producer import EventProducer
 
     runtime = importlib.import_module("{{pkg}}.agent_runtime")
     nc = await nats.connect(settings.nats_url)
     try:
+        # Provision before consuming: serve_runtime races run_worker's own
+        # provisioning otherwise (NotFoundError on the first subscribe).
+        await EventProducer(nc.jetstream()).ensure_stream()
         await runtime.serve_runtime(nc, SqlRunStore(module.build_engine()), stop)
     finally:
         await nc.close()
