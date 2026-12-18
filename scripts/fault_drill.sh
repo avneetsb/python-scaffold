@@ -133,7 +133,7 @@ echo "== stop nats: runs degrade to 503, reads stay correct =="
 docker compose -p "$PROJECT" stop nats > /dev/null
 expect "list with nats down (DB fallback)" "$(status_of GET '/items?limit=5')" "200"
 expect "create run with nats down" \
-  "$(status_of POST /runs 'Content-Type:application/json' --body="{\"workflow\": \"research-and-summarize\", \"run_id\": \"drill-$STAMP\"}")" \
+  "$(status_of POST /runs 'Content-Type:application/json' --body="{\"workflow\":\"research-and-summarize\",\"run_id\":\"drill-$STAMP\"}")" \
   "503"
 docker compose -p "$PROJECT" start nats > /dev/null
 expect "recovery readiness after nats" "$(wait_ready 200)" "200"
