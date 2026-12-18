@@ -70,7 +70,8 @@ async def attach_bus(url: str) -> None:
 
 def _entry_step(workflow: Any, name: str) -> str:
     """The dependency-free first step of ``workflow`` (declaration order wins ties)."""
-    for step_name in workflow.step_names():
+    names: tuple[str, ...] = workflow.step_names()
+    for step_name in names:
         if not workflow.spec(step_name).depends_on:
             return step_name
     raise KeyError(f"workflow '{name}' declares no dependency-free step")
