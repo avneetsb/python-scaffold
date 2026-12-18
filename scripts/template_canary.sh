@@ -95,6 +95,20 @@ def get(path: str):
         return resp.status, json.loads(body)
 
 
+def post(path: str, payload: dict):
+    req = urllib.request.Request(
+        base + path,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            body = resp.read() or b"null"
+            return resp.status, json.loads(body)
+    except urllib.error.HTTPError as err:
+        return err.code, {}
+
+
 status, _ = get("/health/ready")
 print("health/ready:", status)
 assert status == 200
@@ -120,11 +134,24 @@ print("create run:", created, run_path)
 if created == 201:
     terminal = {"succeeded", "failed", "cancelled"}
     final = None
+    approved: set[str] = set()
     for _ in range(24):
         time.sleep(5)
         _, view = get(f"{run_path}/{run_id}")
         final = view.get("status")
         print("run status:", final)
+        if final == "waiting_approval":
+            _, page = get(f"{run_path}/{run_id}/events")
+            items = page.get("items", []) if isinstance(page, dict) else page
+            for event in items:
+                step = (event.get("payload") or {}).get("step")
+                if event.get("type") == "approval.requested" and step not in approved:
+                    approved.add(step)
+                    code, _ = post(
+                        f"{run_path}/{run_id}/approve",
+                        {"step": step, "approved": True, "actor": "e2e-probe"},
+                    )
+                    print("approved step:", step, code)
         if final in terminal:
             break
     assert final == "succeeded", f"run did not succeed: {final}"
