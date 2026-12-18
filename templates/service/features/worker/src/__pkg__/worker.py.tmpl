@@ -40,7 +40,6 @@ def _agent_module() -> Any | None:
 async def _serve_runtime(settings: WorkerSettings, stop: asyncio.Event, module: Any) -> None:
     """Consume the agent run fanout while this worker lives (scaffold-xbs)."""
     import nats
-
     from scaffold_agent.store_sql import SqlRunStore
 
     runtime = importlib.import_module("{{pkg}}.agent_runtime")
