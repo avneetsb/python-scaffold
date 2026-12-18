@@ -90,9 +90,7 @@ async def start_run(run_id: str, workflow: str) -> None:
     from scaffold_agent.worker import STEP_SUBJECT
 
     entry = _entry_step(build_workflows()[workflow], workflow)
-    await _CONNECTIONS[-1].jetstream().publish(
-        STEP_SUBJECT, encode_step_request(run_id, entry)
-    )
+    await _CONNECTIONS[-1].jetstream().publish(STEP_SUBJECT, encode_step_request(run_id, entry))
 
 
 async def detach_bus() -> None:
