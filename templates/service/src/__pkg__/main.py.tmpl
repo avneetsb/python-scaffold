@@ -35,8 +35,10 @@ def create_app() -> FastAPI:
     async def _start() -> None:
         await start_log_shipping()
         module = _agent_module()
-        if module is not None:
-            await module.attach_bus(os.environ.get("NATS_URL", "nats://nats:4222"))
+        # Attach only when a bus URL is declared: unit tests build the app
+        # without NATS and must not dial (scaffold-xbs).
+        if module is not None and os.environ.get("NATS_URL"):
+            await module.attach_bus(os.environ["NATS_URL"])
 
     async def _stop() -> None:
         module = _agent_module()
