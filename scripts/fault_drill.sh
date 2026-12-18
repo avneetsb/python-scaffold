@@ -18,7 +18,7 @@ WORK="$(mktemp -d)"
 mkdir -p "$OUT"
 
 cleanup() {
-  docker compose -p "$PROJECT" down -v --remove-orphans > /dev/null 2>&1 || true
+  docker compose -p "$PROJECT" down -v --remove-orphans >/dev/null 2>&1 || true
   rm -rf "$WORK"
 }
 trap cleanup EXIT
@@ -58,8 +58,8 @@ probe() { # probe <mode> <method> <path> [hdr:val ...] [--body=<json>]
   local arg
   for arg in "$@"; do
     case "$arg" in
-      --body=*) body="${arg#--body=}" ;;
-      *) hdrs="$hdrs|$arg" ;;
+    --body=*) body="${arg#--body=}" ;;
+    *) hdrs="$hdrs|$arg" ;;
     esac
   done
   printf '%s' "$PROBE_SRC" | docker compose -p "$PROJECT" exec -T \
@@ -94,10 +94,10 @@ wait_ready() { # wait_ready <expected>
 }
 
 echo "== render + build the canary stack =="
-( cd "$ROOT" && git ls-files -co --exclude-standard | rsync -a --files-from=- . "$WORK/" )
+(cd "$ROOT" && git ls-files -co --exclude-standard | rsync -a --files-from=- . "$WORK/")
 cd "$WORK"
-make new-service name="$SERVICE" features=db,cache,queue,worker,agent > /dev/null
-docker compose -p "$PROJECT" up -d --build > /dev/null
+make new-service name="$SERVICE" features=db,cache,queue,worker,agent >/dev/null
+docker compose -p "$PROJECT" up -d --build >/dev/null
 
 echo "== baseline (in-container probes) =="
 code="$(wait_ready 200)"
@@ -108,17 +108,19 @@ expect "baseline create (cache wired)" \
   "201"
 
 echo "== stop redis: reads fall back to the DB, writes degrade =="
-docker compose -p "$PROJECT" stop redis > /dev/null
+docker compose -p "$PROJECT" stop redis >/dev/null
 expect "list with redis down (DB fallback)" "$(status_of GET '/items?limit=5')" "200"
 expect "create with redis down" \
   "$(status_of POST /items 'Content-Type:application/json' "Idempotency-Key:drill-$STAMP" --body='{"name": "drill"}')" \
   "503"
 problem="$(body_of POST /items 'Content-Type:application/json' "Idempotency-Key:drill-b-$STAMP" --body='{"name": "drill"}')"
 case "$problem" in
-  *'"status":503'*) echo "ok: problem details body names 503" ;;
-  *) echo "FAIL: problem body: $problem"; exit 1 ;;
+*'"status":503'*) echo "ok: problem details body names 503" ;;
+*)
+  echo "FAIL: problem body: $problem"; exit 1
+  ;;
 esac
-docker compose -p "$PROJECT" start redis > /dev/null
+docker compose -p "$PROJECT" start redis >/dev/null
 # Readiness does not monitor the cache (scaffold-z5o), so its 200 does not
 # prove redis accepts connections again: retry the write until it lands.
 code=""
@@ -130,12 +132,12 @@ done
 expect "create after redis recovery" "$code" "201"
 
 echo "== stop nats: runs degrade to 503, reads stay correct =="
-docker compose -p "$PROJECT" stop nats > /dev/null
+docker compose -p "$PROJECT" stop nats >/dev/null
 expect "list with nats down (DB fallback)" "$(status_of GET '/items?limit=5')" "200"
 run_body="$(printf '{"workflow":"research-and-summarize","run_id":"drill-%s"}' "$STAMP")"
 run_code="$(status_of POST /runs 'Content-Type:application/json' --body="$run_body")"
 expect "create run with nats down" "$run_code" "503"
-docker compose -p "$PROJECT" start nats > /dev/null
+docker compose -p "$PROJECT" start nats >/dev/null
 expect "recovery readiness after nats" "$(wait_ready 200)" "200"
 
 echo "fault drill PASS"
