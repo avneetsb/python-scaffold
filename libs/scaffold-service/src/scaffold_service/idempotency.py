@@ -53,6 +53,19 @@ def require_idempotency_key(
     return idempotency_key
 
 
+def _cacheable(response: object) -> object:
+    """A JSON-safe form of ``response`` for the cache record.
+
+    Pydantic models are not json.dumps-able; model_dump(mode="json") yields the
+    same shape the response_model would serialise, so replay and first-pass
+    responses stay identical (scaffold-6w3).
+    """
+    dump = getattr(response, "model_dump", None)
+    if dump is not None:
+        return dump(mode="json")
+    return response
+
+
 async def run_idempotent[T](
     cache: JsonCache,
     key: str,
@@ -98,7 +111,7 @@ async def run_idempotent[T](
         raise
     await cache.set_json(
         record_key,
-        {"fingerprint": fingerprint, "state": _DONE, "response": response},
+        {"fingerprint": fingerprint, "state": _DONE, "response": _cacheable(response)},
         ttl=ttl,
     )
     return response, False
