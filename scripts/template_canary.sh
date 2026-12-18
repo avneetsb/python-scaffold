@@ -141,17 +141,16 @@ if created == 201:
         final = view.get("status")
         print("run status:", final)
         if final == "waiting_approval":
-            _, page = get(f"{run_path}/{run_id}/events")
-            items = page.get("items", []) if isinstance(page, dict) else page
-            for event in items:
-                step = (event.get("payload") or {}).get("step")
-                if event.get("type") == "approval.requested" and step not in approved:
-                    approved.add(step)
-                    code, _ = post(
-                        f"{run_path}/{run_id}/approve",
-                        {"step": step, "approved": True, "actor": "e2e-probe"},
-                    )
-                    print("approved step:", step, code)
+            # GET /runs/{id}/events is an SSE stream (it would hang a plain
+            # client), and RunView carries no pending step, so the probe
+            # approves the reference workflow's gated step once per run.
+            if "publish" not in approved:
+                approved.add("publish")
+                code, _ = post(
+                    f"{run_path}/{run_id}/approve",
+                    {"step": "publish", "approved": True, "actor": "e2e-probe"},
+                )
+                print("approved step: publish", code)
         if final in terminal:
             break
     assert final == "succeeded", f"run did not succeed: {final}"
