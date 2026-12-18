@@ -70,7 +70,7 @@ if [ "$E2E" = "1" ]; then
   docker compose -p scaffold-canary-e2e up -d --build
   echo "== e2e: wait for service readiness =="
   for _ in $(seq 1 40); do
-    if docker compose -p scaffold-canary-e2e exec -T canary-svc python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)" >/dev/null 2>&1; then
+    if docker compose -p scaffold-canary-e2e exec -T canary-svc python -c 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/ready", timeout=3)' >/dev/null 2>&1; then
       break
     fi
     sleep 3
