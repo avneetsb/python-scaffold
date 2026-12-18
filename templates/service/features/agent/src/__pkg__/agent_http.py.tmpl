@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from {{pkg}}.agent_runtime import build_workflows
 from fastapi import APIRouter
 from scaffold_agent.fanout import RunFanout
 from scaffold_agent.http import build_runs_router
@@ -20,8 +21,6 @@ from scaffold_agent.nats_bus import NatsCoreBus
 from scaffold_agent.store_sql import SqlRunStore
 from scaffold_service.settings import env_field, env_settings, env_str, load_declared
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
-
-from {{pkg}}.agent_runtime import build_workflows
 
 
 @env_settings
@@ -52,7 +51,9 @@ def feature_routers() -> list[APIRouter]:
     """The runs API, wired to the store, the fanout and the registered workflows."""
     store = SqlRunStore(build_engine())
     fanout = RunFanout(store, build_bus())
-    return [build_runs_router(store, fanout, build_workflows(), start=start_run)]
+    return [
+        build_runs_router(store, fanout, build_workflows(), start=start_run, resume=resume_step)
+    ]
 
 
 _CONNECTIONS: list[Any] = []
@@ -85,13 +86,23 @@ async def start_run(run_id: str, workflow: str) -> None:
     connection (unit tests) the run simply stays queued: nothing dials at
     request time and no NATS is needed to answer 201.
     """
+    entry = _entry_step(build_workflows()[workflow], workflow)
+    await _publish_step(run_id, entry)
+
+
+async def resume_step(run_id: str, step: str) -> None:
+    """Re-publish the approved step so the chain continues after a decision."""
+    await _publish_step(run_id, step)
+
+
+async def _publish_step(run_id: str, step: str) -> None:
+    """Publish one step request so a worker drains it; no-op without NATS."""
     if not _CONNECTIONS:
         return
     from scaffold_agent.dispatch import encode_step_request
     from scaffold_agent.worker import STEP_SUBJECT
 
-    entry = _entry_step(build_workflows()[workflow], workflow)
-    await _CONNECTIONS[-1].jetstream().publish(STEP_SUBJECT, encode_step_request(run_id, entry))
+    await _CONNECTIONS[-1].jetstream().publish(STEP_SUBJECT, encode_step_request(run_id, step))
 
 
 async def detach_bus() -> None:
