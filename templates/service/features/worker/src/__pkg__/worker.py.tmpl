@@ -1,0 +1,86 @@
+"""Worker process for {{service}} (feature flag: worker): one handler plus run_worker."""
+
+from __future__ import annotations
+
+import asyncio
+import importlib
+import logging
+import signal
+from dataclasses import dataclass, field
+from typing import Any
+
+from scaffold_queue.worker import run_worker
+from scaffold_service.settings import env_field, env_int, env_settings, env_str, load_declared
+
+logger = logging.getLogger("{{pkg}}.worker")
+
+
+@env_settings
+@dataclass(frozen=True, slots=True)
+class WorkerSettings:
+    """Runtime knobs for the {{service}} worker; one declaration per variable."""
+
+    nats_url: str = field(default="", metadata=env_field(env_str("NATS_URL")))
+    max_workers: int = field(default=4, metadata=env_field(env_int("QUEUE_CONSUMER_WORKERS")))
+
+
+async def handle(message: bytes) -> None:
+    """Consume one event payload; a consuming service extends this with domain work."""
+    logger.info("received %d byte(s)", len(message))
+
+
+def _agent_module() -> Any | None:
+    """The agent fragment when rendered; None without the agent flag."""
+    try: # dynamic import: rendered only with the agent flag
+        return importlib.import_module("{{pkg}}.agent_http")
+    except ModuleNotFoundError:
+        return None
+
+
+async def _serve_runtime(settings: WorkerSettings, stop: asyncio.Event, module: Any) -> None:
+    """Consume the agent run fanout while this worker lives."""
+    import nats
+    from scaffold_agent.store_sql import SqlRunStore
+    from scaffold_queue.producer import EventProducer
+
+    runtime = importlib.import_module("{{pkg}}.agent_runtime")
+    nc = await nats.connect(settings.nats_url)
+    try:
+        # Provision before consuming: serve_runtime races run_worker's own
+        # provisioning otherwise (NotFoundError on the first subscribe).
+        await EventProducer(nc.jetstream()).ensure_stream()
+        await runtime.serve_runtime(nc, SqlRunStore(module.build_engine()), stop)
+    finally:
+        await nc.close()
+
+
+async def _amain(settings: WorkerSettings) -> None:
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        loop.add_signal_handler(sig, stop.set)
+    tasks = [
+        asyncio.create_task(
+            run_worker(
+                handle,
+                nats_url=settings.nats_url,
+                max_workers=settings.max_workers,
+                install_signal_handlers=False,
+                stop=stop,
+            )
+        )
+    ]
+    module = _agent_module()
+    if module is not None:
+        tasks.append(asyncio.create_task(_serve_runtime(settings, stop, module)))
+    await asyncio.gather(*tasks)
+
+
+def main() -> None:
+    """Process entrypoint: ``python -m {{pkg}}.worker``."""
+    settings = load_declared(WorkerSettings)
+    asyncio.run(_amain(settings))
+
+
+if __name__ == "__main__":
+    main()

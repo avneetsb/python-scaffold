@@ -1,0 +1,60 @@
+---
+# Production profile. Use with:
+#   ACME_EMAIL=ops@example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Compose merges lists by appending, so this file only adds to the base file. Host bindings
+# for data and infrastructure services live in docker-compose.dev.yml and are not included
+# here. Traefik's static config is replaced by mounting traefik.prod.yml over the base target
+# (volumes merge by container path), and TLS certificates persist in the acme-data volume.
+services:
+  traefik:
+    environment:
+      TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL for the ACME account}
+    ports:
+      - "443:443"
+    volumes:
+      - ./infra/traefik/traefik.prod.yml:/etc/traefik/traefik.yml:ro
+      - acme-data:/acme
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+  postgres:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  nats:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  openbao:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  loki:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  grafana:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  prometheus:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+volumes:
+  acme-data: {}

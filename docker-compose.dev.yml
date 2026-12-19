@@ -1,0 +1,31 @@
+---
+# Developer host bindings. Applied on top of docker-compose.yml by `make up` (and any
+# `docker compose -f docker-compose.yml -f docker-compose.dev.yml` invocation). Every
+# binding is limited to 127.0.0.1 so the stack is reachable only from this machine.
+# The production profile (docker-compose.prod.yml) does not include this file.
+services:
+  traefik:
+    ports:
+      - "127.0.0.1:8080:8080" # API / dashboard
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+  nats:
+    ports:
+      - "127.0.0.1:4222:4222" # client
+      - "127.0.0.1:8222:8222" # monitoring
+  openbao:
+    ports:
+      - "127.0.0.1:8200:8200"
+  loki:
+    ports:
+      - "127.0.0.1:3100:3100"
+  grafana:
+    ports:
+      - "127.0.0.1:3000:3000"
+  prometheus:
+    ports:
+      - "127.0.0.1:9090:9090"
+  mlflow:
+    ports:
+      - "127.0.0.1:5001:5000" # tracking UI and API

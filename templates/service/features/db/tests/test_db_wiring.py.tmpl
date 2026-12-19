@@ -1,0 +1,26 @@
+"""The db feature wires a pooled engine from its declared settings."""
+
+from __future__ import annotations
+
+import asyncio
+
+from {{pkg}}.db import DbSettings, build_engine, build_sessions
+
+
+def test_default_dsn_names_the_package() -> None:
+    assert "{{pkg}}" in DbSettings().database_url
+
+
+def test_build_engine_honours_environment(monkeypatch) -> None:
+    monkeypatch.setenv(
+        "DATABASE_URL", "postgresql+asyncpg://scaffold:scaffold@localhost:5432/scaffold"
+    )
+    monkeypatch.setenv("DATABASE_POOL_SIZE", "3")
+    engine = build_engine()
+    try:
+        # Construction is lazy: the pooled engine exists without ever connecting.
+        assert engine.url.drivername == "postgresql+asyncpg"
+        sessions = build_sessions(engine)
+        assert sessions is not None
+    finally:
+        asyncio.run(engine.dispose())

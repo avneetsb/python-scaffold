@@ -1,0 +1,22 @@
+---
+name: Documentation
+description: Report an error, gap, or unclear passage in the documentation
+labels: ["documentation", "triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: The file path or URL, for example docs/guides/INSTALLATION.md.
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or fix

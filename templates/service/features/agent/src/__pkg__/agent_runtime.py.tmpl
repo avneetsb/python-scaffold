@@ -1,0 +1,49 @@
+"""Agent runtime for {{service}} (feature flag: agent): step workflows served over NATS.
+
+Migrations for the agent run tables ship with this fragment (``migrations/versions``);
+the runs HTTP API serves the registry ``build_workflows`` returns.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import inspect
+from collections.abc import Mapping
+from typing import Any
+
+from scaffold_agent.prompts import PromptRegistry
+from scaffold_agent.reference import PROMPTS_ROOT, WORKFLOW_NAME, build_research_and_summarize
+from scaffold_agent.testing import FakeFetcher, FakeLLM
+from scaffold_agent.worker import serve
+from scaffold_agent.workflow import Workflow
+
+
+def build_reference_workflow() -> Workflow:
+    """Keyless reference workflow: fake LLM plus deterministic fetcher stand-ins.
+
+    Mirrors the pre-harvest sample's fake mode so a fresh service can serve ``/runs``
+    end to end without credentials; replace it with real workflows as they land.
+    """
+    return build_research_and_summarize(
+        fetcher=FakeFetcher(),
+        llm=FakeLLM(),
+        prompts=PromptRegistry(PROMPTS_ROOT),
+        sink=[],
+        url="https://example.com/article",
+    )
+
+
+def build_workflows() -> Mapping[str, Workflow]:
+    """Registry of this service's agent workflows; the reference workflow ships keyless."""
+    return {WORKFLOW_NAME: build_reference_workflow()}
+
+
+async def serve_runtime(
+    nc: Any, store: Any, stop: asyncio.Event, *, owner: str | None = None
+) -> None:
+    """Consume agent step requests with the workflows this service declares."""
+    await serve(nc, store, stop, workflows=build_workflows(), owner=owner)
+
+
+def _assert_serve_is_coroutine() -> None:
+    assert inspect.iscoroutinefunction(serve_runtime)

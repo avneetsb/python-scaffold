@@ -1,0 +1,229 @@
+# Minimal CI enforcement for the scaffold gates.
+# Mirrors the offline stages of `make verify` (scripts/verify_all.sh) so CI and
+# the local battery cannot drift apart in what they check. Integration tests
+# (RUN_INTEGRATION=1) now runs in the integration job below against a
+# selective compose bring-up (postgres/redis/nats only).
+---
+name: CI
+permissions:
+  contents: read # least privilege: CI only reads the repo
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    # Docs-only changes skip the heavy jobs.
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+
+# Superseded runs on the same ref are cancelled instead of queued.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
+      - name: Sync workspace dependencies
+        run: uv sync --frozen
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Ruff format check
+        run: uv run ruff format --check .
+      - name: Mypy (workspace src trees)
+        # Scoped to src trees: a package-wide run collides on duplicate bare
+        # conftest module names across service test dirs.
+        run: uv run mypy libs/*/src services/*/src
+      - name: Pytest (integration auto-skips without RUN_INTEGRATION=1)
+        run: uv run pytest
+      - name: Coverage ratchet
+        run: uv run python scripts/check_coverage.py
+      - name: API conventions gate (ADR-0017)
+        # Bounded list limits and problem+json error media types;
+        # an empty services/ passes with a note, the template canary proves output.
+        run: uv run python scripts/check_api_conventions.py
+      - name: Sync services check
+        run: uv run python scripts/sync_services.py --check
+      - name: Doc command references
+        run: uv run python -m scripts.check_doc_refs
+      - name: Dependency audit (pip-audit)
+        # Workspace members (libs/*, services/*) are not published to PyPI and
+        # print "Dependency not found" lines by design; the exit code governs
+        # (verified locally 2026-12-11: exit 0, no vulnerable third-party deps).
+        run: uv run --with pip-audit pip-audit
+
+  secrets:
+    # Committed secrets are blocked in CI by gitleaks, configured in .gitleaks.toml.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # gitleaks scans history, not only the tip
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Cross-package duplication gate (jscpd)
+        # Threshold from the measured baseline in docs/quality/duplication-baseline.md
+        # Mirrors the battery dup stage. jscpd needs no build output.
+        run: pnpm exec jscpd --config .jscpd.json
+      - name: Build design-system
+        # ui-app's tsc resolves @scaffold/design-system via exports.types ->
+        # ./dist/index.d.ts (build artifact). Fresh checkouts have no dist/,
+        # so the library must be built before any typecheck/test step
+        # Root cause of red runs 48792821464 et al.
+        run: pnpm --filter @scaffold/design-system build
+      - name: UI bundle budget (size-limit)
+        # Gzip budget for the app bundle; the limits live in frontend/ui-app/package.json.
+        run: pnpm --filter @scaffold/ui-app build && pnpm --filter @scaffold/ui-app size
+      - name: Generated API clients are fresh
+        # Fails on a stale committed client.
+        run: bash scripts/gen_api_check.sh
+      - name: Dependency audit
+        # Hard gate since: any high+ advisory fails CI.
+        # Residual dev-only moderates live in the storybook transitive chain
+        # (@vitest/mocker via csf-plugin, glob/minimatch via the react-docgen
+        # plugin); no-fix justification documented in the bead. Re-check when
+        # those upstreams ship patched majors.
+        run: pnpm audit --audit-level=high
+      - name: ESLint
+        run: pnpm lint
+      - name: Prettier
+        run: pnpm format:check
+      - name: Typecheck design-system
+        run: pnpm --filter @scaffold/design-system typecheck
+      - name: Typecheck ui-app
+        run: pnpm --filter @scaffold/ui-app typecheck
+      - name: Vitest design-system
+        run: pnpm --filter @scaffold/design-system test
+      - name: Vitest ui-app
+        run: pnpm --filter @scaffold/ui-app test
+      - name: Markdownlint
+        # markdownlint-cli2 is a root devDependency (lockfile-pinned), so
+        # pnpm exec resolves the same version locally and in CI.
+        run: pnpm exec markdownlint-cli2 "**/*.md"
+  authorities:
+    name: Extended authorities (yamllint, zizmor, actionlint, shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
+      - name: Yamllint (pinned ephemeral env)
+        # Versions match the local tooling verified 2026-12-11 (PyPI latest
+        # == Homebrew): yamllint 1.38.0, zizmor 1.33.1. --no-project keeps
+        # the workspace venv untouched.
+        run: uv run --no-project --with yamllint==1.38.0 yamllint .
+      - name: Zizmor (pinned ephemeral env)
+        run: uv run --no-project --with zizmor==1.33.1 zizmor .
+      - name: Actionlint 1.7.12 (official release binary)
+        # Same version as the local Homebrew install; the release tag is
+        # immutable. Runner arch is amd64.
+        run: |
+          curl -sSfL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            | tar xz actionlint
+          ./actionlint
+      - name: Shellcheck (runner-provided)
+        # ubuntu-latest ships shellcheck preinstalled; the local equivalent
+        # is 0.12.0 and both pass scripts/*.sh clean.
+        run: shellcheck scripts/*.sh
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Docs verifier
+        run: python3 scripts/verify_docs.py
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Combine base + CI override for every docker compose call below.
+      COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # zizmor artipacked: no token left on disk
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
+      - name: Sync workspace dependencies
+        run: uv sync --frozen
+      - name: Bring up stack services (postgres, redis, nats)
+        # Selective bring-up: only the three services the integration tests
+        # touch. Env defaults (scaffold/change-me) come from compose's own
+        # ${VAR:-default} fallbacks, matching the test contract in
+        # each service's tests/test_integration.py.
+        run: docker compose up -d postgres redis nats
+      - name: Wait for services healthy
+        run: |
+          # Failure-tolerant probes: GH runners execute run: blocks under
+          # `bash -e`, so a failing exec/test inside $() or a bare
+          # `[ ... ] && ok` would kill the loop on the first negative probe
+          # (root cause of run 48815778768 exit 2). Hence || true + if/fi.
+          for i in $(seq 1 36); do
+            pg=no; rd=no; nt=no
+            pgout=$(docker compose exec -T postgres pg_isready \
+              -U scaffold 2>/dev/null || true)
+            if grep -q accepting <<< "$pgout"; then pg=ok; fi
+            pong=$(docker compose exec -T redis redis-cli ping \
+              2>/dev/null || true)
+            if [ "$pong" = "PONG" ]; then rd=ok; fi
+            if bash -c '</dev/tcp/localhost/4222' 2>/dev/null; then
+              nt=ok
+            fi
+            if [ "$pg" = ok ] && [ "$rd" = ok ] && [ "$nt" = ok ]; then
+              echo "all healthy after $((i * 5))s"; exit 0
+            fi
+            sleep 5
+          done
+          docker compose ps
+          docker compose logs --tail=40
+          exit 1
+      - name: Integration tests (live stack)
+        env:
+          RUN_INTEGRATION: "1"
+        # Full file, verbose: DoD requires visible integration counts > 0
+        # (proof the skipif guard did NOT fire). Migrations run inside the
+        # test fixture against a scratch database (scaffold_itest).
+        run: |
+          files=$(ls services/*/tests/test_integration.py 2>/dev/null || true)
+          if [ -z "$files" ]; then echo "no service integration tests under services/"; exit 0; fi
+          # Word splitting is intentional: one argument per test file.
+          # shellcheck disable=SC2086
+          uv run pytest $files -v
+      - name: Teardown
+        if: always()
+        run: docker compose down -v

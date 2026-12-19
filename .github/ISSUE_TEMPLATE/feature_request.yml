@@ -1,0 +1,34 @@
+---
+name: Feature request
+description: Propose a capability or an improvement to an existing one
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Architecture-level or stack-level proposals need an RFC (docs/rfc/RFC.md) before code.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest change that solves the problem. Name the components it touches.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Fit with the architecture
+      options:
+        - label: This keeps one component per function (no second database, cache, queue, gateway, secrets store, or logging stack).
+        - label: This does not introduce a proprietary dependency.

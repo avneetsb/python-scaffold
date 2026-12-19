@@ -1,0 +1,29 @@
+dist
+build
+node_modules
+.venv
+venv
+__pycache__
+pnpm-lock.yaml
+package-lock.json
+*.log
+.coverage
+htmlcov
+
+# Tool-generated artifacts: local code-index data. Gates judge hand-written sources only.
+
+# Generated typed API clients (make gen-api): regenerated, never hand-formatted.
+frontend/ui-app/src/api/generated/
+
+# Generated from the OpenAPI snapshots by scripts/gen_api_docs.py; regenerated, never hand-formatted.
+docs/API.md
+
+# Playwright run output: generated, never hand-formatted.
+frontend/ui-app/test-results
+frontend/ui-app/playwright-report
+
+# Local code-index data (git-ignored tool directory); never formatted.
+.gitnexus
+
+# Tool configuration with comments; written by hand, not formatted.
+.markdownlint-cli2.jsonc

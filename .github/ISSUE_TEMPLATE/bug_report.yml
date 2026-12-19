@@ -1,0 +1,56 @@
+---
+name: Bug report
+description: Report reproducible incorrect behavior in the scaffold, libraries, generator, or UI
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not report security vulnerabilities here**; follow SECURITY.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the incorrect behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, in order, from a clean checkout where possible.
+      placeholder: |
+        1. make up
+        2. make new-service name=demo
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the output of the commands below.
+      value: |
+        - OS:
+        - `docker compose version`:
+        - `uv --version`:
+        - `pnpm --version`:
+        - `node --version`:
+        - Commit or release:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and output
+      description: Paste relevant output. Redact every secret value before submitting.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues, including closed ones.
+          required: true
+        - label: I redacted secrets from the logs above.
+          required: true

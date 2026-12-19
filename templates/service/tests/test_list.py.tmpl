@@ -1,0 +1,75 @@
+"""Pagination and Idempotency-Key conventions of the generated service."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+from fastapi import FastAPI
+from scaffold_service.pytest_kit import ClientForApp
+from scaffold_service.resources import ServiceResources
+from scaffold_service.testing import FakeCache
+
+from {{pkg}}.main import create_app
+
+
+@pytest.fixture()
+def app(fake_cache: FakeCache) -> FastAPI:
+    """App wired with the kit's in-memory cache, so no Redis is needed."""
+    application = create_app()
+    application.state.resources = ServiceResources(cache=fake_cache)
+    return application
+
+
+@pytest.fixture()
+def client(app: FastAPI, client_for_app: ClientForApp) -> Any:
+    return client_for_app(app)
+
+
+def _create(client: Any, name: str, key: str) -> Any:
+    return client.post("/items", json={"name": name}, headers={"Idempotency-Key": key})
+
+
+def test_list_pages_with_opaque_cursor(client: Any) -> None:
+    for index in range(3):
+        assert _create(client, f"item-{index}", f"k-{index}").status_code == 201
+
+    first = client.get("/items", params={"limit": 2})
+    assert first.status_code == 200
+    page = first.json()
+    assert [item["name"] for item in page["items"]] == ["item-0", "item-1"]
+    assert page["next_cursor"] is not None
+
+    second = client.get("/items", params={"limit": 2, "cursor": page["next_cursor"]})
+    assert [item["name"] for item in second.json()["items"]] == ["item-2"]
+    assert second.json()["next_cursor"] is None
+
+
+def test_invalid_cursor_is_problem_details(client: Any) -> None:
+    response = client.get("/items", params={"cursor": "not-a-cursor"})
+    assert response.status_code == 400
+    assert response.headers["content-type"].startswith("application/problem+json")
+    assert response.json()["status"] == 400
+
+
+def test_idempotent_post_replays_once(client: Any) -> None:
+    headers = {"Idempotency-Key": "fixed-key"}
+    first = client.post("/items", json={"name": "once"}, headers=headers)
+    second = client.post("/items", json={"name": "once"}, headers=headers)
+    assert first.status_code == 201
+    assert second.status_code == 200
+    assert second.json() == first.json()
+
+
+def test_same_key_different_body_conflicts(client: Any) -> None:
+    headers = {"Idempotency-Key": "conflict-key"}
+    assert _create(client, "alpha", "conflict-key").status_code == 201
+    clash = client.post("/items", json={"name": "beta"}, headers=headers)
+    assert clash.status_code == 422
+    assert clash.headers["content-type"].startswith("application/problem+json")
+
+
+def test_missing_idempotency_key_is_problem(client: Any) -> None:
+    response = client.post("/items", json={"name": "anonymous"})
+    assert response.status_code == 400
+    assert response.headers["content-type"].startswith("application/problem+json")

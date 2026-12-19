@@ -1,0 +1,749 @@
+[
+  {
+    "name": "Pre-trade checklist"
+  },
+  {
+    "name": "Trade review card"
+  },
+  {
+    "name": "Journal timeline"
+  },
+  {
+    "name": "Trade journal entry editor"
+  },
+  {
+    "name": "Invoice previews"
+  },
+  {
+    "name": "Receipt viewers"
+  },
+  {
+    "name": "Transaction feeds"
+  },
+  {
+    "name": "Activity feeds"
+  },
+  {
+    "name": "Audit trail logs"
+  },
+  {
+    "name": "Stock quote banners"
+  },
+  {
+    "name": "Financial tickers"
+  },
+  {
+    "name": "Form sections"
+  },
+  {
+    "name": "Fieldsets"
+  },
+  {
+    "name": "Aspect ratio boxes"
+  },
+  {
+    "name": "Spacers"
+  },
+  {
+    "name": "Vertical dividers"
+  },
+  {
+    "name": "Horizontal rules"
+  },
+  {
+    "name": "Dividers"
+  },
+  {
+    "name": "Hero banners"
+  },
+  {
+    "name": "Image sliders"
+  },
+  {
+    "name": "Carousels"
+  },
+  {
+    "name": "Expandable panels"
+  },
+  {
+    "name": "Collapsible sections"
+  },
+  {
+    "name": "Accordions"
+  },
+  {
+    "name": "Kanban boards"
+  },
+  {
+    "name": "Calendars/Schedulers"
+  },
+  {
+    "name": "Gantt charts"
+  },
+  {
+    "name": "Timelines"
+  },
+  {
+    "name": "Org charts"
+  },
+  {
+    "name": "Flowcharts"
+  },
+  {
+    "name": "Network/Node graphs"
+  },
+  {
+    "name": "Parallel coordinates"
+  },
+  {
+    "name": "Histograms"
+  },
+  {
+    "name": "Violin plots"
+  },
+  {
+    "name": "Box plots"
+  },
+  {
+    "name": "Radar charts"
+  },
+  {
+    "name": "Radial progress rings"
+  },
+  {
+    "name": "Gauge charts"
+  },
+  {
+    "name": "Bullet graphs"
+  },
+  {
+    "name": "Funnel charts"
+  },
+  {
+    "name": "Waterfall charts"
+  },
+  {
+    "name": "Sankey diagrams"
+  },
+  {
+    "name": "Sunburst charts"
+  },
+  {
+    "name": "Treemaps"
+  },
+  {
+    "name": "Calendar heatmaps"
+  },
+  {
+    "name": "Heatmaps"
+  },
+  {
+    "name": "Sparklines"
+  },
+  {
+    "name": "OHLC charts"
+  },
+  {
+    "name": "Candlestick charts"
+  },
+  {
+    "name": "Bubble charts"
+  },
+  {
+    "name": "Scatter plots"
+  },
+  {
+    "name": "Donut charts"
+  },
+  {
+    "name": "Pie charts"
+  },
+  {
+    "name": "Stacked area charts"
+  },
+  {
+    "name": "Area charts"
+  },
+  {
+    "name": "Grouped bar charts"
+  },
+  {
+    "name": "Stacked bar charts"
+  },
+  {
+    "name": "Column charts"
+  },
+  {
+    "name": "Bar charts"
+  },
+  {
+    "name": "Multi-line charts"
+  },
+  {
+    "name": "Line charts"
+  },
+  {
+    "name": "Depth charts"
+  },
+  {
+    "name": "Order books"
+  },
+  {
+    "name": "Reconciliation split-views"
+  },
+  {
+    "name": "Cash flow matrices"
+  },
+  {
+    "name": "Income statement trees"
+  },
+  {
+    "name": "Balance sheet trees"
+  },
+  {
+    "name": "Trial balance tables"
+  },
+  {
+    "name": "Double-entry journal tables"
+  },
+  {
+    "name": "General ledger grids"
+  },
+  {
+    "name": "Virtualized tables"
+  },
+  {
+    "name": "Expandable nested tables"
+  },
+  {
+    "name": "Tree grids"
+  },
+  {
+    "name": "Pivot tables"
+  },
+  {
+    "name": "Editable data grids"
+  },
+  {
+    "name": "Data tables"
+  },
+  {
+    "name": "Ribbon toolbars"
+  },
+  {
+    "name": "Docked toolbars"
+  },
+  {
+    "name": "Floating toolbars"
+  },
+  {
+    "name": "Sticky footers"
+  },
+  {
+    "name": "Sticky headers"
+  },
+  {
+    "name": "Scroll areas/Viewports"
+  },
+  {
+    "name": "Resizable panels"
+  },
+  {
+    "name": "Split panes"
+  },
+  {
+    "name": "Flexbox containers"
+  },
+  {
+    "name": "Responsive grid systems"
+  },
+  {
+    "name": "Bento grids"
+  },
+  {
+    "name": "Masonry grids"
+  },
+  {
+    "name": "Image grids"
+  },
+  {
+    "name": "Draggable/Sortable lists"
+  },
+  {
+    "name": "Action lists"
+  },
+  {
+    "name": "Horizontal lists"
+  },
+  {
+    "name": "Vertical lists"
+  },
+  {
+    "name": "Profile cards"
+  },
+  {
+    "name": "Pricing cards"
+  },
+  {
+    "name": "Stat blocks"
+  },
+  {
+    "name": "Metric tiles"
+  },
+  {
+    "name": "KPI cards"
+  },
+  {
+    "name": "Interactive cards"
+  },
+  {
+    "name": "Cards"
+  },
+  {
+    "name": "Watermarks"
+  },
+  {
+    "name": "Footnotes"
+  },
+  {
+    "name": "Definition lists"
+  },
+  {
+    "name": "Key-value lists"
+  },
+  {
+    "name": "Avatar groups"
+  },
+  {
+    "name": "Avatars"
+  },
+  {
+    "name": "Pills"
+  },
+  {
+    "name": "Chips"
+  },
+  {
+    "name": "Tags"
+  },
+  {
+    "name": "Status indicators"
+  },
+  {
+    "name": "Notification dots"
+  },
+  {
+    "name": "Badges"
+  },
+  {
+    "name": "Side sheets/Slide-overs"
+  },
+  {
+    "name": "Action sheets"
+  },
+  {
+    "name": "Bottom sheets"
+  },
+  {
+    "name": "Rich tooltips"
+  },
+  {
+    "name": "Tooltips"
+  },
+  {
+    "name": "Popovers"
+  },
+  {
+    "name": "Lightboxes"
+  },
+  {
+    "name": "Confirmation dialogs"
+  },
+  {
+    "name": "Dialog boxes"
+  },
+  {
+    "name": "Modals"
+  },
+  {
+    "name": "Shimmer placeholders"
+  },
+  {
+    "name": "Skeleton screens"
+  },
+  {
+    "name": "Loading spinners"
+  },
+  {
+    "name": "Stepped progress bars"
+  },
+  {
+    "name": "Progress bars"
+  },
+  {
+    "name": "Maintenance banners"
+  },
+  {
+    "name": "Error pages (404/500)"
+  },
+  {
+    "name": "Empty states"
+  },
+  {
+    "name": "Callout boxes"
+  },
+  {
+    "name": "Global announcement bars"
+  },
+  {
+    "name": "Inline alert banners"
+  },
+  {
+    "name": "Snackbars"
+  },
+  {
+    "name": "Toast notifications"
+  },
+  {
+    "name": "Back to top buttons"
+  },
+  {
+    "name": "Skip-to-content links"
+  },
+  {
+    "name": "Anchor links"
+  },
+  {
+    "name": "Inline text links"
+  },
+  {
+    "name": "Table of contents (TOC)"
+  },
+  {
+    "name": "Stepper wizards"
+  },
+  {
+    "name": "Progress trackers"
+  },
+  {
+    "name": "Load more buttons"
+  },
+  {
+    "name": "Infinite scroll triggers"
+  },
+  {
+    "name": "Pagination"
+  },
+  {
+    "name": "Breadcrumbs"
+  },
+  {
+    "name": "Segmented controls"
+  },
+  {
+    "name": "Scrollable tabs"
+  },
+  {
+    "name": "Vertical tabs"
+  },
+  {
+    "name": "Horizontal tabs"
+  },
+  {
+    "name": "Hamburger menus"
+  },
+  {
+    "name": "Bottom navigation bars"
+  },
+  {
+    "name": "Navigation drawers"
+  },
+  {
+    "name": "Collapsible navigation rails"
+  },
+  {
+    "name": "Sidebars"
+  },
+  {
+    "name": "Command palettes (Ctrl+K)"
+  },
+  {
+    "name": "Action menus (kebab/meatball)"
+  },
+  {
+    "name": "Context menus"
+  },
+  {
+    "name": "Mega menus"
+  },
+  {
+    "name": "Top navigation bars (navbars)"
+  },
+  {
+    "name": "Knob/Dial controls"
+  },
+  {
+    "name": "Numeric steppers"
+  },
+  {
+    "name": "Dual-thumb range sliders"
+  },
+  {
+    "name": "Range sliders"
+  },
+  {
+    "name": "Dual-list transfer boxes"
+  },
+  {
+    "name": "Tag inputs"
+  },
+  {
+    "name": "Multi-select chips"
+  },
+  {
+    "name": "Multi-select dropdowns"
+  },
+  {
+    "name": "Combo boxes"
+  },
+  {
+    "name": "Cascading dropdowns"
+  },
+  {
+    "name": "Dropdown menus"
+  },
+  {
+    "name": "Like/Upvote counters"
+  },
+  {
+    "name": "Rating stars"
+  },
+  {
+    "name": "Color pickers"
+  },
+  {
+    "name": "Month/Year pickers"
+  },
+  {
+    "name": "Datetime pickers"
+  },
+  {
+    "name": "Time pickers"
+  },
+  {
+    "name": "Date-range pickers"
+  },
+  {
+    "name": "Date pickers"
+  },
+  {
+    "name": "Toggle switches"
+  },
+  {
+    "name": "Radio cards"
+  },
+  {
+    "name": "Radio buttons"
+  },
+  {
+    "name": "Checkbox groups"
+  },
+  {
+    "name": "Indeterminate tri-state checkboxes"
+  },
+  {
+    "name": "Checkboxes"
+  },
+  {
+    "name": "URL inputs"
+  },
+  {
+    "name": "Email inputs"
+  },
+  {
+    "name": "Phone number inputs"
+  },
+  {
+    "name": "Percentage inputs"
+  },
+  {
+    "name": "Currency inputs"
+  },
+  {
+    "name": "Masked inputs"
+  },
+  {
+    "name": "PIN/OTP inputs"
+  },
+  {
+    "name": "Password fields"
+  },
+  {
+    "name": "Autocomplete inputs"
+  },
+  {
+    "name": "Search bars"
+  },
+  {
+    "name": "Multi-line text areas"
+  },
+  {
+    "name": "Single-line text inputs"
+  },
+  {
+    "name": "Button groups"
+  },
+  {
+    "name": "Toggle buttons"
+  },
+  {
+    "name": "Split buttons"
+  },
+  {
+    "name": "Ghost buttons"
+  },
+  {
+    "name": "Icon buttons"
+  },
+  {
+    "name": "Floating Action Buttons (FAB)"
+  },
+  {
+    "name": "Buttons"
+  },
+  {
+    "name": "Expectancy table"
+  },
+  {
+    "name": "Performance KPI grid"
+  },
+  {
+    "name": "Hour by weekday performance heatmap"
+  },
+  {
+    "name": "MAE/MFE scatter"
+  },
+  {
+    "name": "PnL histogram"
+  },
+  {
+    "name": "Drawdown chart"
+  },
+  {
+    "name": "Equity curve"
+  },
+  {
+    "name": "Price ladder (DOM)"
+  },
+  {
+    "name": "Order ticket"
+  },
+  {
+    "name": "Order blotter"
+  },
+  {
+    "name": "Positions with live P&L"
+  },
+  {
+    "name": "Market watch list"
+  },
+  {
+    "name": "Account summary bar"
+  },
+  {
+    "name": "Risk exposure gauge"
+  },
+  {
+    "name": "Feed status indicator"
+  },
+  {
+    "name": "Time and sales tape"
+  },
+  {
+    "name": "Tradebook blotter (virtualized)"
+  },
+  {
+    "name": "Trade filter bar"
+  },
+  {
+    "name": "Trade detail drawer"
+  },
+  {
+    "name": "Bulk tag actions"
+  },
+  {
+    "name": "Paste-based trade import"
+  },
+  {
+    "name": "Trade export menu"
+  },
+  {
+    "name": "Chart of accounts tree"
+  },
+  {
+    "name": "Double-entry journal form"
+  },
+  {
+    "name": "Account running-balance register"
+  },
+  {
+    "name": "Ledger balance summary"
+  },
+  {
+    "name": "Live candlestick chart"
+  },
+  {
+    "name": "Live OHLC bar chart"
+  },
+  {
+    "name": "Chart toolbar (timeframes, chart type)"
+  },
+  {
+    "name": "Crosshair OHLC readout"
+  },
+  {
+    "name": "Indicator overlays (SMA, EMA, Bollinger, VWAP)"
+  },
+  {
+    "name": "Volume pane"
+  },
+  {
+    "name": "RSI pane"
+  },
+  {
+    "name": "MACD pane"
+  },
+  {
+    "name": "Backtest run summary"
+  },
+  {
+    "name": "Strategy vs benchmark equity"
+  },
+  {
+    "name": "Parameter sweep heatmap"
+  },
+  {
+    "name": "Walk-forward results table"
+  },
+  {
+    "name": "Historical replay scrubber"
+  },
+  {
+    "name": "Rebased instrument comparison"
+  },
+  {
+    "name": "Point-in-time as-of picker"
+  },
+  {
+    "name": "Snapshot diff table"
+  },
+  {
+    "name": "Metric sparkline grid"
+  },
+  {
+    "name": "Correlation matrix"
+  },
+  {
+    "name": "Spread chart"
+  }
+]

@@ -1,0 +1,43 @@
+# {{service}} service. Included from the root docker-compose.yml.
+# Infrastructure ordering (postgres, nats, redis) is declared in the root file, because
+# an included file cannot depend on services defined outside it.
+services:
+  {{service}}:
+    build:
+      context: ../..
+      dockerfile: infra/docker/python-service.Dockerfile
+      args:
+        SERVICE: {{service}}
+        APP_FACTORY: {{pkg}}.main:create_app
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      NATS_URL: nats://nats:4222
+      # Same credentials/defaults as the root compose postgres service; the
+      # service dials it by service name inside the compose network.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scaffold}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-scaffold}
+      SERVICE_SCHEMA: {{pkg}}
+      LOG_LEVEL: INFO
+      # Allocator cap per the docs/perf/memory-baseline.md verdict.
+      MALLOC_ARENA_MAX: "2"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.{{pkg}}.rule=PathPrefix(`/{{service}}`)
+      - traefik.http.routers.{{pkg}}.service={{pkg}}
+      - traefik.http.services.{{pkg}}.loadbalancer.server.port=8000
+      - traefik.http.middlewares.{{pkg}}-strip.stripprefix.prefixes=/{{service}}
+      - traefik.http.routers.{{pkg}}.middlewares={{pkg}}-strip
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/health/live')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - scaffold
+    restart: unless-stopped
+    # Measured ceiling: docs/perf/memory-baseline.md proposes 192 MiB for
+    # generated-service containers (peaks 110-112 MiB x 1.5, rounded to 32 MiB).
+    deploy:
+      resources:
+        limits:
+          memory: 192M

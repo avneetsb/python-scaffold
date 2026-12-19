@@ -1,0 +1,26 @@
+"""The queue feature binds a JetStream connection to the event stream."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from scaffold_queue import EventProducer
+
+from {{pkg}}.events import STREAM, build_producer
+
+
+class _FakeJetStream:
+    def publish(self, *args: Any, **kwargs: Any) -> None:
+        raise AssertionError("producer construction must not publish")
+
+
+class _FakeConn:
+    def jetstream(self) -> _FakeJetStream:
+        return _FakeJetStream()
+
+
+def test_build_producer_binds_stream_without_io() -> None:
+    producer = build_producer(_FakeConn())
+    assert isinstance(producer, EventProducer)
+    assert producer.stream == STREAM
+    assert producer.dlq_stream == f"{STREAM}-dlq"

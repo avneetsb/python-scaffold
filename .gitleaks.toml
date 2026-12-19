@@ -1,0 +1,6 @@
+# Shared secret-scanning config for CI (ci.yml `secrets` job). Extends gitleaks' default ruleset.
+title = "scaffold gitleaks config"
+
+[extend]
+useDefault = true
+

@@ -1,0 +1,38 @@
+"""Database wiring for {{service}} (feature flag: db)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from scaffold_core import resolve_pool_config
+from scaffold_db import create_pooled_engine
+from scaffold_service.settings import env_field, env_int, env_settings, env_str, load_declared
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
+
+
+@env_settings
+@dataclass(frozen=True, slots=True)
+class DbSettings:
+    """Connection knobs for {{service}}'s database; one declaration per variable."""
+
+    database_url: str = field(
+        default="postgresql+asyncpg://localhost:5432/{{pkg}}",
+        metadata=env_field(env_str("DATABASE_URL")),
+    )
+    pool_size: int = field(default=10, metadata=env_field(env_int("DATABASE_POOL_SIZE")))
+    schema: str = field(default="{{pkg}}", metadata=env_field(env_str("SERVICE_SCHEMA")))
+
+
+def build_engine(settings: DbSettings | None = None) -> AsyncEngine:
+    """Pooled async engine honouring DATABASE_URL / DATABASE_POOL_SIZE / SERVICE_SCHEMA."""
+    resolved = settings if settings is not None else load_declared(DbSettings)
+    return create_pooled_engine(
+        resolved.database_url,
+        resolve_pool_config("db", default_size=resolved.pool_size),
+        search_path=f"{resolved.schema}, public",
+    )
+
+
+def build_sessions(engine: AsyncEngine) -> async_sessionmaker[AsyncSession]:
+    """Session factory bound to ``engine``; callers own commit/rollback semantics."""
+    return async_sessionmaker(engine, expire_on_commit=False)

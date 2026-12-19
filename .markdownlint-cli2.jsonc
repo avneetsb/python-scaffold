@@ -1,0 +1,21 @@
+// markdownlint-cli2 configuration.
+// Generated/vendored paths excluded (same philosophy as .prettierignore).
+// Ignore patterns are globs matched anywhere, hence the **/ prefixes.
+{
+  "ignores": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/storybook-static/**",
+    "**/.venv/**",
+    ".pi/**"
+  ],
+  "config": {
+    "MD013": { "line_length": 150, "code_blocks": false, "tables": false },
+    "MD024": false,
+    "MD034": false,
+    // GitHub issue/PR templates conventionally open with "## ..." sections.
+    // Templates use HTML-like <Placeholder> tags on purpose (Angular-style).
+    "MD033": false,
+    "MD041": false
+  }
+}

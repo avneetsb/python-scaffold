@@ -1,0 +1,52 @@
+{
+  "scaffold_agent": {
+    "missing": 37,
+    "percent": 97.38,
+    "statements": 1412
+  },
+  "scaffold_auth": {
+    "missing": 0,
+    "percent": 100.0,
+    "statements": 28
+  },
+  "scaffold_cache": {
+    "missing": 4,
+    "percent": 93.75,
+    "statements": 64
+  },
+  "scaffold_config": {
+    "missing": 2,
+    "percent": 94.87,
+    "statements": 39
+  },
+  "scaffold_core": {
+    "missing": 0,
+    "percent": 100.0,
+    "statements": 71
+  },
+  "scaffold_db": {
+    "missing": 1,
+    "percent": 96.97,
+    "statements": 33
+  },
+  "scaffold_http": {
+    "missing": 5,
+    "percent": 92.06,
+    "statements": 63
+  },
+  "scaffold_logging": {
+    "missing": 0,
+    "percent": 100.0,
+    "statements": 98
+  },
+  "scaffold_queue": {
+    "missing": 15,
+    "percent": 93.59,
+    "statements": 234
+  },
+  "scaffold_service": {
+    "missing": 12,
+    "percent": 98.2,
+    "statements": 667
+  }
+}

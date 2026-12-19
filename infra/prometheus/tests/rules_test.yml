@@ -1,0 +1,260 @@
+---
+# Unit tests for infra/prometheus/rules.yml.
+# Run with `make rules-test`. Each alert is exercised with a fixed input series: one case that
+# must fire after its `for:` window and one healthy case that must stay silent.
+rule_files:
+  - ../rules.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: DeadLetterDepthHigh fires after 10m of a non-zero dead-letter depth
+    interval: 1m
+    input_series:
+      - series: 'agent_dlq_depth{job="workflow-service"}'
+        values: "0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: DeadLetterDepthHigh
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: DeadLetterDepthHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: workflow-service
+            exp_annotations:
+              summary: "Dead-letter subject has messages waiting"
+              description: "agent_dlq_depth is 2 for 10m. Runs may be stuck in failed steps."
+
+  - name: DeadLetterDepthHigh stays silent when the queue is empty
+    interval: 1m
+    input_series:
+      - series: 'agent_dlq_depth{job="workflow-service"}'
+        values: "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: DeadLetterDepthHigh
+        exp_alerts: []
+
+  - name: Http5xxRateHigh fires when more than 5% of requests return 5xx
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="example-service", status="200"}'
+        values: "0+100x20"
+      - series: 'http_requests_total{job="example-service", status="500"}'
+        values: "0+10x20"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: Http5xxRateHigh
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: example-service
+            exp_annotations:
+              summary: "More than 5% of requests returning 5xx"
+              description: "example-service 5xx ratio is 9.091%."
+
+  - name: Http5xxRateHigh stays silent under the 5% threshold
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="example-service", status="200"}'
+        values: "0+100x20"
+      - series: 'http_requests_total{job="example-service", status="500"}'
+        values: "0+1x20"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: Http5xxRateHigh
+        exp_alerts: []
+
+  - name: SloBurnRateFast fires when both windows burn past 14.4x
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="burn",status="200"}'
+        values: "0+9x80"
+      - series: 'http_requests_total{service="burn",status="503"}'
+        values: "0+1x80"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: SloBurnRateFast
+        exp_alerts: []
+      - eval_time: 70m
+        alertname: SloBurnRateFast
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              service: burn
+            exp_annotations:
+              summary: "HTTP error budget burning fast on burn"
+              description: "Burn rate exceeds 14.4x in the 1h and 5m windows: 2% of the monthly budget in one hour."
+
+  - name: SloBurnRateFast stays silent at healthy error ratios
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="healthy",status="200"}'
+        values: "0+9x80"
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: SloBurnRateFast
+        exp_alerts: []
+
+  - name: SloBurnRateSlow fires when both long windows burn past 6x
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="slowburn",status="200"}'
+        values: "0+9x400"
+      - series: 'http_requests_total{service="slowburn",status="503"}'
+        values: "0+1x400"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: SloBurnRateSlow
+        exp_alerts: []
+      - eval_time: 380m
+        alertname: SloBurnRateSlow
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              service: slowburn
+            exp_annotations:
+              summary: "HTTP error budget burning slowly on slowburn"
+              description: "Burn rate exceeds 6x in the 6h and 1h windows: 5% of the monthly budget in six hours."
+
+  - name: SloBurnRateSlow stays silent at healthy error ratios
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="slowok",status="200"}'
+        values: "0+9x400"
+    alert_rule_test:
+      - eval_time: 380m
+        alertname: SloBurnRateSlow
+        exp_alerts: []
+  - name: DbPoolSaturated fires when checked-out connections hold the pool
+    interval: 1m
+    input_series:
+      - series: 'db_pool_checked_out{job="example-service"}'
+        values: "0 0 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+      - series: 'db_pool_size{job="example-service"}'
+        values: "10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: DbPoolSaturated
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: DbPoolSaturated
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: example-service
+            exp_annotations:
+              summary: "DB pool nearly saturated on example-service"
+              description: "db_pool_checked_out is 100% of db_pool_size for 5m on example-service; new requests wait for a checkout."
+
+  - name: DbPoolSaturated stays silent at half the pool
+    interval: 1m
+    input_series:
+      - series: 'db_pool_checked_out{job="example-service"}'
+        values: "0 0 5 5 5 5 5 5 5 5 5 5 5 5 5 5"
+      - series: 'db_pool_size{job="example-service"}'
+        values: "10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: DbPoolSaturated
+        exp_alerts: []
+
+  - name: ConsumerBacklogHigh fires when pending messages stay above 1000
+    interval: 1m
+    input_series:
+      - series: 'queue_consumer_pending{job="example-service",consumer="scaffold-worker"}'
+        values: "0 0 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000 2000"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ConsumerBacklogHigh
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: ConsumerBacklogHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: example-service
+              consumer: scaffold-worker
+            exp_annotations:
+              summary: "Consumer backlog growing on example-service"
+              description: "queue_consumer_pending is 2000 for durable scaffold-worker on example-service for 10m; the worker pool is behind."
+
+  - name: ConsumerBacklogHigh stays silent on a drained consumer
+    interval: 1m
+    input_series:
+      - series: 'queue_consumer_pending{job="example-service",consumer="scaffold-worker"}'
+        values: "0 0 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: ConsumerBacklogHigh
+        exp_alerts: []
+
+  - name: LogRecordsDropped fires on any rising drop rate
+    interval: 1m
+    input_series:
+      - series: 'log_records_dropped_total{job="example-service"}'
+        values: "0+1x20"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: LogRecordsDropped
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: LogRecordsDropped
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              job: example-service
+            exp_annotations:
+              summary: "Log records dropped on example-service"
+              description: "log_records_dropped_total is rising on example-service: the Loki shipper queue overflowed and records are lost."
+
+  - name: LogRecordsDropped stays silent on a flat counter
+    interval: 1m
+    input_series:
+      - series: 'log_records_dropped_total{job="example-service"}'
+        values: "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: LogRecordsDropped
+        exp_alerts: []
+
+  - name: MemoryNearLimit fires when RSS holds above 90% of the container limit
+    interval: 1m
+    input_series:
+      - series: 'process_resident_memory_bytes{job="example-service"}'
+        values:
+          "0 0 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000
+          300000000 300000000"
+      - series: 'process_memory_limit_bytes{job="example-service"}'
+        values:
+          "0 0 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547 322122547
+          322122547 322122547"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: MemoryNearLimit
+        exp_alerts: []
+      - eval_time: 14m
+        alertname: MemoryNearLimit
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: example-service
+            exp_annotations:
+              summary: "Process memory near the container limit on example-service"
+              description: "example-service RSS holds above 90% of process_memory_limit_bytes for 5m; the OOM killer is next."
+
+  - name: MemoryNearLimit stays silent without a container limit
+    interval: 1m
+    input_series:
+      - series: 'process_resident_memory_bytes{job="example-service"}'
+        values:
+          "0 0 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000 300000000
+          300000000 300000000"
+      - series: 'process_memory_limit_bytes{job="example-service"}'
+        values: "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: MemoryNearLimit
+        exp_alerts: []

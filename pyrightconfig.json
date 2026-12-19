@@ -1,0 +1,7 @@
+{
+  "include": ["libs", "services", "tests"],
+  "exclude": ["**/node_modules", "**/__pycache__", "**/.venv", "frontend"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12"
+}

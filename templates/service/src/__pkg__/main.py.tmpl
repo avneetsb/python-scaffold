@@ -1,0 +1,82 @@
+"""Application factory: uvicorn --factory {{pkg}}.main:create_app."""
+
+from __future__ import annotations
+
+import importlib
+import os
+from typing import Any
+
+from fastapi import APIRouter, FastAPI
+from scaffold_service.app import create_service_app
+from scaffold_service.logging import configure_logging, start_log_shipping
+from scaffold_service.resources import ServiceResources, build_resources
+
+from {{pkg}} import api
+from {{pkg}}.config import load_settings
+
+
+def _agent_module() -> Any | None:
+    """The agent fragment when rendered; None without the agent flag."""
+    try: # dynamic import: rendered only with the agent flag
+        return importlib.import_module("{{pkg}}.agent_http")
+    except ModuleNotFoundError:
+        return None
+
+
+def _feature_readiness_checks() -> dict[str, Any]:
+    """Queue readiness probe from the agent fragment when rendered."""
+    module = _agent_module()
+    if module is None:
+        return {}
+    checks: dict[str, Any] = module.feature_readiness_checks()
+    return checks
+
+
+def _feature_routers() -> list[APIRouter]:
+    """Routers contributed by feature fragments; the agent flag adds the runs API."""
+    module = _agent_module()
+    return list(module.feature_routers()) if module is not None else []
+
+
+def _resources() -> ServiceResources:
+    """Pooled resources for this service; only what the env declares is created.
+
+    The cache accessor in the API refuses requests without a wired cache, and
+    readiness aggregates the container's checks, so both must exist.
+    The check pool stays small: the db feature owns the request-time pool.
+    """
+    return build_resources(
+        postgres_dsn=os.environ.get("DATABASE_URL"),
+        db_schema=os.environ.get("SERVICE_SCHEMA", "public"),
+        db_pool_size=2,
+        redis_url=os.environ.get("REDIS_URL"),
+    )
+
+
+def create_app() -> FastAPI:
+    settings = load_settings()
+    configure_logging(level=settings.log_level, service="{{service}}")
+
+    async def _start() -> None:
+        await start_log_shipping()
+        module = _agent_module()
+        # Attach only when a bus URL is declared: unit tests build the app
+        # without NATS and must not dial.
+        if module is not None and os.environ.get("NATS_URL"):
+            await module.attach_bus(os.environ["NATS_URL"])
+
+    async def _stop() -> None:
+        module = _agent_module()
+        if module is not None:
+            await module.detach_bus()
+
+    return create_service_app(
+        resources=_resources(),
+        readiness_checks=_feature_readiness_checks(),
+        title="{{service}}",
+        version="0.1.0",
+        description="{{service}}: a scaffold microservice.",
+        on_startup=[_start],
+        on_shutdown=[_stop],
+        routers=[api.router, *_feature_routers()],
+    )

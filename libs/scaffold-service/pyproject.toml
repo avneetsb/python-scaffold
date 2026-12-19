@@ -1,0 +1,27 @@
+[project]
+name = "scaffold-service"
+version = "0.1.0"
+description = "Shared service foundation: settings, lifecycle, health and observability wiring for scaffold microservices."
+requires-python = ">=3.12"
+dependencies = [
+    "scaffold-core",
+    "scaffold-logging",
+    "scaffold-cache",
+    "scaffold-db",
+    "fastapi>=0.115",
+    "prometheus-client>=0.26.0",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scaffold_service"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.entry-points."pytest11"]
+scaffold_service = "scaffold_service.pytest_kit"

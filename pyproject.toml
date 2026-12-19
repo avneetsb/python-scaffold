@@ -1,0 +1,207 @@
+[project]
+name = "python-scaffold"
+version = "0.1.0"
+description = "Domain-agnostic, microservice-based platform scaffold: FastAPI + SQLAlchemy/Alembic + PostgreSQL/TimescaleDB + Redis + NATS JetStream + Traefik + OpenBao + Loki/Grafana + MLflow."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+# Shared dev toolchain for the whole Python workspace. Individual packages add
+# their own runtime deps in their own pyproject.toml (scaffolded in later milestones).
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "mypy>=1.13",
+    "types-pyyaml>=6.0",
+    # Workspace libs (installed editable so `uv run pytest` resolves them).
+    "scaffold-core",
+    "scaffold-service",
+    "scaffold-config",
+    "scaffold-db",
+    "scaffold-cache",
+    "scaffold-queue",
+    "scaffold-logging",
+    "scaffold-http",
+    "scaffold-agent",
+    "scaffold-auth",
+    # Services + test-only deps (installed editable for `uv run pytest`).
+    "aiosqlite>=0.20",
+    "import-linter>=2.17",
+    "hypothesis>=6.173.2",
+    "pip-licenses>=6.0.1",
+]
+
+[tool.uv]
+# The repository root is a workspace container, not an installable package.
+package = false
+
+# Workspace libs resolve from the monorepo, not PyPI.
+[tool.uv.sources]
+scaffold-core = { workspace = true }
+scaffold-service = { workspace = true }
+scaffold-auth = { workspace = true }
+scaffold-config = { workspace = true }
+scaffold-db = { workspace = true }
+scaffold-cache = { workspace = true }
+scaffold-queue = { workspace = true }
+scaffold-logging = { workspace = true }
+scaffold-http = { workspace = true }
+scaffold-agent = { workspace = true }
+
+# Workspace members are the shared libs and the services. Member pyproject.toml
+# files land with each package in its milestone; globs keep this valid as they appear.
+[tool.uv.workspace]
+members = [
+    "libs/*",
+    "services/*",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff — the single Python linter + formatter for every package.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["libs", "services", "tests"]
+extend-exclude = ["**/migrations/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "F",     # pyflakes
+    "I",     # isort (import order)
+    "N",     # pep8-naming
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "SIM",   # flake8-simplify
+    "ASYNC", # flake8-async (blocking calls in async code)
+    "S",     # flake8-bandit (security)
+    "RUF",   # ruff-specific rules
+    "C90",   # flake8-mccabe (max-complexity 10, set below)
+    "BLE",   # flake8-blind-except
+    "PERF",  # perflint performance pitfalls
+    "PT",    # flake8-pytest-style
+    "RET",   # flake8-return simplifications
+    "T20",   # flake8-print (scripts and plan ignored per file below)
+]
+ignore = [
+    "S101", # assert is allowed (used in tests)
+]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's idiomatic DI: Depends()/Query() in argument defaults is the pattern.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+"**/migrations/**" = ["E501"]
+# scripts/ are stdlib-only CLI tools whose interface is stdout; print is the output channel.
+"scripts/**" = ["T201"]
+# tests/evals and the load-report helpers are CLI entry points; stdout is their interface.
+"tests/evals/**" = ["T201"]
+"tests/load/budget.py" = ["T201"]
+"tests/load/load_report.py" = ["T201"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+# ---------------------------------------------------------------------------
+# pytest / mypy — configured here, run once workspace deps are installed.
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests", "libs", "services"]
+pythonpath = ["."]
+addopts = "-ra --import-mode=importlib"
+markers = ["acceptance: a spec acceptance scenario, selected by make accept SPEC=<slug>"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_agent.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_auth.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_cache.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_config.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_core.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_db.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_http.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_logging.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_queue.*"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "scaffold_service.*"
+strict = true
+
+[tool.importlinter]
+# BEGIN sync_services (generated; do not edit)
+include_external_packages = true
+
+root_packages = [
+    "scaffold_agent",
+    "scaffold_cache",
+    "scaffold_config",
+    "scaffold_core",
+    "scaffold_db",
+    "scaffold_http",
+    "scaffold_logging",
+    "scaffold_queue",
+    "scaffold_service",
+]
+
+[[tool.importlinter.contracts]]
+name = "Shared libs never import services"
+type = "forbidden"
+source_modules = [
+    "scaffold_agent",
+    "scaffold_cache",
+    "scaffold_config",
+    "scaffold_core",
+    "scaffold_db",
+    "scaffold_http",
+    "scaffold_logging",
+    "scaffold_queue",
+    "scaffold_service",
+]
+forbidden_modules = [
+    "__no_services__",
+]
+# END sync_services

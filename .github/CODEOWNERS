@@ -1,0 +1,20 @@
+# Code owners are requested for review on pull requests that touch their paths.
+# Keep this file in sync with MAINTAINERS.md.
+
+*                              @avneetsb
+
+# Shared libraries and the service generator carry the highest blast radius.
+/libs/                         @avneetsb
+/templates/                    @avneetsb
+/scripts/new_service.py        @avneetsb
+
+# Platform stack and deployment configuration.
+/docker-compose*.yml           @avneetsb
+/infra/                        @avneetsb
+
+# Frontend workspace.
+/frontend/                     @avneetsb
+
+# Security-relevant documentation and policy.
+/SECURITY.md                   @avneetsb
+/docs/architecture/AGENT_SECURITY.md  @avneetsb

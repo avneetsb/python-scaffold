@@ -1,0 +1,14 @@
+"""Event-stream wiring for {{service}} (feature flag: queue)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from scaffold_queue import EventProducer
+
+STREAM = "events"
+
+
+def build_producer(nc: Any) -> EventProducer:
+    """Bind the JetStream connection to the platform event stream."""
+    return EventProducer(nc.jetstream(), stream=STREAM)

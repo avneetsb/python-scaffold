@@ -1,0 +1,132 @@
+---
+# Alert rules for the scaffold platform.
+# Every expression names metrics that exist in code: http_requests_total,
+# http_request_duration_seconds (scaffold_service.metrics) and agent_dlq_depth
+# (workflow_service.agent_metrics). Validated by promtool in the DoD.
+groups:
+  - name: scaffold-platform
+    rules:
+      - alert: DeadLetterDepthHigh
+        expr: max by (job) (agent_dlq_depth) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dead-letter subject has messages waiting"
+          description: "agent_dlq_depth is {{ $value }} for 10m. Runs may be stuck in failed steps."
+
+      - alert: ServiceP95OverBudget
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le, job) (rate(http_request_duration_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 request latency over the 1s budget"
+          description: "{{ $labels.job }} p95 is {{ $value }}s over 5m."
+
+      - alert: Http5xxRateHigh
+        expr: |
+          sum by (job) (rate(http_requests_total{status=~"5.."}[5m]))
+            / sum by (job) (rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 5% of requests returning 5xx"
+          description: "{{ $labels.job }} 5xx ratio is {{ $value | humanizePercentage }}."
+
+  - name: slo-budget
+    rules:
+      # Availability SLO is 99.5% monthly per service (docs/PERFORMANCE.md); the error
+      # budget is 0.005, so a burn rate of 1 consumes the budget exactly on pace.
+      # A service with no traffic yields no result instead of a false alert.
+      - record: slo:http_error_budget:burn_rate:rate5m
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[5m]))
+            / sum by (service) (rate(http_requests_total[5m])) / 0.005
+      - record: slo:http_error_budget:burn_rate:rate1h
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[1h]))
+            / sum by (service) (rate(http_requests_total[1h])) / 0.005
+      - record: slo:http_error_budget:burn_rate:rate6h
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[6h]))
+            / sum by (service) (rate(http_requests_total[6h])) / 0.005
+
+      - alert: SloBurnRateFast
+        expr: |
+          max by (service) (slo:http_error_budget:burn_rate:rate1h) > 14.4
+            and on(service)
+          max by (service) (slo:http_error_budget:burn_rate:rate5m) > 14.4
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "HTTP error budget burning fast on {{ $labels.service }}"
+          description: "Burn rate exceeds 14.4x in the 1h and 5m windows: 2% of the monthly budget in one hour."
+
+      - alert: SloBurnRateSlow
+        expr: |
+          max by (service) (slo:http_error_budget:burn_rate:rate6h) > 6
+            and on(service)
+          max by (service) (slo:http_error_budget:burn_rate:rate1h) > 6
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "HTTP error budget burning slowly on {{ $labels.service }}"
+          description: "Burn rate exceeds 6x in the 6h and 1h windows: 5% of the monthly budget in six hours."
+  - name: saturation
+    rules:
+      # Saturation alerts. Every expression names a metric that
+      # exists in code: db_pool_checked_out / db_pool_size (scaffold-db),
+      # queue_consumer_pending (scaffold-queue), log_records_dropped_total
+      # (scaffold-service logging) and process_resident_memory_bytes against
+      # process_memory_limit_bytes (scaffold-service metrics, cgroup-backed).
+      # The "and ... > 0" guards keep an empty pool or a host process without a
+      # container limit from alerting on a division that has no meaning.
+      - alert: DbPoolSaturated
+        expr: |
+          db_pool_checked_out / db_pool_size > 0.9
+            and db_pool_size > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DB pool nearly saturated on {{ $labels.job }}"
+          description:
+            "db_pool_checked_out is {{ $value | humanizePercentage }} of db_pool_size for 5m on {{ $labels.job }}; new requests wait for a
+            checkout."
+
+      - alert: ConsumerBacklogHigh
+        expr: queue_consumer_pending > 1000
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer backlog growing on {{ $labels.job }}"
+          description:
+            "queue_consumer_pending is {{ $value }} for durable {{ $labels.consumer }} on {{ $labels.job }} for 10m; the worker pool is
+            behind."
+
+      - alert: LogRecordsDropped
+        expr: rate(log_records_dropped_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Log records dropped on {{ $labels.job }}"
+          description: "log_records_dropped_total is rising on {{ $labels.job }}: the Loki shipper queue overflowed and records are lost."
+
+      - alert: MemoryNearLimit
+        expr: |
+          process_resident_memory_bytes / process_memory_limit_bytes > 0.9
+            and process_memory_limit_bytes > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Process memory near the container limit on {{ $labels.job }}"
+          description: "{{ $labels.job }} RSS holds above 90% of process_memory_limit_bytes for 5m; the OOM killer is next."

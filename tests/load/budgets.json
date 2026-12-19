@@ -1,0 +1,20 @@
+{
+  "description": "p95 response-time budgets in milliseconds for the canary load profile (tests/load/locustfile_canary.py against a rendered all-feature service). Each budget is the measured p95 from the recorded canary run times 1.5, rounded up to 10 ms. Checked by `python -m tests.load.budget <stats.csv> tests/load/budgets.json` after every `make load-test PROFILE=canary`; keys are locust '<METHOD> <name>' pairs.",
+  "endpoints": {
+    "GET /canary-svc/items": {
+      "p95_ms": 10
+    },
+    "GET /canary-svc/ping": {
+      "p95_ms": 10
+    },
+    "GET /canary-svc/runs": {
+      "p95_ms": 20
+    },
+    "POST /canary-svc/items#create": {
+      "p95_ms": 10
+    },
+    "POST /canary-svc/runs#create": {
+      "p95_ms": 20
+    }
+  }
+}

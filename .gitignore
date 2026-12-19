@@ -1,0 +1,53 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+*.tsbuildinfo
+.pnpm-store/
+storybook-static/
+
+# ---- Env / secrets (never commit real values) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# ---- Harness / editor / OS state (not scaffold deliverables) ----
+.pi/
+.unipi/
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# ---- Docker local overrides ----
+docker-compose.override.yml
+*.local.yml
+*.local.yaml
+
+*.db
+# Local verification and evidence output (not committed; see docs/guides/TESTING.md).
+.artifacts/
+
+# import-linter cache
+.import_linter_cache/

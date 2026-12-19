@@ -1,0 +1,286 @@
+---
+# python-scaffold — local development stack (Docker Compose only).
+#
+# One command brings up the whole platform:  docker compose up -d
+#
+# Networking: services talk over the `scaffold` bridge network using Docker
+# hostnames (postgres, redis, nats, openbao, loki, grafana). Host port
+# publishing is for direct access/debugging only.
+#
+# Host-port constraints discovered on this machine (verified via lsof):
+#   - 6379 is held by a host redis-server -> redis container is INTERNAL only.
+# Other published ports (80, 8080, 5432, 4222, 8222, 8200, 3000, 3100) are free.
+#
+# Images are pinned to locally cached versions where possible; traefik and
+# grafana are pulled. loki (3.7.11) is distroless (no shell), so it carries no
+# in-container healthcheck — readiness is verified via its /ready endpoint.
+
+name: python-scaffold
+
+networks:
+  scaffold:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  nats_data:
+  loki_data:
+  grafana_data:
+  mlflow_artifacts:
+
+services:
+  traefik:
+    image: traefik:v3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a
+    ports:
+      - "80:80" # web entrypoint (ingress)
+    volumes:
+      - ./infra/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD
+        - traefik
+        - healthcheck
+        - --ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 352M
+
+  postgres:
+    image: timescale/timescaledb:2.32.2-pg16-oss@sha256:2fda76e293940177ef206bbd442037a1394fba0ed8d8502d33d4c23032a2545b
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-scaffold} -d ${POSTGRES_DB:-scaffold}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  redis:
+    image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    # INTERNAL only: host port 6379 is occupied by a host redis-server.
+    # Services reach it at redis:6379 over the scaffold network.
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  nats:
+    image: nats:2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a
+    command:
+      - nats-server
+      - -js
+      - -m
+      - "8222"
+      - -sd
+      - /data
+    volumes:
+      - nats_data:/data
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:8222/healthz >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+
+  openbao:
+    image: openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
+    # Dev mode: auto-init + auto-unseal, in-memory storage, fixed root token so
+    # the init script and services authenticate deterministically. Dev storage
+    # is not persisted: re-run scripts/openbao-init.sh after any restart.
+    command:
+      - server
+      - -dev
+      - -dev-root-token-id=${OPENBAO_DEV_ROOT_TOKEN:-scaffold-dev-root-token}
+      - -dev-listen-address=0.0.0.0:8200
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:8200/v1/sys/health || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  loki:
+    image: grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e
+    command:
+      - -config.file=/etc/loki/loki.yml
+    volumes:
+      - ./infra/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+    networks:
+      - scaffold
+    # loki 3.7.11 is distroless (no shell/wget/curl) -> no in-container
+    # healthcheck. Readiness is verified via http://localhost:3100/ready.
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 320M
+
+  grafana:
+    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:3000/api/health >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+
+  prometheus:
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+      - ./infra/prometheus/targets:/etc/prometheus/targets:ro
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:9090/-/healthy >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 288M
+
+  mlflow:
+    build:
+      context: ./infra/docker
+      dockerfile: mlflow.Dockerfile
+    image: scaffold-mlflow:2.22.0
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - postgresql://${POSTGRES_USER:-scaffold}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/mlflow
+      - --default-artifact-root
+      - /mlflow/artifacts
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - scaffold
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:5000/health", timeout=3)
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  ui-app:
+    build:
+      context: .
+      dockerfile: frontend/ui-app/Dockerfile
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ui.rule=PathPrefix(`/`)
+      - traefik.http.routers.ui.service=ui-app
+      - traefik.http.routers.ui.priority=10
+      - traefik.http.services.ui-app.loadbalancer.server.port=8080
+    networks:
+      - scaffold
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    # Static nginx shell; same envelope as generated service containers until
+    # the P8 harvest measures it.
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+    develop:
+      watch:
+        - action: rebuild
+          path: ./frontend/ui-app/src
+        - action: rebuild
+          path: ./frontend/design-system/src
