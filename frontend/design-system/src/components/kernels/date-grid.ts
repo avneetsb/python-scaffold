@@ -119,5 +119,9 @@ export function moveFocus(
       const forward = (weekStart + 6 - weekdayOf(d) + 7) % 7;
       return addDays(d, forward);
     }
+    default:
+      // GridKey is a closed union, so this is unreachable for typed callers; a value
+      // that slips past the types fails loudly instead of returning nothing.
+      throw new Error(`unsupported grid key: ${String(key)}`);
   }
 }
