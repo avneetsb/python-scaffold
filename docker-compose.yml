@@ -55,7 +55,7 @@ services:
           memory: 352M
 
   postgres:
-    image: timescale/timescaledb:2.32.2-pg16-oss@sha256:2fda76e293940177ef206bbd442037a1394fba0ed8d8502d33d4c23032a2545b
+    image: timescale/timescaledb:2.32.3-pg16-oss@sha256:aff8d057477e1d7cca1432ca5962409809e7cba11bd162b6a6543cdd27c305fb
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-scaffold}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
