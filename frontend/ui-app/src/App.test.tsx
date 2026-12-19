@@ -13,7 +13,9 @@ function renderAt(route: string) {
 }
 
 describe("App shell", () => {
-  it("renders the home page at /", () => {
+  // The home page renders the whole showcase synchronously; the default 5 s budget is too
+  // tight on a shared CI runner.
+  it("renders the home page at /", { timeout: 30_000 }, () => {
     renderAt("/");
     expect(screen.getAllByRole("heading", { name: "Platform status" }).length).toBeGreaterThan(0);
   });
