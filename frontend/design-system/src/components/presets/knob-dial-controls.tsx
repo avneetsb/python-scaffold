@@ -27,7 +27,7 @@ export interface KnobDialControlsProps {
   label?: string;
 }
 
-/** KnobDialControls: a rotary control set with the keyboard; the value is clamped and reported (ADR-0014). */
+/** KnobDialControls: a rotary control set with the keyboard; the value is clamped and reported. */
 export function KnobDialControls({
   value = 50,
   min = 0,

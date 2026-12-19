@@ -8,7 +8,7 @@ from typing import ClassVar
 class ScaffoldError(Exception):
     """Base class for every error raised by the scaffold platform."""
 
-    # HTTP status a service maps this error to in its problem response (see ADR-0017).
+    # HTTP status a service maps this error to in its problem response (see API conventions).
     http_status: ClassVar[int] = 500
 
     def __init__(self, message: str, *, component: str = "scaffold") -> None:

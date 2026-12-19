@@ -34,7 +34,7 @@ export interface ExpandableNestedTablesProps {
   error?: string;
 }
 
-/** ExpandableNestedTables: rows that open to reveal sub-rows; each parent shows the total of its children (ADR-0014). */
+/** ExpandableNestedTables: rows that open to reveal sub-rows; each parent shows the total of its children. */
 export function ExpandableNestedTables({
   rows = [
     {

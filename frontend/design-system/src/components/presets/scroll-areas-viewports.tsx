@@ -34,7 +34,7 @@ export interface ScrollAreasViewportsProps {
 
 /**
  * ScrollAreasViewports: a fixed-height region whose rows scroll. The region is keyboard-focusable and named, so arrow keys
- * scroll it without a pointer. How far the reader has got is reported as a percentage (ADR-0014).
+ * scroll it without a pointer. How far the reader has got is reported as a percentage.
  */
 export function ScrollAreasViewports({
   height = 120,

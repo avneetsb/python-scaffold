@@ -31,7 +31,7 @@ export interface DoubleEntryJournalTablesProps {
   error?: string;
 }
 
-/** DoubleEntryJournalTables: each journal entry shows its debit and credit, and an unbalanced entry is flagged (ADR-0014). */
+/** DoubleEntryJournalTables: each journal entry shows its debit and credit, and an unbalanced entry is flagged. */
 export function DoubleEntryJournalTables({
   entries = [
     { id: "J-1", debitCents: 5000, creditCents: 5000 },

@@ -59,7 +59,7 @@ export interface InvoicePreviewsProps {
 
 /**
  * InvoicePreviews: the invoice as it will be sent; every total is computed from the lines, never typed in. A line that
- * cannot be billed is named as left out, not dropped silently (ADR-0014).
+ * cannot be billed is named as left out, not dropped silently.
  */
 export function InvoicePreviews({
   lines = [

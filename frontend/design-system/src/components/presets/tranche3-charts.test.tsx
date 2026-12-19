@@ -6,7 +6,7 @@ import { BoxPlots } from "./box-plots";
 import { RadarCharts } from "./radar-charts";
 import { WaterfallCharts } from "./waterfall-charts";
 
-// Tranche 3 renderer-backed charts (ADR-0014): exact contract output, and output that depends on input.
+// Tranche 3 renderer-backed charts: exact contract output, and output that depends on input.
 
 function svgLabel(ui: React.ReactElement): string | null {
   const { container } = render(ui);

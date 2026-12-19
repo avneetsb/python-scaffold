@@ -27,7 +27,7 @@ export interface DualListTransferBoxesProps {
   onChange?: (selected: string[]) => void;
 }
 
-/** DualListTransferBoxes: items move between an available list and a selected list; the selected list is reported after each move (ADR-0014). */
+/** DualListTransferBoxes: items move between an available list and a selected list; the selected list is reported after each move. */
 export function DualListTransferBoxes({
   available = ["Reports", "Billing", "Audit"],
   selected = ["Dashboard"],

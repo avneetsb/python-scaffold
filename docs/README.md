@@ -55,7 +55,7 @@ rule exists — humans and agents both land here when precision beats procedure.
   [mypy strict baseline](quality/mypy-strict-baseline.md), [Duplication baseline](quality/duplication-baseline.md).
 
 - Generated surface: [Shared libraries index](LIBS_INDEX.md), [Specs directory](specs/README.md).
-- Governance: [ADR index](adr/ADR.md), [ADR template](adr/ADR_TEMPLATE.md), [RFC process](rfc/RFC.md), [RFC template](rfc/RFC_TEMPLATE.md), [Glossary](guides/GLOSSARY.md).
+- Governance: [RFC process](rfc/RFC.md), [RFC template](rfc/RFC_TEMPLATE.md), [Glossary](guides/GLOSSARY.md).
 - Project policies: [Contributing](../CONTRIBUTING.md), [Security policy](../SECURITY.md).
 
 [Back to the project README](../README.md)

@@ -131,7 +131,7 @@ export interface TradeJournalEntryEditorProps {
 
 /**
  * TradeJournalEntryEditor: one trade's core fields (symbol, side, quantity, price) are required; setup, emotion,
- * intensity and trigger are optional. The notional value is shown exactly once the draft is valid (ADR-0014).
+ * intensity and trigger are optional. The notional value is shown exactly once the draft is valid.
  */
 export function TradeJournalEntryEditor({
   initial = defaultTradeDraft,

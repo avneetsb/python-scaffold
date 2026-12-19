@@ -63,7 +63,7 @@ which is what `OpenBaoClient.get_secret` returns.
 `await client.get_secret("scaffold/postgres")` returns the data dict, raising
 `ConfigError` when the path is absent.
 
-Generated services keep settings fail-closed (ADR-0009, `scaffold_service.settings`):
+Generated services keep settings fail-closed (the secrets design, `scaffold_service.settings`):
 declare secret-bearing fields with `env_str(...)`/`env_int(...)`, and when an overlay
 is supplied its values take precedence over the environment — an overlay that cannot
 be reached is a refusal to start, never a silent fallback. Missing and malformed

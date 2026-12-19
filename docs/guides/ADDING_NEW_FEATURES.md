@@ -6,7 +6,7 @@ The end-to-end workflow for a feature, from idea to committed code.
 
 Open an issue with the feature request form and state the outcome, the
 acceptance checks, and the components it touches. Changes that alter the
-architecture, stack, or a rule need an ADR ([ADR index](../adr/ADR.md)); large
+architecture, stack, or a rule need an RFC ([RFC process](../rfc/RFC.md)); large
 proposals start as an RFC ([RFC process](../rfc/RFC.md)). Split the work into
 small, independently reviewable pull requests.
 
@@ -19,7 +19,7 @@ duplicated. Check `libs/` for an existing helper before writing a new one.
 
 If the feature changes structure, stack, or rules, update
 [docs/architecture/](../architecture/) first, or write an
-[ADR](../adr/ADR.md) / [RFC](../rfc/RFC.md).
+[RFC](../rfc/RFC.md) / [RFC](../rfc/RFC.md).
 
 ## 4. Implement
 

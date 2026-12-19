@@ -70,7 +70,7 @@ change-data-model skill routes the agent workflow.
 ## Add the API
 
 `services/shop-api/src/shop_api/api.py` already demonstrates both required
-conventions from ADR-0017: a keyset-paginated list built on `Page`,
+conventions from API conventions: a keyset-paginated list built on `Page`,
 `limit_param` and the cursor helpers from `scaffold_service.pagination`, and a
 create guarded by `Idempotency-Key` through `scaffold_service.idempotency`.
 Add your resources in that same shape — bounded `limit`,

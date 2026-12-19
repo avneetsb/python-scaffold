@@ -27,7 +27,7 @@ export interface CalloutBoxesProps {
   children?: ReactNode;
 }
 
-/** CalloutBoxes: a note set apart from the text, labelled by its tone so the kind of note is clear without colour; a callout with no content shows nothing (ADR-0014). */
+/** CalloutBoxes: a note set apart from the text, labelled by its tone so the kind of note is clear without colour; a callout with no content shows nothing. */
 export function CalloutBoxes({
   tone = "note",
   children = "Read this before you start.",

@@ -24,7 +24,7 @@ export interface StickyFootersProps {
 
 /**
  * StickyFooters: a footer kept at the bottom edge of its scrolling region; it appears once the reader has scrolled past
- * the threshold. Empty text says there is nothing to show (ADR-0014).
+ * the threshold. Empty text says there is nothing to show.
  */
 export function StickyFooters({
   text = "Saved just now",

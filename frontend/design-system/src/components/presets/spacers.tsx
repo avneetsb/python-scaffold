@@ -22,7 +22,7 @@ export interface SpacersProps {
   size?: number;
 }
 
-/** Spacers: empty space between two elements, bounded so a bad value cannot push content off screen; narrow containers (below 640px) take half the size (ADR-0014). */
+/** Spacers: empty space between two elements, bounded so a bad value cannot push content off screen; narrow containers (below 640px) take half the size. */
 export function Spacers({ size = 16 }: SpacersProps) {
   const px = spacerPx(size);
   return (

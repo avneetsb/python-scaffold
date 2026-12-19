@@ -20,7 +20,7 @@ const DEFAULT_ITEMS = [
   { id: "saved", label: "Saved", icon: "★" },
 ];
 
-/** CollapsibleNavigationRails: a narrow rail of icons that expands to show labels; the state is reported (ADR-0014). */
+/** CollapsibleNavigationRails: a narrow rail of icons that expands to show labels; the state is reported. */
 export function CollapsibleNavigationRails({
   items = DEFAULT_ITEMS,
   defaultCollapsed = true,

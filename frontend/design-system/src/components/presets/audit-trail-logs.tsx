@@ -40,7 +40,7 @@ export interface AuditTrailLogsProps {
 
 /**
  * AuditTrailLogs: who did what and when, newest first, filterable by person so a review stays focused. The filter is
- * a labelled field and the count of shown events is announced (ADR-0014).
+ * a labelled field and the count of shown events is announced.
  */
 export function AuditTrailLogs({
   events = [

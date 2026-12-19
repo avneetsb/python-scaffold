@@ -19,7 +19,7 @@ export interface FloatingToolbarsProps {
 
 /**
  * FloatingToolbars: a small toolbar that floats over the content. It is one tab stop (APG toolbar, roving tabindex);
- * Left and Right move focus along it and wrap, Home and End jump to the ends. With no tools it says so (ADR-0014).
+ * Left and Right move focus along it and wrap, Home and End jump to the ends. With no tools it says so.
  */
 export function FloatingToolbars({
   tools = ["Comment", "Highlight", "Share"],

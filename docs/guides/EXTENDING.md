@@ -34,7 +34,7 @@ internals.
 
 The stack is fixed (one component per function). Changing it — or adding a
 second component of any function — requires an accepted
-[ADR](../adr/ADR.md) and an [RFC](../rfc/RFC.md).
+[RFC](../rfc/RFC.md) and an [RFC](../rfc/RFC.md).
 
 See [ADDING_NEW_FEATURES.md](ADDING_NEW_FEATURES.md) for the feature workflow.
 

@@ -20,6 +20,7 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
+    open-pull-requests-limit: 0
     directory: "/"
     labels:
       - "dependencies"
@@ -30,6 +31,7 @@ updates:
       interval: "weekly"
       day: "monday"
   - package-ecosystem: "npm"
+    open-pull-requests-limit: 0
     # root workspace: package.json + pnpm-lock.yaml (lockfileVersion 9.0)
     directory: "/"
     labels:
@@ -43,6 +45,7 @@ updates:
       interval: "weekly"
       day: "monday"
   - package-ecosystem: "uv"
+    open-pull-requests-limit: 0
     # uv workspace root: pyproject.toml + uv.lock
     directory: "/"
     labels:
@@ -56,15 +59,16 @@ updates:
       interval: "weekly"
       day: "monday"
 
-  # Build-base tags: exact patch pins per ADR-0003 (docs/adr/ADR.md). No
+  # Build-base tags: exact patch pins per the image digest-pinning policy . No
   # Cooldown: default-days 7 on every updater (incl. docker/docker-compose)
   # per zizmor dependabot-cooldown gate (docs.zizmor.sh/audits/) and the
   # GitHub dependabot-options-reference, which lists cooldown as a general
   # updater option. Semver-class subkeys stay npm/uv-only (see header).
   # Security updates are never delayed by cooldown. Upgrade path for the
   # pinned bases: tag -> tag@sha256 rewrite output (dependabot-core #14071);
-  # refresh fallback: docker buildx imagetools inspect (ADR-0003).
+  # refresh fallback: docker buildx imagetools inspect (image digest pinning).
   - package-ecosystem: "docker"
+    open-pull-requests-limit: 0
     directory: "/frontend/ui-app"
     labels:
       - "dependencies"
@@ -74,6 +78,7 @@ updates:
       interval: "weekly"
       day: "monday"
   - package-ecosystem: "docker"
+    open-pull-requests-limit: 0
     directory: "/frontend/design-system"
     labels:
       - "dependencies"
@@ -83,8 +88,9 @@ updates:
       interval: "weekly"
       day: "monday"
   - package-ecosystem: "docker-compose"
+    open-pull-requests-limit: 0
     # Runtime stack: compose refs pin repo:exact-tag@sha256 (digest governs
-    # the pull; the tag stays as readable documentation — ADR-0003). The
+    # the pull; the tag stays as readable documentation — the image digest-pinning policy). The
     # docker_compose updater handles digest-bearing values (core#15100,
     # merged 2026-05-22). Refresh fallback: docker buildx imagetools inspect.
     directory: "/"

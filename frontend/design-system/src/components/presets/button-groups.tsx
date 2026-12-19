@@ -22,7 +22,7 @@ export interface ButtonGroupsProps {
 const DEFAULT_ITEMS = [{ label: "Left" }, { label: "Middle" }, { label: "Right" }];
 const BUTTON_GROUP_RECOMMENDED_MAX = 5;
 
-/** ButtonGroups: related actions side by side; each press reports the index of the button that was used; no actions says so (kernel group, ADR-0014). */
+/** ButtonGroups: related actions side by side; each press reports the index of the button that was used; no actions says so (kernel group). */
 export function ButtonGroups({
   items = DEFAULT_ITEMS,
   label = "Alignment",

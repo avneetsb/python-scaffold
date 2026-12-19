@@ -21,7 +21,7 @@ export interface ChipsProps {
   onRemove?: (item: string, remaining: string[]) => void;
 }
 
-/** Chips: compact filters that can each be removed; removal reports the item and what remains (ADR-0014). */
+/** Chips: compact filters that can each be removed; removal reports the item and what remains. */
 export function Chips({
   items = ["Open", "Assigned to me", "High priority"],
   disabled = false,

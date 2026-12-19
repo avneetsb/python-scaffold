@@ -33,7 +33,7 @@ export interface RichTooltipsProps {
 
 /**
  * RichTooltips: a hint with a title and a longer body. It opens on focus or hover, Escape dismisses it, and the
- * pointer can move onto it without it closing (ADR-0014; WAI-ARIA tooltip pattern). The tooltip holds only text, so
+ * pointer can move onto it without it closing (the catalog contract; WAI-ARIA tooltip pattern). The tooltip holds only text, so
  * it takes no focus. Empty title and body show nothing, and a disabled trigger is not focusable.
  */
 export function RichTooltips({

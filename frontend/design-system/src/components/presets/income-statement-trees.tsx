@@ -36,7 +36,7 @@ export interface IncomeStatementTreesProps {
   error?: string;
 }
 
-/** IncomeStatementTrees: revenue and expenses nested by group, with net income computed rather than typed in; no accounts says so (ADR-0014). */
+/** IncomeStatementTrees: revenue and expenses nested by group, with net income computed rather than typed in; no accounts says so. */
 export function IncomeStatementTrees({
   revenue = { name: "Revenue", children: [{ name: "Sales", amountCents: 90000 }] },
   expenses = {

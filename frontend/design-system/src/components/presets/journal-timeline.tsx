@@ -59,7 +59,7 @@ export interface JournalTimelineProps {
 
 /**
  * JournalTimeline: one trade's entries, exits and notes in time order, oldest first, so the story reads top to bottom.
- * The kind filter is a labelled select and the count of shown events is announced (ADR-0014).
+ * The kind filter is a labelled select and the count of shown events is announced.
  */
 export function JournalTimeline({
   events = [

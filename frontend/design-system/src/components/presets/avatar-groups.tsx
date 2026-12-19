@@ -28,7 +28,7 @@ export interface AvatarGroupsProps {
   label?: string;
 }
 
-/** AvatarGroups: several people in a row; the ones beyond the limit are counted, not dropped silently (ADR-0014). */
+/** AvatarGroups: several people in a row; the ones beyond the limit are counted, not dropped silently. */
 export function AvatarGroups({
   names = ["Ada", "Grace", "Linus", "Ken"],
   max = 3,

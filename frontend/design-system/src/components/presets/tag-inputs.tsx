@@ -21,7 +21,7 @@ export interface TagInputsProps {
   label?: string;
 }
 
-/** TagInputs: enter tags with Enter; duplicates and empty entries are ignored, and the count is capped (ADR-0014). */
+/** TagInputs: enter tags with Enter; duplicates and empty entries are ignored, and the count is capped. */
 export function TagInputs({ limit = 3, onChange, label = "Keywords" }: TagInputsProps) {
   const [tags, setTags] = useState<string[]>([]);
   const [draft, setDraft] = useState("");

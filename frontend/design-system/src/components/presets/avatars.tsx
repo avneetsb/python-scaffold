@@ -29,7 +29,7 @@ export interface AvatarsProps {
   src?: string;
 }
 
-/** Avatars: a person's picture, or their initials when no picture is available or the picture fails to load (ADR-0014). */
+/** Avatars: a person's picture, or their initials when no picture is available or the picture fails to load. */
 export function Avatars({ name = "Ada Lovelace", src }: AvatarsProps) {
   const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
   const displayName = name.trim() === "" ? "Unknown person" : name.trim();

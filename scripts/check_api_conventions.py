@@ -1,10 +1,10 @@
-"""API-conventions gate over the committed OpenAPI snapshots (ADR-0017).
+"""API-conventions gate over the committed OpenAPI snapshots (API conventions).
 
-Two rules, both from ADR-0017 ("API conventions: problem details, cursor
+Two rules, both from API conventions ("API conventions: problem details, cursor
 pagination, idempotency keys"):
 
 1. Every list endpoint declares a bounded ``limit`` query parameter: an integer
-   schema whose ``maximum`` is at most 200, the ADR-0017 page-size bound.
+   schema whose ``maximum`` is at most 200, the API-conventions page-size bound.
 2. Every declared 4xx/5xx response advertises ``application/problem+json``
    (RFC 9457), the media type the platform error handlers actually send.
 
@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HTTP_METHODS = ("get", "put", "post", "delete", "patch", "options", "head", "trace")
 PROBLEM_MEDIA_TYPE = "application/problem+json"
 ERROR_STATUS_RE = re.compile(r"^[45][0-9]{2}$")
-MAX_LIMIT = 200  # ADR-0017: the page size is bounded to 1..200.
+MAX_LIMIT = 200  # API conventions: the page size is bounded to 1..200.
 _SCHEMA_REF_PREFIX = "#/components/schemas/"
 _MAX_REF_HOPS = 10
 
@@ -95,17 +95,20 @@ def _find_limit(parameters: list[Any]) -> dict[str, Any] | None:
 
 
 def _limit_problem(operation: dict[str, Any], path_item: dict[str, Any], label: str) -> str | None:
-    """The ADR-0017 violation for a missing or unbounded ``limit``, else None."""
+    """The API-conventions violation for a missing or unbounded ``limit``, else None."""
     parameters = [*_as_list(path_item.get("parameters")), *_as_list(operation.get("parameters"))]
     limit = _find_limit(parameters)
     if limit is None:
         return (
             f"{label}: list endpoint has no 'limit' query parameter "
-            "(ADR-0017 requires a bounded page size)"
+            "(API conventions require a bounded page size)"
         )
     schema = limit.get("schema")
     if not isinstance(schema, dict):
-        return f"{label}: 'limit' parameter has no schema (ADR-0017 requires a bounded page size)"
+        return (
+            f"{label}: 'limit' parameter has no schema "
+            "(API conventions require a bounded page size)"
+        )
     declared = schema.get("type")
     if isinstance(declared, str):
         types = [declared]
@@ -114,21 +117,23 @@ def _limit_problem(operation: dict[str, Any], path_item: dict[str, Any], label: 
     else:
         types = []
     if "integer" not in types:
-        return f"{label}: 'limit' parameter is not an integer (ADR-0017)"
+        return f"{label}: 'limit' parameter is not an integer (API conventions)"
     maximum = schema.get("maximum")
     if isinstance(maximum, bool) or not isinstance(maximum, (int, float)):
         return (
             f"{label}: 'limit' parameter is unbounded (no maximum; "
-            f"ADR-0017 bound is 1..{MAX_LIMIT})"
+            f"API-conventions bound is 1..{MAX_LIMIT})"
         )
     if maximum > MAX_LIMIT:
-        return f"{label}: 'limit' maximum {maximum} exceeds the ADR-0017 bound of {MAX_LIMIT}"
+        return (
+            f"{label}: 'limit' maximum {maximum} exceeds the API-conventions bound of {MAX_LIMIT}"
+        )
     return None
 
 
 # C901 accepted: per-operation, per-response enumeration over the document.
 def convention_violations(document: dict[str, Any]) -> list[str]:  # noqa: C901
-    """Return every ADR-0017 violation in one OpenAPI document, as readable lines."""
+    """Return every API-conventions violation in one OpenAPI document, as readable lines."""
     problems: list[str] = []
     components = document.get("components")
     schemas = components.get("schemas", {}) if isinstance(components, dict) else {}
@@ -154,7 +159,7 @@ def convention_violations(document: dict[str, Any]) -> list[str]:  # noqa: C901
                     if not isinstance(content, dict) or PROBLEM_MEDIA_TYPE not in content:
                         problems.append(
                             f"{label}: response {status_code} does not advertise "
-                            f"{PROBLEM_MEDIA_TYPE} (ADR-0017 / RFC 9457)"
+                            f"{PROBLEM_MEDIA_TYPE} (RFC 9457)"
                         )
             if _is_list_endpoint(operation, schemas):
                 violation = _limit_problem(operation, path_item, label)

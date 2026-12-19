@@ -1,4 +1,4 @@
-"""Every error create_service_app returns is an RFC 9457 problem (ADR-0017)."""
+"""Every error create_service_app returns is an RFC 9457 problem (API conventions)."""
 
 from __future__ import annotations
 

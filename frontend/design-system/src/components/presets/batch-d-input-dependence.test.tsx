@@ -11,7 +11,7 @@ import { EmptyStates } from "./empty-states";
 import { ErrorPages } from "./error-pages";
 import { ExpandablePanels } from "./expandable-panels";
 
-// Batch D of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch D of non-chart presets: each assertion depends on the supplied input.
 
 describe("DefinitionLists depends on its input", () => {
   it("shows the definition it is given, and a dash when it is missing", () => {

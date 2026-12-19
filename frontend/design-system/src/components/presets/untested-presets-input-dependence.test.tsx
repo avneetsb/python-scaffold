@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { HorizontalRules } from "./horizontal-rules";
 import { RangeSliders } from "./range-sliders";
 
-// Presets that had no test importing them (ADR-0014). Each assertion depends on the supplied input.
+// Presets that had no test importing them. Each assertion depends on the supplied input.
 
 describe("RangeSliders depends on its input", () => {
   it("shows the bounds it is given", () => {

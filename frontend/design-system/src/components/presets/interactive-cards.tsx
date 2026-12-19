@@ -23,7 +23,7 @@ export interface InteractiveCardsProps {
   disabled?: boolean;
 }
 
-/** InteractiveCards: a whole card that acts as one button; click, Enter and Space all activate it (ADR-0014). */
+/** InteractiveCards: a whole card that acts as one button; click, Enter and Space all activate it. */
 export function InteractiveCards({
   title = "Quarterly report",
   summary = "Revenue and costs.",

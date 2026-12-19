@@ -34,7 +34,7 @@ export interface PopoversProps {
 /**
  * Popovers: a small non-modal panel attached to a trigger. The panel is placed by the placement kernel below the
  * trigger, flipping above when it does not fit. Escape closes it and returns focus to the trigger, and the trigger
- * toggles it (ADR-0014).
+ * toggles it.
  */
 export function Popovers({
   trigger = "Show details",

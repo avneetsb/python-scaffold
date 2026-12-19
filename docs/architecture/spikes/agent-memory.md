@@ -20,7 +20,7 @@ added to the governed Postgres now, or deferred until a feature needs it?
    function" fix one database. Enabling pgvector inside the existing Postgres
    adds an extension, not a component, so it does not break the rule.
 3. **No consumer yet.** The agent runtime (phase 3) is not
-   built. The run/event store (ADR-0008) is relational and needs no vector
+   built. The run/event store is relational and needs no vector
    index. No code path in the repo requires embeddings today.
 
 ## Options
@@ -43,7 +43,7 @@ slice smaller.
 
 ## Trigger to revisit
 
-Adopt pgvector (via an ADR superseding this note) when any of these holds:
+Adopt pgvector (via an RFC superseding this note) when any of these holds:
 
 - a phase-3 bead needs semantic recall over run history or memory, or
 - retrieval latency or recall is measured as the blocker for an agent task.

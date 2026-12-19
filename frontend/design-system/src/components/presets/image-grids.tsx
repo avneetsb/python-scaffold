@@ -31,7 +31,7 @@ export interface ImageGridsProps {
 
 /**
  * ImageGrids: a grid of pictures. Every picture has an alt text (WCAG 1.1.1); an empty alt marks a picture as decorative.
- * Two columns on narrow containers and the requested count (bounded by gridColumns) from 640 CSS pixels (ADR-0014).
+ * Two columns on narrow containers and the requested count (bounded by gridColumns) from 640 CSS pixels.
  */
 export function ImageGrids({
   images = [

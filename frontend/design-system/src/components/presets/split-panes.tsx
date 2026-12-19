@@ -40,7 +40,7 @@ export interface SplitPanesProps {
 /**
  * SplitPanes: two panes side by side with a divider. The divider is a focusable separator (role separator, with its
  * value and limits in aria-valuenow, aria-valuemin and aria-valuemax) that Left, Right, Home and End move; two buttons
- * move it for pointer users. Neither pane can go below its minimum (ADR-0014).
+ * move it for pointer users. Neither pane can go below its minimum.
  */
 export function SplitPanes({
   initial = 40,

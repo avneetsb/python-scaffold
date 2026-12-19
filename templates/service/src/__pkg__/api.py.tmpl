@@ -57,7 +57,7 @@ async def ping() -> dict[str, str]:
 
 @router.get("/items", response_model=Page[Item])
 async def list_items(cursor: str | None = None, limit: int = Depends(limit_param)) -> Page[Item]:
-    """Keyset page over the store (ADR-0017); the cursor is an opaque token."""
+    """Keyset page over the store (API conventions); the cursor is an opaque token."""
     position = int(decode_cursor(cursor)["id"]) if cursor else 0
     window = [item for item in _STORE if item.id > position][: limit + 1]
     items = window[:limit]

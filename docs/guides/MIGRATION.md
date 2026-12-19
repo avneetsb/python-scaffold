@@ -103,7 +103,7 @@ schema between steps — additive-first is what keeps that safe.
 
 ## Queries
 
-List endpoints page with keyset cursors (ADR-0017), never `OFFSET`: the
+List endpoints page with keyset cursors (API conventions), never `OFFSET`: the
 `Page[T]` model carries `items` and an opaque `next_cursor`; `limit` is
 bounded to 1..200 with a default of 50 (`limit_param`). A cursor is
 base64url-encoded JSON holding the keyset position of the last item, and one

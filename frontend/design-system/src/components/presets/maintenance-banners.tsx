@@ -21,7 +21,7 @@ export interface MaintenanceBannersProps {
   end?: number;
 }
 
-/** MaintenanceBanners: warns of a planned outage in an assertive alert; it appears only inside the announced window and shows nothing outside it (ADR-0014). */
+/** MaintenanceBanners: warns of a planned outage in an assertive alert; it appears only inside the announced window and shows nothing outside it. */
 export function MaintenanceBanners({ now = 0, start = 0, end = 0 }: MaintenanceBannersProps) {
   if (!isInMaintenanceWindow(now, start, end)) return null;
   return (

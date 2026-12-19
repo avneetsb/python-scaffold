@@ -16,8 +16,7 @@ complete design system.
 - **In scope:** the scaffold, infra, shared libs, the service generator,
   UI + design system, docs suite, quality gates.
 - **Out of scope:** multi-tenant authentication/authorization, Kubernetes/Helm,
-  real models or datasets, multi-host deployment beyond single-host Docker Compose
-  (ADR-0011), non-open-source tools.
+  real models or datasets, multi-host deployment beyond single-host Docker Compose, non-open-source tools.
 
 ## Fixed stack (one component per function)
 

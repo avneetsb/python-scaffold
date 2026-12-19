@@ -38,7 +38,7 @@ export interface InlineAlertBannersProps {
   onDismiss?: () => void;
 }
 
-/** InlineAlertBanners: a message in context with a severity; a dismissible banner hides on request and reports it, and a blank message shows nothing (ADR-0014). */
+/** InlineAlertBanners: a message in context with a severity; a dismissible banner hides on request and reports it, and a blank message shows nothing. */
 export function InlineAlertBanners({
   severity = "info",
   message = "Your trial ends in three days.",

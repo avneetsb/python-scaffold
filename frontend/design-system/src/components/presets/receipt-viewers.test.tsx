@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { ReceiptViewers, receiptTotals } from "./receipt-viewers";
 
-// Receipt viewer (ADR-0014, tranche 3 data display): exact integer-cent totals, and output that depends on input.
+// Receipt viewer (tranche 3 data display): exact integer-cent totals, and output that depends on input.
 
 const receipt = [
   { description: "Coffee", amountCents: 450 },

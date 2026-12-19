@@ -21,7 +21,7 @@ export interface FootnotesProps {
   label?: string;
 }
 
-/** Footnotes: numbered notes at the foot of a page, each with a link back to where it was referenced (ADR-0014). */
+/** Footnotes: numbered notes at the foot of a page, each with a link back to where it was referenced. */
 export function Footnotes({
   notes = [
     { id: "src", text: "Source: 2025 annual survey." },

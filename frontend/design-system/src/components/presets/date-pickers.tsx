@@ -29,7 +29,7 @@ export interface DatePickersProps {
   label?: string;
 }
 
-/** DatePickers: a date within an allowed range; a date outside the range or not a real day is flagged and not reported (ADR-0014). */
+/** DatePickers: a date within an allowed range; a date outside the range or not a real day is flagged and not reported. */
 export function DatePickers({
   min,
   max,

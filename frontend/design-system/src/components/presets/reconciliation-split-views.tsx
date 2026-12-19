@@ -30,7 +30,7 @@ export interface ReconciliationSplitViewsProps {
   error?: string;
 }
 
-/** ReconciliationSplitViews: matched and unmatched items side by side, with the counts stated; nothing is dropped; no rows says so (ADR-0014). */
+/** ReconciliationSplitViews: matched and unmatched items side by side, with the counts stated; nothing is dropped; no rows says so. */
 export function ReconciliationSplitViews({
   rows = [
     { id: "t1", matched: true },

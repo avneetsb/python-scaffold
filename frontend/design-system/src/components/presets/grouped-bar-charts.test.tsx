@@ -9,7 +9,7 @@ const series = [
 ];
 const labels = ["Q1", "Q2", "Q3"];
 
-// Grouped bar preset (ADR-0014, tranche 3): the description is computed from the input, and the
+// Grouped bar preset (tranche 3): the description is computed from the input, and the
 // rendered chart changes with it.
 
 function svgLabel(ui: React.ReactElement): string | null {

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { SankeyDiagrams, sankeySummary } from "./sankey-diagrams";
 
-// Sankey preset (ADR-0014, tranche 3): exact summary output, and output that depends on the input.
+// Sankey preset (tranche 3): exact summary output, and output that depends on the input.
 
 function svgLabel(ui: React.ReactElement): string | null {
   const { container } = render(ui);

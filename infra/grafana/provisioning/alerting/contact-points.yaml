@@ -1,4 +1,4 @@
-# Alert contact points (ADR-0018 option A).
+# Alert contact points (alerting option A).
 #
 # Grafana provisions everything under provisioning/alerting/ from files, and the
 # compose mount ./infra/grafana/provisioning:/etc/grafana/provisioning already
@@ -6,7 +6,7 @@
 #
 # The webhook URL is a placeholder on purpose: the .invalid TLD (RFC 2606) never
 # resolves, so no alert can leave the machine until the owner replaces it. Per
-# ADR-0009 the real secret (webhook URL or email) comes from OpenBao or env;
+# the secrets design the real secret (webhook URL or email) comes from OpenBao or env;
 # human gate H-alert keeps the live notification step OPEN until the secret is
 # present in OpenBao. tests/test_alert_provisioning.py enforces the placeholder
 # shape so a real endpoint cannot be committed silently.

@@ -13,7 +13,7 @@ import { SingleLineTextInputs } from "./single-line-text-inputs";
 import { URLInputs, isWebUrl } from "./url-inputs";
 
 // Behaviour tests for the tranche-2 form controls. Each asserts what the control does with input,
-// not only that it renders (ADR-0014).
+// not only that it renders.
 
 describe("EmailInputs", () => {
   it("flags a malformed address and clears the flag for a well-formed one", () => {

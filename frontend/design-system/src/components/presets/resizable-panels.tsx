@@ -27,7 +27,7 @@ export interface ResizablePanelsProps {
 
 /**
  * ResizablePanels: a panel the reader widens or narrows in fixed steps within its limits. The buttons are the
- * single-pointer and keyboard path; a step that would pass a limit is disabled, and the size is announced (ADR-0014).
+ * single-pointer and keyboard path; a step that would pass a limit is disabled, and the size is announced.
  */
 export function ResizablePanels({
   initial = 160,

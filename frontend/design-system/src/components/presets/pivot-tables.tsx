@@ -37,7 +37,7 @@ export interface PivotTablesProps {
   error?: string;
 }
 
-/** PivotTables: totals grouped by a key, with a grand total, so a long list reads as a summary; no records says so (ADR-0014). */
+/** PivotTables: totals grouped by a key, with a grand total, so a long list reads as a summary; no records says so. */
 export function PivotTables({
   records = [
     { group: "Travel", amount: 120 },

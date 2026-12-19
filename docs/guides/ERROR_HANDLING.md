@@ -8,7 +8,7 @@ code that enforces them.
 
 Every error a scaffold component raises subclasses `ScaffoldError`
 (`libs/scaffold-core/src/scaffold_core/errors.py`). The base carries the HTTP
-status the service maps it to (ADR-0017) and prefixes messages with the owning
+status the service maps it to (API conventions) and prefixes messages with the owning
 component, so a `[pooling] ...` line names itself in any log.
 
 | Class                     | Component  | HTTP status | Raised when                                                    |
@@ -27,7 +27,7 @@ Rules:
 
 ## Problem details
 
-Every error response is `application/problem+json` (RFC 9457, ADR-0017), built
+Every error response is `application/problem+json` (RFC 9457, API conventions), built
 by `problem_response` in `libs/scaffold-service/src/scaffold_service/problems.py`:
 
 - Members: `type` (default `about:blank`), `title`, `status`, optional `detail`
@@ -107,4 +107,4 @@ Must not:
 - [Troubleshooting](TROUBLESHOOTING.md) — operating a running stack.
 - [Security](./SECURITY.md) — secret handling behind architecture rule 7.
 - [Architecture](../architecture/ARCHITECTURE.md) — rules 6 and 7.
-- ADR-0017 — the problem-details decision.
+- API conventions — the problem-details decision.

@@ -16,7 +16,7 @@ export interface CheckboxesProps {
   onChange?: (checked: boolean) => void;
 }
 
-/** Checkboxes: a single on/off choice with a label (catalog, ADR-0014). */
+/** Checkboxes: a single on/off choice with a label (catalog). */
 export function Checkboxes({
   label = "Accept terms",
   checked,

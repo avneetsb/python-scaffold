@@ -35,7 +35,7 @@ export interface MasonryGridsProps {
 }
 
 /**
- * MasonryGrids: tiles of uneven height packed into columns, each new tile going to the shortest column (ADR-0014).
+ * MasonryGrids: tiles of uneven height packed into columns, each new tile going to the shortest column.
  * Columns stack on narrow containers and sit side by side from 640 CSS pixels (md). Tiles keep a 44 CSS pixel minimum.
  */
 export function MasonryGrids({

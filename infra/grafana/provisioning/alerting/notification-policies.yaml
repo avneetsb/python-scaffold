@@ -1,4 +1,4 @@
-# Notification policies (ADR-0018 option A).
+# Notification policies (alerting option A).
 #
 # One route per alert name in infra/prometheus/rules.yml, so every evaluated
 # rule has a visible delivery path. tests/test_alert_provisioning.py enforces

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { ParallelCoordinates, parallelSummary } from "./parallel-coordinates";
 
-// Parallel-coordinates preset (ADR-0014, tranche 3): exact summary output, and output that depends on input.
+// Parallel-coordinates preset (tranche 3): exact summary output, and output that depends on input.
 
 function svgLabel(ui: React.ReactElement): string | null {
   const { container } = render(ui);

@@ -8,7 +8,7 @@ import { AspectRatioBoxes } from "./aspect-ratio-boxes";
 import { Avatars } from "./avatars";
 import { Badges } from "./badges";
 
-// Batch A of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch A of non-chart presets: each assertion depends on the supplied input.
 
 describe("ActionLists depends on its input", () => {
   it("runs an enabled action and not a disabled one", () => {

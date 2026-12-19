@@ -16,7 +16,7 @@ export interface ProfileCardsProps {
   error?: string;
 }
 
-/** ProfileCards: who a person is, with initials standing in for a photo and the role stated in words (ADR-0014). */
+/** ProfileCards: who a person is, with initials standing in for a photo and the role stated in words. */
 export function ProfileCards({
   name = "Grace Hopper",
   role = "Rear Admiral",

@@ -1,6 +1,6 @@
 # API design
 
-Every generated service exposes one HTTP contract: ADR-0017 (docs/adr/ADR.md)
+Every generated service exposes one HTTP contract: API conventions
 defines it, the generator template demonstrates it, and the conventions gate
 (`scripts/check_api_conventions.py`) enforces it against each service's OpenAPI
 snapshot. The examples below are the template's own `api.py` code — copy the
@@ -25,7 +25,7 @@ shape, not the resource names.
 - Each `ScaffoldError` subclass declares its own status —
   `ServiceUnavailableError` is 503, others 500 — and the platform app maps
   them through the shared handler.
-- Request-validation failures render in the same problem schema; ADR-0017
+- Request-validation failures render in the same problem schema; API conventions
   replaces FastAPI's `HTTPValidationError` in the OpenAPI output.
 - The gate fails any snapshot where a declared 4xx/5xx response lacks
   `application/problem+json`. The taxonomy, retries and degradation live in
@@ -72,9 +72,9 @@ async def list_items(cursor: str | None = None, limit: int = Depends(limit_param
   snapshot records the exact surface, typed clients make drift fail at build
   time, and the repository follows Semantic Versioning per
   docs/guides/RELEASE_PROCESS.md.
-- A breaking change is an API change: it takes an ADR in docs/adr/ADR.md, a
+- A breaking change is an API change: it takes an RFC in docs/rfc/, a
   CHANGELOG entry and a migration note — the change-docs skill routes it.
-- If path versioning is ever needed, that decision belongs in a new ADR
+- If path versioning is ever needed, that decision belongs in a new RFC
   first; this guide follows the record.
 
 ## Contracts and clients
@@ -82,7 +82,7 @@ async def list_items(cursor: str | None = None, limit: int = Depends(limit_param
 - Refresh a service snapshot after every route change:
   `uv run python scripts/openapi_snapshot.py --write`. The generated service's
   `test_openapi_snapshot.py` pins it, and the conventions gate enforces
-  ADR-0017 over it.
+  API conventions over it.
 - `make gen-api` regenerates the typed frontend client; `make gen-api-check`
   fails when a client is stale. Never hand-write request or response shapes —
   import the generated client (frontend/ui-app/src/api/client.ts), which calls

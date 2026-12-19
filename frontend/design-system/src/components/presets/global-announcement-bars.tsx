@@ -17,7 +17,7 @@ export interface GlobalAnnouncementBarsProps {
   onDismiss?: () => void;
 }
 
-/** GlobalAnnouncementBars: a site-wide notice above the page, named Announcement; dismissing it hides it and reports the dismissal, and a blank message shows nothing (ADR-0014). */
+/** GlobalAnnouncementBars: a site-wide notice above the page, named Announcement; dismissing it hides it and reports the dismissal, and a blank message shows nothing. */
 export function GlobalAnnouncementBars({
   message = "New release: version 2 is live.",
   onDismiss,

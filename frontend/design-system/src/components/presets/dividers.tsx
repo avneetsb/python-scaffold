@@ -17,7 +17,7 @@ export interface DividersProps {
   label?: string;
 }
 
-/** Dividers: a horizontal rule between sections, optionally with a label set into the line; a blank label draws a plain rule (ADR-0014). */
+/** Dividers: a horizontal rule between sections, optionally with a label set into the line; a blank label draws a plain rule. */
 export function Dividers({ label = "" }: DividersProps) {
   const text = label.trim();
   return (

@@ -21,7 +21,7 @@ export interface NotificationDotsProps {
   label?: string;
 }
 
-/** NotificationDots: a count of unread items; the count is capped so a large number cannot break the layout (ADR-0014). */
+/** NotificationDots: a count of unread items; the count is capped so a large number cannot break the layout. */
 export function NotificationDots({ count = 3, label = "Notifications" }: NotificationDotsProps) {
   const text = dotLabel(count);
   if (text === null) return null;

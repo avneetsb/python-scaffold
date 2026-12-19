@@ -52,6 +52,6 @@ trusted operator and untrusted content arriving through tools and fetched pages.
 
 Any new tool must be added to a workflow allowlist explicitly, must declare a timeout and an
 output cap, and must reach any network address only through a checked path. A change that
-weakens one of T1 to T11 needs an ADR under [docs/adr/ADR.md](../adr/ADR.md).
+weakens one of T1 to T11 needs an RFC under [docs/rfc/RFC.md](../rfc/RFC.md).
 
 [Back to the documentation hub](../README.md)

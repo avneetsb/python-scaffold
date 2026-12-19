@@ -38,7 +38,7 @@ export interface CommandPalettesProps {
 }
 
 /**
- * CommandPalettes: a search box over every command; choosing one runs it and clears the search (ADR-0014).
+ * CommandPalettes: a search box over every command; choosing one runs it and clears the search.
  * The search box follows the WAI-ARIA combobox pattern: ArrowDown and ArrowUp move a highlighted command
  * (announced through aria-activedescendant), Enter runs it, and Escape closes the list.
  */

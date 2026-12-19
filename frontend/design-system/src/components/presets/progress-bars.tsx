@@ -13,7 +13,7 @@ const CONTAINER_CSS = [
   ),
 ].join("\n");
 
-/** Clamps a progress value to 0 to 100; a non-finite value counts as 0 (ADR-0014). */
+/** Clamps a progress value to 0 to 100; a non-finite value counts as 0. */
 export function clampProgress(value: number): number {
   if (!Number.isFinite(value)) return 0;
   return Math.min(100, Math.max(0, value));
@@ -24,7 +24,7 @@ export interface ProgressBarsProps {
   label?: string;
 }
 
-/** ProgressBars: how far a task has got, as a named progressbar with the percent in words; the value is clamped so an out-of-range input cannot overflow the bar (ADR-0014). */
+/** ProgressBars: how far a task has got, as a named progressbar with the percent in words; the value is clamped so an out-of-range input cannot overflow the bar. */
 export function ProgressBars({ value = 0, label = "Upload progress" }: ProgressBarsProps) {
   const percent = clampProgress(value);
   return (

@@ -10,7 +10,7 @@ import { FloatingActionButtons } from "./floating-action-buttons";
 import { HamburgerMenus } from "./hamburger-menus";
 import { HeroBanners } from "./hero-banners";
 
-// Batch E of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch E of non-chart presets: each assertion depends on the supplied input.
 
 describe("Fieldsets depends on its input", () => {
   it("disables every field inside it when disabled", () => {

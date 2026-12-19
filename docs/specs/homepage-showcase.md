@@ -28,8 +28,8 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 
 ## Non-goals
 
-- Implementing the nine tranche-7 placeholders (third-party dependencies awaiting an owner decision,
-  ADR-0015). The showcase labels them as placeholders and composes the implemented components.
+- Implementing the nine tranche-7 placeholders (third-party dependencies awaiting an owner decision). The showcase
+  labels them as placeholders and composes the implemented components.
 - Restoring the removed sample pages (Items, Models, Runs, Events); the showcase shell keeps
   Home and Showcase.
 - Public hosting, authentication, or any production deployment (H1 is out of scope).
@@ -81,7 +81,7 @@ what the scaffold offers. No public users and no authentication (local-only scaf
 - **Question:** Does the homepage link to Storybook? **Default:** yes, as a link at the bottom of the
   page, with Storybook unchanged.
 - **Reopened question (2026-12-12), status updated 2026-12-12:** the owner chose option A: implement the
-  catalog for real (ADR-0014). Measured by `python3 scripts/gen_showcase_manifest.py`: 231 components,
+  catalog for real. Measured by `python3 scripts/gen_showcase_manifest.py`: 231 components,
   9 still placeholders, all tranche 7. Hand-written implementations live in
   `frontend/design-system/src/components/presets/`; the generator
   `frontend/design-system/scripts/generate-components.mjs` re-exports them, so regeneration does not

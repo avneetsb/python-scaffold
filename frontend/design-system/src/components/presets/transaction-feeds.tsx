@@ -44,7 +44,7 @@ export interface TransactionFeedsProps {
 }
 
 /**
- * TransactionFeeds: a list of movements with the balance after each one, so the reader can follow the total (ADR-0014).
+ * TransactionFeeds: a list of movements with the balance after each one, so the reader can follow the total.
  * A period with no movements says so, rather than showing an empty list beside an opening balance.
  */
 export function TransactionFeeds({

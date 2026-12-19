@@ -5,7 +5,7 @@ import { CheckboxGroups } from "./checkbox-groups";
 import { Checkboxes } from "./checkboxes";
 import { IndeterminateTriStateCheckboxes } from "./indeterminate-tri-state-checkboxes";
 
-// Behaviour tests for the checkbox family (tranche 2, ADR-0014): each asserts what the control does
+// Behaviour tests for the checkbox family (tranche 2): each asserts what the control does
 // with input, not only that it renders.
 
 describe("Checkboxes", () => {

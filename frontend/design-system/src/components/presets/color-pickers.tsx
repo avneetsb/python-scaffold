@@ -23,7 +23,7 @@ export interface ColorPickersProps {
   label?: string;
 }
 
-/** ColorPickers: a colour entered as hex; only a valid colour is applied and reported, an invalid entry is flagged (ADR-0014). */
+/** ColorPickers: a colour entered as hex; only a valid colour is applied and reported, an invalid entry is flagged. */
 export function ColorPickers({
   initial = COLOR_PICKER_DEFAULT,
   onChange,

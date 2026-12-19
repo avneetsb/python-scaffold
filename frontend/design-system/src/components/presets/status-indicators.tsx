@@ -37,7 +37,7 @@ export interface StatusIndicatorsProps {
   status?: StatusKind | null;
 }
 
-/** StatusIndicators: a dot and a word for the state of a job, so colour is never the only signal (ADR-0014). A null status says so instead of guessing. */
+/** StatusIndicators: a dot and a word for the state of a job, so colour is never the only signal. A null status says so instead of guessing. */
 export function StatusIndicators({ status = "pending" }: StatusIndicatorsProps) {
   const { label, tone } =
     status === null ? { label: "No status reported", tone: "neutral" } : statusDescriptor(status);

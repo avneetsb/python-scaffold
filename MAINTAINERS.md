@@ -11,7 +11,7 @@
   reviewed by a maintainer in a pull request.
 - **Changes to the architecture, the stack, the rules in
   [Architecture](docs/architecture/ARCHITECTURE.md), or a public interface** need an
-  accepted [ADR](docs/adr/ADR.md). Large proposals start as an [RFC](docs/rfc/RFC.md).
+  accepted [RFC]. Large proposals start as an [RFC](docs/rfc/RFC.md).
 - **Security issues** follow [SECURITY.md](SECURITY.md).
 
 ## Becoming a maintainer

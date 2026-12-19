@@ -18,7 +18,7 @@ export interface WatermarksProps {
   opacity?: number;
 }
 
-/** Watermarks: faint text laid over a document to mark its status, such as DRAFT; the opacity is bounded and the mark is hidden from assistive technology (ADR-0014). */
+/** Watermarks: faint text laid over a document to mark its status, such as DRAFT; the opacity is bounded and the mark is hidden from assistive technology. */
 export function Watermarks({ text = "DRAFT", opacity = 0.15 }: WatermarksProps) {
   if (text.trim() === "") return null;
   const bounded = watermarkOpacity(opacity);

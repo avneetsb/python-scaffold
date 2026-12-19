@@ -9,7 +9,7 @@ import { LoadingSpinners } from "./loading-spinners";
 import { KPICards, kpiChange } from "./kpi-cards";
 import { KnobDialControls, clampKnob, knobAngle } from "./knob-dial-controls";
 
-// Batch G of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch G of non-chart presets: each assertion depends on the supplied input.
 
 describe("applyMask depends on its input", () => {
   it("fills each digit slot and keeps the mask's literals", () => {

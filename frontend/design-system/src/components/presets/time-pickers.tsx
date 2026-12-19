@@ -19,7 +19,7 @@ export interface TimePickersProps {
   label?: string;
 }
 
-/** TimePickers: a 24-hour time; only a valid time is reported, anything else is flagged (ADR-0014). */
+/** TimePickers: a 24-hour time; only a valid time is reported, anything else is flagged. */
 export function TimePickers({
   initial = "09:30",
   onChange,

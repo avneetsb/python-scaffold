@@ -1,4 +1,4 @@
-"""Streaming chat completions: SSE parsing into typed deltas (ADR-0007).
+"""Streaming chat completions: SSE parsing into typed deltas (LLM client design).
 
 Streams are fed through httpx.MockTransport; no live endpoint or key is needed.
 """

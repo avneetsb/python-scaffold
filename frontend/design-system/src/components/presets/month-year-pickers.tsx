@@ -20,7 +20,7 @@ export interface MonthYearPickersProps {
   label?: string;
 }
 
-/** MonthYearPickers: a month within an allowed range, stored as YYYY-MM; an out-of-range month is flagged and not reported (ADR-0014). */
+/** MonthYearPickers: a month within an allowed range, stored as YYYY-MM; an out-of-range month is flagged and not reported. */
 export function MonthYearPickers({
   min,
   max,

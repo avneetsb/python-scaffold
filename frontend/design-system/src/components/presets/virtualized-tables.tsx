@@ -43,7 +43,7 @@ export interface VirtualizedTablesProps {
   error?: string;
 }
 
-/** VirtualizedTables: a long table that draws only the rows on screen, so thousands of rows stay responsive; with no records it says so (ADR-0014). */
+/** VirtualizedTables: a long table that draws only the rows on screen, so thousands of rows stay responsive; with no records it says so. */
 export function VirtualizedTables({
   rows = 10000,
   scrollTop = 0,

@@ -28,7 +28,7 @@ export interface AspectRatioBoxesProps {
   error?: string;
 }
 
-/** AspectRatioBoxes: keeps content at a fixed proportion, such as 16:9 for video; an invalid ratio falls back to square and is marked invalid (ADR-0014). */
+/** AspectRatioBoxes: keeps content at a fixed proportion, such as 16:9 for video; an invalid ratio falls back to square and is marked invalid. */
 export function AspectRatioBoxes({
   ratioWidth = 16,
   ratioHeight = 9,

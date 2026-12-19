@@ -10,14 +10,14 @@ design-system package; this page is the summary.
 - **Style language:** `frontend/design-system/docs/STYLE_LANGUAGE.md`.
 - **Color guidelines:** `frontend/design-system/docs/COLOR_GUIDELINES.md`.
 - **Component catalog:** the design-system catalog (231 components, 9 tranche-7 placeholders; see
-  ADR-0015). Build the Storybook with `pnpm --filter @scaffold/design-system storybook:build`.
+  the tranche plan). Build the Storybook with `pnpm --filter @scaffold/design-system storybook:build`.
 
 ## Principles
 
 1. **Tokens first.** Every visual value comes from a token; components never
    hard-code a hex, pixel, or font size.
 2. **One brand hue.** Indigo is the only brand color. A second accent needs an
-   [ADR](../adr/ADR.md).
+   [RFC](../rfc/RFC.md).
 3. **Semantic over decorative.** State (error/success/warning/info) uses the
    semantic scale, never brand or neutral.
 4. **Variants are closed enums.** `variant` and `size` are fixed sets; adding a

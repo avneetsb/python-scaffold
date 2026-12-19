@@ -26,7 +26,7 @@ export interface BentoGridsProps {
 
 /**
  * BentoGrids: tiles of mixed widths in one grid. Each tile's span is bounded by the column count so no tile overflows.
- * Narrow containers stack the tiles in one column; from 640 CSS pixels the tiles take their spans (ADR-0014).
+ * Narrow containers stack the tiles in one column; from 640 CSS pixels the tiles take their spans.
  */
 export function BentoGrids({
   tiles = [

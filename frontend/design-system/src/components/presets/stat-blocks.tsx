@@ -22,7 +22,7 @@ export interface StatBlocksProps {
   error?: string;
 }
 
-/** StatBlocks: one headline figure with a plain label; a missing figure says so and a non-finite figure shows a dash, never NaN (ADR-0014). */
+/** StatBlocks: one headline figure with a plain label; a missing figure says so and a non-finite figure shows a dash, never NaN. */
 export function StatBlocks({
   label = "Average response",
   value = 182.4,

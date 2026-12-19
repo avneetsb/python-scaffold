@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { NetworkNodeGraphs, networkSummary } from "./network-node-graphs";
 
-// Network preset (ADR-0014, tranche 3): exact summary output, and output that depends on the input.
+// Network preset (tranche 3): exact summary output, and output that depends on the input.
 
 function svgLabel(ui: React.ReactElement): string | null {
   const { container } = render(ui);

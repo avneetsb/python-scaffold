@@ -15,7 +15,7 @@ export interface VerticalDividersProps {
   label?: string;
 }
 
-/** VerticalDividers: a thin vertical rule between side-by-side items; labelled when it separates named groups, decorative otherwise (ADR-0014). */
+/** VerticalDividers: a thin vertical rule between side-by-side items; labelled when it separates named groups, decorative otherwise. */
 export function VerticalDividers({ label = "" }: VerticalDividersProps) {
   const text = label.trim();
   return (

@@ -1,4 +1,4 @@
-"""Every scaffold error declares the HTTP status its problem response uses (ADR-0017)."""
+"""Every scaffold error declares the HTTP status its problem response uses (API conventions)."""
 
 from __future__ import annotations
 

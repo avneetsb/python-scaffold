@@ -16,7 +16,7 @@ export interface DefinitionListsProps {
   error?: string;
 }
 
-/** DefinitionLists: terms and their meanings; a missing definition is shown as an explicit dash; no terms says so (ADR-0014). */
+/** DefinitionLists: terms and their meanings; a missing definition is shown as an explicit dash; no terms says so. */
 export function DefinitionLists({
   terms = [
     { term: "Quorum", definition: "The minimum number of members needed to vote." },

@@ -8,7 +8,7 @@ const CONTAINER_CSS = [
   containerRule(CONTAINER_NAME, "md", "[data-back-to-top-root] button { padding-inline: 16px; }"),
 ].join("\n");
 
-/** The button appears once the reader has scrolled past the threshold; not before (ADR-0014). */
+/** The button appears once the reader has scrolled past the threshold; not before. */
 export function shouldShowBackToTop(scrollY: number, threshold: number): boolean {
   return Number.isFinite(scrollY) && scrollY > threshold;
 }

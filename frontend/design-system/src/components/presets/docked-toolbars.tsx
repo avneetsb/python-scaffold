@@ -26,7 +26,7 @@ export interface DockedToolbarsProps {
 
 /**
  * DockedToolbars: a row of tools fixed to the top or bottom edge. It never wraps: when the tools are wider than the
- * container the row scrolls sideways. One tab stop; Left and Right move focus and wrap (APG toolbar, ADR-0014).
+ * container the row scrolls sideways. One tab stop; Left and Right move focus and wrap (APG toolbar).
  */
 export function DockedToolbars({
   tools = ["Bold", "Italic", "Link"],

@@ -17,7 +17,7 @@ export interface MetricTilesProps {
   error?: string;
 }
 
-/** MetricTiles: a single measure with its unit and change from the previous period, computed not typed (ADR-0014). */
+/** MetricTiles: a single measure with its unit and change from the previous period, computed not typed. */
 export function MetricTiles({
   label = "Orders",
   value = 240,

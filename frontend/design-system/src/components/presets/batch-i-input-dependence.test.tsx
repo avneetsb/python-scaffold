@@ -8,7 +8,7 @@ import { passwordStrength } from "./password-fields";
 import { dotLabel, NotificationDots } from "./notification-dots";
 import { toggleOption } from "./multi-select-dropdowns";
 
-// Batch I of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch I of non-chart presets: each assertion depends on the supplied input.
 
 describe("toggleOption depends on its input", () => {
   it("adds an absent option and removes a present one, keeping list order", () => {

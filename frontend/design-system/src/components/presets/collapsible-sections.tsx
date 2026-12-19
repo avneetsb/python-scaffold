@@ -23,7 +23,7 @@ export interface CollapsibleSectionsProps {
 }
 
 /**
- * CollapsibleSections: a titled block that hides its content; the open state is reported (ADR-0014).
+ * CollapsibleSections: a titled block that hides its content; the open state is reported.
  * The title is a disclosure button that controls the region (WAI-ARIA disclosure pattern). When open, the region
  * shows the error or loading message in place of the content, or says so when there is no content.
  */

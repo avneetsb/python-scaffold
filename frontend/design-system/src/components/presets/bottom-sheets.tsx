@@ -25,7 +25,7 @@ export interface BottomSheetsProps {
 }
 
 /**
- * BottomSheets: a panel that rises from the bottom edge; Escape and the Close control dismiss it (ADR-0014).
+ * BottomSheets: a panel that rises from the bottom edge; Escape and the Close control dismiss it.
  * Focus moves to the Close control when the sheet opens, Tab cycles inside it, and focus returns to its trigger
  * when it closes (WAI-ARIA dialog pattern). From md the sheet is a centered card at the bottom.
  */

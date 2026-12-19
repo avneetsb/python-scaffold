@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # The 39 goal-named documents, mapped to their repo-relative paths.
 NAMED_DOCS: dict[str, str] = {
-    "ADR": "docs/adr/ADR.md",
     "SPEC": "docs/SPEC.md",
     "RFC": "docs/rfc/RFC.md",
     "README": "README.md",
@@ -50,7 +49,6 @@ NAMED_DOCS: dict[str, str] = {
     "REFERENCES": "REFERENCES.md",
     "PR_TEMPLATE": ".github/PULL_REQUEST_TEMPLATE.md",
     "ISSUE_TEMPLATE": ".github/ISSUE_TEMPLATE/config.yml",
-    "ADR_TEMPLATE": "docs/adr/ADR_TEMPLATE.md",
     "RFC_TEMPLATE": "docs/rfc/RFC_TEMPLATE.md",
     "RELEASE_PROCESS": "docs/guides/RELEASE_PROCESS.md",
     "SECURITY_GUIDE": "docs/guides/SECURITY.md",

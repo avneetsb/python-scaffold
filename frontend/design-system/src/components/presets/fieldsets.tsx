@@ -24,7 +24,7 @@ export interface FieldsetsProps {
   error?: string;
 }
 
-/** Fieldsets: a group of related fields under one legend; disabling the group disables every field inside it, and a group with no fields says so (ADR-0014). */
+/** Fieldsets: a group of related fields under one legend; disabling the group disables every field inside it, and a group with no fields says so. */
 export function Fieldsets({
   legend = "Shipping address",
   disabled = false,

@@ -22,7 +22,7 @@ export interface BadgesProps {
   label?: string;
 }
 
-/** Badges: a small count attached to a control; capped at 99+ and hidden at zero (ADR-0014). */
+/** Badges: a small count attached to a control; capped at 99+ and hidden at zero. */
 export function Badges({ count = 4, label = "Unread" }: BadgesProps) {
   const text = badgeText(count);
   if (text === null) return null;

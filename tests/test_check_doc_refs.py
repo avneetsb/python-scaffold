@@ -54,12 +54,9 @@ def test_docs_script_path_inside_a_longer_path_is_not_checked(tmp_path: Path) ->
 
 def test_docs_history_records_are_excluded(tmp_path: Path) -> None:
     root = _repo(tmp_path)
-    (root / "docs" / "adr").mkdir(parents=True)
-    (root / "docs" / "adr" / "ADR-0001.md").write_text("old")
     (root / "docs" / "guide.md").parent.mkdir(exist_ok=True)
     (root / "docs" / "guide.md").write_text("current")
     (root / "CHANGELOG.md").write_text("history")
     names = {p.relative_to(root).as_posix() for p in documents(root)}
     assert "docs/guide.md" in names
-    assert "docs/adr/ADR-0001.md" not in names
     assert "CHANGELOG.md" not in names

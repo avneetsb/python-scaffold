@@ -24,7 +24,7 @@ const DEFAULT_OPTIONS = [
   { value: "annual", label: "Annual" },
 ];
 
-/** RadioButtons: one choice from a set, in a labelled radio group; with no options it says so (catalog, ADR-0014). */
+/** RadioButtons: one choice from a set, in a labelled radio group; with no options it says so (catalog). */
 export function RadioButtons({
   label = "Billing period",
   name = "billing-period",

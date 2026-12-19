@@ -1,7 +1,7 @@
 # Tech stack
 
 The stack is **fixed**. One component per function. No substitutions without an
-accepted ADR (see [docs/adr/](../adr/)).
+accepted RFC (see [docs/rfc/](../rfc/)).
 
 | Function                              | Component                                    | Why this one                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -22,7 +22,7 @@ There is exactly **one** database, **one** cache, **one** queue, **one** gateway
 **one** secrets store, and **one** logging stack. A service never introduces a
 second component of the same function (e.g. no second Redis, no second message
 broker, no file-based logging sidecar). If a new function is genuinely needed, it
-is added here with an ADR.
+is added here with an RFC.
 
 ## Deployment shape
 

@@ -61,7 +61,7 @@ jobs:
         run: uv run pytest
       - name: Coverage ratchet
         run: uv run python scripts/check_coverage.py
-      - name: API conventions gate (ADR-0017)
+      - name: API conventions gate (API conventions)
         # Bounded list limits and problem+json error media types;
         # an empty services/ passes with a note, the template canary proves output.
         run: uv run python scripts/check_api_conventions.py

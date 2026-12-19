@@ -25,12 +25,12 @@ flowchart LR
 1. **A run's log is append-only and ordered.** The first event of every run is `run.created`, and
    every event's sequence number is exactly one more than its predecessor. Stored events are never
    mutated. Enforced by `EventLog.append` in `libs/scaffold-agent/src/scaffold_agent/events.py`, and
-   property-tested in `tests/test_property_suites.py`. See ADR-0010 (the run store is the trace).
+   property-tested in `tests/test_property_suites.py`. See the observability design (the run store is the trace).
 
 2. **Steps are delivered at least once and handled idempotently.** A step already recorded as
    succeeded is acknowledged without running again. A step held by another worker is left to that
    worker. A transient failure releases the claim so a redelivery can retry it. Enforced in
-   `libs/scaffold-agent/src/scaffold_agent/dispatch.py`. See ADR-0008 (in-house Postgres plus
+   `libs/scaffold-agent/src/scaffold_agent/dispatch.py`. See the workflow design (in-house Postgres plus
    JetStream workflow engine).
 
 3. **A message that exhausts its deliveries is dead-lettered, never dropped.** The DLQ handler marks
@@ -39,7 +39,7 @@ flowchart LR
 4. **Budgets stop a run before the next step starts.** Steps, tokens, cost and wall-clock are
    limited per run. The executor calls the budget guard before it claims each step, so a breach ends
    the run before more work is done. A workflow's budget overrides the global default field by
-   field. Enforced in `libs/scaffold-agent/src/scaffold_agent/budget.py`. See ADR-0007 (the LLM
+   field. Enforced in `libs/scaffold-agent/src/scaffold_agent/budget.py`. See the LLM client design (the LLM
    gateway is a thin client, so the budget is enforced here, not by the provider).
 
 5. **Streams replay from the last event and end on a terminal event.** A client resumes from the
@@ -55,13 +55,13 @@ flowchart LR
    independent: a rate-limited request never starts a run, and a run can exhaust its budget even
    at a low request rate.
 7. **Production exposes only what it must.** Data services publish no host ports, containers are
-   read-only with dropped capabilities, and the API key guards domain routes. See ADR-0011 (single-host
+   read-only with dropped capabilities, and the API key guards domain routes. See the deployment design (single-host
    Compose prod, TLS and API key) and `docker-compose.prod.yml`.
 
 ## Related records
 
-- [ADR index](../adr/ADR.md): every decision, including ADR-0007 (LLM gateway), ADR-0008 (workflow
-  engine), ADR-0010 (observability) and ADR-0011 (web deployment).
+- [RFC process](../rfc/RFC.md): every decision, including the LLM client design (LLM gateway), the workflow design (workflow
+  engine), the observability design (observability) and the deployment design (web deployment).
 - [Architecture overview](ARCHITECTURE.md) and [repository structure](REPO_STRUCTURE.md).
 
 [Back to the documentation hub](../README.md)

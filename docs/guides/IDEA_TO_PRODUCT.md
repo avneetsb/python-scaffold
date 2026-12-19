@@ -20,7 +20,7 @@ each step, the command or skill that performs it, and the only human touchpoint.
 There is one. Step 3 needs the owner to read the spec and mark it accepted, because the spec is the
 contract the rest of the flow is checked against. Every other step is performed by agents and
 verified by commands. Decisions the agent can make reversibly are recorded on the issue and in
-[the ADR log](../adr/ADR.md) instead of being sent back for approval.
+[the RFC process](../rfc/RFC.md) instead of being sent back for approval.
 
 ## Rules that apply throughout
 

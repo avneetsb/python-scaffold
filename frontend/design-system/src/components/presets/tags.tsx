@@ -32,7 +32,7 @@ export function normaliseTag(raw: string, existing: readonly string[]): string |
   return tag;
 }
 
-/** Tags: a set of labels the user can add to and remove from; each change reports the full set (ADR-0014). */
+/** Tags: a set of labels the user can add to and remove from; each change reports the full set. */
 export function Tags({
   initial = ["design"],
   disabled = false,

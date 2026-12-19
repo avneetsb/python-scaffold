@@ -23,7 +23,7 @@ const DEFAULT_ACTIONS = [
 ];
 
 /**
- * ActionMenus: a list of actions for the current item; disabled actions cannot be chosen (ADR-0014).
+ * ActionMenus: a list of actions for the current item; disabled actions cannot be chosen.
  * Follows the WAI-ARIA menu button pattern: opening focuses the first enabled action, arrow keys move between
  * enabled actions (skipping disabled ones), and Escape or a choice returns focus to the trigger.
  */

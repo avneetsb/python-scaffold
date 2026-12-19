@@ -75,7 +75,7 @@ export interface TradeReviewCardProps {
 
 /**
  * TradeReviewCard: a daily review of the day's trades. It shows how many followed the plan, the net P&L, expectancy and
- * win rate, a five-item checklist, and the one largest mistake. No trades says so instead of showing zero P&L (ADR-0014).
+ * win rate, a five-item checklist, and the one largest mistake. No trades says so instead of showing zero P&L.
  */
 export function TradeReviewCard({
   trades = [

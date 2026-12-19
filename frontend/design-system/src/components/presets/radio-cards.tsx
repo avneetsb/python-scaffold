@@ -24,7 +24,7 @@ const DEFAULT_OPTIONS = [
 
 /**
  * RadioCards: a radio group where each option is a card with a title and description. The selected
- * card is marked with aria-checked on its radio, and the whole card is the click target (ADR-0014).
+ * card is marked with aria-checked on its radio, and the whole card is the click target.
  * With no options it says so instead of rendering an empty group.
  */
 export function RadioCards({

@@ -28,7 +28,7 @@ about deepening that proof, not about shipping a product.
 
 ## Ideas / not committed
 
-- [x] Single-user API-key authentication (`libs/scaffold-auth`, ADR-0011).
+- [x] Single-user API-key authentication (`libs/scaffold-auth`).
 - [ ] Multi-tenant authentication and authorization (out of scope by design).
 - [ ] Kubernetes manifests (currently Docker Compose only, by design).
 - [ ] Contract testing between services.
@@ -38,4 +38,4 @@ about deepening that proof, not about shipping a product.
 
 Open an issue using the [issue template](.github/ISSUE_TEMPLATE/feature_request.yml), or start a
 discussion. Substantial changes should be proposed as an
-[RFC](docs/rfc/RFC.md) and, if architectural, an [ADR](docs/adr/ADR.md).
+[RFC](docs/rfc/RFC.md) and, if architectural, an [RFC].

@@ -20,7 +20,7 @@ export interface EmptyStatesProps {
   onAction?: () => void;
 }
 
-/** EmptyStates: says why a list has nothing in it and offers the next step; the section is named by its heading, and the action reports when chosen. An empty action label offers no button (ADR-0014). */
+/** EmptyStates: says why a list has nothing in it and offers the next step; the section is named by its heading, and the action reports when chosen. An empty action label offers no button. */
 export function EmptyStates({
   title = "No projects yet",
   description = "Projects you create appear here.",

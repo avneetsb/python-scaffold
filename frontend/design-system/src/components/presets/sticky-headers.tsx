@@ -10,7 +10,7 @@ const CONTAINER_CSS = [
   containerRule(CONTAINER_NAME, "md", "[data-sticky-header-root] header { padding-inline: 16px; }"),
 ].join("\n");
 
-/** The header turns compact once the page has scrolled past the threshold; not before (ADR-0014). */
+/** The header turns compact once the page has scrolled past the threshold; not before. */
 export function isCompactHeader(scrollY: number, threshold: number): boolean {
   return Number.isFinite(scrollY) && scrollY > threshold;
 }
@@ -25,7 +25,7 @@ export interface StickyHeadersProps {
 
 /**
  * StickyHeaders: a header that stays at the top of its scrolling region and shrinks once the reader has scrolled past
- * the threshold. The region is keyboard-focusable and named after the header (ADR-0014).
+ * the threshold. The region is keyboard-focusable and named after the header.
  */
 export function StickyHeaders({
   title = "Dashboard",

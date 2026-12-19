@@ -17,7 +17,7 @@ export interface RatingStarsProps {
   label?: string;
 }
 
-/** RatingStars: a whole-star rating the reader can set; the chosen value is reported (kernel control, ADR-0014). */
+/** RatingStars: a whole-star rating the reader can set; the chosen value is reported (kernel control). */
 export function RatingStars({
   value,
   defaultValue = 0,

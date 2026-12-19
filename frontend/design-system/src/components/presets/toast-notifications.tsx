@@ -23,7 +23,7 @@ const DEFAULT_MESSAGES = [
   { id: "synced", text: "Synced with the server" },
 ];
 
-/** ToastNotifications: a stack of short messages in a polite status region; each can be dismissed by its own control, and the dismissal is reported (ADR-0014). */
+/** ToastNotifications: a stack of short messages in a polite status region; each can be dismissed by its own control, and the dismissal is reported. */
 export function ToastNotifications({
   messages = DEFAULT_MESSAGES,
   onDismiss,

@@ -38,7 +38,7 @@ export interface CalendarsSchedulersProps {
   error?: string;
 }
 
-/** CalendarsSchedulers: the schedule day by day, each day listing its events in order (ADR-0014). */
+/** CalendarsSchedulers: the schedule day by day, each day listing its events in order. */
 export function CalendarsSchedulers({
   events = [
     { date: "2026-06-02", title: "Review" },

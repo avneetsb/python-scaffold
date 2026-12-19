@@ -28,7 +28,7 @@ export interface StockQuoteBannersProps {
 
 /**
  * StockQuoteBanners: a ticker line for one symbol; the change is computed from the price, not typed in, and is written
- * as a signed amount and percentage (ADR-0014).
+ * as a signed amount and percentage.
  */
 export function StockQuoteBanners({
   symbol = "ACME",

@@ -41,7 +41,7 @@ export interface TrialBalanceTablesProps {
   error?: string;
 }
 
-/** TrialBalanceTables: every account's debit and credit with the totals; an unbalanced ledger is flagged, never hidden (ADR-0014). */
+/** TrialBalanceTables: every account's debit and credit with the totals; an unbalanced ledger is flagged, never hidden. */
 export function TrialBalanceTables({
   rows = [
     { account: "Cash", debitCents: 50000, creditCents: 0 },

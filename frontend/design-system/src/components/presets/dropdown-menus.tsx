@@ -28,7 +28,7 @@ export function menuIndex(current: number, key: string, count: number): number {
 }
 
 /**
- * DropdownMenus: a button that opens a list of actions; choosing one reports it and closes the menu (ADR-0014).
+ * DropdownMenus: a button that opens a list of actions; choosing one reports it and closes the menu.
  * Follows the WAI-ARIA menu button pattern: opening focuses the first item, ArrowDown, ArrowUp, Home and End move
  * between items, and Escape or a choice returns focus to the trigger.
  */

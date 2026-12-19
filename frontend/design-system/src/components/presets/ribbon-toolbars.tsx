@@ -19,7 +19,7 @@ export interface RibbonToolbarsProps {
 
 /**
  * RibbonToolbars: tools grouped under their section names. The whole ribbon is one toolbar with one tab stop; Left and
- * Right move focus through every tool in order and wrap, across group boundaries. With no tools it says so (ADR-0014).
+ * Right move focus through every tool in order and wrap, across group boundaries. With no tools it says so.
  */
 export function RibbonToolbars({
   groups = [

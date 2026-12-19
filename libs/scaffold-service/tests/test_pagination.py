@@ -1,4 +1,4 @@
-"""Keyset pagination: opaque cursors, bounded limits, tampered cursors are 400 (ADR-0017)."""
+"""Keyset pagination: opaque cursors, bounded limits, tampered cursors are 400 (API conventions)."""
 
 from __future__ import annotations
 

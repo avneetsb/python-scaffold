@@ -1,11 +1,11 @@
-"""Alert provisioning contract (ADR-0018 option A).
+"""Alert provisioning contract (alerting option A).
 
 The Grafana provisioning files under ``infra/grafana/provisioning/alerting``
 must parse, define the webhook contact point the policies route to, and
 reference every alert name in ``infra/prometheus/rules.yml``, so a rule cannot
 land without a delivery path. The live notification step stays open behind
 human gate H-alert: the contact-point secret is owner-supplied (OpenBao or env
-per ADR-0009), and the shipped URL is an RFC 2606 ``.invalid`` placeholder that
+per the secrets design), and the shipped URL is an RFC 2606 ``.invalid`` placeholder that
 never resolves.
 """
 

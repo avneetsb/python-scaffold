@@ -10,7 +10,7 @@ import { isValidMonth } from "./month-year-pickers";
 import { textBudget } from "./multi-line-text-areas";
 import { MultiSelectChips } from "./multi-select-chips";
 
-// Batch H of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch H of non-chart presets: each assertion depends on the supplied input.
 
 describe("MaintenanceBanners depends on its input", () => {
   it("is active from start up to, not including, end", () => {

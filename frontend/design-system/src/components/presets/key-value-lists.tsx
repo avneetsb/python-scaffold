@@ -15,12 +15,12 @@ export interface KeyValueListsProps {
   error?: string;
 }
 
-/** A missing value is shown as an explicit dash, never left as a blank cell that could be misread (ADR-0014). */
+/** A missing value is shown as an explicit dash, never left as a blank cell that could be misread. */
 export function displayValue(value: string | null | undefined): string {
   return value === null || value === undefined || value.trim() === "" ? "—" : value;
 }
 
-/** KeyValueLists: labelled facts about one record; absent values are marked, not hidden (ADR-0014). */
+/** KeyValueLists: labelled facts about one record; absent values are marked, not hidden. */
 export function KeyValueLists({
   entries = [
     { key: "Plan", value: "Team" },

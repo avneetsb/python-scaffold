@@ -20,7 +20,7 @@ export interface CascadingDropdownsProps {
   onChange?: (parent: string, child: string | null) => void;
 }
 
-/** CascadingDropdowns: the second choice depends on the first; changing the first clears the second (ADR-0014). */
+/** CascadingDropdowns: the second choice depends on the first; changing the first clears the second. */
 export function CascadingDropdowns({
   tree = { Europe: ["Berlin", "Paris"], Asia: ["Tokyo", "Seoul"] },
   onChange,

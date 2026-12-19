@@ -1,4 +1,4 @@
-"""Problem-details responses: media type, members and correlation id (ADR-0017)."""
+"""Problem-details responses: media type, members and correlation id (API conventions)."""
 
 from __future__ import annotations
 

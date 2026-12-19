@@ -30,7 +30,7 @@ function wrapIndex(index: number, count: number): number {
 }
 
 /**
- * ImageSliders: one image at a time with previous and next that wrap; the position is reported (ADR-0014).
+ * ImageSliders: one image at a time with previous and next that wrap; the position is reported.
  * The position is written as text ("2 of 3") and announced politely, so it does not depend on the picture. With no
  * images, or while loading or failing, the component says so and hides the controls.
  */

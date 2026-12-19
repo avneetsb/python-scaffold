@@ -30,7 +30,7 @@ export interface DraggableSortableListsProps {
 /**
  * DraggableSortableLists: an ordered list the reader reorders with Move up and Move down buttons. Each button is a
  * single-pointer alternative to dragging (WCAG 2.5.7), works from the keyboard, and the new position is announced.
- * The buttons at the ends are disabled, so a list cannot be moved past its first or last item (ADR-0014).
+ * The buttons at the ends are disabled, so a list cannot be moved past its first or last item.
  */
 export function DraggableSortableLists({
   items = ["First", "Second", "Third"],

@@ -78,7 +78,7 @@ export interface PreTradeChecklistProps {
 
 /**
  * PreTradeChecklist: the checks to pass before an order is placed. The risk of the order is computed from its size and
- * stop, and must fit the per-trade limit; the verdict names what is still missing (ADR-0014).
+ * stop, and must fit the per-trade limit; the verdict names what is still missing.
  */
 export function PreTradeChecklist({
   items = [

@@ -1,4 +1,4 @@
-"""Typed settings loader: env first, optional fail-closed secret overlay (ADR-0009)."""
+"""Typed settings loader: env first, optional fail-closed secret overlay (secrets overlay)."""
 
 from dataclasses import dataclass
 

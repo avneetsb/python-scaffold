@@ -14,7 +14,7 @@ export interface RadialProgressRingsProps
 }
 
 /**
- * RadialProgressRings: a circular gauge for a single percentage; the value is clamped and announced (ADR-0014).
+ * RadialProgressRings: a circular gauge for a single percentage; the value is clamped and announced.
  * The ring sits in the shared ChartFrame, so it names its region and states loading and errors like a chart.
  */
 export function RadialProgressRings({

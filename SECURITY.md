@@ -35,7 +35,7 @@ We will acknowledge receipt and work with you on a disclosure timeline.
 - **Secrets** are read from OpenBao at startup; none are baked into images or
   committed (`.env` is gitignored).
 - **No authN/authZ** — this is a deliberate scaffold boundary, not an oversight.
-  Adding authentication requires an accepted [ADR](docs/adr/ADR.md).
+  Adding authentication requires an accepted [ADR].
 - **Connection pooling** is explicit and bounded across db, cache, http, queue,
   and logging (architecture rule 4).
 - Dependencies are pinned via `uv.lock` and `pnpm-lock.yaml`; review updates

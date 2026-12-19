@@ -22,7 +22,7 @@ export interface DualThumbRangeSlidersProps {
 
 /**
  * DualThumbRangeSliders: the range slider with its current bounds written out, so the selected
- * range is readable without the track (ADR-0014).
+ * range is readable without the track.
  */
 export function DualThumbRangeSliders({
   label = "Amount",

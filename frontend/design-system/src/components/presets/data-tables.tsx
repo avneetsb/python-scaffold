@@ -50,7 +50,7 @@ export function ariaSortFor(
   return sort.direction === "asc" ? "ascending" : "descending";
 }
 
-/** DataTables: a table whose columns sort on request; clicking a header toggles ascending and descending; with no rows the header stays and says so (ADR-0014). */
+/** DataTables: a table whose columns sort on request; clicking a header toggles ascending and descending; with no rows the header stays and says so. */
 export function DataTables({
   columns = ["Name", "Amount"],
   rows = [

@@ -23,7 +23,7 @@ export interface PillsProps {
   label?: string;
 }
 
-/** Pills: toggleable chips; the selected set is reported in full after each toggle (ADR-0014). */
+/** Pills: toggleable chips; the selected set is reported in full after each toggle. */
 export function Pills({
   items = ["Design", "Code", "Review"],
   defaultSelected = [],

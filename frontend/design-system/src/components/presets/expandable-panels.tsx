@@ -23,7 +23,7 @@ export interface ExpandablePanelsProps {
 }
 
 /**
- * ExpandablePanels: a titled, bordered panel whose body opens and closes; the state is reported (ADR-0014).
+ * ExpandablePanels: a titled, bordered panel whose body opens and closes; the state is reported.
  * The title is a disclosure button that controls the body (WAI-ARIA disclosure pattern). When open, the body shows
  * the error or loading message in place of the content, or says so when there is no content.
  */

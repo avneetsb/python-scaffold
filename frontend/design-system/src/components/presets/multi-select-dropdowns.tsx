@@ -27,7 +27,7 @@ export interface MultiSelectDropdownsProps {
   label?: string;
 }
 
-/** MultiSelectDropdowns: choose any number of options; the full selection is reported in list order after each change; with no options it says so (ADR-0014). */
+/** MultiSelectDropdowns: choose any number of options; the full selection is reported in list order after each change; with no options it says so. */
 export function MultiSelectDropdowns({
   options = ["Email", "SMS", "Push"],
   initial = [],

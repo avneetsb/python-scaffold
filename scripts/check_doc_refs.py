@@ -1,6 +1,6 @@
 """Fail when a document names a make target or a scripts/ path that does not exist.
 
-Scope: README.md, llms.txt and docs/**/*.md. History records (docs/adr, CHANGELOG.md)
+Scope: README.md, llms.txt and docs/**/*.md. History records (CHANGELOG.md)
 are skipped, because they describe commands that existed when they were written.
 Run with ``python3 -m scripts.check_doc_refs`` from the repo root; exit status is
 non-zero on any problem.
@@ -31,7 +31,7 @@ DOC_MAKE_CALL = re.compile(r"`make ([a-z][a-z0-9_-]*)`")
 DOC_SCRIPT_PATH = re.compile(r"(?:^|[^\w./-])(scripts/[A-Za-z0-9_./-]+)", re.MULTILINE)
 
 ROOT = Path(__file__).resolve().parents[1]
-HISTORY_PREFIXES = ("docs/adr/",)
+HISTORY_PREFIXES: tuple[str, ...] = ()
 HISTORY_FILES = ("CHANGELOG.md",)
 
 

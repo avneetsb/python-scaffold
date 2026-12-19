@@ -17,7 +17,7 @@ export interface MultiSelectChipsProps {
   label?: string;
 }
 
-/** MultiSelectChips: chips that toggle on and off; the full selection is reported in list order after each change; with no options it says so (ADR-0014). */
+/** MultiSelectChips: chips that toggle on and off; the full selection is reported in list order after each change; with no options it says so. */
 export function MultiSelectChips({
   options = ["Urgent", "Billing", "Bug"],
   initial = [],

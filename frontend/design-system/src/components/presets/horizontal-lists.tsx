@@ -16,7 +16,7 @@ export interface HorizontalListsProps {
 
 /**
  * HorizontalLists: items in one row that scrolls sideways; the row is a focusable scroll region so arrow keys reach
- * items that are off screen, and items snap to the start edge. An empty row says so (ADR-0014).
+ * items that are off screen, and items snap to the start edge. An empty row says so.
  */
 export function HorizontalLists({
   items = ["Inbox", "Sent", "Drafts"],

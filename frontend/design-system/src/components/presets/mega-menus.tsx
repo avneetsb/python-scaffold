@@ -19,7 +19,7 @@ const DEFAULT_GROUPS = [
 ];
 
 /**
- * MegaMenus: a wide panel of grouped links; one group is open at a time and selecting a group toggles it (ADR-0014).
+ * MegaMenus: a wide panel of grouped links; one group is open at a time and selecting a group toggles it.
  * Each group button controls its panel through aria-controls (WAI-ARIA disclosure pattern), and Escape closes the open
  * group and returns focus to its button.
  */

@@ -10,7 +10,7 @@ import { InlineAlertBanners, severityRole } from "./inline-alert-banners";
 import { InlineTextLinks, linkAttributes } from "./inline-text-links";
 import { InteractiveCards, isActivationKey } from "./interactive-cards";
 
-// Batch F of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch F of non-chart presets: each assertion depends on the supplied input.
 
 describe("HorizontalLists depends on its input", () => {
   it("shows the items it is given", () => {

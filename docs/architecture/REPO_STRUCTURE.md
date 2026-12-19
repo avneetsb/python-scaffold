@@ -1,7 +1,7 @@
 # Repo structure (enforced)
 
 This is the enforced directory tree. Code goes where this document says it goes;
-a service or library that deviates needs an accepted ADR.
+a service or library that deviates needs an accepted RFC.
 
 ```text
 python-scaffold/
@@ -10,7 +10,6 @@ python-scaffold/
 │   ├── ISSUE_TEMPLATE/          # issue templates
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/                        # the enforced documentation suite
-│   ├── adr/                     # architecture decision records (+ ADR_TEMPLATE)
 │   ├── rfc/                     # request-for-comments (+ RFC_TEMPLATE)
 │   ├── architecture/            # ARCHITECTURE, REPO_STRUCTURE, TECH_STACK (this folder)
 │   ├── guides/                  # USER_GUIDE, USAGE, DEVELOPMENT, EXTENDING, ...
@@ -25,7 +24,7 @@ python-scaffold/
 │   ├── scaffold-http/           # pooled httpx client
 │   ├── scaffold-service/        # shared service foundation: settings, lifecycle, health, metrics
 │   ├── scaffold-agent/          # agentic runtime: runs, steps, events, budgets, LLM client
-│   └── scaffold-auth/           # single-user API-key bearer auth (ADR-0011)
+│   └── scaffold-auth/           # single-user API-key bearer auth
 ├── services/                    # deployable units produced by the generator
 │                                # (empty in a fresh checkout)
 ├── templates/                   # rendered by scripts/new_service.py (make new-service)

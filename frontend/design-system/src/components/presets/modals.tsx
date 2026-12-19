@@ -36,7 +36,7 @@ export function nextFocusIndex(current: number, count: number, backwards: boolea
 
 /**
  * Modals: a dialog that blocks the page until dismissed; Escape and the Close button dismiss it, and focus
- * returns to the trigger (ADR-0014). The header Close button is the first focusable element, so it takes focus
+ * returns to the trigger. The header Close button is the first focusable element, so it takes focus
  * when the dialog opens.
  */
 export function Modals({

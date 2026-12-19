@@ -15,7 +15,7 @@ export interface CardsProps {
   error?: string;
 }
 
-/** Cards: a self-contained block of related content with a title, body and optional footer actions (ADR-0014). */
+/** Cards: a self-contained block of related content with a title, body and optional footer actions. */
 export function Cards({
   title = "Project",
   body = "A short summary of the project.",

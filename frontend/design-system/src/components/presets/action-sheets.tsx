@@ -26,7 +26,7 @@ export interface ActionSheetsProps {
 }
 
 /**
- * ActionSheets: a short list of choices over the page; choosing one reports it, and Cancel or Escape reports null (ADR-0014).
+ * ActionSheets: a short list of choices over the page; choosing one reports it, and Cancel or Escape reports null.
  * Focus moves to the first choice when the sheet opens and returns to its trigger when it closes (WAI-ARIA dialog pattern).
  * With no actions the sheet says so and still offers Cancel.
  */

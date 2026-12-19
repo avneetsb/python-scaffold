@@ -39,7 +39,7 @@ export interface KanbanBoardsProps {
   onMove?: (card: string, to: string) => void;
 }
 
-/** KanbanBoards: work cards in columns; a card moves to another column on request and the move is reported (ADR-0014). */
+/** KanbanBoards: work cards in columns; a card moves to another column on request and the move is reported. */
 export function KanbanBoards({
   initial = {
     Todo: ["Write spec", "Design review"],

@@ -14,7 +14,7 @@ export interface HorizontalRulesProps {
   inset?: boolean;
 }
 
-/** HorizontalRules: a thin rule that separates content; an inset rule stops short of the edges (ADR-0014). */
+/** HorizontalRules: a thin rule that separates content; an inset rule stops short of the edges. */
 export function HorizontalRules({ inset = false }: HorizontalRulesProps) {
   return (
     <div

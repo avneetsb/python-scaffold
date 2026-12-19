@@ -37,7 +37,7 @@ export interface TimelinesProps {
 
 /**
  * Timelines: a dated sequence of events, oldest first; undated entries are kept at the end rather than guessed,
- * and an empty history says so (ADR-0014).
+ * and an empty history says so.
  */
 export function Timelines({
   events = [

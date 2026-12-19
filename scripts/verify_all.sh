@@ -39,7 +39,7 @@ add "coverage-ratchet" "python3 scripts/check_coverage.py"
 add "gen-api-check" "bash scripts/gen_api_check.sh"
 # API reference docs match the OpenAPI snapshots.
 add "api-docs-check" "python3 scripts/gen_api_docs.py --check"
-# API conventions (ADR-0017): bounded list limits and problem+json error media types
+# API conventions (API conventions): bounded list limits and problem+json error media types
 # An empty services/ passes with a note; the template canary stage
 # proves the generated output.
 add "api-conventions" "python3 scripts/check_api_conventions.py"

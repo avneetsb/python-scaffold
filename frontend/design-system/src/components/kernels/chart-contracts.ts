@@ -1,4 +1,4 @@
-// Pure data contracts for the catalog charts (ADR-0014, tranche 3). Each function is deterministic
+// Pure data contracts for the catalog charts (tranche 3). Each function is deterministic
 // and has exact-output tests, so a chart's rendered figures depend on its input, not on fixed sample
 // data. No React here; the Chart kernel draws what these functions produce.
 

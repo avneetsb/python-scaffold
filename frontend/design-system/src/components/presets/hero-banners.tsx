@@ -25,7 +25,7 @@ export interface HeroBannersProps {
   error?: string;
 }
 
-/** HeroBanners: the prominent message at the top of a page with one main action; the action reports when chosen, and a blank headline is an explicit empty state (ADR-0014). */
+/** HeroBanners: the prominent message at the top of a page with one main action; the action reports when chosen, and a blank headline is an explicit empty state. */
 export function HeroBanners({
   headline = "Build dashboards in minutes",
   callToAction = "Get started",

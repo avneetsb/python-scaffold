@@ -25,7 +25,7 @@ export interface DialogBoxesProps {
 }
 
 /**
- * DialogBoxes: a short question with an explicit yes or no; the answer is reported and the box closes (ADR-0014).
+ * DialogBoxes: a short question with an explicit yes or no; the answer is reported and the box closes.
  * The dialog is named by its heading and described by its message (WAI-ARIA Dialog pattern). Focus starts on the
  * first button, and Escape cancels, reporting a "no" answer, so keyboard users can always leave without saving.
  */

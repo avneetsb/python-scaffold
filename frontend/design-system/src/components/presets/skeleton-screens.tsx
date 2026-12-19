@@ -22,7 +22,7 @@ export interface SkeletonScreensProps {
   label?: string;
 }
 
-/** SkeletonScreens: static grey placeholder lines shown while content loads, announced as busy; the line count is bounded and the last line is shorter (ADR-0014). */
+/** SkeletonScreens: static grey placeholder lines shown while content loads, announced as busy; the line count is bounded and the last line is shorter. */
 export function SkeletonScreens({ lines = 3, label = "Loading content" }: SkeletonScreensProps) {
   const count = skeletonLines(lines);
   return (

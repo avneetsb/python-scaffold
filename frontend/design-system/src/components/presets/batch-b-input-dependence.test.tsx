@@ -10,7 +10,7 @@ import { ButtonGroups } from "./button-groups";
 import { Buttons } from "./buttons";
 import { CalloutBoxes, calloutHeading } from "./callout-boxes";
 
-// Batch B of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch B of non-chart presets: each assertion depends on the supplied input.
 
 describe("AvatarGroups depends on its input", () => {
   it("counts the names hidden beyond the limit", () => {

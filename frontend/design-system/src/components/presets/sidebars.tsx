@@ -15,7 +15,7 @@ export interface SidebarsProps {
   label?: string;
 }
 
-/** Sidebars: a navigation rail that collapses to its toggle; collapsed state is reported; an expanded rail with no items says so (ADR-0014). */
+/** Sidebars: a navigation rail that collapses to its toggle; collapsed state is reported; an expanded rail with no items says so. */
 export function Sidebars({
   items = ["Dashboard", "Projects", "Settings"],
   defaultCollapsed = false,

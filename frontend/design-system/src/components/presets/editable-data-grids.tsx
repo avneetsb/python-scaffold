@@ -29,7 +29,7 @@ export interface EditableDataGridsProps {
   disabled?: boolean;
 }
 
-/** EditableDataGrids: numeric cells edited in place; Enter or leaving the cell commits; a non-numeric entry is rejected, flagged and the cell keeps its value (ADR-0014). */
+/** EditableDataGrids: numeric cells edited in place; Enter or leaving the cell commits; a non-numeric entry is rejected, flagged and the cell keeps its value. */
 export function EditableDataGrids({
   initial = [10, 20, 30],
   label = "Quantities",

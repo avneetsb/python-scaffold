@@ -101,7 +101,7 @@ const DEFAULT_NODES: TreeNode[] = [
   { id: "src", label: "Source" },
 ];
 
-/** TreeGrids: a hierarchy whose branches expand and collapse with the APG treeview keys; only the branches the reader opened are shown (ADR-0014). */
+/** TreeGrids: a hierarchy whose branches expand and collapse with the APG treeview keys; only the branches the reader opened are shown. */
 export function TreeGrids({
   nodes = DEFAULT_NODES,
   label = "Files",

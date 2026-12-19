@@ -1,4 +1,4 @@
-"""OpenAI-compatible chat-completions client on pooled scaffold-http (ADR-0007).
+"""OpenAI-compatible chat-completions client on pooled scaffold-http (LLM client design).
 
 All tests use httpx.MockTransport, so no live endpoint or API key is required.
 """

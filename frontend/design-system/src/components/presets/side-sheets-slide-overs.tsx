@@ -28,7 +28,7 @@ export interface SideSheetsSlideOversProps {
 
 /**
  * SideSheetsSlideOvers: a panel that slides in from one side over the page; Escape and the Close control dismiss it
- * (ADR-0014). Focus moves to the Close control when the panel opens, Tab cycles inside the panel, and focus returns to
+ *. Focus moves to the Close control when the panel opens, Tab cycles inside the panel, and focus returns to
  * the trigger when it closes (WAI-ARIA dialog pattern).
  */
 export function SideSheetsSlideOvers({

@@ -1,4 +1,4 @@
-"""Keyset pagination for scaffold list endpoints (ADR-0017).
+"""Keyset pagination for scaffold list endpoints (API conventions).
 
 Every list endpoint pages the same way: ``limit`` is bounded to 1..200 with a default of 50, and
 ``next_cursor`` is an opaque base64url token carrying the keyset position of the last item. A cursor

@@ -28,7 +28,7 @@ export interface ComboBoxesProps {
 }
 
 /**
- * ComboBoxes: type to narrow a list, then choose one; the chosen option is reported and the query is set to it (ADR-0014).
+ * ComboBoxes: type to narrow a list, then choose one; the chosen option is reported and the query is set to it.
  * Follows the WAI-ARIA combobox pattern with a listbox popup: ArrowDown and ArrowUp move a highlighted option
  * (announced through aria-activedescendant), Enter chooses it, and Escape closes the list.
  */

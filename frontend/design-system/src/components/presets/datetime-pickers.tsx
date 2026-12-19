@@ -22,7 +22,7 @@ export interface DatetimePickersProps {
   label?: string;
 }
 
-/** DatetimePickers: one date and one time; the combined value is reported only once both are valid (ADR-0014). */
+/** DatetimePickers: one date and one time; the combined value is reported only once both are valid. */
 export function DatetimePickers({ onChange, label = "Appointment" }: DatetimePickersProps) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");

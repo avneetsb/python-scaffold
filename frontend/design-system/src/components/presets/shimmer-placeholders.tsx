@@ -21,7 +21,7 @@ export interface ShimmerPlaceholdersProps {
   label?: string;
 }
 
-/** ShimmerPlaceholders: animated grey blocks standing in for a card while it loads, announced as busy; the animation is the shared skeleton pulse, which stops under reduced motion, and the count is bounded (ADR-0014). */
+/** ShimmerPlaceholders: animated grey blocks standing in for a card while it loads, announced as busy; the animation is the shared skeleton pulse, which stops under reduced motion, and the count is bounded. */
 export function ShimmerPlaceholders({
   blocks = 2,
   label = "Loading card",

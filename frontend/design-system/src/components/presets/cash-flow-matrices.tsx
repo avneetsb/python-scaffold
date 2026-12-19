@@ -33,7 +33,7 @@ export interface CashFlowMatricesProps {
   error?: string;
 }
 
-/** CashFlowMatrices: inflow, outflow and net for each period in one grid; a negative net is shown with its sign (ADR-0014). */
+/** CashFlowMatrices: inflow, outflow and net for each period in one grid; a negative net is shown with its sign. */
 export function CashFlowMatrices({
   periods = [
     { period: "Jan", inflowCents: 50000, outflowCents: 42000 },

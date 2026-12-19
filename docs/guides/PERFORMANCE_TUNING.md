@@ -31,7 +31,7 @@ visible, not absorbed into stale correctness.
 
 ## Lists
 
-List endpoints paginate by keyset (ADR-0017): bounded pages with a stable
+List endpoints paginate by keyset (API conventions): bounded pages with a stable
 cursor, never OFFSET over large tables. Error responses advertise
 `application/problem+json` and respect the limit bounds; the
 `check_api_conventions` gate fails a list endpoint that drifts from this shape.

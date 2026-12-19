@@ -10,7 +10,7 @@ import { ScatterPlots } from "./scatter-plots";
 import { StackedAreaCharts } from "./stacked-area-charts";
 import { StackedBarCharts } from "./stacked-bar-charts";
 
-// Chart presets that do not use createChartPreset (ADR-0014, tranche 3 and 6): rendered output must change
+// Chart presets that do not use createChartPreset (tranche 3 and 6): rendered output must change
 // when the input changes. Each pair below differs only in its data.
 
 function html(ui: React.ReactElement): string {

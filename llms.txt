@@ -63,6 +63,6 @@
 
 ## Decisions and quality
 
-- [ADR index](docs/adr/ADR.md): accepted architecture decisions — license, metrics, image pinning, authority matrix, SDLC placement, image strategy.
+- [RFC process]: accepted architecture decisions — license, metrics, image pinning, authority matrix, SDLC placement, image strategy.
 - [Quality review](docs/QUALITY_REVIEW.md): measured gate results and the per-component performance/accuracy review.
 - [RFC process](docs/rfc/RFC.md): proposal flow for stack and rule changes.

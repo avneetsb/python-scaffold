@@ -50,13 +50,13 @@ enforcing gate, plus the battery↔CI parity table.
 | Shell scripts                | `shellcheck scripts/*.sh`                  | default rules                                                                         |
 | Docs integrity               | `python3 scripts/verify_docs.py`           | named-docs set + link scan                                                            |
 | Dependency freshness/safety  | dependabot, pip-audit, pnpm audit          | `.github/dependabot.yml`; CI audit steps                                              |
-| Image reproducibility        | digest pins                                | `docker-compose.yml` `repo:tag@sha256` (ADR-0003)                                     |
+| Image reproducibility        | digest pins                                | `docker-compose.yml` `repo:tag@sha256` (image digest pinning)                         |
 | Clean-checkout rebuild       | `scripts/clean-export-check.sh`            | git archive HEAD → compose up --build --wait → probes                                 |
 | Template canary              | `make template-canary`                     | all-features render of `templates/service`; battery stages in `scripts/verify_all.sh` |
 | Service sync                 | `python3 scripts/sync_services.py --check` | markers + generated baseline and file_sd targets in `pyproject.toml`                  |
 | Doc target refs              | `python3 scripts/check_doc_refs.py`        | Makefile targets and repo paths named in docs                                         |
 | Code duplication             | `pnpm exec jscpd --config .jscpd.json`     | `.jscpd.json` thresholds                                                              |
-| API conventions              | `python3 scripts/check_api_conventions.py` | ADR-0017 rules; runs over the canary's OpenAPI snapshot                               |
+| API conventions              | `python3 scripts/check_api_conventions.py` | API conventions rules; runs over the canary's OpenAPI snapshot                        |
 | Rule behaviour tests         | `make rules-test`                          | design-system behaviour and preset tests (vitest)                                     |
 | Python lint rule-set         | `ruff check .`                             | `[tool.ruff.lint]` select incl. C90/BLE/PERF/PT/RET/T20 + `[tool.ruff.lint.mccabe]`   |
 | Coverage floors              | `python3 scripts/check_coverage.py`        | `.coverage-baseline.json`; libs floor 90%, callers against the baseline               |
@@ -88,7 +88,7 @@ enforcing gate, plus the battery↔CI parity table.
   fallback; liveness and readiness (`/health/live`, `/health/ready`) come from
   `libs/scaffold-service`.
 - **Posture:** idempotent create (`Idempotency-Key`) and keyset pagination
-  (ADR-0017) ship in the template; `make template-canary` runs the battery
+  (API conventions) ship in the template; `make template-canary` runs the battery
   over an all-features generated service.
 
 ### design-system (`frontend/design-system`)

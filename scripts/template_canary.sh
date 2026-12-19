@@ -56,7 +56,7 @@ grep -q "canary-svc" pyproject.toml
 grep -q "services/canary-svc/compose.yml" docker-compose.yml
 grep -q "canary-svc-worker:" services/canary-svc/compose.yml
 
-echo "== api conventions gate (ADR-0017) =="
+echo "== api conventions gate (API conventions) =="
 uv run python scripts/openapi_snapshot.py --write
 python3 scripts/check_api_conventions.py
 

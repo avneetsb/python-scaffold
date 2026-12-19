@@ -19,7 +19,7 @@ export interface NumericSteppersProps {
   onChange?: (value: number) => void;
 }
 
-/** NumericSteppers: increase or decrease a whole number within bounds (catalog, ADR-0014). */
+/** NumericSteppers: increase or decrease a whole number within bounds (catalog). */
 export function NumericSteppers({
   label = "Quantity",
   value,

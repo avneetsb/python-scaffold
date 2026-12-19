@@ -30,7 +30,7 @@ export interface BalanceSheetTreesProps {
   error?: string;
 }
 
-/** BalanceSheetTrees: accounts nested under their groups, each group showing the total of everything beneath it; a missing statement says so (ADR-0014). */
+/** BalanceSheetTrees: accounts nested under their groups, each group showing the total of everything beneath it; a missing statement says so. */
 export function BalanceSheetTrees({
   root = {
     name: "Assets",

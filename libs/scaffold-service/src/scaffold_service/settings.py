@@ -4,7 +4,7 @@ Every service declares its settings as a spec of env fields, then builds a typed
 dataclass from the environment. Parsing errors name the offending variable so a
 misconfigured deploy fails at startup, not at first use.
 
-Secrets (ADR-0009): when an overlay is supplied it is consulted for the declared
+Secrets (secrets overlay): when an overlay is supplied it is consulted for the declared
 keys and its values take precedence over the environment. An overlay that cannot
 be reached is a refusal to start, never a silent fallback to environment values.
 """

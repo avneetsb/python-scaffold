@@ -21,7 +21,7 @@ import { Treemaps } from "./treemaps";
 import { ViolinPlots } from "./violin-plots";
 import { WaterfallCharts } from "./waterfall-charts";
 
-// Every chart preset built on createChartPreset (ADR-0014, tranche 3): its rendered output must change when
+// Every chart preset built on createChartPreset (tranche 3): its rendered output must change when
 // its values change. This is the input-dependence check the task contract asks for, not only a render check.
 
 const charts: Array<

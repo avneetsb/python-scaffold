@@ -1,4 +1,4 @@
-"""RFC 9457 problem details for scaffold services (ADR-0017).
+"""RFC 9457 problem details for scaffold services (API conventions).
 
 Every error response a scaffold service returns has the media type
 ``application/problem+json`` and the members ``type``, ``title``, ``status``,

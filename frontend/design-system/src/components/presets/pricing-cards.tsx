@@ -24,7 +24,7 @@ export interface PricingCardsProps {
   error?: string;
 }
 
-/** PricingCards: a plan with its price; a discount is applied to the price, never typed in separately (ADR-0014). */
+/** PricingCards: a plan with its price; a discount is applied to the price, never typed in separately. */
 export function PricingCards({
   plan = "Team",
   priceCents = 4000,

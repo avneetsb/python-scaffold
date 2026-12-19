@@ -18,7 +18,7 @@ export interface PhoneNumberInputsProps {
   onChange?: (digits: string) => void;
 }
 
-/** Formats up to ten digits as (XXX) XXX-XXXX; the stored value is digits only (ADR-0014). */
+/** Formats up to ten digits as (XXX) XXX-XXXX; the stored value is digits only. */
 export function formatUsPhone(digits: string): string {
   const d = digits.replace(/\D/g, "").slice(0, 10);
   if (d.length <= 3) return d;

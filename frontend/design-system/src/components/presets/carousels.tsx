@@ -28,7 +28,7 @@ function wrapIndex(index: number, count: number): number {
 }
 
 /**
- * Carousels: one slide at a time; previous and next wrap around the ends (ADR-0014). The container is
+ * Carousels: one slide at a time; previous and next wrap around the ends. The container is
  * `aria-roledescription="carousel"` and each slide is a group labelled "n of N" (WAI-ARIA carousel pattern). Controls
  * are native buttons and do not move focus; the slide change is announced politely. With no slides, or while loading
  * or failing, the component says so and hides the controls.

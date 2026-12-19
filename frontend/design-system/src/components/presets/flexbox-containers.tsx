@@ -42,7 +42,7 @@ export interface FlexboxContainersProps {
 
 /**
  * FlexboxContainers: a box that lays its children in a column on narrow containers and in the requested direction from
- * 640 CSS pixels. An unsupported setting is named in a status message and falls back to a safe value (ADR-0014).
+ * 640 CSS pixels. An unsupported setting is named in a status message and falls back to a safe value.
  */
 export function FlexboxContainers({
   direction = "row",

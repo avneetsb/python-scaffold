@@ -16,7 +16,7 @@ import {
   FIXTURE_HEX_PICKER_INITIAL,
 } from "../../tokens/colors";
 
-// Batch C of non-chart presets (ADR-0014): each assertion depends on the supplied input.
+// Batch C of non-chart presets: each assertion depends on the supplied input.
 
 describe("Cards depends on its input", () => {
   it("shows the title and body it is given", () => {

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CalendarHeatmaps } from "./calendar-heatmaps";
 
-// Calendar heatmap (ADR-0014, tranche 6): the shading is computed from the supplied days, not fixed.
+// Calendar heatmap (tranche 6): the shading is computed from the supplied days, not fixed.
 
 function levels(ui: React.ReactElement): string[] {
   const { container } = render(ui);

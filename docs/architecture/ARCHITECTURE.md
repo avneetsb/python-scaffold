@@ -70,13 +70,13 @@ stack carries the infrastructure. The pattern is the point.
     handling, graceful errors, and a performance/accuracy review.
 11. **Steps are idempotent.** Delivery is at least once, so a step that already
     succeeded is acknowledged without running again. Enforced in
-    `libs/scaffold-agent/src/scaffold_agent/dispatch.py` (ADR-0008).
+    `libs/scaffold-agent/src/scaffold_agent/dispatch.py`.
 12. **Every request and log line carries a correlation id.** The id is propagated
     through the request and the logs so one run can be traced end to end. Enforced
-    in `libs/scaffold-service` (`correlation.py`) (ADR-0010).
+    in `libs/scaffold-service` (`correlation.py`).
 13. **Run budgets stop work before the next step.** Steps, tokens, cost and
     wall-clock are checked before each step is claimed. Enforced in
-    `libs/scaffold-agent/src/scaffold_agent/budget.py` (ADR-0007).
+    `libs/scaffold-agent/src/scaffold_agent/budget.py` (LLM client design).
 14. **Services never import each other.** Shared code goes through `libs/`. Enforced
     mechanically by the import-linter contracts in `pyproject.toml`
     (`[tool.importlinter]`, run by `make check` and the battery).
@@ -85,7 +85,7 @@ stack carries the infrastructure. The pattern is the point.
     by the two-replica scale proof (`make load-test`); no static check yet.
 16. **Auth and deployment stay single-user and single-host.** A single API key guards
     domain routes (`libs/scaffold-auth`) and the production profile runs on one host
-    behind Traefik TLS (ADR-0011). Multi-tenant auth and multi-host deployment are out
+    behind Traefik TLS. Multi-tenant auth and multi-host deployment are out
     of scope.
 17. **Services come only from the generator.** A service is rendered by
     `scripts/new_service.py` (`make new-service`), never hand-written, and every
@@ -95,7 +95,7 @@ stack carries the infrastructure. The pattern is the point.
     chain under `make template-canary`.
 18. **Errors are problem details.** Every declared 4xx/5xx response is
     `application/problem+json` (RFC 9457) with `type`, `title`, `status`,
-    `detail` and `instance` (ADR-0017). Enforced by
+    `detail` and `instance` (API conventions). Enforced by
     `scripts/check_api_conventions.py` over every `services/*/openapi.json`.
 19. **Lists are bounded and paginated.** Every list endpoint declares a `limit`
     query parameter (default 50, maximum 200) and returns a keyset page; the
@@ -122,7 +122,7 @@ stack carries the infrastructure. The pattern is the point.
   (templates + `make new-service`), UI + design system, docs suite,
   quality gates, final report, agentic workflow runtime (runs/steps/events,
   LLM client, tools), single-user API-key auth, and single-host web
-  deployment (Compose prod profile + Traefik TLS) per ADR-0011.
+  deployment (Compose prod profile + Traefik TLS) per the deployment design.
 - **Out of scope:** multi-tenant authentication/authorization,
   Kubernetes/Helm, real models or datasets, deployment beyond single-host
   Docker Compose, non-open-source tools.

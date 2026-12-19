@@ -38,7 +38,7 @@ export interface KPICardsProps {
   error?: string;
 }
 
-/** KPICards: one headline number with its change from the last period, direction stated in words (ADR-0014). */
+/** KPICards: one headline number with its change from the last period, direction stated in words. */
 export function KPICards({
   label = "Revenue",
   value = 1200,

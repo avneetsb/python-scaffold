@@ -31,7 +31,7 @@ export interface TooltipsProps {
 }
 
 /**
- * Tooltips: a short hint shown while the trigger is hovered or focused, and hidden when it is left (ADR-0014).
+ * Tooltips: a short hint shown while the trigger is hovered or focused, and hidden when it is left.
  * Escape dismisses it (WAI-ARIA tooltip pattern). The tooltip is a child of the hover area, so the pointer can move
  * onto it without it closing (WCAG 1.4.13 hoverable). Empty text shows no tooltip, and a disabled trigger is not
  * focusable. The trigger is described by the tooltip only while it is shown.

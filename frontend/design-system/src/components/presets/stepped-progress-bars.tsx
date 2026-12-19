@@ -26,7 +26,7 @@ export interface SteppedProgressBarsProps {
   label?: string;
 }
 
-/** SteppedProgressBars: progress through named steps as a named list, with the next step marked as current and the count stated in words; an empty step list says so (ADR-0014). */
+/** SteppedProgressBars: progress through named steps as a named list, with the next step marked as current and the count stated in words; an empty step list says so. */
 export function SteppedProgressBars({
   steps = ["Account", "Address", "Payment", "Review"],
   done = 0,

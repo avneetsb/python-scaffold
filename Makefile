@@ -54,10 +54,6 @@ gen-api:
 gen-api-check:
 	bash scripts/gen_api_check.sh
 
-# Record a decision: append the next ADR section and index row.
-adr:
-	python3 scripts/new_adr.py "$(TITLE)"
-
 # Docs gate on its own, for changed-path selection.
 docs-check:
 	python3 scripts/verify_docs.py

@@ -30,7 +30,7 @@ export interface FinancialTickersProps {
 
 /**
  * FinancialTickers: a row of quotes; each change is computed from price and previous close, and the sign is written
- * out, not shown by colour alone. No quotes says so (ADR-0014).
+ * out, not shown by colour alone. No quotes says so.
  */
 export function FinancialTickers({
   items = [

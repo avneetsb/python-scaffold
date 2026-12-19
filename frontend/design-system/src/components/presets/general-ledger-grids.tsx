@@ -36,7 +36,7 @@ export interface GeneralLedgerGridsProps {
   error?: string;
 }
 
-/** GeneralLedgerGrids: one account's movements with the running balance after each, so the closing figure can be checked; no movements says so (ADR-0014). */
+/** GeneralLedgerGrids: one account's movements with the running balance after each, so the closing figure can be checked; no movements says so. */
 export function GeneralLedgerGrids({
   account = "Cash",
   opening = 10000,

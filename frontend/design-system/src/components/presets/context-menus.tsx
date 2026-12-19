@@ -17,7 +17,7 @@ export interface ContextMenusProps {
 }
 
 /**
- * ContextMenus: opens on a secondary click on its area; choosing an item reports it and closes; Escape closes (ADR-0014).
+ * ContextMenus: opens on a secondary click on its area; choosing an item reports it and closes; Escape closes.
  * The area is keyboard reachable: the context-menu key or Shift+F10 opens the menu, focus moves to the first item,
  * arrow keys move between items, and Escape or a choice returns focus to the area (WAI-ARIA menu pattern).
  */

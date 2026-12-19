@@ -20,7 +20,7 @@ export interface LikeUpvoteCountersProps {
   onToggle?: (liked: boolean, count: number) => void;
 }
 
-/** LikeUpvoteCounters: a toggle with a count; pressing it again undoes the like and the count follows (ADR-0014). */
+/** LikeUpvoteCounters: a toggle with a count; pressing it again undoes the like and the count follows. */
 export function LikeUpvoteCounters({
   initialCount = 12,
   initiallyLiked = false,

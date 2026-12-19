@@ -15,7 +15,7 @@ export interface ToggleSwitchesProps {
   id?: string;
 }
 
-/** ToggleSwitches: an on and off control for a setting that takes effect at once (kernel control, ADR-0014). */
+/** ToggleSwitches: an on and off control for a setting that takes effect at once (kernel control). */
 export function ToggleSwitches({
   checked,
   defaultChecked = false,

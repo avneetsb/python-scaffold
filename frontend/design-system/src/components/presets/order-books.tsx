@@ -33,7 +33,7 @@ const SIDES_CSS = containerRule(
   "[data-order-books] { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }",
 );
 
-/** OrderBooks: bids and asks with cumulative depth at each price, so the size available to a trade is visible (ADR-0014). */
+/** OrderBooks: bids and asks with cumulative depth at each price, so the size available to a trade is visible. */
 export function OrderBooks({
   bids = [
     { price: 99.5, size: 4 },

@@ -19,7 +19,7 @@ export interface DateRangePickersProps {
   label?: string;
 }
 
-/** DateRangePickers: a start and an end date; an end before the start is flagged and no range is reported (ADR-0014). */
+/** DateRangePickers: a start and an end date; an end before the start is flagged and no range is reported. */
 export function DateRangePickers({ onChange, label = "Stay" }: DateRangePickersProps) {
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");

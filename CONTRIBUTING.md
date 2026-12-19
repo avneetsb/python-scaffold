@@ -10,7 +10,7 @@ request reviewed. Participation is governed by the [Code of Conduct](CODE_OF_CON
   or go straight to a pull request for a typo or a clear one-line fix.
 - **Features:** open a [feature request](.github/ISSUE_TEMPLATE/feature_request.yml) first. Changes
   that alter the architecture, the stack, or a rule in
-  [Architecture](docs/architecture/ARCHITECTURE.md) need an [ADR](docs/adr/ADR.md); large
+  [Architecture](docs/architecture/ARCHITECTURE.md) need an [RFC]; large
   proposals start as an [RFC](docs/rfc/RFC.md).
 - **Security issues:** never open a public issue. Follow [SECURITY.md](SECURITY.md).
 
@@ -20,7 +20,7 @@ request reviewed. Participation is governed by the [Code of Conduct](CODE_OF_CON
   store, and logging stack. Never introduce a second of any.
 - **Shared code lives in `libs/`.** Services never duplicate helper logic.
 - **Open-source tools only.** No proprietary dependency.
-- **Docs before code.** A change that deviates from the documented rules needs an accepted ADR.
+- **Docs before code.** A change that deviates from the documented rules needs an accepted RFC.
 
 ## Development setup
 
@@ -54,7 +54,7 @@ accepted. Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
 - Add a test that fails without your change.
 - Update the documentation and add a `CHANGELOG.md` entry under _Unreleased_ for any
   user-visible change.
-- Link the ADR when the change alters architecture, stack, or a rule.
+- Link the RFC when the change alters architecture, stack, or a rule.
 - Never commit secrets, personal data, or machine-specific paths. `make check` and CI run
   gitleaks over the repository.
 

@@ -1,7 +1,7 @@
 # Glossary
 
-- **ADR** — Architecture Decision Record. A captured architectural decision
-  (context, options, decision, status). See [docs/adr/](../adr/ADR.md).
+- **RFC** — Request for Comments. A proposal for an architectural or interface decision,
+  reviewed before it is accepted. See [docs/rfc/](../rfc/RFC.md).
 - **Cache-aside** — a read pattern: check the cache, on miss read the source of
   truth and populate the cache.
 - **Canary** — the rendered all-features throwaway service (`canary-svc`) that

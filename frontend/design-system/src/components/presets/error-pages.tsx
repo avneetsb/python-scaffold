@@ -19,7 +19,7 @@ export interface ErrorPagesProps {
   onRetry?: () => void;
 }
 
-/** ErrorPages: says what went wrong in plain words, without blaming the user, and offers a retry; the code is shown so support can match the report. A blank message falls back to a generic sentence (ADR-0014). */
+/** ErrorPages: says what went wrong in plain words, without blaming the user, and offers a retry; the code is shown so support can match the report. A blank message falls back to a generic sentence. */
 export function ErrorPages({
   code = 500,
   message = "Something went wrong on our side.",

@@ -78,7 +78,7 @@ services/    deployable services produced by the generator (empty in a fresh che
 templates/   the service template rendered by scripts/new_service.py (+ feature fragments)
 frontend/    design-system (component library + Storybook) and ui-app (React application)
 infra/       Traefik, OpenBao, Loki, Grafana, Prometheus, and Docker configuration
-docs/        documentation: guides, architecture, ADRs, RFCs, specifications
+docs/        documentation: guides, architecture, RFCs, RFCs, specifications
 scripts/     bootstrap, generation, and verification scripts
 tests/       repository-level tests
 ```
@@ -91,7 +91,7 @@ tests/       repository-level tests
 - [Configuration](docs/CONFIGURATION.md) and [Troubleshooting](docs/guides/TROUBLESHOOTING.md).
 - [API reference](docs/API.md), [Shared libraries index](docs/LIBS_INDEX.md).
 - [Technology stack](docs/architecture/TECH_STACK.md) and [References](REFERENCES.md).
-- Decisions and proposals: [ADR index](docs/adr/ADR.md), [RFC process](docs/rfc/RFC.md).
+- Decisions and proposals: [RFC process], [RFC process](docs/rfc/RFC.md).
 - [Changelog](CHANGELOG.md) and [Roadmap](ROADMAP.md).
 
 ## Development

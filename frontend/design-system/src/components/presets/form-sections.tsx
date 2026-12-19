@@ -32,7 +32,7 @@ export interface FormSectionsProps {
   error?: string;
 }
 
-/** FormSections: a titled group of fields that states how many required fields are complete; an incomplete section is marked so (ADR-0014). */
+/** FormSections: a titled group of fields that states how many required fields are complete; an incomplete section is marked so. */
 export function FormSections({
   title = "Contact",
   required = ["name", "email"],

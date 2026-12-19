@@ -17,7 +17,7 @@ export interface SnackbarsProps {
   onDismiss?: () => void;
 }
 
-/** Snackbars: a brief message in a polite status region that dismisses itself after its timeout; the dismissal is reported, and an empty message shows nothing (ADR-0014). */
+/** Snackbars: a brief message in a polite status region that dismisses itself after its timeout; the dismissal is reported, and an empty message shows nothing. */
 export function Snackbars({
   message = "Message sent",
   timeoutMs = 4000,

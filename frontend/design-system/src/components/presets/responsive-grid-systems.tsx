@@ -13,7 +13,7 @@ const CONTAINER_CSS = [
 
 const COLUMNS_BY_BREAKPOINT: Readonly<Record<Breakpoint, number>> = { sm: 1, md: 2, lg: 3 };
 
-/** Column count for a width: 1 below 640px, 2 below 1024px, otherwise 3 (ADR-0014 breakpoints, from the responsive kernel). */
+/** Column count for a width: 1 below 640px, 2 below 1024px, otherwise 3 (breakpoints, from the responsive kernel). */
 export function columnsFor(width: number): number {
   return COLUMNS_BY_BREAKPOINT[breakpointFor(width)];
 }
@@ -29,7 +29,7 @@ export interface ResponsiveGridSystemsProps {
 
 /**
  * ResponsiveGridSystems: items in one column on narrow containers and in the column count the width allows from 640 CSS
- * pixels. The count is stated in `data-columns` for assistive use and for tests (ADR-0014).
+ * pixels. The count is stated in `data-columns` for assistive use and for tests.
  */
 export function ResponsiveGridSystems({
   width = 800,

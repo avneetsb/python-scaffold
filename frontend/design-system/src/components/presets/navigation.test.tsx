@@ -7,7 +7,7 @@ import { HorizontalTabs, stepIndex } from "./horizontal-tabs";
 import { Pagination, clampPage } from "./pagination";
 import { Pills } from "./pills";
 
-// Tranche 4 navigation components (ADR-0014): state and input behaviour, not only rendering.
+// Tranche 4 navigation components: state and input behaviour, not only rendering.
 
 describe("clampPage and Pagination", () => {
   it("clamps to 1..pageCount and rounds fractions", () => {

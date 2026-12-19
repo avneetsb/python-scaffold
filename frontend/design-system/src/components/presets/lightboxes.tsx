@@ -38,7 +38,7 @@ function stepIndex(from: number, delta: number, length: number): number {
 /**
  * Lightboxes: a full-screen view of one image at a time. Arrow keys and the Previous and Next controls step through
  * the images, wrapping at both ends; Escape and the Close control dismiss the view, and focus returns to the opener
- * (ADR-0014). Tab cycles inside the view. No images shows a sentence saying so.
+ *. Tab cycles inside the view. No images shows a sentence saying so.
  */
 export function Lightboxes({
   images = DEFAULT_IMAGES,

@@ -36,7 +36,7 @@ export interface ActivityFeedsProps {
 
 /**
  * ActivityFeeds: recent events, newest first, showing at most `limit` entries and saying how many are hidden; an
- * empty feed says so (ADR-0014).
+ * empty feed says so.
  */
 export function ActivityFeeds({
   items = [

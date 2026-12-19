@@ -11,11 +11,11 @@ commit rules in [GIT_WORKFLOW.md](GIT_WORKFLOW.md); test strategy in
 
 | Stage     | What happens                                                                                                                                                                  | Tools / artifact                                                                             | Enforced by                                                                                      |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Plan      | Issue per change, with its verification command written before work starts; ADR per irreversible decision                                                                     | Issue tracker; [ADR](../adr/ADR.md) + [template](../adr/ADR_TEMPLATE.md)                     | Process discipline; templates verified by `docs-verifier`                                        |
+| Plan      | Issue per change, with its verification command written before work starts; RFC per irreversible decision                                                                     | Issue tracker; [RFC process](../rfc/RFC.md)                                                  | Process discipline; templates verified by `docs-verifier`                                        |
 | Implement | One component per function; shared code in `libs/`; explicit pooling; ORM + Alembic for schema; libs before services                                                          | Branch per [GIT_WORKFLOW.md](GIT_WORKFLOW.md); conventional commits                          | `ruff-check`, `ruff-format`, `eslint`, `prettier`, `tsc-*` stages; CI `python` + `frontend` jobs |
 | Verify    | Single battery over the whole repo; integration tier against a live stack; clean-export proof on demand                                                                       | `scripts/verify_all.sh` (`make verify`, `make verify-full`); `scripts/clean-export-check.sh` | The battery itself — all 18 offline stages; CI `integration` job                                 |
 | Review    | PR checklist referencing the gates; workflow changes read through zizmor/actionlint output; dependency changes through pip-audit/pnpm audit and the 7-day dependabot cooldown | [PR template](../../.github/PULL_REQUEST_TEMPLATE.md); `.github/dependabot.yml`              | CI `authorities` job + audit steps; reviewer sign-off                                            |
-| Record    | Close the issue quoting its verification; sync touched docs; ADR + index for decisions; CHANGELOG for user-visible change                                                     | [QUALITY_REVIEW.md](../QUALITY_REVIEW.md); [CHANGELOG](../../CHANGELOG.md)                   | `docs-verifier` stage + CI `docs` job; completion gate                                           |
+| Record    | Close the issue quoting its verification; sync touched docs; RFC for decisions; CHANGELOG for user-visible change                                                             | [QUALITY_REVIEW.md](../QUALITY_REVIEW.md); [CHANGELOG](../../CHANGELOG.md)                   | `docs-verifier` stage + CI `docs` job; completion gate                                           |
 
 ## Battery ↔ CI parity
 
@@ -45,7 +45,7 @@ deliberately not in CI:
    output quoted in the bead notes or PR.
 3. No merge with a red battery stage; a tool refusal is a blocker to record,
    never a `--no-verify` to bypass.
-4. Every decision that is expensive to reverse lands as an ADR linked from
-   [the index](../adr/ADR.md) — including tooling-policy reversals.
+4. Every decision that is expensive to reverse lands as an RFC in
+   [docs/rfc/](../rfc/) — including tooling-policy reversals.
 5. Docs are part of the change: the verifier's named-docs set grows with the
    project, and stale claims are defects like any other.

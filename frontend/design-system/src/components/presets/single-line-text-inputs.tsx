@@ -27,7 +27,7 @@ export interface SingleLineTextInputsProps {
   onChange?: (value: string) => void;
 }
 
-/** SingleLineTextInputs: a labelled one-line text field with a live character count (ADR-0014). */
+/** SingleLineTextInputs: a labelled one-line text field with a live character count. */
 export function SingleLineTextInputs({
   label = "Project name",
   value,

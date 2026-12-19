@@ -1,4 +1,4 @@
-"""Thin OpenAI-compatible chat-completions client (ADR-0007).
+"""Thin OpenAI-compatible chat-completions client (LLM client design).
 
 One LLM access pattern for the runtime: an async client on pooled scaffold-http
 speaking ``POST {base_url}/chat/completions``. The endpoint is configured by

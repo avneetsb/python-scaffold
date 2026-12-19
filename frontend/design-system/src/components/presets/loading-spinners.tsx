@@ -18,7 +18,7 @@ export interface LoadingSpinnersProps {
   label?: string;
 }
 
-/** LoadingSpinners: shows that work is in progress with a visible label, announced as busy; nothing is shown when idle, and the ring stops under reduced motion (ADR-0014). */
+/** LoadingSpinners: shows that work is in progress with a visible label, announced as busy; nothing is shown when idle, and the ring stops under reduced motion. */
 export function LoadingSpinners({ busy = true, label = "Loading" }: LoadingSpinnersProps) {
   if (!busy) return null;
   return (

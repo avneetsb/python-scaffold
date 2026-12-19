@@ -18,7 +18,7 @@ export interface RangeSlidersProps {
   onChange?: (range: [number, number]) => void;
 }
 
-/** RangeSliders: a single slider track with a low and a high bound (catalog, ADR-0014). */
+/** RangeSliders: a single slider track with a low and a high bound (catalog). */
 export function RangeSliders({
   label = "Price range",
   min = 0,

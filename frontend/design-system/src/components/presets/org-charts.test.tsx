@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { OrgCharts, orgSummary } from "./org-charts";
 
-// Org-chart preset (ADR-0014, tranche 3): exact summary output, and output that depends on the input.
+// Org-chart preset (tranche 3): exact summary output, and output that depends on the input.
 
 function svgLabel(ui: React.ReactElement): string | null {
   const { container } = render(ui);

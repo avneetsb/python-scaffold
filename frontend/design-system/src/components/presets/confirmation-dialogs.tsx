@@ -25,7 +25,7 @@ export interface ConfirmationDialogsProps {
 }
 
 /**
- * ConfirmationDialogs: asks before a destructive step; the answer is reported as true or false and the dialog closes (ADR-0014).
+ * ConfirmationDialogs: asks before a destructive step; the answer is reported as true or false and the dialog closes.
  * It is an alertdialog named by its question. Focus starts on Cancel, the safe choice; Escape cancels and focus returns
  * to the trigger. An empty question is replaced by a fixed prompt so the dialog is never unnamed.
  */

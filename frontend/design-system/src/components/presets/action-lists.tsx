@@ -16,7 +16,7 @@ export interface ActionListsProps {
 
 /**
  * ActionLists: the things a reader can do to an item, one button per action. A disabled action is shown but cannot be
- * clicked or focused (native `disabled`, as in Primer's ActionList); no actions says so; errors and loading are announced (ADR-0014).
+ * clicked or focused (native `disabled`, as in Primer's ActionList); no actions says so; errors and loading are announced.
  */
 export function ActionLists({
   actions = [

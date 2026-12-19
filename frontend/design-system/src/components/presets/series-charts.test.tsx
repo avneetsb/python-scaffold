@@ -7,7 +7,7 @@ import { StackedAreaCharts } from "./stacked-area-charts";
 import { StackedBarCharts } from "./stacked-bar-charts";
 import { multiSeries, stacked } from "./prepare";
 
-// Tranche 3 series charts (ADR-0014): each asserts the figures the contract computes from the input.
+// Tranche 3 series charts: each asserts the figures the contract computes from the input.
 
 function svgLabel(ui: React.ReactElement): string | null {
   const { container } = render(ui);

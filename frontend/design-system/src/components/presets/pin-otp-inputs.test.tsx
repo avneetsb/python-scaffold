@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { PINOTPInputs, pinDigits, pinState } from "./pin-otp-inputs";
 
-// PIN/OTP input (ADR-0014, tranche 2 form input): pure digit contract plus behaviour through the control.
+// PIN/OTP input (tranche 2 form input): pure digit contract plus behaviour through the control.
 
 describe("pinDigits / pinState", () => {
   it("keeps digits only and caps the length", () => {

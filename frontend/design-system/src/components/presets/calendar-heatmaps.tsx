@@ -20,7 +20,7 @@ export interface CalendarHeatmapsProps extends ChartStateProps {
   label?: string;
 }
 
-/** CalendarHeatmaps: one cell per day shaded by activity, scaled to the busiest day so the shading is relative (ADR-0014). */
+/** CalendarHeatmaps: one cell per day shaded by activity, scaled to the busiest day so the shading is relative. */
 export function CalendarHeatmaps({
   days = [
     { date: "2026-06-01", count: 2 },
