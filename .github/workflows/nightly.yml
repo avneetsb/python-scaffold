@@ -45,11 +45,19 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
-      - name: Browser for Playwright
-        run: pnpm --filter @scaffold/ui-app exec playwright install --with-deps chromium
+      - name: Browsers for Playwright (every project in playwright.config.ts)
+        run: pnpm --filter @scaffold/ui-app exec playwright install --with-deps chromium firefox webkit
       - name: Compose stack up
         run: docker compose up -d --build --wait
+      - name: Serve the Storybook static build on 6006 (the showcase links to it)
+        run: |
+          pnpm --filter @scaffold/design-system storybook:build
+          python3 -m http.server 6006 --bind 127.0.0.1 --directory frontend/design-system/storybook-static &
+          for _ in $(seq 1 30); do curl -fsS http://localhost:6006/ >/dev/null && break; sleep 2; done
       - name: Playwright smoke through Traefik
+        env:
+          SHOWCASE_URL: http://localhost/
+          E2E_BASE_URL: http://localhost
         run: pnpm --filter @scaffold/ui-app e2e
       - name: Compose stack down
         if: always()
