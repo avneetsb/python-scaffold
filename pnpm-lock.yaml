@@ -39,8 +39,8 @@ importers:
         specifier: ^1.66.0
         version: 1.66.0
       '@storybook/addon-docs':
-        specifier: ^9.1.21
-        version: 9.1.21(@types/react@18.3.32)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))
+        specifier: ^10.6.7
+        version: 10.6.7(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))
       '@storybook/react':
         specifier: ^9.1.21
         version: 9.1.21(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))(typescript@5.9.3)
@@ -897,10 +897,14 @@ packages:
     peerDependencies:
       size-limit: 14.3.0
 
-  '@storybook/addon-docs@9.1.21':
-    resolution: {integrity: sha512-wF7dVHS6nYlIyFG+22EKXhWi/fIFHqAlGLC2ge6WlpiFJv1Nd2ibUZSaNeciWij+ZSkwR0RFoQl+zAOVeacGJA==}
+  '@storybook/addon-docs@10.6.7':
+    resolution: {integrity: sha512-R0SxB+sv99/V1H51JFh5CjiN5Ufpuh8Bho7iT8hhl1NMGLk76BBqq9l63XgCp4d+1k9mXz7BVu7zFLWdf+j/Rg==}
     peerDependencies:
-      storybook: ^9.1.21
+      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      storybook: ^10.6.7
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@storybook/builder-vite@9.1.21':
     resolution: {integrity: sha512-nmE149T4eoV+DQ/1atsSRRQv16oGpx0eZCZz8PE57z25i/3bNFec2ivda1mwl4+wahNa7O5pZroz1lkDTdkEuQ==}
@@ -916,12 +920,24 @@ packages:
   '@storybook/global@5.0.0':
     resolution: {integrity: sha512-FcOqPAXACP0I3oJ/ws6/rrPT9WGhu915Cg8D02a9YxLo0DE9zI+a9A5gRGvmQ09fiWPukqI8ZAEoQEdWUKMQdQ==}
 
-  '@storybook/icons@1.6.0':
-    resolution: {integrity: sha512-hcFZIjW8yQz8O8//2WTIXylm5Xsgc+lW9ISLgUk1xGmptIJQRdlhVIXCpSyLrQaaRiyhQRaVg7l3BD9S216BHw==}
-    engines: {node: '>=14.0.0'}
+  '@storybook/icons@2.2.0':
+    resolution: {integrity: sha512-FpUB/xizIrV1ILhCIYFo+TtQNN9YEoLjfcnAW0JtOXL+BcM2aisSysI0B54JMWDnljriXySBHgN6ps4s9lb75A==}
     peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  '@storybook/react-dom-shim@10.6.7':
+    resolution: {integrity: sha512-h5VsEhWyLI4BsqcFwK/nOwvy5t8Hu3Tt7msUn4smHM0NbqtMlyZmA3LH58Q2plRy41T6lg0BLVjz5S/9s8cTZA==}
+    peerDependencies:
+      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      '@types/react-dom': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      storybook: ^10.6.7
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
 
   '@storybook/react-dom-shim@9.1.21':
     resolution: {integrity: sha512-gAtaibNXeiWMujvE9cIvXkYRhGMqAvffz0ZaAbrrRhBzgY43Gg/9ueWLR+Yihv6B4YYLnhB7/LjkqEBnRbx3nQ==}
@@ -1158,6 +1174,11 @@ packages:
 
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -2618,6 +2639,10 @@ packages:
     resolution: {integrity: sha512-4/u/j4FrCKdi17jaxuJA0jClGxB1AvU2hw/IuayPc4ay1XGaJs/rbb4v5WKwAjNifjmXK9PIFyuPiaK8azyR9w==}
     engines: {node: '>=14.0.0'}
 
+  unplugin@2.3.11:
+    resolution: {integrity: sha512-5uKD0nqiYVzlmCRs01Fhs2BdkEgBS3SAVP6ndrBsuK42iC2+JHyxM05Rm9G8+5mkmRtzMZGY8Ct5+mliZxU/Ww==}
+    engines: {node: '>=18.12.0'}
+
   update-browserslist-db@1.4.0:
     resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
     hasBin: true
@@ -3344,18 +3369,20 @@ snapshots:
     dependencies:
       size-limit: 14.3.0
 
-  '@storybook/addon-docs@9.1.21(@types/react@18.3.32)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))':
+  '@storybook/addon-docs@10.6.7(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@18.3.32)(react@18.3.1)
-      '@storybook/csf-plugin': 9.1.21(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))
-      '@storybook/icons': 1.6.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@storybook/react-dom-shim': 9.1.21(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))
+      '@storybook/icons': 2.2.0(react@18.3.1)
+      '@storybook/react-dom-shim': 10.6.7(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       storybook: 9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7))
       ts-dedent: 2.3.0
+      unplugin: 2.3.11
+    optionalDependencies:
+      '@types/react': 18.3.32
     transitivePeerDependencies:
-      - '@types/react'
+      - '@types/react-dom'
 
   '@storybook/builder-vite@9.1.21(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7))':
     dependencies:
@@ -3371,10 +3398,18 @@ snapshots:
 
   '@storybook/global@5.0.0': {}
 
-  '@storybook/icons@1.6.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@storybook/icons@2.2.0(react@18.3.1)':
+    dependencies:
+      react: 18.3.1
+
+  '@storybook/react-dom-shim@10.6.7(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))':
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
+      storybook: 9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7))
+    optionalDependencies:
+      '@types/react': 18.3.32
+      '@types/react-dom': 18.3.7(@types/react@18.3.32)
 
   '@storybook/react-dom-shim@9.1.21(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.10.2)(supports-color@7.2.0)(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)))':
     dependencies:
@@ -3665,6 +3700,8 @@ snapshots:
       acorn: 8.19.0
 
   acorn@8.19.0: {}
+
+  acorn@8.19.2: {}
 
   agent-base@7.1.4: {}
 
@@ -5238,7 +5275,14 @@ snapshots:
 
   unplugin@1.16.1:
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
+      webpack-virtual-modules: 0.6.2
+
+  unplugin@2.3.11:
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      acorn: 8.19.2
+      picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
 
   update-browserslist-db@1.4.0(browserslist@4.29.6):
