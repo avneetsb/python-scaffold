@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { daysInMonth, firstDayOfWeek, leadingOffset, moveFocus, weekdayOf } from "./date-grid";
 
 describe("calendar facts (verified against Node Intl and Date)", () => {
@@ -25,6 +25,28 @@ describe("firstDayOfWeek (Intl.Locale getWeekInfo, ISO numbering mapped to 0 = S
 
   it("an invalid locale tag falls back to Monday (1)", () => {
     expect(firstDayOfWeek("not_a_locale!!")).toBe(1);
+  });
+
+  it("uses the region table when the runtime has no week information (Node 22)", () => {
+    const Native = Intl.Locale;
+    // A Locale without week data, so the function must take the region fallback.
+    class BareLocale {
+      private readonly tag: string;
+      constructor(tag: string) {
+        this.tag = tag;
+      }
+      maximize() {
+        return new Native(this.tag).maximize();
+      }
+    }
+    vi.stubGlobal("Intl", { ...Intl, Locale: BareLocale });
+    try {
+      expect(firstDayOfWeek("en-US")).toBe(0);
+      expect(firstDayOfWeek("de-DE")).toBe(1);
+      expect(firstDayOfWeek("not_a_locale!!")).toBe(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

@@ -41,7 +41,13 @@ jobs:
       - name: Mypy (workspace src trees)
         # Scoped to src trees: a package-wide run collides on duplicate bare
         # conftest module names across service test dirs.
-        run: uv run mypy libs/*/src services/*/src
+        run: |
+          # services/ exists only after `make new-service`; mirror the battery's conditional.
+          if ls -d services/*/src >/dev/null 2>&1; then
+            uv run mypy libs/*/src services/*/src
+          else
+            uv run mypy libs/*/src
+          fi
       - name: Pytest (integration auto-skips without RUN_INTEGRATION=1)
         run: uv run pytest
       - name: Coverage ratchet
@@ -171,7 +177,7 @@ jobs:
     timeout-minutes: 15
     env:
       # Combine base + CI override for every docker compose call below.
-      COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml
+      COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml:docker-compose.dev.yml
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -28,18 +28,39 @@ export function weekdayOf(d: CalendarDate): number {
  * First day of the week for a locale: 0 = Sunday .. 6 = Saturday. Uses
  * Intl.Locale week info when present; falls back to Monday (1). Pure given the engine.
  */
+// Regions whose calendars start the week on Sunday (CLDR week data). Used only when the
+// runtime exposes no Intl week information (for example Node 22); the ICU path is preferred.
+const SUNDAY_FIRST_REGIONS = new Set([
+  "AE",
+  "BR",
+  "CA",
+  "HK",
+  "IL",
+  "IN",
+  "JP",
+  "KR",
+  "MX",
+  "PH",
+  "SA",
+  "TW",
+  "US",
+]);
+
 export function firstDayOfWeek(locale: string): number {
   try {
     const loc = new Intl.Locale(locale) as Intl.Locale & {
+      weekInfo?: { firstDay: number };
       getWeekInfo?: () => { firstDay: number };
     };
-    const info = typeof loc.getWeekInfo === "function" ? loc.getWeekInfo() : undefined;
-    // getWeekInfo uses ISO numbering: 1 = Monday .. 7 = Sunday.
+    const info =
+      loc.weekInfo ?? (typeof loc.getWeekInfo === "function" ? loc.getWeekInfo() : undefined);
+    // Week info uses ISO numbering: 1 = Monday .. 7 = Sunday.
     if (info && typeof info.firstDay === "number") return info.firstDay % 7;
+    return SUNDAY_FIRST_REGIONS.has(loc.maximize().region ?? "") ? 0 : 1;
   } catch {
     // Unknown locale tag: fall through to the ISO default.
+    return 1;
   }
-  return 1;
 }
 
 /** Empty leading cells before day 1 so day 1 lands under its weekday. Pure. */
